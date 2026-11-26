@@ -343,17 +343,25 @@
   .message_prose_reasoning {
     color: var(--color-on-surface-low);
   }
-  .message_copy {
+  .message_controls {
     position: absolute;
     right: 0;
     bottom: 0;
     height: var(--spacing-8);
     padding-inline: var(--spacing-2);
     color: var(--color-on-surface-low);
-    opacity: 0;
+    /* opacity: 0; */
 
     &:focus-visible {
       opacity: 1;
+    }
+  }
+
+  .message_set_focus {
+    color: var(--color-on-surface-low);
+
+    &[focus] {
+      color: var(--color-on-surface);
     }
   }
 }

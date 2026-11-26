@@ -188,6 +188,9 @@ export function app({
 
       await perform('generate', { thread_id })
     },
+    async set_focus(parent, focus) {
+      await perform('set_focus', { thread_id, parent, focus })
+    },
     toggle_folder(folder) {
       let folders = set(expanded_folders)
 
@@ -308,6 +311,94 @@ export function app({
     expanded_folders,
   )
 
+  function render_messages(thread: thread) {
+    return map(render_conversation(thread), (message: conversation_message) => {
+      const {
+        role,
+        content = '',
+        reasoning = '',
+        id,
+        parent,
+        siblings,
+      } = message
+
+      if (role == 'user') {
+        return h(
+          'message',
+          { role },
+          h(
+            'message_content',
+            h('input.message_prose', {
+              value: content,
+              set_value(content) {
+                set_thread((thread) => {
+                  thread.messages[id].content = content
+                })
+              },
+            }),
+            h(
+              'message_controls',
+              siblings.length >= 2 &&
+                map(siblings, (sibling, index) =>
+                  h(
+                    'button.button.message_set_focus',
+                    {
+                      focus: id == sibling,
+                      onclick() {
+                        controls.set_focus(parent, sibling)
+                      },
+                    },
+                    index + 1,
+                  ),
+                ),
+              h(
+                'button.button.message_edit',
+                {
+                  onclick() {
+                    controls.edit(parent, content)
+                  },
+                },
+                text('edit'),
+              ),
+            ),
+          ),
+        )
+      } else {
+        return h(
+          'message',
+          { role },
+          h(
+            'message_content',
+            reasoning &&
+              should_show_reasoning &&
+              h(
+                'message_prose_reasoning',
+                h(
+                  'details.',
+                  h('summary.', 'Reasoning'),
+                  h(
+                    'message_prose_reasoning_details',
+                    h(markdown, {
+                      markdown: reasoning ?? '',
+                    }),
+                  ),
+                ),
+              ),
+            h(
+              'message_prose',
+              {
+                onclick() {
+                  copy(content)
+                },
+              },
+              h(markdown, { markdown: content }),
+            ),
+          ),
+        )
+      }
+    })
+  }
+
   return h(
     h('title.', 'Humility'),
     h(
@@ -389,46 +480,7 @@ export function app({
               { ref: content },
               h(
                 'page_content',
-                !is_new_thread &&
-                  h(
-                    'messages',
-                    map(render_conversation(thread), (message) => {
-                      const { role, content, reasoning, id, parent, siblings } =
-                        message
-
-                      return h(
-                        'message',
-                        { role },
-                        h(
-                          'message_content',
-                          {
-                            onclick() {
-                              copy(message.content)
-                            },
-                          },
-                          reasoning &&
-                            should_show_reasoning &&
-                            h(
-                              'message_prose_reasoning',
-                              h(
-                                'details.',
-                                h('summary.', 'Reasoning'),
-                                h(
-                                  'message_prose_reasoning_details',
-                                  h(markdown, {
-                                    markdown: reasoning ?? '',
-                                  }),
-                                ),
-                              ),
-                            ),
-                          h(
-                            'message_prose',
-                            h(markdown, { markdown: content }),
-                          ),
-                        ),
-                      )
-                    }),
-                  ),
+                !is_new_thread && h('messages', render_messages(thread)),
               ),
             ),
           ),
@@ -528,6 +580,12 @@ declare global {
     start_time?: number
     end_time?: number
     model?: string
+  }
+
+  type conversation_message = message & {
+    id: id
+    parent: id
+    siblings: id[]
   }
 
   type tool = {
