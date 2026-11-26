@@ -24,8 +24,8 @@ type broadcast = {
 }
 
 // client <-> client id
-let client_ids = dict()
-let clients = dict()
+export let client_ids = dict()
+export let clients = set()
 
 export const websocket = {
   onOpen(e, client) {
@@ -35,7 +35,7 @@ export const websocket = {
     append_server_log(`Client ${client_id} connected`)
 
     client_ids.set(client, client_id)
-    clients.set(client_id, client)
+    clients.add(client)
   },
 
   async onMessage(e, client) {
@@ -101,8 +101,4 @@ export function broadcast(
       }),
     )
   })
-}
-
-export function all_clients() {
-  return map(clients, ([id, client]) => client)
 }

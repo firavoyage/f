@@ -17,11 +17,11 @@ export function empty_thread(): thread {
   }
 }
 
-export function append_node(tree: thread['tree'], message: id) {
-  let node: node = 0
+export function append_node(tree: thread['tree'], message: id, root = 0) {
+  let node: node = root
 
   while (tree[node]?.focus) {
-    node = tree[node].focus!
+    node = tree[node].focus
   }
 
   tree[node].children.push(message)
@@ -44,17 +44,21 @@ export function append_message(
   return thread
 }
 
-export function render_conversation(thread: thread) {
+export function render_conversation(thread: thread, root = 0) {
   const { tree, messages } = thread
 
-  const root = 0
   let node = root
 
   let conversation = []
   while (tree[node].focus) {
     let child = tree[node].focus
 
-    conversation.push(messages[child])
+    let message = messages[child]
+    message.parent = node
+    message.id = child
+    message.siblings = tree[node].children
+    conversation.push(message)
+
     node = child
   }
 
@@ -96,8 +100,7 @@ export function build_context(thread: thread) {
   return context
 }
 
-function build_path(thread: thread): node[] {
-  const root: root = 0
+function build_path(thread: thread, root = 0): node[] {
   let node: node = thread.roots[root]?.start ?? root
   const path: node[] = node == root ? [] : [node]
 

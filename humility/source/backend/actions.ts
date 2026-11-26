@@ -6,7 +6,7 @@ import {
   update_thread,
   update_thread_index,
 } from 'action'
-import { all_clients, broadcast } from './websocket'
+import { clients, broadcast } from './websocket'
 import { monotonic, now } from 'lib/time'
 import { append_message, build_context, empty_thread } from 'utility/thread'
 import { random_id } from 'lib/random'
@@ -37,17 +37,19 @@ export const actions: Record<action, fn> = {
       }
     })
 
-    broadcast('set_thread_index', { thread_index }, all_clients())
+    broadcast('set_thread_index', { thread_index }, clients)
 
     update_thread(thread_id, empty_thread())
   },
   send({ thread_id, prompt }) {
-    update_thread(thread_id, (thread) => {
+    let thread = update_thread(thread_id, (thread) => {
       append_message(thread, {
         role: 'user',
         content: prompt,
       })
     })
+
+    broadcast('set_thread', thread)
   },
   generate({ thread_id }) {
     let message_id = random_id()
@@ -113,6 +115,17 @@ export const actions: Record<action, fn> = {
       thread.tree[parent].focus = focus
     })
 
-    broadcast('set_tree', { tree: thread.tree })
+    broadcast('set_tree', { tree: thread.tree }, subscribers[thread_id])
+  },
+  edit({ thread_id, parent, prompt }) {
+    let thread = update_thread(thread_id, (thread) => {
+      thread.tree[parent].focus = nil
+      append_message(thread, {
+        role: 'user',
+        content: prompt,
+      })
+    })
+
+    broadcast('set_thread', { thread_id, thread }, subscribers[thread_id])
   },
 }

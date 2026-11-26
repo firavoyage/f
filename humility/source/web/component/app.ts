@@ -178,6 +178,16 @@ export function app({
 
       await perform('generate', { thread_id })
     },
+    async edit(parent, prompt) {
+      await perform('edit', {
+        thread_id,
+        parent,
+        prompt,
+        options: {},
+      })
+
+      await perform('generate', { thread_id })
+    },
     toggle_folder(folder) {
       let folders = set(expanded_folders)
 
@@ -382,10 +392,13 @@ export function app({
                 !is_new_thread &&
                   h(
                     'messages',
-                    map(render_conversation(thread), (message) =>
-                      h(
+                    map(render_conversation(thread), (message) => {
+                      const { role, content, reasoning, id, parent, siblings } =
+                        message
+
+                      return h(
                         'message',
-                        { role: message?.role },
+                        { role },
                         h(
                           'message_content',
                           {
@@ -393,7 +406,7 @@ export function app({
                               copy(message.content)
                             },
                           },
-                          message?.reasoning &&
+                          reasoning &&
                             should_show_reasoning &&
                             h(
                               'message_prose_reasoning',
@@ -403,18 +416,18 @@ export function app({
                                 h(
                                   'message_prose_reasoning_details',
                                   h(markdown, {
-                                    markdown: message?.reasoning ?? '',
+                                    markdown: reasoning ?? '',
                                   }),
                                 ),
                               ),
                             ),
                           h(
                             'message_prose',
-                            h(markdown, { markdown: message?.content ?? '' }),
+                            h(markdown, { markdown: content }),
                           ),
                         ),
-                      ),
-                    ),
+                      )
+                    }),
                   ),
               ),
             ),
