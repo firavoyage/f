@@ -61,7 +61,7 @@ export function app({
 
   const [prompt, set_prompt] = use_prompt_drafts.key(thread_id, '')
 
-  const [currnet_edit_parent, set_currnet_edit_parent] = use_state(
+  const [currnet_edit_parent, set_current_edit_parent] = use_state(
     nil as id | nil,
   )
   const [current_edit_prompt, set_current_edit_prompt] = use_state('')
@@ -327,6 +327,11 @@ export function app({
     return () => perform('unsubscribe', { thread_id })
   }, [thread_id])
 
+  // cleanup prev thread focus
+  use_effect(() => {
+    set_current_edit_parent(nil)
+  }, [thread_id])
+
   // expand all folders on path to cwd
   use_effect(() => {
     let folders = set(expanded_folders)
@@ -512,11 +517,11 @@ export function app({
                   set_current_edit_prompt(content)
                 },
                 onfocus() {
-                  set_currnet_edit_parent(parent)
+                  set_current_edit_parent(parent)
                   set_current_edit_prompt(content)
                 },
                 onblur() {
-                  set_currnet_edit_parent(nil)
+                  set_current_edit_parent(nil)
                 },
               }),
               h(
