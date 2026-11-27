@@ -1908,4 +1908,14 @@ import all from all
 map each to sw, export all
 ```
 
+---
+
+on vscode, it can scroll past end by default.
+
+and it's expected to see a persistent scrollbar regardless of length.
+
+though you might not see it from the very start (e.g. leq 1 loc).
+
+---
+
 

@@ -71,30 +71,39 @@ export const actions: Record<action, fn> = {
 
     broadcast('set_thread', { thread_id, thread })
 
-    // todo: handle errors
-    generate_stream_openai_mock(
-      {
-        messages: context,
-        ...base_url_model_key(),
-      },
-      (delta) => {
-        const { content, reasoning } = delta
+    let generation = handle(() =>
+      generate_stream_openai(
+        {
+          messages: context,
+          ...base_url_model_key(),
+        },
+        (delta) => {
+          const { content, reasoning } = delta
 
-        mutate_thread(thread_id, (thread) => {
-          thread.messages[message_id].content += content
-          thread.messages[message_id].reasoning += reasoning
-        })
+          mutate_thread(thread_id, (thread) => {
+            thread.messages[message_id].content += content
+            thread.messages[message_id].reasoning += reasoning
+          })
 
-        broadcast('append_message', { thread_id, message_id, delta })
-      },
-      (message) => {
-        update_thread(thread_id, (thread) => {
-          thread.messages[message_id] = message
-        })
+          broadcast('append_message', { thread_id, message_id, delta })
+        },
+        (message) => {
+          update_thread(thread_id, (thread) => {
+            thread.messages[message_id] = message
+          })
 
-        broadcast('finish_message', { thread_id, message_id, message })
-      },
+          broadcast('finish_message', { thread_id, message_id, message })
+        },
+      ),
     )
+
+    if (is_error(generation)) {
+      let message = thread.messages[message_id]
+
+      message.error = generation
+
+      broadcast('finish_message', { thread_id, message_id, message })
+    }
   },
   list() {
     return thread_index
@@ -115,7 +124,7 @@ export const actions: Record<action, fn> = {
       handle(() => {
         thread.tree[parent].focus = nil
       })
-      
+
       append_message(thread, message)
     })
 

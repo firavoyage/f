@@ -18,6 +18,22 @@ https://github.com/qqqqqf-q/Arkloop
 
 https://github.com/lobehub/lobehub
 
+pi web http://127.0.0.1:30141/?session=01a202d7-425f-73c2-99dd-eb9b00447883
+
+t3.chat
+
+---
+
+research extension/customization archi
+
+archi of pi agent
+
+archi of deepseek harness
+
+how do you write extensions for pi agent
+
+how do you write extensions for deepseek harness
+
 # todo
 
 ## m
