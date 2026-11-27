@@ -701,6 +701,8 @@ literature:
 - stray birds
 - eileen chang
 - luxun brothers breakup letter
+- dauntless little john
+- italo calvino
 
 typography:
 
