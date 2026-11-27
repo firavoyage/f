@@ -703,6 +703,7 @@ literature:
 - luxun brothers breakup letter
 - dauntless little john
 - italo calvino
+- jorge luis borges
 
 typography:
 
