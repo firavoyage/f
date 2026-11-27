@@ -222,6 +222,9 @@ export function app({
         commands.new_thread()
       }
     },
+    async branch(){
+
+    }
   }
 
   let broadcasts: Record<event, fn> = {
@@ -453,7 +456,7 @@ export function app({
             }),
             h(
               'message_controls',
-              versions(siblings, id),
+              versions(siblings, id, parent),
               h(
                 'button.button.message_copy',
                 {
@@ -499,7 +502,7 @@ export function app({
             h('message_prose', h(markdown, { markdown: content })),
             h(
               'message_controls',
-              versions(siblings, id),
+              versions(siblings, id, parent),
               h(
                 'button.button.message_copy',
                 {
@@ -516,7 +519,7 @@ export function app({
     })
   }
 
-  function versions(siblings: conversation_message['siblings'], id: id) {
+  function versions(siblings: conversation_message['siblings'], id: id, parent: id) {
     return (
       siblings.length >= 2 &&
       map(siblings, (sibling, index) =>

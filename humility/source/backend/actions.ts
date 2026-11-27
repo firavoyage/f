@@ -10,7 +10,7 @@ import { clients, broadcast } from './websocket'
 import { monotonic, now } from 'lib/time'
 import { append_message, build_context, empty_thread } from 'utility/thread'
 import { random_id } from 'lib/random'
-import { base_url_model_key, generate_stream_openai } from 'utility/generate'
+import { base_url_model_key, generate_stream_openai, generate_stream_openai_mock } from 'utility/generate'
 
 export const non_mutative_actions: action[] = ['subscribe', 'unsubscribe']
 
@@ -68,7 +68,7 @@ export const actions: Record<action, fn> = {
     broadcast('set_thread', { thread_id, thread })
 
     // todo: handle errors
-    generate_stream_openai(
+    generate_stream_openai_mock(
       {
         messages: context,
         ...base_url_model_key(),

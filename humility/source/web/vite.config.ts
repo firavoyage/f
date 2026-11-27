@@ -12,7 +12,8 @@ export default defineConfig({
     exclude: ['lib'],
   },
   server: {
-    port: 0,
+    port: 4096,
+    // port: 0,
     open: true,
     proxy: {
       '/api': {

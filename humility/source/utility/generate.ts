@@ -1,6 +1,6 @@
 import { config_file, deserialize, env_file, serialize } from 'action/index'
 import { read } from 'lib/file'
-import { monotonic, now } from 'lib/time'
+import { monotonic, now, sleep } from 'lib/time'
 
 const { parse, stringify } = JSON
 
@@ -151,6 +151,85 @@ export async function generate_stream_openai(
   }
 
   return stream_text
+}
+
+export async function generate_stream_openai_mock(
+  { model, messages },
+  append: append,
+  finish: finish,
+  stream?: fn,
+) {
+  let start_time = monotonic(),
+    end_time
+  let content = ''
+  let first_append_time: number
+  let usage = {}
+  let stream_text = ''
+
+  let response = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. You sent ${messages.length} messages, and this mock response was generated at ${now().format()}. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante, etiam sit amet orci eget eros faucibus tincidunt.`
+  let parts = response.match(/\S+\s*/g) ?? []
+
+  for (let part of parts) {
+    if (is(first_append_time, 'absent')) {
+      first_append_time = monotonic()
+    }
+
+    content += part
+    append({ content: part, reasoning: '' })
+    emit({
+      choices: [
+        {
+          index: 0,
+          delta: { content: part },
+          finish_reason: null,
+        },
+      ],
+    })
+
+    await sleep(0.08)
+  }
+
+  usage = {
+    prompt_tokens: Math.ceil(JSON.stringify(messages).length / 4),
+    completion_tokens: Math.ceil(content.length / 4),
+    total_tokens:
+      Math.ceil(JSON.stringify(messages).length / 4) +
+      Math.ceil(content.length / 4),
+  }
+
+  emit({
+    choices: [{ index: 0, delta: {}, finish_reason: 'stop' }],
+  })
+  emit({ choices: [], usage })
+  stream_text += 'data: [DONE]\n\n'
+
+  finish(complete())
+  return stream_text
+
+  function emit(payload) {
+    stream?.(payload)
+    stream_text += `data: ${stringify(payload)}\n\n`
+  }
+
+  function complete() {
+    end_time = monotonic()
+    let duration = end_time - (first_append_time ?? start_time)
+
+    return {
+      role: 'assistant',
+      content,
+      reasoning: '',
+      start_time,
+      end_time,
+      usage,
+      perf: {
+        duration,
+        tokens_per_second: (usage?.total_tokens ?? 0) / duration,
+        time_to_first_token: first_append_time - start_time,
+      },
+      model,
+    }
+  }
 }
 
 // todo

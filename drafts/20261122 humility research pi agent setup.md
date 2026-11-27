@@ -1649,3 +1649,46 @@ Saved lockfile
 }
 ```
 
+
+# how to disable pi agent update available notification
+
+To disable the "update available" notification in the **Pi coding agent**, set the **`PI_SKIP_VERSION_CHECK=1`** environment variable. This disables automatic version checks for both Pi's built-in updater and the [pi-updater package](https://pi.dev/packages/pi-updater). 
+
+### Permanent Fix (Shell Configuration)
+
+Add the environment variable to your shell profile so it applies to every session: [](https://pi.dev/packages/pi-updater)
+
+1. Open your shell configuration file (e.g., `~/.bashrc`, `~/.zshrc`, or `~/.config/fish/config.fish`).
+2. Add the following line:
+  * **Bash / Zsh:**  
+  bash  
+  ```  
+  export PI_SKIP_VERSION_CHECK=1  
+  ```  
+  
+  * **Fish:**  
+  fish  
+  ```  
+  set -Ux PI_SKIP_VERSION_CHECK 1  
+  ```  
+  
+3. Restart your terminal or reload your configuration (e.g., `source ~/.zshrc`).
+
+### Alternative Options
+
+* **Offline Mode.** Setting `export PI_OFFLINE=1` also disables automatic version checks along with other network features.
+* **Single-Session Disable.** Run Pi with the variable inline (`PI_SKIP_VERSION_CHECK=1 pi`) to suppress the check for just that run.
+* **Ignore a Specific Version (`pi-updater`).** If you have the `pi-updater` extension installed and only a Pi core update is available, select **Ignore `<version>`** from the prompt to silence notices for that specific release without disabling future checks. [](https://pi.dev/packages/pi-updater)
+
+_Note: Even with automatic checks disabled, you can still check for updates manually anytime by running `/update` inside an interactive Pi session or `pi update` in your terminal._ [](https://pi.dev/packages/pi-updater)
+
+Are you using the **CLI version** of Pi or the **Pi Agent Desktop** app? Let me know if you also want to suppress package/extension update banners.
+
+AI can make mistakes, so double-check responses 
+
+* [](https://pi.dev/packages/pi-updater)  
+Pi.dev  
+pi-updater · Packages - Pi coding agent  
+November 19, 2026 — Manual /update checks still offer it. If the automatic version check fails, it can use a cached result. After an update restarts P...
+
+

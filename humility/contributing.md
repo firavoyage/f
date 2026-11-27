@@ -73,3 +73,11 @@ all functions mentioned above are from `node_modules/lib/web`, exposed on global
 on `localization/en.yaml`, you may define `search_threads: Search threads by title`
 
 only en for now
+
+# Time
+
+on `lib/time`
+
+`sleep` takes seconds, not ms.
+
+prefer `monotonic` over `now().timestamp`.
