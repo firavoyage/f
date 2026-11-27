@@ -282,50 +282,138 @@ signed main() {
 
 /*
 
+wa 9/10?
+
+read 9, expected 2.
+
+
+
+ah!
+
+> 若不能到达则输出 2^31 −1。
+
 
 
 */
 
-#define path pair<int, int> // weight, destination
+#define path pair<int, int>  // weight, destination
 
-auto pop(auto container){
+auto pop(auto&& container) {
   auto value = container.top();
 
   container.pop();
 
   return value;
 }
+// auto pop(auto container){
+//   auto value = container.top();
 
-// graph: point -> {weight, destination}[]
-auto dijkstra(vector<vector<path>> graph, int point_count, int source){
-  vector<int> distance(point_count, inf);
+//   container.pop();
+
+//   return value;
+// }
+
+// graph: start -> {weight, end}[]
+// distance = sum of weight from source to somewhere on some path
+// weight = weight between start and end
+auto dijkstra(auto&& graph, int point_count, int source) {
+  vector<int> distance(point_count + 5, inf);
   priority_queue<path, vector<path>, greater<path>> shortest_path;
 
   distance[source] = 0;
   shortest_path.push({0, source});
 
-  while(!shortest_path.empty()){
-    auto [current_weight, start] = pop(shortest_path);
+  while (!shortest_path.empty()) {
+    auto [current_distance, start] = pop(shortest_path);
 
-    if(current_weight != distance[start]){
-      
+    if (current_distance != distance[start]) {
+      continue;
+    }
+    info(start, current_distance);
+
+    for (auto [weight, end] : graph[start]) {
+      int new_distance = current_distance + weight;
+      info("new path", start, end, new_distance, distance[end]);
+
+      if (new_distance < distance[end]) {
+        distance[end] = new_distance;
+
+        shortest_path.push({new_distance, end});
+      }
     }
   }
+
+  return distance;
 }
 
 void solve() {
-  readint(point_count, edge_count, source);
+  int inf = pow(2, 31) - 1;
+  info(inf, INT_MAX, pow(2, 32) - 1, pow(2, 33) - 1);
 
-  vector<vector<path>> graph(point_count + 5);
-  
-  repeat(edge_count){
-    readint(start, end, weight);
+  // readint(point_count, edge_count, source);
 
-    graph[start].push_back({weight, end});
-  }
+  // vector<vector<path>> graph(point_count + 5);
 
-  // current_min_distance = min_distance[point]
-  auto min_distance = dijkstra(graph, point_count, source);
+  // repeat(edge_count) {
+  //   readint(start, end, weight);
 
-  prn_vec(min_distance, 0, point_count - 1);
+  //   graph[start].push_back({weight, end});
+  // }
+
+  // // current_min_distance = min_distance[point]
+  // auto min_distance = dijkstra(graph, point_count, source);
+
+  // prn_vec(min_distance, 1, point_count);
+  // // prn_vec(min_distance, 0, point_count - 1);
 }
+// // graph: start -> {weight, end}[]
+// // distance = sum of weight from source to somewhere on some path
+// // weight = weight between start and end
+// auto dijkstra(vector<vector<path>> graph, int point_count, int source) {
+//   vector<int> distance(point_count + 5, inf);
+//   // vector<int> distance(point_count, inf);
+//   priority_queue<path, vector<path>, greater<path>> shortest_path;
+
+//   distance[source] = 0;
+//   shortest_path.push({0, source});
+
+//   while (!shortest_path.empty()) {
+//     auto [current_distance, start] = pop(shortest_path);
+
+//     if (current_distance != distance[start]) {
+//       continue;
+//     }
+//     info(start, current_distance);
+
+//     for (auto [weight, end] : graph[start]) {
+//       int new_distance = current_distance + weight;
+//       info("new path", start, end, new_distance, distance[end]);
+
+//       if (new_distance < distance[end]) {
+//         distance[end] = new_distance;
+
+//         shortest_path.push({new_distance, end});
+//       }
+//     }
+//   }
+
+//   return distance;
+// }
+
+// void solve() {
+//   readint(point_count, edge_count, source);
+
+//   vector<vector<path>> graph(point_count + 5);
+
+//   repeat(edge_count) {
+//     readint(start, end, weight);
+
+//     graph[start].push_back({weight, end});
+//   }
+
+//   // current_min_distance = min_distance[point]
+//   auto min_distance = dijkstra(graph, point_count, source);
+
+//   prn_vec(min_distance, 1, point_count);
+//   // prn_vec(min_distance, 0, point_count - 1);
+// }
