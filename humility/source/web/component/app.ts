@@ -62,13 +62,7 @@ export function app({
   const [thread, set_thread] = use_state<thread>(empty_thread())
   const [is_active, set_is_active] = use_state(false)
 
-  const [prompt_drafts, set_prompt_drafts] = use_prompt_drafts()
-  const prompt = prompt_drafts[thread_id] ?? ''
-  function set_prompt(prompt: string = '') {
-    set_prompt_drafts((prompt_drafts) => {
-      prompt_drafts[thread_id] = prompt
-    })
-  }
+  const [prompt, set_prompt] = use_prompt_drafts.key(thread_id, '')
 
   const [sidebar_open, set_sidebar_open] = use_sidebar_open()
 
