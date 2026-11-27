@@ -1918,4 +1918,11 @@ though you might not see it from the very start (e.g. leq 1 loc).
 
 ---
 
+dsh archi is definitely opinionated and probably sub optimal.
 
+modes are just presets of tools (and instructions maybe) currently.
+well anyway. presets in general.
+
+extensions can be done in many ways. override/hook/decorate. if you dont look past abstractions you are limited anyway and all these are accidental complexities.
+
+---

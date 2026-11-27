@@ -34,6 +34,10 @@ how do you write extensions for pi agent
 
 how do you write extensions for deepseek harness
 
+---
+
+https://themodernsoftware.dev/
+
 # todo
 
 ## m
