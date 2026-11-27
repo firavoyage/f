@@ -106,4 +106,21 @@ refactor code.
 
 > 0.8
 
+## 26
+
+edit feature.
+
+> 0.9
+
+for components wo hooks, you may define in closure and call directly.
+
+~~every component should have some hooks.~~
+
+<!-- what if you really reuse across components? -->
+
+anyway. sure llms could read it.
+
+> 0.9.2
+
+
 

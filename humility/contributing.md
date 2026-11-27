@@ -46,6 +46,8 @@ they are from `lib/global.ts`. they are generally self explanatory and you may g
 
 render components w `h(component, props?, ...children)`. do not call directly (e.g. `h(button, { label })`, not `button({ label })`).
 
+specifically, to reuse some layout within a component, or just to make it clearer by naming, you may define within closure and call directly (e.g. `function app(){ function sidebar(){return sidebar_open && h('sidebar', ...)} return h('app', sidebar(), workspace(), some_floating_panel(), toasts(), ...)}`). they are not considered components and thus no hooks allowed.
+
 `h(tag, props?, ...children)` also accepts html tags, which can include classes (e.g. `h("button.foo.bar")`). when dot is absent, it's treated as class of div (i.e. prefer `h('panel')` over `h('div.panel')`). write `h('summary.')` when you need html tag wo classes.
 
 `h('', ...children)` makes a fragment.

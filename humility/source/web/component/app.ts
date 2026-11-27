@@ -19,6 +19,7 @@ import { modal_search } from './modal_search'
 import { markdown } from './markdown'
 import { scroll } from './scroll'
 import { textarea } from './textarea'
+import { convert_thread_index_to_files } from 'utility/search'
 
 const max_title_length = 65 * 2
 
@@ -311,6 +312,110 @@ export function app({
     expanded_folders,
   )
 
+  function sidebar() {
+    return (
+      sidebar_open &&
+      h(
+        'sidebar',
+        h(
+          'nav',
+          h(
+            'button.link.nav_new_thread',
+            {
+              onclick: commands.new_thread,
+            },
+            text('new_thread'),
+          ),
+        ),
+        h(
+          'threads',
+          h(
+            scroll,
+            map(thread_hierarchy, ({ type, label, id }) => {
+              if (type == 'file') {
+                return h(
+                  'threads_thread',
+                  { focus: thread_id == id },
+                  h(
+                    'button.link.threads_set_thread',
+                    {
+                      onclick() {
+                        set_thread_id(id)
+                      },
+                    },
+                    label || 'Untitled',
+                  ),
+                  h(
+                    'button.link.threads_delete_thread',
+                    {
+                      async onclick() {
+                        controls.hide_thread(id)
+                      },
+                    },
+                    'delete',
+                  ),
+                )
+              }
+
+              if (type == 'folder') {
+                return h(
+                  'threads_folder',
+                  { focus: thread_id == id },
+                  h(
+                    'button.threads_toggle_folder',
+                    {
+                      onclick() {
+                        controls.toggle_folder(id)
+                      },
+                    },
+                    label,
+                  ),
+                )
+              }
+
+              return h('threads_whitespace')
+            }),
+          ),
+        ),
+      )
+    )
+  }
+
+  function conversation() {
+    return h(
+      is_new_thread && h('status', h('status_folder', folder)),
+      h(
+        'page',
+        h(
+          scroll,
+          { ref: content },
+          h(
+            'page_content',
+            !is_new_thread && h('messages', render_messages(thread)),
+          ),
+        ),
+      ),
+      h(
+        'prompt',
+        h(
+          'prompt_field',
+          { empty: !prompt },
+          h(
+            scroll,
+            h(
+              'prompt_textarea',
+              h(textarea, {
+                value: prompt,
+                set_value: set_prompt,
+                ref: prompt_field,
+              }),
+            ),
+          ),
+        ),
+      ),
+    )
+  }
+
   function render_messages(thread: thread) {
     return map(render_conversation(thread), (message: conversation_message) => {
       const {
@@ -338,19 +443,7 @@ export function app({
             }),
             h(
               'message_controls',
-              siblings.length >= 2 &&
-                map(siblings, (sibling, index) =>
-                  h(
-                    'button.button.message_set_focus',
-                    {
-                      focus: id == sibling,
-                      onclick() {
-                        controls.set_focus(parent, sibling)
-                      },
-                    },
-                    index + 1,
-                  ),
-                ),
+              versions(siblings, id),
               h(
                 'button.button.message_copy',
                 {
@@ -396,19 +489,7 @@ export function app({
             h('message_prose', h(markdown, { markdown: content })),
             h(
               'message_controls',
-              siblings.length >= 2 &&
-                map(siblings, (sibling, index) =>
-                  h(
-                    'button.button.message_set_focus',
-                    {
-                      focus: id == sibling,
-                      onclick() {
-                        controls.set_focus(parent, sibling)
-                      },
-                    },
-                    index + 1,
-                  ),
-                ),
+              versions(siblings, id),
               h(
                 'button.button.message_copy',
                 {
@@ -418,15 +499,6 @@ export function app({
                 },
                 text('copy'),
               ),
-              h(
-                'button.button.message_edit',
-                {
-                  onclick() {
-                    controls.edit(parent, content)
-                  },
-                },
-                text('edit'),
-              ),
             ),
           ),
         )
@@ -434,111 +506,30 @@ export function app({
     })
   }
 
+  function versions(siblings: conversation_message['siblings'], id: id) {
+    return (
+      siblings.length >= 2 &&
+      map(siblings, (sibling, index) =>
+        h(
+          'button.button.message_set_focus',
+          {
+            focus: id == sibling,
+            onclick() {
+              controls.set_focus(parent, sibling)
+            },
+          },
+          index + 1,
+        ),
+      )
+    )
+  }
+
   return h(
     h('title.', 'Humility'),
     h(
       'app',
-      // sidebar
-      sidebar_open &&
-        h(
-          'sidebar',
-          h(
-            'nav',
-            h(
-              'button.link.nav_new_thread',
-              {
-                onclick: commands.new_thread,
-              },
-              text('new_thread'),
-            ),
-          ),
-          h(
-            'threads',
-            h(
-              scroll,
-              map(thread_hierarchy, ({ type, label, id }) => {
-                if (type == 'file') {
-                  return h(
-                    'threads_thread',
-                    { focus: thread_id == id },
-                    h(
-                      'button.link.threads_set_thread',
-                      {
-                        onclick() {
-                          set_thread_id(id)
-                        },
-                      },
-                      label || 'Untitled',
-                    ),
-                    h(
-                      'button.link.threads_delete_thread',
-                      {
-                        async onclick() {
-                          controls.hide_thread(id)
-                        },
-                      },
-                      'delete',
-                    ),
-                  )
-                }
-
-                if (type == 'folder') {
-                  return h(
-                    'threads_folder',
-                    { focus: thread_id == id },
-                    h(
-                      'button.threads_toggle_folder',
-                      {
-                        onclick() {
-                          controls.toggle_folder(id)
-                        },
-                      },
-                      label,
-                    ),
-                  )
-                }
-
-                return h('threads_whitespace')
-              }),
-            ),
-          ),
-        ),
-      h(
-        'main',
-        // conversation
-        h(
-          is_new_thread && h('status', h('status_folder', folder)),
-          h(
-            'page',
-            h(
-              scroll,
-              { ref: content },
-              h(
-                'page_content',
-                !is_new_thread && h('messages', render_messages(thread)),
-              ),
-            ),
-          ),
-          h(
-            'prompt',
-            h(
-              'prompt_field',
-              { empty: !prompt },
-              h(
-                scroll,
-                h(
-                  'prompt_textarea',
-                  h(textarea, {
-                    value: prompt,
-                    set_value: set_prompt,
-                    ref: prompt_field,
-                  }),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
+      sidebar(),
+      h('main', conversation()),
       h(modal_prompt, {
         open: modal_prompt_open,
         set_open: set_modal_prompt_open,
@@ -547,29 +538,12 @@ export function app({
         placeholder: modal_prompt_placeholder,
       }),
       h(modal_search, {
-        files: map(
-          thread_index ?? {},
-          ([id, { title, folder = '', is_hidden }]) => {
-            if (!is_hidden) {
-              return {
-                label: title,
-                info: folder,
-                fn() {
-                  set_thread_id(id)
-                },
-              }
-            }
-          },
-        ),
+        files: convert_thread_index_to_files(thread_index, set_thread_id),
         commands,
         shortcuts,
       }),
     ),
   )
-}
-
-function previous_versions(siblings) {
-  
 }
 
 declare global {

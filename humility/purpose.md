@@ -1793,5 +1793,67 @@ tricky!
     set_modal_prompt_placeholder(placeholder)
 ```
 
+## 27
+
+some ideas.
+
+```ts
+  // in closure app
+  function versions(siblings: conversation_message['siblings'], id: id) {
+    return (
+      siblings.length >= 2 &&
+      map(siblings, (sibling, index) =>
+        h(
+          'button.button.message_set_focus',
+          {
+            focus: id == sibling,
+            onclick() {
+              controls.set_focus(parent, sibling)
+            },
+          },
+          index + 1,
+        ),
+      )
+    )
+  }
+
+  versions(...)
+```
+
+```ts
+function versions({siblings, id, controls}: {siblings: conversation_message['siblings'], id: id}) {
+  // some hooks maybe
+
+  return (
+    siblings.length >= 2 &&
+    map(siblings, (sibling, index) =>
+      h(
+        'button.button.message_set_focus',
+        {
+          focus: id == sibling,
+          onclick() {
+            controls.set_focus(parent, sibling)
+          },
+        },
+        index + 1,
+      ),
+    )
+  )
+}
+
+  h(versions, {siblings, id, controls})
+```
+
 ---
+
+idk, seems nil doesnt trigger default param.
+
+- omitted -> args.length == 0
+- undefined
+- nil
+
+---
+
+some other ideas.
+
 
