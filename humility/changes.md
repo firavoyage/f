@@ -126,6 +126,8 @@ anyway. sure llms could read it.
 
 persist prompt drafts by thread id in browser
 
+> 0.9.3
+
 branch feature
 
 
