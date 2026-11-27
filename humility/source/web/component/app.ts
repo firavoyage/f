@@ -204,6 +204,10 @@ export function app({
       await perform('generate', { thread_id })
     },
     async set_focus(parent, focus) {
+      set_thread((thread) => {
+        thread.tree[parent].focus = focus
+      })
+
       await perform('set_focus', { thread_id, parent, focus })
     },
     toggle_folder(folder) {
