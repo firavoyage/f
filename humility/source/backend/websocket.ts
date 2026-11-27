@@ -1,5 +1,5 @@
 import { append_thread_log, append_server_log } from 'backend/log'
-import { actions, non_mutative_actions } from 'backend/actions'
+import { actions, non_mutative_actions, subscribers } from 'backend/actions'
 import { random_id } from 'lib/random'
 
 const { parse, stringify } = JSON
@@ -85,10 +85,35 @@ function respond(request: id, payload: any, client: WebSocket) {
 
 export function broadcast(
   event: event,
-  payload: any,
+  payload: Record<Key, any> & {
+    thread_id: id
+  },
+  clients?: WebSocket | Set<WebSocket> | WebSocket[],
+): void
+
+export function broadcast(
+  event: event,
+  payload: object,
   clients: WebSocket | Set<WebSocket> | WebSocket[],
+): void
+
+export function broadcast(
+  event: event,
+  payload: any,
+  clients?: WebSocket | Set<WebSocket> | WebSocket[],
 ) {
   append_server_log(`broadcast ${event}`, payload)
+
+  if (is(clients, 'absent')) {
+    const { thread_id } = payload
+
+    if (is(thread_id, 'absent')) {
+      warn('to broadcast, at least one of thread_id or clients should be given')
+      return
+    }
+
+    clients = subscribers[thread_id]
+  }
 
   clients = array(clients)
 

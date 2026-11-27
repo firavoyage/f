@@ -104,6 +104,14 @@ search threads
 
 ## c
 
+actions: make perform type safe.
+
+better to use proxy action -> promise perform action, typed the same, than zod.
+
+not simple operations though. the promise may reject on network failure for example.
+
+---
+
 web/app: show response line by line w fade in animation
 
 utility/generate: generate_mock_realistic, slower generate w more subtle steps

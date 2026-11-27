@@ -15,7 +15,7 @@ import { base_url_model_key, generate_stream_openai } from 'utility/generate'
 export const non_mutative_actions: action[] = ['subscribe', 'unsubscribe']
 
 // thread_id -> clients
-let subscribers: Record<id, Set<WebSocket>> = {}
+export let subscribers: Record<id, Set<WebSocket>> = {}
 
 export const actions: Record<action, fn> = {
   subscribe({ thread_id, client }) {
@@ -41,15 +41,12 @@ export const actions: Record<action, fn> = {
 
     update_thread(thread_id, empty_thread())
   },
-  send({ thread_id, prompt }) {
+  send({ thread_id, message }) {
     let thread = update_thread(thread_id, (thread) => {
-      append_message(thread, {
-        role: 'user',
-        content: prompt,
-      })
+      append_message(thread, message)
     })
 
-    broadcast('set_thread', thread)
+    broadcast('set_thread', { thread_id, thread })
   },
   generate({ thread_id }) {
     let message_id = random_id()
@@ -68,7 +65,7 @@ export const actions: Record<action, fn> = {
       )
     })
 
-    broadcast('set_thread', { thread }, subscribers[thread_id])
+    broadcast('set_thread', { thread_id, thread })
 
     // todo: handle errors
     generate_stream_openai(
@@ -84,22 +81,14 @@ export const actions: Record<action, fn> = {
           thread.messages[message_id].reasoning += reasoning
         })
 
-        broadcast(
-          'append_message',
-          { message_id, delta },
-          subscribers[thread_id],
-        )
+        broadcast('append_message', { thread_id, message_id, delta })
       },
       (message) => {
         update_thread(thread_id, (thread) => {
           thread.messages[message_id] = message
         })
 
-        broadcast(
-          'finish_message',
-          { message_id, message },
-          subscribers[thread_id],
-        )
+        broadcast('finish_message', { thread_id, message_id, message })
       },
     )
   },
@@ -115,17 +104,21 @@ export const actions: Record<action, fn> = {
       thread.tree[parent].focus = focus
     })
 
-    broadcast('set_tree', { tree: thread.tree }, subscribers[thread_id])
+    broadcast('set_tree', { thread_id, tree: thread.tree })
   },
-  edit({ thread_id, parent, prompt }) {
+  edit({ thread_id, parent, message }) {
     let thread = update_thread(thread_id, (thread) => {
       thread.tree[parent].focus = nil
-      append_message(thread, {
-        role: 'user',
-        content: prompt,
-      })
+      append_message(thread, message)
     })
 
-    broadcast('set_thread', { thread_id, thread }, subscribers[thread_id])
+    broadcast('set_thread', { thread_id, thread })
+  },
+  modify({ thread_id, message_id, message }) {
+    let thread = update_thread(thread_id, (thread) => {
+      thread.messages[message_id] = message
+    })
+
+    broadcast('set_thread', { thread_id, thread })
   },
 }

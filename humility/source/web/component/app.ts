@@ -38,12 +38,9 @@ export const use_folder = s('', {
   // localstorage: 'cwd',
 })
 
-export const use_prompt_drafts = s(
-  {} as Record<id | nil, string>,
-  {
-    localstorage: 'prompt_drafts',
-  },
-)
+export const use_prompt_drafts = s({} as Record<id | nil, string>, {
+  localstorage: 'prompt_drafts',
+})
 
 export function app({
   should_use_vimium = true,
@@ -178,7 +175,10 @@ export function app({
 
       await perform('send', {
         thread_id,
-        prompt,
+        message: {
+          role: 'user',
+          content: prompt,
+        },
         options: {},
       })
 
@@ -190,7 +190,10 @@ export function app({
       await perform('edit', {
         thread_id,
         parent,
-        prompt,
+        message: {
+          role: 'user',
+          content: prompt,
+        },
         options: {},
       })
 
@@ -646,6 +649,8 @@ declare global {
     | 'hide'
     | 'set_focus'
     | 'edit'
+    | 'modify'
+    | 'branch'
 
   type event =
     | 'set_thread_index'

@@ -126,8 +126,12 @@ anyway. sure llms could read it.
 
 persist prompt drafts by thread id in browser
 
+~~should disable prompt draft persistence.~~ just go the opinionated way.
+
 > 0.9.3
 
 branch feature
+
+modify feature
 
 
