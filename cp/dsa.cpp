@@ -324,7 +324,7 @@ auto prefix_sum(auto&& vec, int l, int r) {
 // Graph
 
 // weight, destination
-typedef pair<int, int> path;
+using path = pair<int, int>;
 
 auto pop(auto&& container) {
   auto value = container.top();
@@ -361,3 +361,4 @@ auto dijkstra(auto&& graph, int point_count, int source) {
 
   return distance;
 }
+

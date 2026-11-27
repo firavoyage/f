@@ -187,6 +187,7 @@
 
 * {
   overflow: hidden;
+  scrollbar-width: none;
 }
 
 .app {
@@ -227,7 +228,7 @@
     color: var(--color-on-surface-high);
     font-weight: 600;
   }
-  
+
   .threads_thread[focus] {
     background-color: var(--color-hover);
   }
@@ -359,6 +360,10 @@
 
   .message_prose {
     width: var(--spacing-full);
+
+    pre {
+      overflow: auto;
+    }
   }
   .message_prose_reasoning {
     color: var(--color-on-surface-low);
@@ -493,9 +498,6 @@
 
     /* use custom scrollbar */
     scrollbar-width: none;
-    &::-webkit-scrollbar {
-      display: none;
-    }
   }
   .scroll_vertical_scrollbar {
     position: absolute;
