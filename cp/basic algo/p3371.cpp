@@ -286,23 +286,46 @@ signed main() {
 
 */
 
-struct Item {
-  int priority;
-  string name;
-};
+#define path pair<int, int> // weight, destination
 
-struct CompareItem {
-  auto operator()(auto&& a, auto&& b) {
-    return a.priority > b.priority;  // smaller priority value comes first
+auto pop(auto container){
+  auto value = container.top();
+
+  container.pop();
+
+  return value;
+}
+
+// graph: point -> {weight, destination}[]
+auto dijkstra(vector<vector<path>> graph, int point_count, int source){
+  vector<int> distance(point_count, inf);
+  priority_queue<path, vector<path>, greater<path>> shortest_path;
+
+  distance[source] = 0;
+  shortest_path.push({0, source});
+
+  while(!shortest_path.empty()){
+    auto [current_weight, start] = pop(shortest_path);
+
+    if(current_weight != distance[start]){
+      
+    }
   }
-};
+}
 
 void solve() {
-  priority_queue<Item, vector<Item>, CompareItem> pq;
+  readint(point_count, edge_count, source);
 
-  pq.push({5, "five"});
-  pq.push({2, "two"});
-  pq.push({8, "eight"});
+  vector<vector<path>> graph(point_count + 5);
+  
+  repeat(edge_count){
+    readint(start, end, weight);
 
-  cout << pq.top().name;  // "two"
+    graph[start].push_back({weight, end});
+  }
+
+  // current_min_distance = min_distance[point]
+  auto min_distance = dijkstra(graph, point_count, source);
+
+  prn_vec(min_distance, 0, point_count - 1);
 }

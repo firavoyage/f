@@ -227,6 +227,10 @@
     color: var(--color-on-surface-high);
     font-weight: 600;
   }
+  
+  .threads_thread[focus] {
+    background-color: var(--color-hover);
+  }
 
   .threads_set_thread,
   .threads_toggle_folder {
