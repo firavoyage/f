@@ -28,7 +28,7 @@ export const actions: Record<action, fn> = {
   unsubscribe({ thread_id, client }) {
     subscribers[thread_id]?.delete?.(client)
   },
-  init({ thread_id, title, folder }) {
+  init({ thread_id, thread = empty_thread(), title, folder }) {
     let thread_index = update_thread_index((thread_index) => {
       thread_index[thread_id] = {
         title,
@@ -39,7 +39,7 @@ export const actions: Record<action, fn> = {
 
     broadcast('set_thread_index', { thread_index }, clients)
 
-    update_thread(thread_id, empty_thread())
+    update_thread(thread_id, thread)
   },
   send({ thread_id, message }) {
     let thread = update_thread(thread_id, (thread) => {
