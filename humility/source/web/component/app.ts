@@ -189,7 +189,7 @@ export function app({
 
       set_prompt('')
     },
-    async edit(parent = currnet_edit_parent, prompt = current_edit_prompt) {
+    async edit(prompt = current_edit_prompt, parent = currnet_edit_parent) {
       await perform('edit', {
         thread_id,
         parent,
@@ -225,15 +225,20 @@ export function app({
         commands.new_thread()
       }
     },
-    async branch(parent = currnet_edit_parent, prompt = current_edit_prompt) {
+    async branch(prompt = current_edit_prompt, parent = currnet_edit_parent) {
+      let prev_title = thread_index?.[thread_id]?.title
+
       thread_id = random_id()
       set_thread_id(thread_id)
 
-      handle(() => (thread.tree[parent].focus = nil))
+      handle(() => {
+        thread.tree[parent].children = []
+        thread.tree[parent].focus = nil
+      })
 
       await perform('init', {
         thread_id,
-        title: prompt.slice(0, max_title_length),
+        title: branch_title(prev_title, prompt),
         folder,
         thread,
       })
@@ -321,6 +326,10 @@ export function app({
   use_keyboard('enter', controls.send_prompt, {
     when: () => prompt && document.activeElement == prompt_field.current,
   })
+  // ctrl enter to send
+  use_keyboard('ctrl+enter', () => controls.branch(prompt), {
+    when: () => prompt && document.activeElement == prompt_field.current,
+  })
   // disable sending empty prompt
   use_keyboard('enter', identity, {
     when: () => !prompt && document.activeElement == prompt_field.current,
@@ -330,11 +339,7 @@ export function app({
     when: () => is(currnet_edit_parent, 'present'),
   })
   // ctrl enter to branch message
-  use_keyboard('enter', () => controls.branch(), {
-    when: () => is(currnet_edit_parent, 'present'),
-  })
-  // ctrl enter to send
-  use_keyboard('enter', () => controls.branch(), {
+  use_keyboard('ctrl+enter', () => controls.branch(), {
     when: () => is(currnet_edit_parent, 'present'),
   })
 
@@ -440,8 +445,7 @@ export function app({
           { ref: content },
           h(
             'page_content',
-            !is_new_thread &&
-              h('messages', render_messages(thread), h('messages_whitespace')),
+            !is_new_thread && h('messages', render_messages(thread)),
           ),
         ),
       ),
@@ -467,7 +471,10 @@ export function app({
   }
 
   function render_messages(thread: thread) {
-    return map(render_conversation(thread), (message: conversation_message) => {
+    let conversation = render_conversation(thread)
+    let last_index = conversation.length - 1
+
+    return map(conversation, (message: conversation_message, index) => {
       const {
         role,
         content = '',
@@ -480,7 +487,7 @@ export function app({
       if (role == 'user') {
         return h(
           'message',
-          { role },
+          { role, last: index == last_index },
           h(
             'message_content',
             h('input.message_prose', {
@@ -525,7 +532,7 @@ export function app({
       } else {
         return h(
           'message',
-          { role },
+          { role, last: index == last_index },
           h(
             'message_content',
             reasoning &&
@@ -583,6 +590,10 @@ export function app({
         ),
       )
     )
+  }
+
+  function branch_title(prev_title: string, prompt: string) {
+    return `${prev_title} ${prompt}`.slice(0, max_title_length)
   }
 
   return h(

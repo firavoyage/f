@@ -51,6 +51,8 @@
   --spacing-min: min-content;
   --spacing-max: max-content;
   --spacing-fit: fit-content;
+  --spacing-screen-width: 100dvw;
+  --spacing-screen-height: 100dvh;
   --spacing-screen-sm: 640px;
   --spacing-screen-md: 768px;
   --spacing-screen-lg: 1024px;
@@ -189,7 +191,7 @@
 
 .app {
   display: flex;
-  height: 100dvh;
+  height: var(--spacing-screen-height);
   font-family: var(--typeface-sans);
   font-size: var(--text-lg-font-size);
   line-height: var(--text-lg-line-height);
@@ -323,15 +325,16 @@
   }
 }
 
-.messages_whitespace {
-  height: var(--spacing-lg);
-}
-
 .message {
   display: flex;
   width: 100%;
   justify-content: center;
   padding-block: var(--spacing-4);
+
+  /* scroll past end */
+  &[last] {
+    min-height: var(--spacing-screen-height);
+  }
 
   &[role='user'],
   &[role='tool'] {
