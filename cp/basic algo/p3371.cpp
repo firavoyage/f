@@ -35,7 +35,7 @@ using namespace std;
 
 const int modulo = 1e9 + 7;
 const int nil = -1;
-const int inf = LLONG_MAX;
+const int inf = INT_MAX;
 
 const int has_implemented = true;
 #define todo assert(has_implemented == false);
@@ -262,7 +262,7 @@ void solve();
 
 const bool is_single_task = true;
 
-const bool should_debug = true;
+const bool should_debug = false;
 
 signed main() {
   ios_base::sync_with_stdio(false);
@@ -293,6 +293,13 @@ ah!
 > 若不能到达则输出 2^31 −1。
 
 
+
+>>> 2**31 -1
+2147483647
+
+really it's int max.
+
+and pow has modulo issues...
 
 */
 
@@ -347,24 +354,28 @@ auto dijkstra(auto&& graph, int point_count, int source) {
 }
 
 void solve() {
-  int inf = pow(2, 31) - 1;
-  info(inf, INT_MAX, pow(2, 32) - 1, pow(2, 33) - 1);
+  // int inf = pow(2, 31, LLONG_MAX) - 1;
+  // int inf = pow(2, 31, inf) - 1;
+  // info(inf, INT_MAX, pow(2, 32) - 1, pow(2, 34) - 1);
+  // info(pow(2, 63, LLONG_MAX) - 1, LLONG_MAX);
+  // int inf = pow(2, 31) - 1;
+  // info(inf, INT_MAX, pow(2, 32) - 1, pow(2, 34) - 1);
 
-  // readint(point_count, edge_count, source);
+  readint(point_count, edge_count, source);
 
-  // vector<vector<path>> graph(point_count + 5);
+  vector<vector<path>> graph(point_count + 5);
 
-  // repeat(edge_count) {
-  //   readint(start, end, weight);
+  repeat(edge_count) {
+    readint(start, end, weight);
 
-  //   graph[start].push_back({weight, end});
-  // }
+    graph[start].push_back({weight, end});
+  }
 
-  // // current_min_distance = min_distance[point]
-  // auto min_distance = dijkstra(graph, point_count, source);
+  // current_min_distance = min_distance[point]
+  auto min_distance = dijkstra(graph, point_count, source);
 
-  // prn_vec(min_distance, 1, point_count);
-  // // prn_vec(min_distance, 0, point_count - 1);
+  prn_vec(min_distance, 1, point_count);
+  // prn_vec(min_distance, 0, point_count - 1);
 }
 // // graph: start -> {weight, end}[]
 // // distance = sum of weight from source to somewhere on some path

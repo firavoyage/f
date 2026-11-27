@@ -33,11 +33,11 @@ using namespace std;
 // #define last(a) ((a).size() - 1)
 // #define append push_back
 
-const int modulo = 1e9 + 7;
-const int nil = -1;
-const int inf = LLONG_MAX;
+int modulo = 1e9 + 7;
+int nil = -1;
+int inf = LLONG_MAX;
 
-const int has_implemented = true;
+int has_implemented = true;
 #define todo assert(has_implemented == false);
 
 // utils
@@ -260,9 +260,9 @@ void solve();
 
 // entry
 
-const bool is_single_task = true;
+bool is_single_task = true;
 
-const bool should_debug = true;
+bool should_debug = true;
 
 signed main() {
   ios_base::sync_with_stdio(false);

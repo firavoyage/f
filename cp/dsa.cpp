@@ -320,3 +320,44 @@ auto prefix_sum(auto&& vec, int l, int r) {
 
   return a;
 }
+
+// Graph
+
+// weight, destination
+typedef pair<int, int> path;
+
+auto pop(auto&& container) {
+  auto value = container.top();
+
+  container.pop();
+
+  return value;
+}
+
+auto dijkstra(auto&& graph, int point_count, int source) {
+  vector<int> distance(point_count + 5, inf);
+  priority_queue<path, vector<path>, greater<path>> shortest_path;
+
+  distance[source] = 0;
+  shortest_path.push({0, source});
+
+  while (!shortest_path.empty()) {
+    auto [current_distance, start] = pop(shortest_path);
+
+    if (current_distance != distance[start]) {
+      continue;
+    }
+
+    for (auto [weight, end] : graph[start]) {
+      int new_distance = current_distance + weight;
+
+      if (new_distance < distance[end]) {
+        distance[end] = new_distance;
+
+        shortest_path.push({new_distance, end});
+      }
+    }
+  }
+
+  return distance;
+}
