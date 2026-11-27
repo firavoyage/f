@@ -52,6 +52,10 @@ web/search: prioritize cwd
 
 ---
 
+web/search: index titles, headings (user msgs), and content
+
+---
+
 web/modal search: fix search algorithm
 
 fuzzysort doesnt work as expected. some valid results are omitted, idk.
