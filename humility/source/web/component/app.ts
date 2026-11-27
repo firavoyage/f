@@ -38,14 +38,19 @@ export const use_folder = s('', {
   // localstorage: 'cwd',
 })
 
+export const use_prompt_drafts = s(
+  {} as Record<id | nil, string>,
+  {
+    localstorage: 'prompt_drafts',
+  },
+)
+
 export function app({
   should_use_vimium = true,
   should_show_reasoning = false,
 }) {
   use_sync_theme('system')
   use_window_active()
-
-  const [prompt, set_prompt] = use_state('')
 
   const [thread_index, set_thread_index] = use_state<thread_index | nil>(nil)
 
@@ -56,6 +61,14 @@ export function app({
 
   const [thread, set_thread] = use_state<thread>(empty_thread())
   const [is_active, set_is_active] = use_state(false)
+
+  const [prompt_drafts, set_prompt_drafts] = use_prompt_drafts()
+  const prompt = prompt_drafts[thread_id] ?? ''
+  function set_prompt(prompt: string = '') {
+    set_prompt_drafts((prompt_drafts) => {
+      prompt_drafts[thread_id] = prompt
+    })
+  }
 
   const [sidebar_open, set_sidebar_open] = use_sidebar_open()
 

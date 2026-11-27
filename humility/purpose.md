@@ -1852,8 +1852,60 @@ idk, seems nil doesnt trigger default param.
 - undefined
 - nil
 
+```ts
+function a(...args) {
+  log(args.length)
+
+  let [foo = 'default'] = args
+
+  log(foo)
+}
+
+a()
+a(undefined)
+a(nil)
+```
+
+```
+0
+default
+1
+default
+1
+null
+```
+
+confirmed
+
+thanks, ts?
+
 ---
 
-some other ideas.
+some other ideas. (seems ive already thought of it and explicitly rejected...)
+
+```
+@component
+ef switch_
+  ...
+```
+
+```
+ef switch_
+sw = component(sw)
+```
+
+```
+ec sw = component(afn ...)
+```
+
+```
+ef sw
+
+# index
+import all from all
+
+# well, you could not export that dynamically (at least in modern esm)
+map each to sw, export all
+```
 
 

@@ -4,7 +4,7 @@ import { input } from 'web/component/input'
 import { radio_group } from 'web/component/radio_group'
 import { select } from 'web/component/select'
 import { slider } from 'web/component/slider'
-import { switch_toggle } from 'web/component/switch'
+import { switch_ } from 'web/component/switch'
 import { textarea } from 'web/component/textarea'
 
 import { storybook } from './storybook'
@@ -43,7 +43,7 @@ export function app() {
       checked: checkbox_checked,
       set_checked: set_checkbox_checked,
     }),
-    switch: h(switch_toggle, {
+    switch: h(switch_, {
       checked: switch_checked,
       set_checked: set_switch_checked,
       children: 'Enable feature',

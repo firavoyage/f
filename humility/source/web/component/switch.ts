@@ -5,7 +5,7 @@ type switch_props = {
   [key: Key]: any
 }
 
-export function switch_toggle({
+export function switch_({
   checked,
   set_checked,
   children,

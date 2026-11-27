@@ -122,5 +122,10 @@ anyway. sure llms could read it.
 
 > 0.9.2
 
+## 27
+
+persist prompt drafts by thread id in browser
+
+branch feature
 
 
