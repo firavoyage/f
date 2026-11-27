@@ -48,7 +48,7 @@ rename thread
 
 ## s
 
-extension/export: migrate
+web/search: prioritize cwd
 
 ---
 

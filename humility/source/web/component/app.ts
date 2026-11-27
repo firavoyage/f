@@ -509,6 +509,7 @@ export function app({
                 },
                 onfocus() {
                   set_currnet_edit_parent(parent)
+                  set_current_edit_prompt(content)
                 },
                 onblur() {
                   set_currnet_edit_parent(nil)
@@ -596,8 +597,14 @@ export function app({
   }
 
   function branch_title(prev_title: string, prompt: string) {
-    return `${prev_title} ${prompt}`.slice(0, max_title_length)
+    let title_parts = prev_title.split(' - ')
+    let main_title = title_parts[title_parts.length - 1]
+
+    return `${prompt} - ${main_title}`.slice(0, max_title_length)
   }
+  // function branch_title(prev_title: string, prompt: string) {
+  //   return `${prev_title} ${prompt}`.slice(0, max_title_length)
+  // }
 
   return h(
     h('title.', 'Humility'),
