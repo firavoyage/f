@@ -78,7 +78,6 @@ export function app({
 
   const content = use_ref()
   const prompt_field = use_ref()
-  const last_user_message_id = use_ref()
   const last_user_message = use_ref()
 
   function open_prompt_modal({ value, set_value, placeholder }) {
@@ -178,8 +177,6 @@ export function app({
         })
       }
 
-      handle(() => scroll_to_bottom(content, last_user_message))
-
       await perform('send', {
         thread_id,
         message: {
@@ -191,11 +188,9 @@ export function app({
 
       await perform('generate', { thread_id })
 
-      set_prompt('')      
+      set_prompt('')
     },
     async edit(prompt = current_edit_prompt, parent = currnet_edit_parent) {
-      handle(() => scroll_to_bottom(content, last_user_message))
-
       await perform('edit', {
         thread_id,
         parent,
@@ -248,8 +243,6 @@ export function app({
         folder,
         thread,
       })
-
-      handle(() => scroll_to_bottom(content, last_user_message))
 
       await perform('send', {
         thread_id,
@@ -330,6 +323,19 @@ export function app({
     return () => perform('unsubscribe', { thread_id })
   }, [thread_id])
 
+  // expand all folders on path to cwd
+  use_effect(() => {
+    let folders = set(expanded_folders)
+
+    let dirs = folder.split('/')
+
+    for (const i of each(1, dirs.length)) {
+      folders.add(dirs.slice(0, i).join('/'))
+    }
+
+    set_expanded_folders(array(folders))
+  }, [folder])
+
   // enter to send prompt
   use_keyboard('enter', controls.send_prompt, {
     when: () => prompt && document.activeElement == prompt_field.current,
@@ -356,20 +362,10 @@ export function app({
     prompt_field.current?.focus()
   }, [thread_id, is_new_thread])
 
-  // scroll to top on new user message
-
-  // expand all folders on path to cwd
+  // scroll to bottom on new user message
   use_effect(() => {
-    let folders = set(expanded_folders)
-
-    let dirs = folder.split('/')
-
-    for (const i of each(1, dirs.length)) {
-      folders.add(dirs.slice(0, i).join('/'))
-    }
-
-    set_expanded_folders(array(folders))
-  }, [folder])
+    handle(() => scroll_to_bottom(content, last_user_message))
+  }, [last_user_message?.current?.id])
 
   let thread_hierarchy = build_thread_hierarchy(
     thread_index ?? {},
@@ -498,7 +494,8 @@ export function app({
 
       return h(
         'message',
-        { role, last, ref: last && last_user_message },
+        // last will override prev by default
+        { role, last, id, ref: role == 'user' && last_user_message },
         role == 'user'
           ? h(
               'message_content',

@@ -332,8 +332,11 @@
   padding-block: var(--spacing-4);
 
   /* scroll past end */
-  &[last] {
+  &[last]:not([role='user']) {
     min-height: var(--spacing-screen-height);
+  }
+  &[last][role='user'] {
+    margin-bottom: var(--spacing-screen-height);
   }
 
   &[role='user'],

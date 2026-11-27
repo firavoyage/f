@@ -10,7 +10,11 @@ import { clients, broadcast } from './websocket'
 import { monotonic, now } from 'lib/time'
 import { append_message, build_context, empty_thread } from 'utility/thread'
 import { random_id } from 'lib/random'
-import { base_url_model_key, generate_stream_openai, generate_stream_openai_mock } from 'utility/generate'
+import {
+  base_url_model_key,
+  generate_stream_openai,
+  generate_stream_openai_mock,
+} from 'utility/generate'
 
 export const non_mutative_actions: action[] = ['subscribe', 'unsubscribe']
 
@@ -108,7 +112,10 @@ export const actions: Record<action, fn> = {
   },
   edit({ thread_id, parent, message }) {
     let thread = update_thread(thread_id, (thread) => {
-      thread.tree[parent].focus = nil
+      handle(() => {
+        thread.tree[parent].focus = nil
+      })
+      
       append_message(thread, message)
     })
 
