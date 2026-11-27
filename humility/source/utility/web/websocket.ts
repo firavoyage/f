@@ -22,7 +22,7 @@ export function connect(
   socket = new WebSocket(endpoint)
 
   socket.onopen = () => {
-    // log('Connected!')
+    console.debug('Connected!')
     map(pending_actions, call)
     pending_actions = set()
   }
@@ -32,12 +32,12 @@ export function connect(
   socket.onmessage = receive
 
   socket.onclose = () => {
-    // log('Disconnected')
+    console.debug('Disconnected')
 
     const delay = retry_delay + random() * max_jitter
 
     set_timeout(function () {
-      // log('Reconnecting...')
+      console.debug('Reconnecting...')
       connect(broadcasts, endpoint)
     }, delay)
   }
@@ -73,7 +73,7 @@ function receive(e: MessageEvent) {
   const { type, payload } = data
 
   if (type == 'response') {
-    log('receive', type, payload)
+    console.debug('receive', type, payload)
 
     const { request } = data
 
@@ -86,7 +86,7 @@ function receive(e: MessageEvent) {
   if (type == 'broadcast') {
     const { event } = data
 
-    log('receive', type, event, payload)
+    console.debug('receive', type, event, payload)
 
     if (!has(__broadcasts, event)) {
       warn(`handler for broadcast ${event} should exist`)
@@ -105,6 +105,6 @@ function send(action: action, payload: any, request: id) {
     payload,
   }
 
-  log('perform', action, payload)
+  console.debug('perform', action, payload)
   socket.send(stringify(request_payload))
 }

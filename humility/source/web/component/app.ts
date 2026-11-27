@@ -9,7 +9,7 @@ import { random_id } from 'lib/random'
 import { render_conversation, empty_thread } from 'utility/thread'
 import { build_thread_hierarchy } from 'utility/thread_hierarchy'
 import { text } from 'utility/text'
-import { scroll_by } from 'utility/web/scroll'
+import { scroll_by, scroll_to_bottom } from 'utility/web/scroll'
 import { trim } from 'utility/string'
 import { connect, perform } from 'utility/web/websocket'
 import { init_localstorage_prefix } from 'lib/web/state'
@@ -78,6 +78,8 @@ export function app({
 
   const content = use_ref()
   const prompt_field = use_ref()
+  const last_user_message_id = use_ref()
+  const last_user_message = use_ref()
 
   function open_prompt_modal({ value, set_value, placeholder }) {
     set_modal_prompt_open(true)
@@ -176,6 +178,8 @@ export function app({
         })
       }
 
+      handle(() => scroll_to_bottom(content, last_user_message))
+
       await perform('send', {
         thread_id,
         message: {
@@ -187,9 +191,11 @@ export function app({
 
       await perform('generate', { thread_id })
 
-      set_prompt('')
+      set_prompt('')      
     },
     async edit(prompt = current_edit_prompt, parent = currnet_edit_parent) {
+      handle(() => scroll_to_bottom(content, last_user_message))
+
       await perform('edit', {
         thread_id,
         parent,
@@ -242,6 +248,8 @@ export function app({
         folder,
         thread,
       })
+
+      handle(() => scroll_to_bottom(content, last_user_message))
 
       await perform('send', {
         thread_id,
@@ -347,6 +355,8 @@ export function app({
   use_effect(() => {
     prompt_field.current?.focus()
   }, [thread_id, is_new_thread])
+
+  // scroll to top on new user message
 
   // expand all folders on path to cwd
   use_effect(() => {
@@ -484,89 +494,85 @@ export function app({
         siblings,
       } = message
 
-      if (role == 'user') {
-        return h(
-          'message',
-          { role, last: index == last_index },
-          h(
-            'message_content',
-            h('input.message_prose', {
-              value: content,
-              set_value(content) {
-                set_thread((thread) => {
-                  thread.messages[id].content = content
-                })
-                set_current_edit_prompt(content)
-              },
-              onfocus() {
-                set_currnet_edit_parent(parent)
-              },
-              onblur() {
-                set_currnet_edit_parent(nil)
-              },
-            }),
-            h(
-              'message_controls',
-              versions(siblings, id, parent),
-              // h(
-              //   'button.button.message_copy',
-              //   {
-              //     onclick() {
-              //       copy(content)
-              //     },
-              //   },
-              //   text('copy'),
-              // ),
-              // h(
-              //   'button.button.message_edit',
-              //   {
-              //     onclick() {
-              //       controls.edit(parent, content)
-              //     },
-              //   },
-              //   text('edit'),
-              // ),
-            ),
-          ),
-        )
-      } else {
-        return h(
-          'message',
-          { role, last: index == last_index },
-          h(
-            'message_content',
-            reasoning &&
-              should_show_reasoning &&
+      let last = index == last_index
+
+      return h(
+        'message',
+        { role, last, ref: last && last_user_message },
+        role == 'user'
+          ? h(
+              'message_content',
+              h('input.message_prose', {
+                value: content,
+                set_value(content) {
+                  set_thread((thread) => {
+                    thread.messages[id].content = content
+                  })
+                  set_current_edit_prompt(content)
+                },
+                onfocus() {
+                  set_currnet_edit_parent(parent)
+                },
+                onblur() {
+                  set_currnet_edit_parent(nil)
+                },
+              }),
               h(
-                'message_prose_reasoning',
+                'message_controls',
+                versions(siblings, id, parent),
+                // h(
+                //   'button.button.message_copy',
+                //   {
+                //     onclick() {
+                //       copy(content)
+                //     },
+                //   },
+                //   text('copy'),
+                // ),
+                // h(
+                //   'button.button.message_edit',
+                //   {
+                //     onclick() {
+                //       controls.edit(parent, content)
+                //     },
+                //   },
+                //   text('edit'),
+                // ),
+              ),
+            )
+          : h(
+              'message_content',
+              reasoning &&
+                should_show_reasoning &&
                 h(
-                  'details.',
-                  h('summary.', 'Reasoning'),
+                  'message_prose_reasoning',
                   h(
-                    'message_prose_reasoning_details',
-                    h(markdown, {
-                      markdown: reasoning ?? '',
-                    }),
+                    'details.',
+                    h('summary.', 'Reasoning'),
+                    h(
+                      'message_prose_reasoning_details',
+                      h(markdown, {
+                        markdown: reasoning ?? '',
+                      }),
+                    ),
                   ),
                 ),
+              h('message_prose', h(markdown, { markdown: content })),
+              h(
+                'message_controls',
+                versions(siblings, id, parent),
+                // h(
+                //   'button.button.message_copy',
+                //   {
+                //     onclick() {
+                //       copy(content)
+                //     },
+                //   },
+                //   text('copy'),
+                // ),
               ),
-            h('message_prose', h(markdown, { markdown: content })),
-            h(
-              'message_controls',
-              versions(siblings, id, parent),
-              // h(
-              //   'button.button.message_copy',
-              //   {
-              //     onclick() {
-              //       copy(content)
-              //     },
-              //   },
-              //   text('copy'),
-              // ),
             ),
-          ),
-        )
-      }
+      )
     })
   }
 
