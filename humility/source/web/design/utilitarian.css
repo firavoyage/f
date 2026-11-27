@@ -152,9 +152,10 @@
   --color-surface-semihigh: var(--palette-gray-150);
   --color-surface-high: var(--palette-gray-200);
   --color-surface-higher: var(--palette-gray-250);
-  --color-on-surface: var(--palette-gray-900);
   --color-on-surface-high: var(--palette-gray-900);
+  --color-on-surface: var(--palette-gray-900);
   --color-on-surface-low: var(--palette-gray-700);
+  --color-on-surface-lower: var(--palette-gray-600);
   --color-sidebar: var(--palette-gray-250);
   --color-field: var(--palette-gray-200);
   --color-scrollbar-thumb: var(--palette-gray-400);
@@ -166,9 +167,10 @@
   --color-surface-semihigh: var(--palette-gray-800);
   --color-surface-high: var(--palette-gray-750);
   --color-surface-higher: var(--palette-gray-700);
-  --color-on-surface: var(--palette-gray-100);
   --color-on-surface-high: var(--palette-gray-50);
+  --color-on-surface: var(--palette-gray-100);
   --color-on-surface-low: var(--palette-gray-300);
+  --color-on-surface-lower: var(--palette-gray-400);
   --color-sidebar: var(--palette-gray-700);
   --color-field: var(--palette-gray-750);
   --color-scrollbar-thumb: var(--palette-gray-600);
@@ -358,7 +360,7 @@
   }
 
   .message_set_focus {
-    color: var(--color-on-surface-low);
+    color: var(--color-on-surface-lower);
 
     &[focus] {
       color: var(--color-on-surface);
