@@ -352,6 +352,15 @@ export function app({
                   ),
                 ),
               h(
+                'button.button.message_copy',
+                {
+                  onclick() {
+                    copy(content)
+                  },
+                },
+                text('copy'),
+              ),
+              h(
                 'button.button.message_edit',
                 {
                   onclick() {
@@ -384,14 +393,40 @@ export function app({
                   ),
                 ),
               ),
+            h('message_prose', h(markdown, { markdown: content })),
             h(
-              'message_prose',
-              {
-                onclick() {
-                  copy(content)
+              'message_controls',
+              siblings.length >= 2 &&
+                map(siblings, (sibling, index) =>
+                  h(
+                    'button.button.message_set_focus',
+                    {
+                      focus: id == sibling,
+                      onclick() {
+                        controls.set_focus(parent, sibling)
+                      },
+                    },
+                    index + 1,
+                  ),
+                ),
+              h(
+                'button.button.message_copy',
+                {
+                  onclick() {
+                    copy(content)
+                  },
                 },
-              },
-              h(markdown, { markdown: content }),
+                text('copy'),
+              ),
+              h(
+                'button.button.message_edit',
+                {
+                  onclick() {
+                    controls.edit(parent, content)
+                  },
+                },
+                text('edit'),
+              ),
             ),
           ),
         )
@@ -531,6 +566,10 @@ export function app({
       }),
     ),
   )
+}
+
+function previous_versions(siblings) {
+  
 }
 
 declare global {
