@@ -61,6 +61,11 @@ export function app({
 
   const [prompt, set_prompt] = use_prompt_drafts.key(thread_id, '')
 
+  const [currnet_edit_parent, set_currnet_edit_parent] = use_state(
+    nil as id | nil,
+  )
+  const [current_edit_prompt, set_current_edit_prompt] = use_state('')
+
   const [sidebar_open, set_sidebar_open] = use_sidebar_open()
 
   const [modal_prompt_open, set_modal_prompt_open] = use_state(false)
@@ -171,8 +176,6 @@ export function app({
         })
       }
 
-      await perform('subscribe', { thread_id })
-
       await perform('send', {
         thread_id,
         message: {
@@ -182,11 +185,11 @@ export function app({
         options: {},
       })
 
-      set_prompt('')
-
       await perform('generate', { thread_id })
+
+      set_prompt('')
     },
-    async edit(parent, prompt) {
+    async edit(parent = currnet_edit_parent, prompt = current_edit_prompt) {
       await perform('edit', {
         thread_id,
         parent,
@@ -222,9 +225,30 @@ export function app({
         commands.new_thread()
       }
     },
-    async branch(){
+    async branch(parent = currnet_edit_parent, prompt = current_edit_prompt) {
+      thread_id = random_id()
+      set_thread_id(thread_id)
 
-    }
+      handle(() => (thread.tree[parent].focus = nil))
+
+      await perform('init', {
+        thread_id,
+        title: prompt.slice(0, max_title_length),
+        folder,
+        thread,
+      })
+
+      await perform('send', {
+        thread_id,
+        message: {
+          role: 'user',
+          content: prompt,
+        },
+        options: {},
+      })
+
+      await perform('generate', { thread_id })
+    },
   }
 
   let broadcasts: Record<event, fn> = {
@@ -300,6 +324,18 @@ export function app({
   // disable sending empty prompt
   use_keyboard('enter', identity, {
     when: () => !prompt && document.activeElement == prompt_field.current,
+  })
+  // enter to edit message
+  use_keyboard('enter', () => controls.edit(), {
+    when: () => is(currnet_edit_parent, 'present'),
+  })
+  // ctrl enter to branch message
+  use_keyboard('enter', () => controls.branch(), {
+    when: () => is(currnet_edit_parent, 'present'),
+  })
+  // ctrl enter to send
+  use_keyboard('enter', () => controls.branch(), {
+    when: () => is(currnet_edit_parent, 'present'),
   })
 
   // focus prompt
@@ -404,7 +440,8 @@ export function app({
           { ref: content },
           h(
             'page_content',
-            !is_new_thread && h('messages', render_messages(thread)),
+            !is_new_thread &&
+              h('messages', render_messages(thread), h('messages_whitespace')),
           ),
         ),
       ),
@@ -452,29 +489,36 @@ export function app({
                 set_thread((thread) => {
                   thread.messages[id].content = content
                 })
+                set_current_edit_prompt(content)
+              },
+              onfocus() {
+                set_currnet_edit_parent(parent)
+              },
+              onblur() {
+                set_currnet_edit_parent(nil)
               },
             }),
             h(
               'message_controls',
               versions(siblings, id, parent),
-              h(
-                'button.button.message_copy',
-                {
-                  onclick() {
-                    copy(content)
-                  },
-                },
-                text('copy'),
-              ),
-              h(
-                'button.button.message_edit',
-                {
-                  onclick() {
-                    controls.edit(parent, content)
-                  },
-                },
-                text('edit'),
-              ),
+              // h(
+              //   'button.button.message_copy',
+              //   {
+              //     onclick() {
+              //       copy(content)
+              //     },
+              //   },
+              //   text('copy'),
+              // ),
+              // h(
+              //   'button.button.message_edit',
+              //   {
+              //     onclick() {
+              //       controls.edit(parent, content)
+              //     },
+              //   },
+              //   text('edit'),
+              // ),
             ),
           ),
         )
@@ -503,15 +547,15 @@ export function app({
             h(
               'message_controls',
               versions(siblings, id, parent),
-              h(
-                'button.button.message_copy',
-                {
-                  onclick() {
-                    copy(content)
-                  },
-                },
-                text('copy'),
-              ),
+              // h(
+              //   'button.button.message_copy',
+              //   {
+              //     onclick() {
+              //       copy(content)
+              //     },
+              //   },
+              //   text('copy'),
+              // ),
             ),
           ),
         )
@@ -519,7 +563,11 @@ export function app({
     })
   }
 
-  function versions(siblings: conversation_message['siblings'], id: id, parent: id) {
+  function versions(
+    siblings: conversation_message['siblings'],
+    id: id,
+    parent: id,
+  ) {
     return (
       siblings.length >= 2 &&
       map(siblings, (sibling, index) =>

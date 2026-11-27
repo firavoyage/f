@@ -134,4 +134,8 @@ branch feature
 
 modify feature
 
+keyboard based editing.
+
+copy on select
+
 
