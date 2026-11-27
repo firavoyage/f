@@ -499,7 +499,7 @@ export function app({
         role == 'user'
           ? h(
               'message_content',
-              h('input.message_prose', {
+              h('textarea.message_prose', {
                 value: content,
                 set_value(content) {
                   set_thread((thread) => {

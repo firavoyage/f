@@ -35,7 +35,7 @@ using namespace std;
 
 const int modulo = 1e9 + 7;
 const int nil = -1;
-const int inf = 1e18;
+const int inf = LLONG_MAX;
 
 const int has_implemented = true;
 #define todo assert(has_implemented == false);

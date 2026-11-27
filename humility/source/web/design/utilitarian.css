@@ -352,9 +352,14 @@
       opacity: 1;
     }
   }
+
+  .message_prose {
+    width: var(--spacing-full);
+  }
   .message_prose_reasoning {
     color: var(--color-on-surface-low);
   }
+
   .message_controls {
     position: absolute;
     right: 0;
