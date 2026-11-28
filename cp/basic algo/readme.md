@@ -55,4 +55,14 @@ already done.
 
 stl.
 
+# P3370 string hash <!-- skipped -->
+
+?
+
+unordered map?
+
+idk.
+
+# P3378 heap (priority queue)
+
 
