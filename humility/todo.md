@@ -2,8 +2,6 @@
 
 organize/reorder todo.
 
-problems > solutions.
-
 new todos should be prepended (appended) in backlog.
 
 there should not be too many m/s.
@@ -12,11 +10,15 @@ must is those that keeps you from using the product when missing.
 
 such as web search, mobile support.
 
-(specifically, you may treat web search as any tools like bash, and connect to a free provider like exa for personal use. utility > philosophy.)
+(specifically, you may treat web search as any tools like bash, and connect to a free provider like exa for personal use. practicality > purity. and for mobile support, you may host it on some vps, as all other solutions are somewhat hacky, esp on syncing.)
+
+should is those of inefficiency. e.g. model ttft.
 
 plan is what you would really do _next_ (e.g. in a day, or in the current week).
 
+it's seductive to refactor the codebase to be more "ai native". a heuristic idea imo at the end of the day. you dont really know if it matters and at least it's not of priority. and generally it feels instructions <!-- weaker models could absolutely outperform given direct cheat code --> > reasoning effort/models > structure of codebase (if clean anyway, taxonomy doesnt really matter).
 
+problems > solutions.
 
 ---
 
