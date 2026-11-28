@@ -12,11 +12,11 @@ ref https://www.luogu.com.cn/training/2929
 
 <!-- seems the term "relaxing" (i.e. improving) is confusing in both zh and en community... -->
 
-you may call it edges for the serialized input data. and graph, i.e. neighbors w indexed.
+<!-- you may call it edges for the serialized input data, and graph (or neighbors), when indexed. -->
 
 proof of dijkstra
 
-~~proof by contradiction~~
+(formally, proof by contradiction)
 
 you always finalize the one of min distance in unfinalized set.
 
