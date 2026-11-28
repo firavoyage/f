@@ -188,6 +188,8 @@
 * {
   overflow: hidden;
   scrollbar-width: none;
+
+  field-sizing: content;
 }
 
 .app {

@@ -45,6 +45,8 @@ export const use_prompt_drafts = s({} as Record<id | nil, string>, {
 export function app({
   should_use_vimium = true,
   should_show_reasoning = false,
+  scroll_behavior = 'auto' as 'auto' | 'instant' | 'smooth',
+  scroll_block = 'nearest' as 'start' | 'nearest',
 }) {
   use_sync_theme('system')
   use_window_active()
@@ -508,8 +510,7 @@ export function app({
         role == 'user'
           ? h(
               'message_content',
-              h(textarea, {
-                class: 'message_prose',
+              h('textarea.message_prose', {
                 value: content,
                 set_value(content) {
                   set_thread((thread) => {
@@ -518,6 +519,10 @@ export function app({
                   set_current_edit_prompt(content)
                 },
                 onfocus() {
+                  document.getElementById(id)?.scrollIntoView({
+                    behavior: scroll_behavior,
+                    block: scroll_block,
+                  })
                   set_current_edit_parent(parent)
                   set_current_edit_prompt(content)
                 },
