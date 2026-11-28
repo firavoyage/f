@@ -2,9 +2,7 @@ learn basic algorithms
 
 ref https://www.luogu.com.cn/training/2929
 
-# templates
-
-## P3371 shortest path from one point to all others
+# P3371 shortest path from single source to all others
 
 - use `auto&&` for any non primitives
 - you may initialize all elements in a vector like `vector<int> foo(n + 5, inf)`. always write `n + 5` instead of `n`.
@@ -41,4 +39,7 @@ bellman algo
 - you can early return when nothing changes during the last round
 - to detect neg cycles, you may take one more round and see if anything happens
 
+# P3367 disjoint set union
+
+- prefer `struct` over `class` in cp <!-- unlike llms -->
 

@@ -365,4 +365,43 @@ auto dijkstra(auto&& graph, int point_count, int source) {
   return distance;
 }
 
+// Set
 
+struct dsu {
+  vector<int> parent;
+  vector<int> size;
+
+  dsu(int n) : parent(n + 5), size(n + 5) {
+    each(i, 1, n) {
+      parent[i] = i;
+      size[i] = 1;
+    }
+  }
+
+  // find root of i, compact path alongside if needed
+  auto find(int i) {
+    if (parent[i] == i) {
+      return i;
+    }
+
+    parent[i] = find(parent[i]);
+    return parent[i];
+  }
+
+  // move elements of set of b to set of a
+  auto unite(int a, int b) {
+    int parent_a = find(a);
+    int parent_b = find(b);
+
+    if (size[parent_a] < size[parent_b]) {
+      swap(parent_a, parent_b);
+    }
+
+    parent[parent_b] = parent_a;
+
+    size[parent_a] += size[parent_b];
+    size[parent_b] = 0;
+  }
+
+  auto is_united(int a, int b) { return find(a) == find(b); }
+};

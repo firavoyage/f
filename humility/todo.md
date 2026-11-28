@@ -206,6 +206,14 @@ search threads
 
 ## c
 
+feature: terminal
+
+- when you press cd, it may autocomplete and hint ls below
+
+ref: fish
+
+---
+
 actions: make perform type safe.
 
 better to use proxy action -> promise perform action, typed the same, than zod.
