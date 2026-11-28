@@ -46,6 +46,77 @@ move thread
 
 rename thread
 
+---
+
+search threads, headings, maybe contents
+
+---
+
+settings
+
+- model
+- reasoning effort
+- system prompt
+  - tone 
+  - custom instruction
+  - tools
+  - ...
+
+model
+
+```
+model ~~add~~ manage filter (fav first, popularity) search
+
+select? fav? name (lab/model) provider? (if >= 2), popularity, $, lightning (latency/speed?), capabilities
+
+---
+
+hide non fav?
+
+---
+
+Providers (collapsed)
+
+or >
+
+- base url (select common ones name -> base)
+- key (oauth?)
+
+```
+
+preset
+
+- add
+  - ~~add and edit raw~~
+  - import
+  - save current -> `[My Preset]`
+  - save current as default for new threads -> `[My Preset]`
+- list
+  - foo `apply` `default?` `more`
+    - ~~edit raw on web~~
+    - open file containing folder
+    - edit externally
+- manage
+  - `reorder` `multi select` foo `delete`
+
+when current != last msg in this thread... 
+
+- ask
+- current
+- last msg
+
+---
+
+attachments, or pasting long text
+
+- `how to do it [#1]`
+  - how do you view attachments...
+- `how to do it (attachment component below)`
+  - might not be as easy to edit
+- `how to do it [#1]` -> `how to do it (raw content)` when viewed
+- `how to do it [#1], (button "#1" -> auto detect and show)`
+- `how to do it (just paste directly)`
+
 ## s
 
 web/search: prioritize cwd
@@ -286,9 +357,9 @@ use case: analyze py intro pre issues
 
 isnt to be judged tbh.
 
-# backlog
+## backlog
 
-document structure a bit
+document structure (wdym, your custom stack?) a bit
 
 maybe not needed
 
@@ -502,6 +573,6 @@ research dify and analyze ux
 
 ---
 
-# done
+# ~~done~~
 
 <!-- purpose.md -->

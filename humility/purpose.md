@@ -1926,3 +1926,12 @@ well anyway. presets in general.
 extensions can be done in many ways. override/hook/decorate. if you dont look past abstractions you are limited anyway and all these are accidental complexities.
 
 ---
+
+really you may adopt a _purpose based_ workflow.
+
+you should add to todo first, or check if existing.
+
+otherwise it makes no sense and does nothing besides a backlog.
+
+---
+
