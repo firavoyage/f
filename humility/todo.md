@@ -105,6 +105,13 @@ when current != last msg in this thread...
 - current
 - last msg
 
+appearance
+
+- color theme
+- accent
+- density
+- motion
+
 ---
 
 attachments, or pasting long text

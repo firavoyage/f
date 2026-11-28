@@ -48,7 +48,7 @@ export function app({
   scroll_behavior = 'auto' as 'auto' | 'instant' | 'smooth',
   scroll_block = 'nearest' as 'start' | 'nearest',
 }) {
-  use_sync_theme('system')
+  use_sync_theme('light')
   use_window_active()
 
   const [thread_index, set_thread_index] = use_state<thread_index | nil>(nil)

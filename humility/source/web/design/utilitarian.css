@@ -161,6 +161,8 @@
   --color-sidebar: var(--palette-gray-250);
   --color-field: var(--palette-gray-200);
   --color-scrollbar-thumb: var(--palette-gray-400);
+  --color-scrollbar-thumb-hover: var(--palette-gray-450);
+  --color-scrollbar-thumb-click: var(--palette-gray-500);
   --color-focus: color-mix(in oklab, var(--palette-accent) 20%, transparent);
 }
 
@@ -176,6 +178,8 @@
   --color-sidebar: var(--palette-gray-700);
   --color-field: var(--palette-gray-750);
   --color-scrollbar-thumb: var(--palette-gray-600);
+  --color-scrollbar-thumb-hover: var(--palette-gray-550);
+  --color-scrollbar-thumb-click: var(--palette-gray-500);
   --color-hover: color-mix(in oklab, var(--palette-gray-600) 50%, transparent);
   --color-click: color-mix(in oklab, var(--palette-gray-600) 30%, transparent);
   --color-focus: color-mix(in oklab, var(--palette-accent) 50%, transparent);
@@ -509,7 +513,7 @@
     z-index: 100;
   }
   .scroll_vertical_track {
-    width: 0.75rem;
+    width: var(--spacing-3);
     height: 100%;
     opacity: 0;
     transition-property: opacity;
@@ -532,7 +536,7 @@
   }
   .scroll_horizontal_track {
     width: 100%;
-    height: 0.75rem;
+    height: var(--spacing-3);
     opacity: 0;
     transition-property: opacity;
     transition-duration: 0.5s;
@@ -544,6 +548,16 @@
   .scroll_horizontal_thumb {
     height: 100%;
     background-color: var(--color-scrollbar-thumb);
+  }
+
+  .scroll_vertical_thumb, .scroll_horizontal_thumb {
+    &:hover {
+      background-color: var(--color-scrollbar-thumb-hover);
+    }
+
+    &:active {
+      background-color: var(--color-scrollbar-thumb-click);
+    }
   }
 }
 
