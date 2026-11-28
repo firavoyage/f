@@ -9,6 +9,7 @@ ref https://www.luogu.com.cn/training/2929
 - use `auto&&` for any non primitives
 - you may initialize all elements in a vector like `vector<int> foo(n + 5, inf)`. always write `n + 5` instead of `n`.
 - maximum safe int `INT_MAX` = `2^31 - 1`, maximum safe long long `LLONG_MAX` = `2^63 - 1`
+- no special case. you reach some desi
 
 <!-- seems the term "relaxing" (i.e. improving) is confusing in both zh and en community... -->
 
@@ -18,10 +19,16 @@ proof of dijkstra
 
 (formally, proof by contradiction)
 
-you always finalize the one of min distance in unfinalized set.
+> <!-- given some finalized points that are global minimums (and increasing), some currently unfinalized points, and some currently unreachable points -->
+> 
+> you always finalize the one of min distance in unfinalized set.
+> 
+> it could not be smaller if you reach it via some others in the unfinalized set, which is already longer than it. <!-- what if it's shorter when finalized? possible, but would be still longer than it, since the finalized seq is increasing. -->
+> 
+> and it has been improved by all intermediate parents before it, one by one.
+> 
+> the base case is when you finalize source itself at distance zero.
+> 
+> <!-- you may not rely on "it's globally increasing" in an inductive setup to prove case k -> case k + 1 (if you assume the invariant will hold true globally, it makes no sense you already assume what you are gonna prove.). but anyway, you must reach future points through some other points, and "prev ones are globally minimum" (it's valid and doesnt look past the current) so it must be at least >= all prev and current. you may take a future point though, e.g. point a has distance 10, b also 10, and b has a path of 0 weight to a, if constraints allow. -->
 
-it could not be smaller if you reach it via some others in the unfinalized set, which is already longer than it.
 
-and it has been improved by all intermediate parents before it, one by one.
-
-the base case is when you finalize source itself at distance zero.
