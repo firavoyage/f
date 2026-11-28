@@ -8,8 +8,9 @@ ref https://www.luogu.com.cn/training/2929
 
 - use `auto&&` for any non primitives
 - you may initialize all elements in a vector like `vector<int> foo(n + 5, inf)`. always write `n + 5` instead of `n`.
+- alternatively, you may use `vec.assign(n, value)`
 - maximum safe int `INT_MAX` = `2^31 - 1`, maximum safe long long `LLONG_MAX` = `2^63 - 1`
-- no special case. you reach some desi
+- no special case. you reach some destination at distance. you reach source at 0. (rather than you either go from source, or go from source through some intermediate steps)
 
 <!-- seems the term "relaxing" (i.e. improving) is confusing in both zh and en community... -->
 
@@ -30,5 +31,14 @@ proof of dijkstra
 > the base case is when you finalize source itself at distance zero.
 > 
 > <!-- you may not rely on "it's globally increasing" in an inductive setup to prove case k -> case k + 1 (if you assume the invariant will hold true globally, it makes no sense you already assume what you are gonna prove.). but anyway, you must reach future points through some other points, and "prev ones are globally minimum" (it's valid and doesnt look past the current) so it must be at least >= all prev and current. you may take a future point though, e.g. point a has distance 10, b also 10, and b has a path of 0 weight to a, if constraints allow. -->
+
+bellman algo
+
+- in one round, you iterate all edges
+  - if start can be reached, you improve distance to end by such candidate path
+- you iterate at most point count - 1 times
+  - a shortest path wo a cycle uses at most n - 1 edges
+- you can early return when nothing changes during the last round
+- to detect neg cycles, you may take one more round and see if anything happens
 
 

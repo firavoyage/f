@@ -336,7 +336,7 @@ auto pop(auto&& container) {
 
 // graph (i.e. neighbors, or adjacency list): start -> {weight, end}[]
 // distance = sum of weight from source to destination on current optimal path
-// weight = weight between neighbors (start -> end)
+// weight = weight on an edge, between neighbors (start -> end)
 auto dijkstra(auto&& graph, int point_count, int source) {
   vector<int> distance(point_count + 5, inf);
   priority_queue<path, vector<path>, greater<path>> shortest_path;
@@ -364,4 +364,5 @@ auto dijkstra(auto&& graph, int point_count, int source) {
 
   return distance;
 }
+
 
