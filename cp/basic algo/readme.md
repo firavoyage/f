@@ -1,6 +1,6 @@
 learn basic algorithms
 
-ref https://www.luogu.com.cn/training/2929
+[ref](https://www.luogu.com.cn/training/2929)
 
 # P3371 shortest path from single source to all others
 
@@ -42,4 +42,9 @@ bellman algo
 # P3367 disjoint set union
 
 - prefer `struct` over `class` in cp <!-- unlike llms -->
+- struct initializer syntax `dsu(int n): parent(n + 5), size(n + 5) {}`
+  - no type prefix
+  - `struct_name(params): size struct containers by params { do sth... }`
+  - `structure(n): container_foo(n + 5), container_bar(n + 5) { do sth... }`
+
 
