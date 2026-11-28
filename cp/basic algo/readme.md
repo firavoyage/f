@@ -47,4 +47,12 @@ bellman algo
   - `struct_name(params): size struct containers by params { do sth... }`
   - `structure(n): container_foo(n + 5), container_bar(n + 5) { do sth... }`
 
+# P1226 pow
+
+already done.
+
+# P1177 (q)sort
+
+stl.
+
 
