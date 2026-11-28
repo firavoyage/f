@@ -16,7 +16,7 @@ should is those of inefficiency. e.g. model ttft.
 
 plan is what you would really do _next_ (e.g. in a day, or in the current week).
 
-it's seductive to refactor the codebase to be more "ai native". a heuristic idea imo at the end of the day. you dont really know if it matters and at least it's not of priority. and generally it feels instructions <!-- weaker models could absolutely outperform given direct cheat code --> > reasoning effort/models > structure of codebase (if clean anyway, taxonomy doesnt really matter).
+it's seductive to refactor the codebase to be more "ai native". a heuristic idea imo at the end of the day <!-- e.g. to shift flow speed when you could not beat a track -->. you dont really know if it matters and at least it's not of priority. and generally it feels instructions <!-- weaker models could absolutely outperform given direct cheat code --> > reasoning effort/models > structure of codebase (if clean anyway, taxonomy doesnt really matter).
 
 problems > solutions.
 
