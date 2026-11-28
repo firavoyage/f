@@ -74,12 +74,22 @@ stl.
 - 1e8 int can mle on 512mb
 - you can have 1e8 bool + 6e6 int
 
+# P3366 min tree on a graph <!-- skipped -->
 
+?
+
+...
+
+what a problem description.
+
+> please output its min generated tree
 
 # wonderings
 
 # P3383 prime sieve
 
 seems you can have "euler sieve" in O(n), rather than the naive sieve.
+
+seems it reorders some of the filtering to reduce duplicates maybe.
 
 

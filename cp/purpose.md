@@ -487,5 +487,10 @@ disable ctrl enter for semicolon extension.
 
 consistency.
 
----
+# 28
+
+maybe you would rather take `能力全面提升综合题单`.
+
+or usaco guide maybe.
+
 
