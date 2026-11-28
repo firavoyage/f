@@ -286,14 +286,33 @@ n = e8, q in e6. guranteed valid query range.
 
 
 
-mle 
+mle 512mb?
+
+
+
+still mle.
+native arr?
+
+
+
+no idea. more imperative maybe.
+
+
+
+bool + smaller prime count?
 
 */
 
+const int max_n = 1e8;
+const int max_prime_n = 6e6;
+bool is_prime[max_n + 5];
+int primes[max_prime_n + 5];
+// const int max_n = 1e8;
+// int is_prime[max_n + 5];
+// int primes[max_n + 5];
+
 // i in [2, n] -> is_prime
 auto prime_sieve(int n){
-  seq(is_prime, n);
-
   each(i, 2, n){
     is_prime[i] = true;
   }
@@ -315,16 +334,13 @@ auto prime_sieve(int n){
 
     base += 1;
   }
-
-  return is_prime;
 }
 
 void solve() {
   readint(n, q);
 
-  auto is_prime = prime_sieve(n);
+  prime_sieve(n);
 
-  seq(primes, n);
   int index = 1;
 
   each(i, 2, n){
@@ -340,3 +356,106 @@ void solve() {
     prn(primes[i]);
   }
 }
+// const int max_n = 1e8;
+// int is_prime[max_n + 5];
+// // int max_n = 1e8;
+// // seq(is_prime, max_n);
+
+// // i in [2, n] -> is_prime
+// auto prime_sieve(int n){
+//   each(i, 2, n){
+//     is_prime[i] = true;
+//   }
+
+//   int base = 2;
+
+//   while(base <= n){
+//     if(!is_prime[base]){
+//       base += 1;
+//       continue;
+//     }
+
+//     int i = 2;
+//     while(base * i <= n){
+//       is_prime[base * i] = false;
+
+//       i += 1;
+//     }
+
+//     base += 1;
+//   }
+
+//   return is_prime;
+// }
+
+// void solve() {
+//   readint(n, q);
+
+//   auto is_prime = prime_sieve(n);
+
+//   seq(primes, n);
+//   int index = 1;
+
+//   each(i, 2, n){
+//     if(is_prime[i]){
+//       primes[index] = i;
+//       index += 1;
+//     }
+//   }
+
+//   repeat(q){
+//     readint(i);
+
+//     prn(primes[i]);
+//   }
+// }
+// // i in [2, n] -> is_prime
+// auto prime_sieve(int n){
+//   seq(is_prime, n);
+
+//   each(i, 2, n){
+//     is_prime[i] = true;
+//   }
+
+//   int base = 2;
+
+//   while(base <= n){
+//     if(!is_prime[base]){
+//       base += 1;
+//       continue;
+//     }
+
+//     int i = 2;
+//     while(base * i <= n){
+//       is_prime[base * i] = false;
+
+//       i += 1;
+//     }
+
+//     base += 1;
+//   }
+
+//   return is_prime;
+// }
+
+// void solve() {
+//   readint(n, q);
+
+//   auto is_prime = prime_sieve(n);
+
+//   seq(primes, n);
+//   int index = 1;
+
+//   each(i, 2, n){
+//     if(is_prime[i]){
+//       primes[index] = i;
+//       index += 1;
+//     }
+//   }
+
+//   repeat(q){
+//     readint(i);
+
+//     prn(primes[i]);
+//   }
+// }

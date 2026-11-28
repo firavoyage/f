@@ -305,6 +305,36 @@ bool is_prime(int n) {
   return true;
 }
 
+const int max_n = 1e8;
+const int max_prime_n = 6e6;
+bool is_prime_sieve[max_n + 5];
+int primes[max_prime_n + 5];
+
+// i in [2, n] -> is_prime
+auto prime_sieve(int n) {
+  each(i, 2, n) {
+    is_prime_sieve[i] = true;
+  }
+
+  int base = 2;
+
+  while (base <= n) {
+    if (!is_prime_sieve[base]) {
+      base += 1;
+      continue;
+    }
+
+    int i = 2;
+    while (base * i <= n) {
+      is_prime_sieve[base * i] = false;
+
+      i += 1;
+    }
+
+    base += 1;
+  }
+}
+
 // Iterables
 
 auto prefix_sum(auto&& vec, int l, int r) {

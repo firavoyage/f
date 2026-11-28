@@ -2,6 +2,8 @@ learn basic algorithms
 
 [ref](https://www.luogu.com.cn/training/2929)
 
+# til
+
 # P3371 shortest path from single source to all others
 
 - use `auto&&` for any non primitives
@@ -68,5 +70,16 @@ idk.
 stl.
 
 # P3383 prime sieve
+
+- 1e8 int can mle on 512mb
+- you can have 1e8 bool + 6e6 int
+
+
+
+# wonderings
+
+# P3383 prime sieve
+
+seems you can have "euler sieve" in O(n), rather than the naive sieve.
 
 
