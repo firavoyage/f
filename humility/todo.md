@@ -1,5 +1,25 @@
 # plan
 
+organize/reorder todo.
+
+problems > solutions.
+
+new todos should be prepended (appended) in backlog.
+
+there should not be too many m/s.
+
+must is those that keeps you from using the product when missing.
+
+such as web search, mobile support.
+
+(specifically, you may treat web search as any tools like bash, and connect to a free provider like exa for personal use. utility > philosophy.)
+
+plan is what you would really do _next_ (e.g. in a day, or in the current week).
+
+
+
+---
+
 implement modals for input, select, autocomplete
 
 ref: 
