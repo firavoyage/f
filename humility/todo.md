@@ -20,6 +20,18 @@ it's seductive to refactor the codebase to be more "ai native". a heuristic idea
 
 problems > solutions.
 
+...
+
+where you do spend your time?
+
+it's predictive of your behavior.
+
+maybe researching features, and desiring more as you build.
+
+maybe obsessing on ux.
+
+maybe exploring possible approaches and making decisions.
+
 ---
 
 implement modals for input, select, autocomplete

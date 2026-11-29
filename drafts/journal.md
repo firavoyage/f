@@ -55561,6 +55561,12 @@ press any key as you like.
 
 make syntax easier to memorize.
 
+28
+
+23 20 appreciate light mode on laptop.
+
+> am i old?
+
 
 
 <!-- be explicit and organized. focus and timebox. -->

@@ -163,6 +163,8 @@
   --color-scrollbar-thumb: var(--palette-gray-400);
   --color-scrollbar-thumb-hover: var(--palette-gray-450);
   --color-scrollbar-thumb-click: var(--palette-gray-500);
+  --color-hover: color-mix(in oklab, var(--palette-gray-600) 15%, transparent);
+  --color-click: color-mix(in oklab, var(--palette-gray-600) 30%, transparent);
   --color-focus: color-mix(in oklab, var(--palette-accent) 20%, transparent);
 }
 
