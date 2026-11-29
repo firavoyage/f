@@ -132,10 +132,16 @@ persist prompt drafts by thread id in browser
 
 branch feature
 
-modify feature
+~~modify feature~~
 
 keyboard based editing.
 
-copy on select
+~~copy on select~~
+
+## 28
+
+fix branching/editing state outsync quirks
+
+> 0.10
 
 

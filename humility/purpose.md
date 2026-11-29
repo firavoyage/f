@@ -1933,5 +1933,35 @@ you should add to todo first, or check if existing.
 
 otherwise it makes no sense and does nothing besides a backlog.
 
+## 29
+
+when you exclude native tool calling from the start, you basically just make it less capable.
+
+it's a commodity. and models, even weaker ones, rarely output flawed tool calling tokens.
+
+and btw the native tool calling is general. informatically it really takes like args optional typing desc.
+
+you can, if needed, decorate such fn (build context), to serialize tools into text system prompt (e.g. system prompt, tools -> combined, no tools), paired w corresponding decorator on finish (to parse and strip away such tool call maybe).
+
+you will go the happy path most of the time and a naive timeout + restart on crash would practically work well i guess.
+
 ---
+
+really, there are
+
+- random thoughts, i.e. notes <!-- flomo -->
+- todos
+- history ("done")
+- changes
+
+wonder if really fits to combine random thoughts and history into a single "purpose".
+
+and really a text based purpose would fit in the llm era, w esp easy impl (no impl). you dont need auto timestamp generation syncing member login stuff.
+
+maybe it fits. what you think and what you decide to do next are inherently coupled.
+
+todos may be separate. times are you just see sth, feel a bit off, and add into backlog.
+
+changes are high level summaries.
+
 
