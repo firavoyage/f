@@ -1966,9 +1966,50 @@ changes are high level summaries. no rationale. formatted.
 
 ---
 
+organize/reorder todo.
+
+new todos should be prepended (appended) in backlog.
+
+there should not be too many m/s.
+
+must is those that keeps you from using the product when missing.
+
+such as web search, mobile support.
+
+(specifically, you may treat web search as any tools like bash, and connect to a free provider like exa for personal use. practicality > purity. and for mobile support, you may host it on some vps, as all other solutions are somewhat hacky, esp on syncing.)
+
+should is those of inefficiency. e.g. model ttft.
+
+plan is what you would really do _next_ (e.g. in a day, or in the current week).
+
+it's seductive to refactor the codebase to be more "ai native". a heuristic idea imo at the end of the day <!-- e.g. to shift flow speed when you could not beat a track -->. you dont really know if it matters and at least it's not of priority. and generally it feels instructions <!-- weaker models could absolutely outperform given direct cheat code --> > reasoning effort/models > structure of codebase (if clean anyway, taxonomy doesnt really matter).
+
+problems > solutions.
+
+...
+
+where you do spend your time?
+
+it's predictive of your behavior.
+
+maybe researching features, and desiring more as you build.
+
+maybe obsessing on ux.
+
+maybe exploring possible approaches and making decisions.
+
+---
+
 features are proven, well explored features. it might be more comprehensive, or less, than specific products though.
 
-ux matters. it's not arbitrary or meticulously polished. some are somewhat innovative, at least distinct to popular ones. they can be described.
+ux matters. it's not arbitrary or meticulously polished. flat. borderless, shadowless. non rounded. stretched, no inset. that's the principles of utilitarian design. some are somewhat innovative, at least distinct to popular ones. they can be described, for sure.
 
-abstraction, or swe prac in general, has limitations. you may explore how they do. you dont have to.
+you may also explore other designs, such as scanadivian, or pixel art. thanks to semantic classes.
 
+abstraction, or swe prac in general, has limitations. you may explore how they do and try to learn from. you dont have to.
+
+you may clone their repos, and just copy. names dont matter, as long as they are in snake case, and consistent in style, such as verb noun. llm heuristics can work pretty well, though might not be exactly the same than what you would have at the end of the day, of obsession. file structure matters less when they are human readable. idk if it helps much to separate like corps (llm default seems). generally, you would separate to reuse, that is the core argument of abstractions. you would separate accidental complexity, i.e. libs or project specific utils, and essential complexity. accidental complexity is invariant. you change actions, never serve or websocket handler. you may not separate (esp as files) whenever you like. chances are you should use comments or variable names instead.
+
+you may have a few ideas implementing in parallel. less about speed or efficiency. more about how you see things.
+
+---

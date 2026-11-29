@@ -1,62 +1,34 @@
 # plan
 
-organize/reorder todo.
-
-new todos should be prepended (appended) in backlog.
-
-there should not be too many m/s.
-
-must is those that keeps you from using the product when missing.
-
-such as web search, mobile support.
-
-(specifically, you may treat web search as any tools like bash, and connect to a free provider like exa for personal use. practicality > purity. and for mobile support, you may host it on some vps, as all other solutions are somewhat hacky, esp on syncing.)
-
-should is those of inefficiency. e.g. model ttft.
-
-plan is what you would really do _next_ (e.g. in a day, or in the current week).
-
-it's seductive to refactor the codebase to be more "ai native". a heuristic idea imo at the end of the day <!-- e.g. to shift flow speed when you could not beat a track -->. you dont really know if it matters and at least it's not of priority. and generally it feels instructions <!-- weaker models could absolutely outperform given direct cheat code --> > reasoning effort/models > structure of codebase (if clean anyway, taxonomy doesnt really matter).
-
-problems > solutions.
-
-...
-
-where you do spend your time?
-
-it's predictive of your behavior.
-
-maybe researching features, and desiring more as you build.
-
-maybe obsessing on ux.
-
-maybe exploring possible approaches and making decisions.
-
----
-
 implement modals for input, select, autocomplete
 
-ref: 
+ref:
 
 - chromium omnibox
 - zsh autocomplete
 - https://base-ui.com/react/components/autocomplete
 
----
+# todo
 
-research features, do competitive ux analysis
+m: unusable. s: inefficient/incomplete. c: unpolished. w: not right now.
 
-https://github.com/felinics/Memoh
+## m
 
-https://github.com/qqqqqf-q/Arkloop
+modern headless ui. mobile support.
 
-https://github.com/lobehub/lobehub
+explicit buttons by default.
 
-pi web http://127.0.0.1:30141/?session=01a202d7-425f-73c2-99dd-eb9b00447883
-
-t3.chat
+zen mode, seamless keyboard navigation, gestures, can be opt in.
 
 ---
+
+more comprehensive support of generation api
+
+such as native tool calling, multi modal input/output (e.g. image attachment, img gen)
+
+---
+
+extensible archi. separate core and customization.
 
 research extension/customization archi
 
@@ -70,95 +42,31 @@ how do you write extensions for deepseek harness
 
 ---
 
-https://themodernsoftware.dev/
+research features, do competitive ux analysis
 
-# todo
+https://github.com/lobehub/lobehub
 
-## m
+https://github.com/felinics/Memoh
 
-move thread
+https://github.com/qqqqqf-q/Arkloop
 
-rename thread
+pi web http://127.0.0.1:30141
 
----
+t3.chat
 
-search threads, headings, maybe contents
-
----
-
-settings
-
-- model
-- reasoning effort
-- system prompt
-  - tone 
-  - custom instruction
-  - tools
-  - ...
-
-model
-
-```
-model ~~add~~ manage filter (fav first, popularity) search
-
-select? fav? name (lab/model) provider? (if >= 2), popularity, $, lightning (latency/speed?), capabilities
-
----
-
-hide non fav?
-
----
-
-Providers (collapsed)
-
-or >
-
-- base url (select common ones name -> base)
-- key (oauth?)
-
-```
-
-preset
-
-- add
-  - ~~add and edit raw~~
-  - import
-  - save current -> `[My Preset]`
-  - save current as default for new threads -> `[My Preset]`
-- list
-  - foo `apply` `default?` `more`
-    - ~~edit raw on web~~
-    - open file containing folder
-    - edit externally
-- manage
-  - `reorder` `multi select` foo `delete`
-
-when current != last msg in this thread... 
-
-- ask
-- current
-- last msg
-
-appearance
-
-- color theme
-- accent
-- density
-- motion
-
----
-
-attachments, or pasting long text
-
-- `how to do it [#1]`
-  - how do you view attachments...
-- `how to do it (attachment component below)`
-  - might not be as easy to edit
-- `how to do it [#1]` -> `how to do it (raw content)` when viewed
-- `how to do it [#1], (button "#1" -> auto detect and show)`
-- `how to do it (just paste directly)`
+> you dont have to review them manually. take them as an impl that _just_ works. clone them as ref for llms.
 
 ## s
+
+find use cases:
+
+https://themodernsoftware.dev/
+
+---
+
+manage threads: move, copy?, rename, archive/delete/trash
+
+---
 
 web/search: prioritize cwd
 
@@ -168,13 +76,13 @@ web/search: index titles, headings (user msgs), and content
 
 ---
 
-web/modal search: fix search algorithm
+web/modal search: polish ~~fix~~ search algorithm
 
 fuzzysort doesnt work as expected. some valid results are omitted, idk.
 
 ---
 
-utility/thread: generalize build plain context
+utility/thread: decorate ~~generalize~~ build context for custom workflow
 
 - support system prompt
 - handle failed messages
@@ -183,17 +91,7 @@ utility/thread: generalize build plain context
 
 ---
 
-support more broadcasting events
-
-- list
-
-support more actions
-
-- edit title
-
----
-
-implement fetch tool.
+implement w tool.
 
 use cache if available.
 
@@ -239,6 +137,80 @@ import
 search threads
 
 ## c
+
+ux: settings
+
+- model
+- reasoning effort
+- system prompt
+  - tone
+  - custom instruction
+  - tools
+  - ...
+
+model
+
+```
+model ~~add~~ manage filter (fav first, popularity) search
+
+select? fav? name (lab/model) provider? (if >= 2), popularity, $, lightning (latency/speed?), capabilities
+
+---
+
+hide non fav?
+
+---
+
+Providers (collapsed)
+
+or >
+
+- base url (select common ones name -> base)
+- key (oauth?)
+
+```
+
+preset
+
+- add
+  - ~~add and edit raw~~
+  - import
+  - save current -> `[My Preset]`
+  - save current as default for new threads -> `[My Preset]`
+- list
+  - foo `apply` `default?` `more`
+    - ~~edit raw on web~~
+    - open file containing folder
+    - edit externally
+- manage
+  - `reorder` `multi select` foo `delete`
+
+when current != last msg in this thread...
+
+- ask
+- current
+- last msg
+
+appearance
+
+- color theme
+- accent
+- density
+- motion
+
+---
+
+ux: attachments, or pasting long text on "keyboard zen mode"
+
+- `how to do it [#1]`
+  - how do you view attachments...
+- `how to do it (attachment component below)`
+  - might not be as easy to edit
+- `how to do it [#1]` -> `how to do it (raw content)` when viewed
+- `how to do it [#1], (button "#1" -> auto detect and show)`
+- `how to do it (just paste directly)`
+
+---
 
 feature: terminal
 
@@ -394,25 +366,23 @@ server broadcast doesnt have to.
 
 it will work if you can display correct for a state, and update the state on event.
 
+<!-- file structure doesnt matter. -->
+
 ---
 
 abstract generate as lib ~~impl generation lib~~
 
 stream payload, receive
 
+<!-- file structure doesnt matter. -->
+
 ---
 
 use case: analyze py intro pre issues
 
-isnt to be judged tbh.
+<!-- isnt to be judged tbh. -->
 
 ## backlog
-
-document structure (wdym, your custom stack?) a bit
-
-maybe not needed
-
----
 
 implement timeout
 
@@ -621,7 +591,3 @@ research dify and analyze ux
 <!-- it has no moat. visual ui is nothing. unlike agents, mcp, skills, tool calls, extensions, hooks, quick unclear. -->
 
 ---
-
-# ~~done~~
-
-<!-- purpose.md -->
