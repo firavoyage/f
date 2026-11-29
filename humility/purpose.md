@@ -1962,6 +1962,6 @@ maybe it fits. what you think and what you decide to do next are inherently coup
 
 todos may be separate. times are you just see sth, feel a bit off, and add into backlog.
 
-changes are high level summaries.
+changes are high level summaries. no rationale. formatted.
 
 
