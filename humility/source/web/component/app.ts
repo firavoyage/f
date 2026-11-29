@@ -48,12 +48,12 @@ export function app({
   scroll_behavior = 'auto' as 'auto' | 'instant' | 'smooth',
   scroll_block = 'nearest' as 'start' | 'nearest',
 }) {
-  use_sync_theme('light')
+  use_sync_theme('system')
   use_window_active()
 
   const [thread_index, set_thread_index] = use_state<thread_index | nil>(nil)
 
-  const [folder, set_folder] = use_folder('')
+  const [folder, set_folder] = use_folder()
   const [expanded_folders, set_expanded_folders] = use_state<string[]>([])
 
   let [thread_id, set_thread_id] = use_thread_id()

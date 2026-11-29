@@ -1966,5 +1966,9 @@ changes are high level summaries. no rationale. formatted.
 
 ---
 
+features are proven, well explored features. it might be more comprehensive, or less, than specific products though.
 
+ux matters. it's not arbitrary or meticulously polished. some are somewhat innovative, at least distinct to popular ones. they can be described.
+
+abstraction, or swe prac in general, has limitations. you may explore how they do. you dont have to.
 
