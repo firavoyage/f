@@ -19,6 +19,10 @@ j
 a direct access to uninitialized dict would result to zero,
 it seems...
 
+k
+
+create some useful samples of your own.
+
 # wonderings
 
 j
