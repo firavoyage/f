@@ -271,7 +271,7 @@ void solve();
 
 // entry
 
-bool is_single_task = true;
+bool is_single_task = false;
 
 bool should_debug = true;
 
@@ -298,5 +298,17 @@ signed main() {
 */
 
 void solve() {
-  
+  readintseq(n, a);
+
+  each(i, 1 + 1, n - 1){
+    int prev = a[i - 1];
+    int next = a[i + 1];
+
+    int maximum = max(prev, next);
+    if(a[i] > maximum){
+      a[i] = maximum;
+    }
+  }
+
+  prn_vec(a, 1, n);
 }
