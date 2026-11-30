@@ -375,8 +375,20 @@ wa disappears as you ignore duplicate temp properly.
 
 still 11 re. idk.
 
+
+
+makes no sense to skip re problems.
+use what you know.
+primitive arrays could never go wrong.
+
+
+
+ah, found it.
+you access by t and create by n.
+
 */
 
+#define D(key_type, type, a) unordered_map<key_type, type> a;
 #define V(type, a, n) vector<type> a(n + 5);
 
 using max_queue = priority_queue<int>;
@@ -431,6 +443,18 @@ auto binary_search_strict(auto&& a, int l, int r, int target) {
   return l;
 }
 
+auto top(int n, auto&&... v) {
+  max_queue a;
+  (a.push(v), ...);
+
+  seq(result, n);
+
+  each(i, 1, n){
+    result[i] = pop(a);
+  }
+  return result;
+}
+
 void solve() {
   readint(n, day_count);
   readseq(temperature, 1, n);
@@ -438,14 +462,11 @@ void solve() {
 
   readseq(max_temperature, 1, day_count);
 
-  // temperature -> best values (0 -> max, 1 -> submax)
-  V(dict, best_values, n);
-
-  // no value is identical to 0 value
-  each(i, 0, n) {
-    best_values[i][0] = 0;
-    best_values[i][1] = 0;
-  }
+  // t -> 1, 2 (max, submax)
+  D(int, dict, best_values);
+  // // t -> 1, 2 (max, submax)
+  // // local primitive arrays are 0 by default
+  // int best_values[n + 5][2 + 5];
 
   // calc the best two values for each t
   each(i, 1, n) {
@@ -453,41 +474,38 @@ void solve() {
     int t = temperature[i];
     int v = value[i];
 
-    max_queue best;
-    best.push(best_values[t][0]);
-    best.push(best_values[t][1]);
-    best.push(v);
+    auto best = top(2, v, best_values[t][0], best_values[t][1]);
 
-    best_values[t][0] = pop(best);
-    best_values[t][1] = pop(best);
+    best_values[t][1] = best[1];
+    best_values[t][2] = best[2];
   }
 
   sort(temperature, 1, n);
 
-  // max temperature (assuming i can take it) -> max value
-  seq(max_value, n);
+  int max_t = 1e5;
 
+  // max temperature (assuming i can take it) -> max value
+  dict max_value;
+  // seq(max_value, n);
+
+  // no reason to use primitive
+  // when you know dict well
   dict has_seen;
+  // bool has_seen[max_t + 5];
 
   int m = 0, sm = 0;
-  each(i, 0, n) {
+  each(i, 1, n) {
     int t = temperature[i];
-    // direct access will work
-    if(has_seen[t]){
+    if (has_seen[t]) {
       continue;
     }
     has_seen[t] = true;
 
-    int tm = best_values[t][0], tsm = best_values[t][1];
+    int tm = best_values[t][1], tsm = best_values[t][2];
 
-    max_queue best;
-    best.push(m);
-    best.push(sm);
-    best.push(tm);
-    best.push(tsm);
-
-    m = pop(best);
-    sm = pop(best);
+    auto best = top(2, m, sm, tm, tsm);
+    m = best[1];
+    sm = best[2];
 
     max_value[t] = m + sm;
   }
@@ -498,15 +516,12 @@ void solve() {
     int t = max_temperature[i];
 
     int t_index = binary_search_strict(temperature, 1, n, t);
-    if (t_index == 0) {
-      sum += 0;
-    } else {
-      int similar_t = temperature[t_index];
 
-      info(max_value[similar_t]);
+    int similar_t = temperature[t_index];
 
-      sum += max_value[similar_t];
-    }
+    info(similar_t, max_value[similar_t]);
+
+    sum += max_value[similar_t];
   }
 
   prn(sum);

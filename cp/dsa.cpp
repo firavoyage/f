@@ -1,14 +1,23 @@
 #include <bits/stdc++.h>
 
+using namespace std;
+
 #define repeat(n) for (int _ = 0; _ < n; _ += 1)
+
 // closed interval
-#define each(i, a, b) for (int i = (a); i <= (b); i += 1)
-#define reveach(i, a, b) for (int i = (a); i >= (b); i -= 1)
+#define each(i, a, b) for (int i = a; i <= b; i += 1)
+#define reveach(i, b, a) for (int i = b; i >= a; i -= 1)
 
 #define int long long
 #define float double
 #define seq(a, n) vector<int> a(n + 5)
-#define dict unordered_map<int, int>
+
+using dict = unordered_map<int, int>;
+using max_queue = priority_queue<int>;
+using min_queue = priority_queue<int, vector<int>, greater<int>>;
+
+#define D(key_type, type, a) unordered_map<key_type, type> a;
+#define V(type, a, n) vector<type> a(n + 5);
 
 #define readint(...) \
   int __VA_ARGS__;   \
@@ -22,34 +31,37 @@
 #define readchar(...) \
   char __VA_ARGS__;   \
   read(__VA_ARGS__);
-#define readseq(v, a, b) \
-  seq(v, b);             \
-  read_vec(v, a, b);
 
-#define last(a) ((a).size() - 1)
+#define readseq(a, l, r) \
+  seq(a, r);             \
+  read_vec(a, l, r);
+#define readcharseq(a, l, r) \
+  char a[r + 5];             \
+  each(i, l, r) {            \
+    read(a[i]);              \
+  }
+
+// #define last(a) ((a).size() - 1)
 // #define append push_back
 
-const int modulo = 1e9 + 7;
+int modulo = 1e9 + 7;
+int nil = -1;
+int inf = LLONG_MAX;
 
-const int nil = -1;
-
-const int inf = 1e18;
-
-const int has_implemented = true;
+int has_implemented = true;
 #define todo assert(has_implemented == false);
-
-using namespace std;
 
 // utils
 
 auto read(auto&&... variables) {
-  (cin >> ... >> variables);
+  ((cin >> variables), ...);
 }
 
-#define read_vec(vec, l, r) \
-  each(i, l, r) {           \
-    read(vec[i]);           \
+auto read_vec(auto&& a, int l, int r) {
+  each(i, l, r) {
+    read(a[i]);
   }
+}
 
 auto readline(auto&&... s) {
   cin >> ws;  // ignore any trailing whitespace
@@ -57,7 +69,7 @@ auto readline(auto&&... s) {
 }
 
 auto write(auto&&... items) {
-  (cout << ... << items);
+  ((cout << items), ...);
 }
 
 auto pr(auto&&... items) {
@@ -69,18 +81,19 @@ auto prn() {
 }
 
 auto prn(auto&&... items) {
-  pr(items...);
+  (pr(items), ...);
 
   write('\n');
 }
 
-#define print prn
-
-#define prn_vec(vec, l, r) \
-  each(i, l, r) {          \
-    pr(vec[i]);            \
-  }                        \
+auto prn_vec(auto&& a, int l, int r) {
+  each(i, l, r) {
+    pr(a[i]);
+  }
   write('\n');
+}
+
+#define print prn
 
 // debug
 
@@ -117,20 +130,20 @@ auto force_wa() {
 
 // iterables
 
-auto sort_arr(auto&& arr, auto l, auto r) {
-  sort((arr) + (l), (arr) + (r) + 1);
+auto sort_arr(auto&& a, auto l, auto r) {
+  sort((a) + (l), (a) + (r) + 1);
 }
 
-auto sort_arr(auto&& arr, auto l, auto r, auto cmp) {
-  sort((arr) + (l), (arr) + (r) + 1, cmp);
+auto sort_arr(auto&& a, auto l, auto r, auto cmp) {
+  sort((a) + (l), (a) + (r) + 1, cmp);
 }
 
-auto sort_vec(auto&& vec, auto l, auto r) {
-  sort(vec.begin() + (l), vec.begin() + (r) + 1);
+auto sort_vec(auto&& a, auto l, auto r) {
+  sort(a.begin() + (l), a.begin() + (r) + 1);
 }
 
-auto sort_vec(auto&& vec, auto l, auto r, auto cmp) {
-  sort(vec.begin() + (l), vec.begin() + (r) + 1, cmp);
+auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
+  sort(a.begin() + (l), a.begin() + (r) + 1, cmp);
 }
 
 #define sort sort_vec
@@ -139,15 +152,15 @@ auto sort_vec(auto&& vec, auto l, auto r, auto cmp) {
 
 auto format_float(auto number, auto precision) {
   char buf[64];
-  std::snprintf(buf, sizeof(buf), "%.*f", (precision), (double)(number));
-  return std::string(buf);
+  snprintf(buf, sizeof(buf), "%.*f", (precision), (double)(number));
+  return string(buf);
 }
 
 // math
 
 auto truediv = [](auto a, auto b) { return double(a) / b; };
 
-auto floordiv = [](auto a, auto b) { return std::floor(double(a) / b); };
+auto floordiv = [](auto a, auto b) { return floor(double(a) / b); };
 
 auto divmod = [](auto numerator, auto denominator) {
   auto quotient = numerator / denominator, remainder = numerator % denominator;
@@ -201,48 +214,48 @@ auto perm(int n, int r, int mod = modulo) {
   return result;
 }
 
-auto min_vec(auto&& vec, auto l, auto r) {
-  auto minimum = vec[l];
+auto min_seq(auto&& a, auto l, auto r) {
+  auto minimum = a[l];
   each(i, l, r) {
-    if (vec[i] < minimum) {
-      minimum = vec[i];
+    if (a[i] < minimum) {
+      minimum = a[i];
     }
   }
   return minimum;
 }
 
-auto min_(auto first, auto... rest) {
-  auto minimum = first;
+auto min_(auto... numbers) {
+  auto minimum = inf;
 
-  ((minimum = (rest < minimum) ? rest : minimum), ...);
+  ((minimum = (numbers < minimum) ? numbers : minimum), ...);
 
   return minimum;
 }
 
-auto max_vec(auto&& vec, auto l, auto r) {
-  auto maximum = vec[l];
+auto max_seq(auto&& a, auto l, auto r) {
+  auto maximum = a[l];
   each(i, l, r) {
-    if (vec[i] > maximum) {
-      maximum = vec[i];
+    if (a[i] > maximum) {
+      maximum = a[i];
     }
   }
   return maximum;
 }
 
-auto max_(auto first, auto... rest) {
-  auto maximum = first;
+auto max_(auto... numbers) {
+  auto maximum = -inf;
 
-  ((maximum = (rest > maximum) ? rest : maximum), ...);
+  ((maximum = (numbers > maximum) ? numbers : maximum), ...);
 
   return maximum;
 }
 
 auto floor_ = [](auto x) {
-  int result = std::floor(x);
+  int result = floor(x);
   return result;
 };
 auto ceil_ = [](auto x) {
-  int result = std::ceil(x);
+  int result = ceil(x);
   return result;
 };
 
@@ -258,9 +271,9 @@ void solve();
 
 // entry
 
-const bool is_single_task = true;
+bool is_single_task = true;
 
-const bool should_debug = true;
+bool should_debug = true;
 
 signed main() {
   ios_base::sync_with_stdio(false);
@@ -274,7 +287,6 @@ signed main() {
   repeat(t) {
     solve();
   }
-  return 0;
 }
 
 // solution
@@ -285,9 +297,33 @@ signed main() {
 
 */
 
-void solve() {}
+void solve() {
+  
+}
+
+// Data Structure Methods
+
+auto pop(auto&& container) {
+  auto value = container.top();
+
+  container.pop();
+
+  return value;
+}
 
 // Numeric / Number Theory
+
+auto top(int k, auto&&... v) {
+  max_queue a;
+  (a.push(v), ...);
+
+  seq(result, k);
+
+  each(i, 1, k){
+    result[i] = pop(a);
+  }
+  return result;
+}
 
 auto digit_sum(int n) {
   int sum = 0;
@@ -448,14 +484,6 @@ auto binary_search_strict(auto&& a, int l, int r, int target){
 
 // weight, destination
 using path = pair<int, int>;
-
-auto pop(auto&& container) {
-  auto value = container.top();
-
-  container.pop();
-
-  return value;
-}
 
 // graph (i.e. neighbors, or adjacency list): start -> {weight, end}[]
 // distance = sum of weight from source to destination on current optimal path
