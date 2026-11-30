@@ -270,5 +270,7 @@ signed main() {
 */
 
 void solve() {
+  unordered_map<int, int> a;
 
+  prn(a[100000]);
 }

@@ -341,6 +341,40 @@ well anyway many tle alongside. random distribution.
 
 
 
+re?!
+
+what is
+
+> 浮点错误
+
+quite weird.
+
+1~10 re, 11~20 ac, 21~23 wa, 24~30 ac, 31 re.
+
+anyway there is wa.
+
+
+
+浮点错误 (lit. floatpoint error) is quite confusing.
+in prac it's almost always out of bound access.
+(likely the case here)
+
+or div by zero.
+
+
+
+still.
+
+
+
+still.
+
+
+
+wa disappears as you ignore duplicate temp properly.
+
+still 11 re. idk.
+
 */
 
 #define V(type, a, n) vector<type> a(n + 5);
@@ -405,58 +439,55 @@ void solve() {
   readseq(max_temperature, 1, day_count);
 
   // temperature -> best values (0 -> max, 1 -> submax)
-  // no value is identical to 0 value
   V(dict, best_values, n);
-  // V(vector<int>, best_values, n);
 
-  each(i, 1, n) {
+  // no value is identical to 0 value
+  each(i, 0, n) {
     best_values[i][0] = 0;
     best_values[i][1] = 0;
   }
 
+  // calc the best two values for each t
   each(i, 1, n) {
     // current temperature, value
     int t = temperature[i];
     int v = value[i];
 
-    // max, submax
-    best_values[t][1] = max(best_values[t][1], v);
+    max_queue best;
+    best.push(best_values[t][0]);
+    best.push(best_values[t][1]);
+    best.push(v);
 
-    int a = best_values[t][0], b = best_values[t][1];
-    // max, submax
-    int m = max(a, b), sm = min(a, b);
-
-    best_values[t][0] = m;
-    best_values[t][1] = sm;
+    best_values[t][0] = pop(best);
+    best_values[t][1] = pop(best);
   }
-
-  // seq(existing_tempature, n);
-  // each(i, 1, n){
-  //   exist
-  // }
-
-  // copy
 
   sort(temperature, 1, n);
 
-  // max temperature -> max value
+  // max temperature (assuming i can take it) -> max value
   seq(max_value, n);
 
-  // max_queue current_best;
+  dict has_seen;
+
   int m = 0, sm = 0;
-  each(i, 1, n) {
+  each(i, 0, n) {
     int t = temperature[i];
+    // direct access will work
+    if(has_seen[t]){
+      continue;
+    }
+    has_seen[t] = true;
 
     int tm = best_values[t][0], tsm = best_values[t][1];
 
-    max_queue current_best;
-    current_best.push(m);
-    current_best.push(sm);
-    current_best.push(tm);
-    current_best.push(tsm);
+    max_queue best;
+    best.push(m);
+    best.push(sm);
+    best.push(tm);
+    best.push(tsm);
 
-    m = pop(current_best);
-    sm = pop(current_best);
+    m = pop(best);
+    sm = pop(best);
 
     max_value[t] = m + sm;
   }
@@ -467,15 +498,404 @@ void solve() {
     int t = max_temperature[i];
 
     int t_index = binary_search_strict(temperature, 1, n, t);
-    int similar_t = temperature[t_index];
+    if (t_index == 0) {
+      sum += 0;
+    } else {
+      int similar_t = temperature[t_index];
 
-    info(max_value[similar_t]);
+      info(max_value[similar_t]);
 
-    sum += max_value[similar_t];
+      sum += max_value[similar_t];
+    }
   }
 
   prn(sum);
 }
+// void solve() {
+//   readint(n, day_count);
+//   readseq(temperature, 1, n);
+//   readseq(value, 1, n);
+
+//   readseq(max_temperature, 1, day_count);
+
+//   // temperature -> best values (0 -> max, 1 -> submax)
+//   V(dict, best_values, n);
+
+//   // no value is identical to 0 value
+//   each(i, 0, n) {
+//     best_values[i][0] = 0;
+//     best_values[i][1] = 0;
+//   }
+
+//   // calc the best two values for each t
+//   each(i, 1, n) {
+//     // current temperature, value
+//     int t = temperature[i];
+//     int v = value[i];
+
+//     max_queue best;
+//     best.push(best_values[t][0]);
+//     best.push(best_values[t][1]);
+//     best.push(v);
+
+//     best_values[t][0] = pop(best);
+//     best_values[t][1] = pop(best);
+//   }
+
+//   sort(temperature, 1, n);
+
+//   // max temperature (assuming i can take it) -> max value
+//   seq(max_value, n);
+
+//   dict has_seen;
+
+//   int m = 0, sm = 0;
+//   each(i, 0, n) {
+//     int t = temperature[i];
+//     // direct access will work
+//     if(has_seen[t]){
+//       continue;
+//     }
+//     has_seen[t] = true;
+
+//     int tm = best_values[t][0], tsm = best_values[t][1];
+
+//     max_queue best;
+//     best.push(m);
+//     best.push(sm);
+//     best.push(tm);
+//     best.push(tsm);
+
+//     m = pop(best);
+//     sm = pop(best);
+
+//     max_value[t] = m + sm;
+//   }
+
+//   int sum = 0;
+
+//   each(i, 1, day_count) {
+//     int t = max_temperature[i];
+
+//     int t_index = binary_search_strict(temperature, 1, n, t);
+//     if (t_index == 0) {
+//       sum += 0;
+//     } else {
+//       int similar_t = temperature[t_index];
+
+//       info(max_value[similar_t]);
+
+//       sum += max_value[similar_t];
+//     }
+//   }
+
+//   prn(sum);
+// }
+// void solve() {
+//   readint(n, day_count);
+//   readseq(temperature, 1, n);
+//   readseq(value, 1, n);
+
+//   readseq(max_temperature, 1, day_count);
+
+//   // temperature -> best values (0 -> max, 1 -> submax)
+//   V(dict, best_values, n);
+
+//   // no value is identical to 0 value
+//   each(i, 0, n) {
+//     best_values[i][0] = 0;
+//     best_values[i][1] = 0;
+//   }
+
+//   // calc the best two values for each t
+//   each(i, 1, n) {
+//     // current temperature, value
+//     int t = temperature[i];
+//     int v = value[i];
+
+//     max_queue best;
+//     best.push(best_values[t][0]);
+//     best.push(best_values[t][1]);
+//     best.push(v);
+
+//     best_values[t][0] = pop(best);
+//     best_values[t][1] = pop(best);
+//   }
+
+//   sort(temperature, 1, n);
+
+//   // max temperature (assuming i can take it) -> max value
+//   seq(max_value, n);
+
+//   dict has_seen;
+
+//   int m = 0, sm = 0;
+//   each(i, 0, n) {
+//     int t = temperature[i];
+//     // direct access will work
+//     if(has_seen[t]){
+//       continue;
+//     }
+//     has_seen[t] = true;
+
+//     int tm = best_values[t][0], tsm = best_values[t][1];
+
+//     max_queue best;
+//     best.push(m);
+//     best.push(sm);
+//     best.push(tm);
+//     best.push(tsm);
+
+//     m = pop(best);
+//     sm = pop(best);
+
+//     max_value[t] = m + sm;
+//   }
+
+//   int sum = 0;
+
+//   each(i, 1, day_count) {
+//     int t = max_temperature[i];
+
+//     int t_index = binary_search_strict(temperature, 1, n, t);
+//     if (t_index == 0) {
+//       sum += 0;
+//     } else {
+//       int similar_t = temperature[t_index];
+
+//       info(max_value[similar_t]);
+
+//       sum += max_value[similar_t];
+//     }
+//   }
+
+//   prn(sum);
+// }
+// void solve() {
+//   readint(n, day_count);
+//   readseq(temperature, 1, n);
+//   readseq(value, 1, n);
+
+//   readseq(max_temperature, 1, day_count);
+
+//   // temperature -> best values (0 -> max, 1 -> submax)
+//   V(dict, best_values, n);
+
+//   // no value is identical to 0 value
+//   each(i, 0, n) {
+//     best_values[i][0] = 0;
+//     best_values[i][1] = 0;
+//   }
+
+//   // calc the best two values for each t
+//   each(i, 1, n) {
+//     // current temperature, value
+//     int t = temperature[i];
+//     int v = value[i];
+
+//     max_queue best;
+//     best.push(best_values[t][0]);
+//     best.push(best_values[t][1]);
+//     best.push(v);
+
+//     best_values[t][0] = pop(best);
+//     best_values[t][1] = pop(best);
+//   }
+
+//   sort(temperature, 1, n);
+
+//   // max temperature (assuming i can take it) -> max value
+//   seq(max_value, n);
+
+//   int m = 0, sm = 0;
+//   each(i, 0, n) {
+//     int t = temperature[i];
+
+//     int tm = best_values[t][0], tsm = best_values[t][1];
+
+//     max_queue best;
+//     best.push(m);
+//     best.push(sm);
+//     best.push(tm);
+//     best.push(tsm);
+
+//     m = pop(best);
+//     sm = pop(best);
+
+//     max_value[t] = m + sm;
+//   }
+
+//   int sum = 0;
+
+//   each(i, 1, day_count) {
+//     int t = max_temperature[i];
+
+//     int t_index = binary_search_strict(temperature, 1, n, t);
+//     if (t_index == 0) {
+//       sum += 0;
+//     } else {
+//       int similar_t = temperature[t_index];
+
+//       info(max_value[similar_t]);
+
+//       sum += max_value[similar_t];
+//     }
+//   }
+
+//   prn(sum);
+// }
+// void solve() {
+//   readint(n, day_count);
+//   readseq(temperature, 1, n);
+//   readseq(value, 1, n);
+
+//   readseq(max_temperature, 1, day_count);
+
+//   // temperature -> best values (0 -> max, 1 -> submax)
+//   V(dict, best_values, n);
+
+//   // no value is identical to 0 value
+//   each(i, 0, n) {
+//     best_values[i][0] = 0;
+//     best_values[i][1] = 0;
+//   }
+
+//   // calc the best two values for each t
+//   each(i, 1, n) {
+//     // current temperature, value
+//     int t = temperature[i];
+//     int v = value[i];
+
+//     max_queue best;
+//     best.push(best_values[t][0]);
+//     best.push(best_values[t][1]);
+//     best.push(v);
+
+//     best_values[t][0] = pop(best);
+//     best_values[t][1] = pop(best);
+//   }
+
+//   sort(temperature, 1, n);
+
+//   // max temperature (assuming i can take it) -> max value
+//   seq(max_value, n);
+
+//   int m = 0, sm = 0;
+//   each(i, 0, n) {
+//     int t = temperature[i];
+
+//     int tm = best_values[t][0], tsm = best_values[t][1];
+
+//     max_queue best;
+//     best.push(m);
+//     best.push(sm);
+//     best.push(tm);
+//     best.push(tsm);
+
+//     m = pop(best);
+//     sm = pop(best);
+
+//     max_value[t] = m + sm;
+//   }
+
+//   int sum = 0;
+
+//   each(i, 1, day_count) {
+//     int t = max_temperature[i];
+
+//     int t_index = binary_search_strict(temperature, 1, n, t);
+//     // if(t_index == 0){
+
+//     // }
+
+//     int similar_t = temperature[t_index];
+
+//     info(max_value[similar_t]);
+
+//     sum += max_value[similar_t];
+//   }
+
+//   prn(sum);
+// }
+// void solve() {
+//   readint(n, day_count);
+//   readseq(temperature, 1, n);
+//   readseq(value, 1, n);
+
+//   readseq(max_temperature, 1, day_count);
+
+//   // temperature -> best values (0 -> max, 1 -> submax)
+//   // no value is identical to 0 value
+//   V(dict, best_values, n);
+//   // V(vector<int>, best_values, n);
+
+//   each(i, 1, n) {
+//     best_values[i][0] = 0;
+//     best_values[i][1] = 0;
+//   }
+
+//   each(i, 1, n) {
+//     // current temperature, value
+//     int t = temperature[i];
+//     int v = value[i];
+
+//     // max, submax
+//     best_values[t][1] = max(best_values[t][1], v);
+
+//     int a = best_values[t][0], b = best_values[t][1];
+//     // max, submax
+//     int m = max(a, b), sm = min(a, b);
+
+//     best_values[t][0] = m;
+//     best_values[t][1] = sm;
+//   }
+
+//   // seq(existing_tempature, n);
+//   // each(i, 1, n){
+//   //   exist
+//   // }
+
+//   // copy
+
+//   sort(temperature, 1, n);
+
+//   // max temperature -> max value
+//   seq(max_value, n);
+
+//   // max_queue current_best;
+//   int m = 0, sm = 0;
+//   each(i, 1, n) {
+//     int t = temperature[i];
+
+//     int tm = best_values[t][0], tsm = best_values[t][1];
+
+//     max_queue current_best;
+//     current_best.push(m);
+//     current_best.push(sm);
+//     current_best.push(tm);
+//     current_best.push(tsm);
+
+//     m = pop(current_best);
+//     sm = pop(current_best);
+
+//     max_value[t] = m + sm;
+//   }
+
+//   int sum = 0;
+
+//   each(i, 1, day_count) {
+//     int t = max_temperature[i];
+
+//     int t_index = binary_search_strict(temperature, 1, n, t);
+//     int similar_t = temperature[t_index];
+
+//     info(max_value[similar_t]);
+
+//     sum += max_value[similar_t];
+//   }
+
+//   prn(sum);
+// }
 // void solve() {
 //   readint(n, day_count);
 //   readseq(temperature, 1, n);

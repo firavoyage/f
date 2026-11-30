@@ -16,6 +16,9 @@ j
 
 <!-- yeah... but why. -->
 
+a direct access to uninitialized dict would result to zero,
+it seems...
+
 # wonderings
 
 j
@@ -26,6 +29,9 @@ ideally wo explicit looping and reserving.
 
 # skipped
 
+j
+
+weird re.
 
 # upsolved
 
