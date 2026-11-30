@@ -18,6 +18,12 @@ j
 
 # wonderings
 
+j
+
+how do i create vector n of vector m?
+
+ideally wo explicit looping and reserving.
+
 # skipped
 
 
