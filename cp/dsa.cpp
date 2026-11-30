@@ -361,6 +361,34 @@ auto prefix_sum(auto&& a, int l, int r) {
   return sum_a;
 }
 
+// max index satisfying value <= target in an ascending sequence
+// l - 1 if such index doesnt exist
+auto binary_search(auto&& a, int l, int r, int target){
+  if(!(a[l] <= target)){
+    return l - 1;
+  }
+
+  int mid, mid_value;
+
+  while(l < r){
+    // ceil(avg(l, r))
+    mid = (l + r + 1) / 2;
+    assert(mid != l);
+
+    mid_value = a[mid];
+
+    if(mid_value <= target){
+      l = mid;
+    }
+    if(mid_value > target){
+      r = mid - 1;
+    }
+  }
+  assert(l == r);
+
+  return l;
+}
+
 // Graph
 
 // weight, destination

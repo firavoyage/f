@@ -306,6 +306,10 @@ stl containers, w constructor fn, are tricky.
 
 same for js map! (you aliased to dict instead, but in cpp there is unorder/order)
 
+
+
+wa 23/30. 3 re?!
+
 */
 
 auto prefix_sum(auto&& a, int l, int r) {
@@ -342,17 +346,87 @@ auto map_seq(auto&& a, int l, int r, auto fn){
 // }
 // #define map map_
 
+// max index satisfying value <= target in an ascending sequence
+// l - 1 if such index doesnt exist
+auto binary_search(auto&& a, int l, int r, int target){
+  if(!(a[l] <= target)){
+    return l - 1;
+  }
+
+  int mid, mid_value;
+
+  while(l < r){
+    // ceil(avg(l, r)), or ceil(truediv(l + r, 2))
+    mid = (l + r + 1) / 2;
+
+    mid_value = a[mid];
+
+    if(mid_value <= target){
+      l = mid;
+    }
+    if(mid_value > target){
+      r = mid - 1;
+    }
+  }
+  assert(l == r);
+
+  return l;
+}
+// // max index satisfying value <= target in an ascending sequence
+// auto binary_search(auto&& a, int l, int r, int target){
+//   int mid, mid_value;
+
+//   while(l < r){
+//     mid = (l + r) / 2;
+
+//     mid_value = a[mid];
+
+//     if(mid_value <= target){
+//       l = mid;
+//     }
+//     if(mid_value > target){
+//       r = mid - 1;
+//     }
+
+//     mid = (l + r) / 2 + 1;
+
+//     mid_value = a[mid];
+
+//     if(mid_value <= target){
+//       l = mid;
+//     }
+//     if(mid_value > target){
+//       r = mid - 1;
+//     }
+//   }
+//   assert(l == r);
+
+//   return l;
+// }
+
 void solve() {
-  readseq(a, 1, 3);
-  auto double_a = map_seq(a, 1, 3, [&](auto x){
-    return x * 2;
+  // readseq(a, 1, 3);
+  // auto double_a = map_seq(a, 1, 3, [&](auto x){
+  //   return x * 2;
+  // });
+  // prn_vec(double_a, 1, 3);
+
+  readint(n, query_count, x);
+
+  readseq(a, 1, n);
+  readseq(q, 1, query_count);
+
+  auto delta = map_seq(a, 1, n, [&](int value){
+    return abs(value - x);
   });
-  prn_vec(double_a, 1, 3);
 
-  // readint(n, query_count, x);
+  sort(delta, 1, n);
 
-  // readseq(a, 1, n);
-  // readseq(q, 1, query_count);
+  auto sum_delta = prefix_sum(delta, 1, n);
 
-  
+  each(i, 1, query_count){
+    auto max_index = binary_search(sum_delta, 1, n, q[i]);
+
+    prn(n - max_index);
+  }
 }
