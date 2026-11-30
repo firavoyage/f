@@ -705,6 +705,7 @@ literature:
 - dauntless little john
 - italo calvino
 - jorge luis borges
+- zhu guangqian on beauty meixue re
 
 typography:
 

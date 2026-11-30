@@ -262,7 +262,7 @@ void solve();
 
 bool is_single_task = true;
 
-bool should_debug = true;
+bool should_debug = false;
 
 signed main() {
   ios_base::sync_with_stdio(false);
@@ -306,7 +306,7 @@ void solve() {
   // vector<char> a[n + 5];
 
   each(i, 1, n) {
-    readchar(a[i]);
+    read(a[i]);
   }
 
   int u_count = 0, d_count = 0, l_count = 0, r_count = 0;
@@ -314,6 +314,7 @@ void solve() {
 
   each(i, 1, n) {
     char c = a[i];
+    // info(c);
     // auto c = a[i];
 
     if (c == 'U') {
@@ -330,61 +331,67 @@ void solve() {
     }
   }
 
+  info("initial", u_count, d_count, l_count, r_count, del_count);
+
   // just be clear wo pointers
   char vertical_keep, horizontal_keep;
 
   // del count = rem del count
-  if (u_count > d_count) {
+  if (u_count >= d_count) {
     vertical_keep = 'U';
-    int current_del_count = max(del_count, d_count);
+    int current_del_count = min(del_count, d_count);
     d_count -= current_del_count;
     del_count -= current_del_count;
   } else {
     vertical_keep = 'D';
-    int current_del_count = max(del_count, u_count);
+    int current_del_count = min(del_count, u_count);
     u_count -= current_del_count;
     del_count -= current_del_count;
   }
 
-  if (l_count > r_count) {
+  if (l_count >= r_count) {
     horizontal_keep = 'L';
-    int current_del_count = max(del_count, l_count);
-    l_count -= current_del_count;
+    int current_del_count = min(del_count, r_count);
+    r_count -= current_del_count;
     del_count -= current_del_count;
   } else {
     horizontal_keep = 'R';
-    int current_del_count = max(del_count, r_count);
-    r_count -= current_del_count;
+    int current_del_count = min(del_count, l_count);
+    l_count -= current_del_count;
     del_count -= current_del_count;
   }
 
+  info("after del excluded", u_count, d_count, l_count, r_count, del_count);
+
   if (vertical_keep == 'U') {
-    int current_del_count = max(del_count, u_count);
+    int current_del_count = min(del_count, u_count);
     u_count -= current_del_count;
     del_count -= current_del_count;
   }
   if (vertical_keep == 'D') {
-    int current_del_count = max(del_count, d_count);
+    int current_del_count = min(del_count, d_count);
     d_count -= current_del_count;
     del_count -= current_del_count;
   }
   if (horizontal_keep == 'L') {
-    int current_del_count = max(del_count, l_count);
+    int current_del_count = min(del_count, l_count);
     l_count -= current_del_count;
     del_count -= current_del_count;
   }
   if (horizontal_keep == 'R') {
-    int current_del_count = max(del_count, r_count);
+    int current_del_count = min(del_count, r_count);
     r_count -= current_del_count;
     del_count -= current_del_count;
   }
   // if (del_count > 0) {
   //   if (horizontal_keep == 'L') {
-  //     int current_del_count = max(del_count, l_count);
+  //     int current_del_count = min(del_count, l_count);
   //     l_count -= current_del_count;
   //     del_count -= current_del_count;
   //   }
   // }
+
+  info("after del keep", u_count, d_count, l_count, r_count, del_count);
 
   each(i, 1, n){
     char c = a[i];
@@ -396,13 +403,13 @@ void solve() {
       write(c);
       d_count -= 1;
     }
-    if(c == 'D' && d_count >= 1){
+    if(c == 'L' && l_count >= 1){
       write(c);
-      d_count -= 1;
+      l_count -= 1;
     }
-    if(c == 'D' && d_count >= 1){
+    if(c == 'R' && r_count >= 1){
       write(c);
-      d_count -= 1;
+      r_count -= 1;
     }
   }
   // // printed direction count

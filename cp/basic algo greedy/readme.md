@@ -28,6 +28,20 @@ quite weird.
     }
 ```
 
+ah, interesting, how could i declare
+
+```
+  each(i, 1, n) {
+    readchar(a[i]);
+  }
+
+Expands to:
+
+char a[i]; read(a[i]);
+```
+
+wo error? well i can it seems.
+
 # skipped
 
 
