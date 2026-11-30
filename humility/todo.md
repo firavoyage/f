@@ -365,6 +365,12 @@ observable. traceable. replayable. resumable.
 
 state machine of runtime.
 
+---
+
+create repo pre commit hook or script of `file_metadata: path -> ctime mtime ...`
+
+on repo management, you may have a `file_metadata.yaml` on root
+
 # misc
 
 ## use cases
