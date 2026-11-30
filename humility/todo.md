@@ -1,13 +1,5 @@
 # plan
 
-implement modals for input, select, autocomplete
-
-ref:
-
-- chromium omnibox
-- zsh autocomplete
-- https://base-ui.com/react/components/autocomplete
-
 # todo
 
 m: unusable. s: inefficient/incomplete. c: unpolished. w: not right now.
@@ -20,15 +12,19 @@ explicit buttons by default.
 
 zen mode, seamless keyboard navigation, gestures, can be opt in.
 
+native features are preferred. field sizing content. scrollbar styling. it's a must to have them. it's nice to have to make them customizable to the extreme w js apis.
+
 ---
 
 more comprehensive support of generation api
 
 such as native tool calling, multi modal input/output (e.g. image attachment, img gen)
 
+make common configurations obvious, such as model id, reasoning effort.
+
 ---
 
-extensible archi. separate core and customization.
+extensible archi. separate core and customization. think about common ones, such as citation, sidebar info block, ask about, gen ui, grammar check/ask how to ask.
 
 research extension/customization archi
 
@@ -55,6 +51,10 @@ pi web http://127.0.0.1:30141
 t3.chat
 
 > you dont have to review them manually. take them as an impl that _just_ works. clone them as ref for llms.
+
+---
+
+integrate w model catalog, provide useful metadata for model picker
 
 ## s
 
@@ -91,7 +91,7 @@ utility/thread: decorate ~~generalize~~ build context for custom workflow
 
 ---
 
-implement w tool.
+implement basic tools, fs, web fetch.
 
 use cache if available.
 
@@ -103,38 +103,21 @@ alternatively, you can leverage js ecosystem (await import).
 
 ---
 
-fetch, search, scrape
+implement tools like search, scrape as builtin extensions
 
 ---
 
-thinking
-
-is it included in subsequent messages?
-
----
+support more message actions
 
 - edit
 - branch
 - regenerate
-
----
-
 - modify
 - delete
 
 ---
 
-export ("build")
-
-share <!-- ? -->
-
----
-
-import
-
----
-
-search threads
+import/export thread
 
 ## c
 
@@ -212,19 +195,13 @@ ux: attachments, or pasting long text on "keyboard zen mode"
 
 ---
 
-feature: terminal
+ux: terminal
 
-- when you press cd, it may autocomplete and hint ls below
+save terminal history by thread. extensions are first class citizens. they can bind external id. they can integrate w export.
+
+when you press cd, it may autocomplete and hint ls below
 
 ref: fish
-
----
-
-actions: make perform type safe.
-
-better to use proxy action -> promise perform action, typed the same, than zod.
-
-not simple operations though. the promise may reject on network failure for example.
 
 ---
 
@@ -240,29 +217,15 @@ localstorage? sync?
 
 ---
 
-utility/generate: log payload (raw delta and metadata, i.e. last payload typically, or any in general) while streaming
-
----
-
 utility/generate: support openrouter specific details, such as reasoning tokens and costs
 
 w that, you may show sum of costs directly, wo guessing/calc (by model cost and tokens), wo checking the provider site
 
 ---
 
-web: create fadein animation per block
+ux: reasoning/tool calling details
 
-like google ai mode
-
----
-
-think: hide or delete? trash folder?
-
----
-
-web: streaming, full paragraph (or blocks) fade in animation
-
-you may fade in loc if it's merely a code block.
+you may show nothing at all.
 
 ---
 
@@ -274,22 +237,6 @@ web: drag
 
 - resize sidebar
 - move threads
-
----
-
-web: + extension scroll to bottom on delta or on read, or scroll to top on read
-
-currently it preserves scroll top across threads, quite awkward.
-
----
-
-web: + vimlike navigation extension
-
-vimium works. you may make it app specific.
-
----
-
-serve/append server log: give every ws client a readable id when they (dis)connect/(un)subscribe to a thread
 
 ## w
 
@@ -391,6 +338,32 @@ idk why it does nothing when wifi is disabled
 well seems it continues and works anyway
 
 expected?
+
+---
+
+actions: make perform type safe.
+
+better to use proxy action -> promise perform action, typed the same, than zod.
+
+not simple operations though. the promise may reject on network failure for example.
+
+---
+
+implement modals for input, select, autocomplete
+
+ref:
+
+- chromium omnibox
+- zsh autocomplete
+- https://base-ui.com/react/components/autocomplete
+
+---
+
+research advanced workflows, i.e. meta programming
+
+observable. traceable. replayable. resumable.
+
+state machine of runtime.
 
 # misc
 
