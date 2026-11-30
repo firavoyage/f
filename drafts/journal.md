@@ -55567,6 +55567,12 @@ make syntax easier to memorize.
 
 > am i old?
 
+dec 2026
+
+01
+
+00 30 new month.
+
 
 
 <!-- be explicit and organized. focus and timebox. -->

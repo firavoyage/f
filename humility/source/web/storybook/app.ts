@@ -1,3 +1,6 @@
+import 'web/design/utilitarian.css'
+import './storybook.css'
+
 import { button } from 'web/component/button'
 import { checkbox } from 'web/component/checkbox'
 import { input } from 'web/component/input'
