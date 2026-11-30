@@ -295,6 +295,19 @@ interesting.
 
 
 
+it's guranteed strictly dec for any n >= 10.
+a * 100 + b * 10 + c * 1 -> a + b + c
+
+
+
+dont have to be greedy
+
+for each item, you may dec as many times until n < 10.
+
+op -> min last
+
+
+
 */
 
 void solve() {
