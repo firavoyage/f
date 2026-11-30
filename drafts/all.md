@@ -580,6 +580,7 @@ cp: <!-- algorithms -->
 - division block optimization square root decomposition sigma div n i
 - cpp lexical scoping shadowing repeat macro
 - time complexity p vs np
+- fft ntt
 
 pm:
 
