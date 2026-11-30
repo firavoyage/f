@@ -293,7 +293,17 @@ signed main() {
 
 /*
 
+1 indexed, x p in e9
 
+for x = 5,
+
+1..4 -> 0 -> sum even -> all even
+5..9 -> 1 -> sum odd -> 5 odd, 6..9 even
+10..14 -> sum even -> 10 odd, 11..14 even
+15..19 -> sum odd -> 15 odd, 16..19 even
+
+regardless of parity, use the min positive odds/evens
+remaining, from the start
 
 */
 
