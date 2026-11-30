@@ -130,23 +130,25 @@ auto force_wa() {
 
 // iterables
 
-auto sort_arr(auto&& a, auto l, auto r) {
-  sort((a) + (l), (a) + (r) + 1);
-}
+// auto sort_arr(auto&& a, auto l, auto r) {
+//   sort((a) + (l), (a) + (r) + 1);
+// }
 
-auto sort_arr(auto&& a, auto l, auto r, auto cmp) {
-  sort((a) + (l), (a) + (r) + 1, cmp);
-}
+// auto sort_arr(auto&& a, auto l, auto r, auto cmp) {
+//   sort((a) + (l), (a) + (r) + 1, cmp);
+// }
+#define sort_arr(a, l, r, cmp) sort(a + l, a + r + 1, cmp);
 
-auto sort_vec(auto&& a, auto l, auto r) {
-  sort(a.begin() + (l), a.begin() + (r) + 1);
-}
+// auto sort_vec(auto&& a, auto l, auto r) {
+//   sort(a.begin() + (l), a.begin() + (r) + 1);
+// }
 
-auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
-  sort(a.begin() + (l), a.begin() + (r) + 1, cmp);
-}
+// auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
+//   sort(a.begin() + (l), a.begin() + (r) + 1, cmp);
+// }
+#define sort_vec(a, l, r) sort(a.begin() + l, a.begin() + r + 1)
 
-#define sort sort_vec
+// #define sort sort_vec
 
 // string
 
@@ -324,14 +326,16 @@ void solve() {
   // maximize sum a[i] * b[i]
   
   // max b to max c
-  sort(c, 1, n, [&](auto a, auto b){
+  sort_arr(c, 1, n, [&](auto a, auto b){
     return a.element < b.element;
   });
-  sort(b, 1, n);
+  sort_vec(b, 1, n);
 
   seq(result, n);
 
   reveach(i, n, 1){
-    result[i] = 
+    result[c[i].index] = b[i];
   }
+
+  prn_vec(result, 1, n);
 }

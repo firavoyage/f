@@ -72,7 +72,7 @@ wo error? well i can it seems.
 
 ---
 
-d
+d/m
 
 > a template literal must not ref var length array type
 
