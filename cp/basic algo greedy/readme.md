@@ -10,6 +10,12 @@ what if such index doesnt exist in closed interval l, r? maybe you should resolv
 
 what if mid resolves to l? and l in turn resolves to mid, causing inf loop? you should not let that happen. a common workaround is to take ceil of avg.
 
+j
+
+`dict.count()` `max_queue.size()`
+
+<!-- yeah... but why. -->
+
 # wonderings
 
 # skipped

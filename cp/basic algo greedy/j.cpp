@@ -304,20 +304,122 @@ clearly i have time to sort it.
 what if i create a priority queue for every temperature.
 interesting.
 
+
+
+vector initial value would not be faster than looping i guess.
+and it's almost always acceptable and negligible at o(n).
+
+times are the initial value could not be easily expressed
+as a simple rvalue.
+(damn how you name yourself, guys, rvalue, memset0)
+
+
+
+how do i iterate a dict?
+i dont have to.
+
+
+
+
+
 */
+
+#define V(type, a, n) vector<type> a(n + 5);
 
 using max_queue = priority_queue<int>;
 using min_queue = priority_queue<int, vector<int>, greater<int>>;
+
+auto pop(auto&& container) {
+  auto value = container.top();
+
+  container.pop();
+
+  return value;
+}
+
+// copy by value, if time allows
+auto top_two(auto queue) {
+  int sum = 0;
+  
+  // meaningful count of current best values
+  int count = min(queue.size(), 2);
+  repeat(count) {
+    sum += pop(queue);
+  }
+
+  return sum;
+}
+
+// max index satisfying value <= target in an ascending sequence
+// l - 1 if such index doesnt exist
+auto binary_search(auto&& a, int l, int r, int target){
+  if(!(a[l] <= target)){
+    return l - 1;
+  }
+
+  int mid, mid_value;
+
+  while(l < r){
+    // ceil(avg(l, r))
+    mid = (l + r + 1) / 2;
+    assert(mid != l);
+
+    mid_value = a[mid];
+
+    if(mid_value <= target){
+      l = mid;
+    }
+    if(mid_value > target){
+      r = mid - 1;
+    }
+  }
+  assert(l == r);
+
+  return l;
+}
 
 void solve() {
   readint(n, day_count);
   readseq(temperature, 1, n);
   readseq(value, 1, n);
-  
+
   readseq(max_temperature, 1, day_count);
 
   // temperature -> best values
-  vector<max_queue> ;
-  
+  V(max_queue, best_values, n + 5);
+
+  each(i, 1, n) {
+    // current temperature, value
+    int t = temperature[i];
+    int v = value[i];
+
+    best_values[t].push(v);
+  }
+
+  // seq(existing_tempature, n);
+  // each(i, 1, n){
+  //   exist
+  // }
+
+  // copy
+
+  sort(temperature, 1, n);
+
+  // max temperature -> max value
+  seq(max_value, n);
+
+  max_queue current_best;
+  each(i, 1, n) {
+    int t = temperature[i];
+
+    // meaningful count of best values of t
+    int count = min(best_values[t].size(), 2);
+    repeat(count) {
+      current_best.push(pop(best_values[t]));
+    }
+
+    max_value[t] = top_two(current_best);
+  }
+
   
 }

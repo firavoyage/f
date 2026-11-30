@@ -11,7 +11,13 @@ using namespace std;
 #define int long long
 #define float double
 #define seq(a, n) vector<int> a(n + 5)
-#define dict unordered_map<int, int>
+
+using dict = unordered_map<int, int>;
+using max_queue = priority_queue<int>;
+using min_queue = priority_queue<int, vector<int>, greater<int>>;
+
+#define D(key_type, type, a) unordered_map<key_type, type> a;
+#define V(type, a, n) vector<type> a(n + 5);
 
 #define readint(...) \
   int __VA_ARGS__;   \
