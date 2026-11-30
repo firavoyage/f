@@ -309,22 +309,38 @@ void solve() {
 
   V(player, a, n);
 
-  each(i, 1, n){
+  each(i, 1, n) {
     read(a[i].v);
   }
 
-  each(i, 1, n){
+  each(i, 1, n) {
     read(a[i].n);
   }
 
-  sort(a, 1, n, [&](auto a, auto b){
-    return a.v > b.v;
-  });
+  sort(a, 1, n, [&](auto a, auto b) { return a.v > b.v; });
 
   // bot count
-  int count = 0;
+  int count = 0, sum = 0;
 
-  each(i, 1, n){
-    
+  each(i, 1, n) {
+    sum += a[i].v;
   }
+
+  if (sum >= target) {
+    prn(count);
+    return;
+  }
+
+  each(i, 1, n) {
+    int take = min(ceil(truediv(target - sum, a[i].v)), a[i].n);
+    count += take;
+    sum += a[i].v * take;
+
+    if (sum >= target) {
+      prn(count);
+      return;
+    }
+  }
+
+  prn(nil);
 }

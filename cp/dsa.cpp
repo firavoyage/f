@@ -518,6 +518,28 @@ auto dijkstra(auto&& graph, int point_count, int source) {
 
 // Set
 
+auto set_(auto&& a, int l, int r){
+  seq(result, r);
+  int count = 0;
+
+  dict has_seen;
+
+  each(i, l, r){
+    auto value = a[i];
+
+    if(has_seen[value]){
+      continue;
+    }
+    has_seen[value] = true;
+
+    count += 1;
+    result[count] = value;
+  }
+
+  return make_pair(count, result);
+}
+#define set set_
+
 struct dsu {
   vector<int> parent;
   vector<int> size;
