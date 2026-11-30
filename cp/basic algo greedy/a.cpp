@@ -282,10 +282,77 @@ signed main() {
 
 /*
 
+to pick a number, you make it exactly as x to silence this element.
 
+
+
+you calc the delta. sort. prefix sum. and bi search.
+
+i may have a template for bi search. like
+
+binary_search(seq, l, r, x) -> min index satisfying seq[i] >= x
+you may alter the impl slightly to serve specific needs,
+you could argue it's better to pass an arg, w default param
+
+idk if i could have lambda as the default param
+
+
+
+maybe you would have map_seq instead of map.
+might cause problems on the map type. idk.
+
+yeah, though types and var names dont live in the same ns,
+stl containers, w constructor fn, are tricky.
+
+same for js map! (you aliased to dict instead, but in cpp there is unorder/order)
 
 */
 
+auto prefix_sum(auto&& a, int l, int r) {
+  seq(sum_a, r);
+
+  each(i, l, r) {
+    if (i == l) {
+      sum_a[i] = a[i];
+    } else {
+      sum_a[i] = sum_a[i - 1] + a[i];
+    }
+  }
+
+  return sum_a;
+}
+
+auto map_seq(auto&& a, int l, int r, auto fn){
+  seq(results, r);
+
+  each(i, l, r){
+    results[i] = fn(a[i]);
+  }
+  
+  return results;
+}
+// auto map_(auto&& a, int l, int r, auto fn){
+//   seq(results, r);
+
+//   each(i, l, r){
+//     results[i] = fn(a[i]);
+//   }
+  
+//   return results;
+// }
+// #define map map_
+
 void solve() {
+  readseq(a, 1, 3);
+  auto double_a = map_seq(a, 1, 3, [&](auto x){
+    return x * 2;
+  });
+  prn_vec(double_a, 1, 3);
+
+  // readint(n, query_count, x);
+
+  // readseq(a, 1, n);
+  // readseq(q, 1, query_count);
+
   
 }

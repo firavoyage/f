@@ -337,18 +337,28 @@ auto prime_sieve(int n) {
 
 // Iterables
 
-auto prefix_sum(auto&& vec, int l, int r) {
-  seq(a, r);
+auto map_seq(auto&& a, int l, int r, auto fn){
+  seq(results, r);
+
+  each(i, l, r){
+    results[i] = fn(a[i]);
+  }
+  
+  return results;
+}
+
+auto prefix_sum(auto&& a, int l, int r) {
+  seq(sum_a, r);
 
   each(i, l, r) {
     if (i == l) {
-      a[i] = vec[i];
+      sum_a[i] = a[i];
     } else {
-      a[i] = a[i - 1] + vec[i];
+      sum_a[i] = sum_a[i - 1] + a[i];
     }
   }
 
-  return a;
+  return sum_a;
 }
 
 // Graph
