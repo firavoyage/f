@@ -30,6 +30,15 @@ using namespace std;
   seq(a, r);             \
   read_vec(a, l, r);
 
+#define readcharseq(a, l, r) \
+  char a[r + 5];             \
+  each(i, l, r) {            \
+    read(a[i]);              \
+  }
+// #define readcharseq(a, l, r) \
+//   vector<char> a[r + 5];     \
+//   read_vec(a, l, r);
+
 // #define last(a) ((a).size() - 1)
 // #define append push_back
 
@@ -262,7 +271,7 @@ void solve();
 
 bool is_single_task = true;
 
-bool should_debug = true;
+bool should_debug = false;
 
 signed main() {
   ios_base::sync_with_stdio(false);
@@ -299,9 +308,80 @@ and give all of these to one 0 and one 1.
 
 that is, you have x, n, m. pick a in [0, x] cap Z,
 a/n = (x-a)/m. am = (x-a)n, am = xn - an, a(m+n) = xn
+a = xn/(m+n).
+
+so it's solvable iff m + n divides xn. (and satisfies the bound, if needed)
+
+let's say a is the expected sum of (those of bitmask) 0.
+and you count the real sum of 0 and 1.
+
+you output the delta.
+
+
+
+n is for a length. let's call it p q for n m.
 
 */
 
+auto map_seq(auto&& a, int l, int r, auto fn) {
+  seq(results, r);
+
+  each(i, l, r) {
+    results[i] = fn(a[i]);
+  }
+
+  return results;
+}
+
 void solve() {
-  
+  readint(n);
+  readseq(a, 1, n);
+  readcharseq(bitmask_char, 1, n);
+
+  // auto bitmask = map_seq(bitmask_char, 1, n, [&](char c) {
+  //   int x = c - '0';
+  //   return x;
+  // });
+  seq(bitmask, n);
+  each(i, 1, n) {
+    bitmask[i] = bitmask_char[i] - '0';
+  }
+
+  // count of 0 or 1
+  int p = 0, q = 0;
+  each(i, 1, n) {
+    if (bitmask[i] == 0) {
+      p += 1;
+    }
+    if (bitmask[i] == 1) {
+      q += 1;
+    }
+  }
+
+  int sum_both = 0, sum_p = 0, sum_q = 0;
+  each(i, 1, n) {
+    sum_both += a[i];
+    if (bitmask[i] == 0) {
+      sum_p += a[i];
+    }
+    if (bitmask[i] == 1) {
+      sum_q += a[i];
+    }
+  }
+
+  info("sum", sum_both, sum_p, sum_q);
+
+  int expected_sum_p = sum_both * p / (p + q);
+  // int expected_sum_p = sum_both * sum_p / (sum_p + sum_q);
+
+  if ((sum_both * p) % (p + q) != 0 || expected_sum_p <= -1 ||
+      expected_sum_p >= sum_both + 1) {
+    prn(nil);
+    return;
+  }
+
+  info("expected p", expected_sum_p);
+
+  prn(abs(sum_p - expected_sum_p));
+
 }

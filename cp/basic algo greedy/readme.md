@@ -12,6 +12,13 @@ what if mid resolves to l? and l in turn resolves to mid, causing inf loop? you 
 
 # wonderings
 
+# skipped
+
+
+# upsolved
+
+# thoughts
+
 c
 
 quite weird.
@@ -42,9 +49,14 @@ char a[i]; read(a[i]);
 
 wo error? well i can it seems.
 
-# skipped
+---
 
+d
 
-# upsolved
+> a template literal must not ref var length array type
+
+---
+
+cpp autocomplete in vscode can eat pairing paren. idk.
 
 

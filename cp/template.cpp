@@ -29,6 +29,11 @@ using namespace std;
 #define readseq(a, l, r) \
   seq(a, r);             \
   read_vec(a, l, r);
+#define readcharseq(a, l, r) \
+  char a[r + 5];             \
+  each(i, l, r) {            \
+    read(a[i]);              \
+  }
 
 // #define last(a) ((a).size() - 1)
 // #define append push_back
