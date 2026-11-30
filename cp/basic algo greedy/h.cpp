@@ -295,8 +295,57 @@ sum of delta edge 2 for all nodes of edge >= 2
 
 fastpass?
 
+maybe i can count by u,
+if it's a tree and u < v
+
+
+
+wa 5/30 (last 5), expected.
+
+
+
+wtf. ac as long as i count both u and v.
+
 */
 
 void solve() {
-  
+  // number of edges
+  readint(n);
+
+  seq(edge_count, n);
+
+  repeat(n - 1){
+    readint(u, v);
+    edge_count[u] += 1;
+    edge_count[v] += 1;
+  }
+
+  // operation count
+  int count = 0;
+
+  each(i, 1, n){
+    count += max(edge_count[i] - 2, 0);
+  }
+
+  prn(count);
 }
+// void solve() {
+//   // number of edges
+//   readint(n);
+
+//   seq(edge_count, n);
+
+//   repeat(n - 1){
+//     readint(u, v);
+//     edge_count[u] += 1;
+//   }
+
+//   // operation count
+//   int count = 0;
+
+//   each(i, 1, n){
+//     count += max(edge_count[i] - 2, 0);
+//   }
+
+//   prn(count);
+// }
