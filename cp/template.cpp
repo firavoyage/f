@@ -164,7 +164,7 @@ auto floordiv = [](auto a, auto b) { return floor(double(a) / b); };
 
 auto divmod = [](auto numerator, auto denominator) {
   auto quotient = numerator / denominator, remainder = numerator % denominator;
-  return pair{quotient, remainder};
+  return make_pair(quotient, remainder);
 };
 
 auto pow_(int base, int exp, int mod = modulo) {

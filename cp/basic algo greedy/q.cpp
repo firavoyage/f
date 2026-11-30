@@ -164,7 +164,8 @@ auto floordiv = [](auto a, auto b) { return floor(double(a) / b); };
 
 auto divmod = [](auto numerator, auto denominator) {
   auto quotient = numerator / denominator, remainder = numerator % denominator;
-  return pair{quotient, remainder};
+  return make_pair(quotient, remainder);
+  // return pair{quotient, remainder};
 };
 
 auto pow_(int base, int exp, int mod = modulo) {
@@ -271,7 +272,7 @@ void solve();
 
 // entry
 
-bool is_single_task = true;
+bool is_single_task = false;
 
 bool should_debug = true;
 
@@ -305,8 +306,42 @@ for x = 5,
 regardless of parity, use the min positive odds/evens
 remaining, from the start
 
+
+
+conclusion
+
+1..kx takes k odd and all other even.
+
+for kx, you take the kth odd.
+for kx + b, you take the ((kx-k) + b)th even
+
+kth odd is 2k - 1
+kth positive even is 2k
+
 */
 
-void solve() {
-  
+auto odd(int k) {
+  return 2 * k - 1;
 }
+
+auto even(int k) {
+  return 2 * k;
+}
+
+void solve() {
+  readint(x, n);
+
+  auto [k, b] = divmod(n, x);
+  // auto [quotient, remaining] = divmod(n, x);
+
+  if (b == 0) {
+    prn(odd(k));
+  } else {
+    prn(even(k * x - k + b));
+  }
+}
+// void solve() {
+//   auto [foo, bar] = divmod(7, 5);
+
+//   prn(foo, bar);
+// }
