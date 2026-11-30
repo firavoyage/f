@@ -265,7 +265,7 @@ void solve();
 
 // entry
 
-bool is_single_task = true;
+bool is_single_task = false;
 
 bool should_debug = true;
 
@@ -308,10 +308,52 @@ op -> min last
 
 
 
+(lunch)
 
+
+
+alternatively, you may take a greedy approach,
+reveach wo last, make it large enough while smaller than next
+early return if impossible
+
+
+
+you may have a helper, digit sum.
 
 */
 
+auto digit_sum(int n) {
+  int sum = 0;
+  while (n > 0) {
+    sum += n % 10;
+    n /= 10;
+  }
+  return sum;
+}
+
 void solve() {
-  
+  // prn(digit_sum(10), digit_sum(1234));
+
+  readint(n);
+  readseq(a, 1, n);
+
+  // operation count
+  int op_count = 0;
+
+  reveach(i, n - 1, 1) {
+    int value = a[i];
+    int next = a[i + 1];
+
+    while (value > next) {
+      if (value <= 9) {
+        prn(nil);
+        return;
+      }
+      value = digit_sum(value);
+      op_count += 1;
+    }
+    a[i] = value;
+  }
+
+  prn(op_count);
 }

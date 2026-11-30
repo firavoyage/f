@@ -287,7 +287,16 @@ signed main() {
 
 void solve() {}
 
-// Number Theory
+// Numeric / Number Theory
+
+auto digit_sum(int n) {
+  int sum = 0;
+  while (n > 0) {
+    sum += n % 10;
+    n /= 10;
+  }
+  return sum;
+}
 
 bool is_prime(int n) {
   if (n <= 2) {
@@ -336,6 +345,24 @@ auto prime_sieve(int n) {
 }
 
 // Iterables
+
+auto sum_seq(auto&& a, int l, int r) {
+  int sum = 0;
+  each(i, l, r) {
+    sum += a[i];
+  }
+
+  return sum;
+}
+
+auto prod_seq(auto&& a, int l, int r) {
+  int prod = 1;
+  each(i, l, r) {
+    prod *= a[i];
+  }
+
+  return prod;
+}
 
 auto map_seq(auto&& a, int l, int r, auto fn){
   seq(results, r);

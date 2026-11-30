@@ -493,4 +493,10 @@ maybe you would rather take `能力全面提升综合题单`.
 
 or usaco guide maybe.
 
+# 30
+
+let's have large ide font size.
+
+like, 32px.
+
 
