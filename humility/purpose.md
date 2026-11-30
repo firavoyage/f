@@ -2002,7 +2002,7 @@ maybe exploring possible approaches and making decisions.
 
 features are proven, well explored features. it might be more comprehensive, or less, than specific products though.
 
-ux matters. it's not arbitrary or meticulously polished. flat. borderless, shadowless. non rounded. stretched, no inset. that's the principles of utilitarian design. some are somewhat innovative, at least distinct to popular ones. they can be described, for sure.
+ux matters. it's not arbitrary or meticulously polished. flat. borderless, shadowless. non rounded. stretched, no inset. (tailwind in css.) that's the principles of utilitarian design. some are somewhat innovative, at least distinct to popular ones. they can be described, for sure.
 
 you may also explore other designs, such as scanadivian, or pixel art. thanks to semantic classes.
 
