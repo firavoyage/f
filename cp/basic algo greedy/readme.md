@@ -23,6 +23,18 @@ k
 
 create some useful samples of your own.
 
+t
+
+for `solve(n)`,
+
+you may comment out readint n,
+wrap it inside an iteration from 1 to some max n,
+and replace return w continue, if possible
+and observe
+
+you may just define as `solve_(n)` instead.
+clearer.
+
 # wonderings
 
 j
