@@ -20,3 +20,4 @@ and, for some reason, gcd lcm doesnt exist and i dont really know the exact the 
 
 - `std::sort(pointer to begin, pointer to  end)`, not `std::sort(a, a + l, a + r + 1)`
 - better to copy prev directly when needed, in recursive optimization. dont have to play tricks.
+- (`getline` and `cin.getline` are different it seems)

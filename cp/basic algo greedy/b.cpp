@@ -282,10 +282,31 @@ signed main() {
 
 /*
 
+a solved problem it seems. in last syntax prac?
 
+
+
+index and sameness matters. value does not.
+
+fwd and bwd maybe, if i remembered correctly.
+
+
+
+rather do it imperatively instead of map identity rev prn vec
 
 */
 
 void solve() {
-  
+  readint(n);
+
+  each(i, 1, n){
+    pr(i);
+  }
+  prn();
+
+  reveach(i, n, 1){
+    pr(i);
+  }
+  prn();
+
 }
