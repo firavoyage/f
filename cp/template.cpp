@@ -40,9 +40,9 @@ using min_queue = priority_queue<int, vector<int>, greater<int>>;
   each(i, l, r) {            \
     read(a[i]);              \
   }
-
-// #define last(a) ((a).size() - 1)
-// #define append push_back
+#define readintseq(n, a) \
+  readint(n);            \
+  readseq(a, 1, n);
 
 int modulo = 1e9 + 7;
 int nil = -1;

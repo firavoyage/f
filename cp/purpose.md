@@ -499,4 +499,10 @@ let's have large ide font size.
 
 like, 32px.
 
+---
+
+if you could not alias append to both `push` and `push_back`, rather not alias at all.
+
+same for `has`/`size`/`count`/`last = size - 1`.
+
 

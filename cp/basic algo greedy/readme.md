@@ -12,12 +12,11 @@ what if mid resolves to l? and l in turn resolves to mid, causing inf loop? you 
 
 j
 
-`dict.count()` `max_queue.size()`
+`dict.count()` `max_queue.size()` <!-- yeah... but why. -->
 
-<!-- yeah... but why. -->
+a direct access to uninitialized dict would result to zero. <!-- it seems... -->
 
-a direct access to uninitialized dict would result to zero,
-it seems...
+know what you use to access. use dict when needed.
 
 k
 
@@ -33,7 +32,7 @@ ideally wo explicit looping and reserving.
 
 # skipped
 
-j
+~~j~~
 
 weird re.
 

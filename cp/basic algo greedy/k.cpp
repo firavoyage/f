@@ -40,9 +40,9 @@ using min_queue = priority_queue<int, vector<int>, greater<int>>;
   each(i, l, r) {            \
     read(a[i]);              \
   }
-
-// #define last(a) ((a).size() - 1)
-// #define append push_back
+#define readintseq(n, a) \
+  readint(n);            \
+  readseq(a, 1, n);
 
 int modulo = 1e9 + 7;
 int nil = -1;
@@ -271,7 +271,7 @@ void solve();
 
 // entry
 
-bool is_single_task = true;
+bool is_single_task = false;
 
 bool should_debug = true;
 
@@ -317,8 +317,38 @@ n at all: max + (n - 1) real
 
 (you may say a >= b when a = b)
 
+
+
+a simpler idea:
+
+when you make no op, you have ten original numbers.
+when you use max, you have ten min num + max.
+when you use lmax != max, you have 11 num, max inside.
+
+conclusion:
+
+min cost = min
+  max + n min
+  sum
+
 */
 
+auto sum_seq(auto&& a, int l, int r) {
+  int sum = 0;
+  each(i, l, r) {
+    sum += a[i];
+  }
+
+  return sum;
+}
+
 void solve() {
-  
+  readintseq(n, a);
+
+  int sum = sum_seq(a, 1, n);
+
+  int maximum = max_seq(a, 1, n);
+  int minimum = min_seq(a, 1, n);
+
+  prn(min(maximum + minimum * n, sum));
 }
