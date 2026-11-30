@@ -6,7 +6,8 @@ using namespace std;
 
 // closed interval
 #define each(i, a, b) for (int i = a; i <= b; i += 1)
-#define reveach(i, b, a) for (int i = b; i >= a; i -= 1)
+#define reveach(i, b, a) \
+  for (int i = b; i >= a; i -= 1)
 
 #define int long long
 #define float double
@@ -14,9 +15,11 @@ using namespace std;
 
 using dict = unordered_map<int, int>;
 using max_queue = priority_queue<int>;
-using min_queue = priority_queue<int, vector<int>, greater<int>>;
+using min_queue =
+    priority_queue<int, vector<int>, greater<int>>;
 
-#define D(key_type, type, a) unordered_map<key_type, type> a;
+#define D(key_type, type, a) \
+  unordered_map<key_type, type> a;
 #define V(type, a, n) vector<type> a(n + 5);
 
 #define readint(...) \
@@ -152,18 +155,24 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 
 auto format_float(auto number, auto precision) {
   char buf[64];
-  snprintf(buf, sizeof(buf), "%.*f", (precision), (double)(number));
+  snprintf(buf, sizeof(buf), "%.*f", (precision),
+           (double)(number));
   return string(buf);
 }
 
 // math
 
-auto truediv = [](auto a, auto b) { return double(a) / b; };
+auto truediv = [](auto a, auto b) {
+  return double(a) / b;
+};
 
-auto floordiv = [](auto a, auto b) { return floor(double(a) / b); };
+auto floordiv = [](auto a, auto b) {
+  return floor(double(a) / b);
+};
 
 auto divmod = [](auto numerator, auto denominator) {
-  auto quotient = numerator / denominator, remainder = numerator % denominator;
+  auto quotient = numerator / denominator,
+       remainder = numerator % denominator;
   return make_pair(quotient, remainder);
 };
 
@@ -187,7 +196,9 @@ auto mod_inverse(int n, int mod = modulo) {
 
 auto ln = [](auto a) { return log(a); };
 
-auto logab = [](auto a, auto b) { return ln(a) / ln(b); };
+auto logab = [](auto a, auto b) {
+  return ln(a) / ln(b);
+};
 
 auto comb(int n, int r, int mod = modulo) {
   if (r < 0 || r > n) return 0;
@@ -199,7 +210,9 @@ auto comb(int n, int r, int mod = modulo) {
 
   auto result = 1;
   each(i, 1, r) {
-    result = (result * (n - r + i) * mod_inverse(i, mod)) % mod;
+    result =
+        (result * (n - r + i) * mod_inverse(i, mod)) %
+        mod;
   }
   return result;
 }
@@ -227,7 +240,8 @@ auto min_seq(auto&& a, auto l, auto r) {
 auto min_(auto... numbers) {
   auto minimum = inf;
 
-  ((minimum = (numbers < minimum) ? numbers : minimum), ...);
+  ((minimum = (numbers < minimum) ? numbers : minimum),
+   ...);
 
   return minimum;
 }
@@ -245,7 +259,8 @@ auto max_seq(auto&& a, auto l, auto r) {
 auto max_(auto... numbers) {
   auto maximum = -inf;
 
-  ((maximum = (numbers > maximum) ? numbers : maximum), ...);
+  ((maximum = (numbers > maximum) ? numbers : maximum),
+   ...);
 
   return maximum;
 }
@@ -295,7 +310,7 @@ signed main() {
 
 n rows m columns in 100
 
-from 1 to m - 1, 
+from 1 to m - 1,
 whenever you see sth off, you click it and next
 
 same for the last column.
@@ -309,8 +324,8 @@ void solve() {
 
   int a[100 + 5][100 + 5];
 
-  each(i, 1, n){
-    each(j, 1, m){
+  each(i, 1, n) {
+    each(j, 1, m) {
       readchar(c);
       a[i][j] = c - '0';
     }
@@ -318,22 +333,54 @@ void solve() {
 
   int off_count = 0;
 
-  each(i, 1, n){
-    each(j, 1, m){
-      if(a[i][j] == 0){
+  each(i, 1, n) {
+    each(j, 1, m) {
+      if (a[i][j] == 0) {
         off_count += 1;
       }
     }
   }
 
-  if(off_count % 2 == 1){
+  if (off_count % 2 == 1) {
     prn(nil);
     return;
   }
 
-  each(i, 1, n){
-    each(j, 1, m){
-      if()
+  int count = 0;
+  int operation[100 * 100 + 5][4 + 5];
+
+  each(i, 1, n) {
+    each(j, 1, m - 1) {
+      if (a[i][j] == 0) {
+        count += 1;
+        operation[count][1] = i;
+        operation[count][2] = j;
+        operation[count][3] = i;
+        operation[count][4] = j + 1;
+
+        a[i][j + 1] = !a[i][j + 1];
+      }
     }
   }
+
+  int j = m;
+  each(i, 1, n - 1) {
+    if (a[i][j] == 0) {
+      count += 1;
+      operation[count][1] = i;
+      operation[count][2] = j;
+      operation[count][3] = i + 1;
+      operation[count][4] = j;
+
+      a[i + 1][j] = !a[i + 1][j];
+    }
+  }
+
+  prn(count);
+  each(i, 1, count) {
+    prn(operation[i][1], operation[i][2],
+        operation[i][3], operation[i][4]);
+  }
+
+  
 }

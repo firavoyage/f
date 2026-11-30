@@ -499,6 +499,8 @@ let's have large ide font size.
 
 like, 32px.
 
+<!-- upd: max-w 55ch -->
+
 ---
 
 if you could not alias append to both `push` and `push_back`, rather not alias at all.

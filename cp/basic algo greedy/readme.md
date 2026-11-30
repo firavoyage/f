@@ -17,6 +17,7 @@ j
 a direct access to uninitialized dict would result to zero. <!-- it seems... -->
 
 know what you use to access. use dict when needed.
+index, or value.
 
 k
 
