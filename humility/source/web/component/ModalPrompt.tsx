@@ -1,5 +1,5 @@
 import { Input } from '@base-ui/react/input'
-import { Modal } from './Modal'
+import { Modal } from 'web/component/Modal'
 
 type ModalPromptProps = {
   open: boolean

@@ -193,7 +193,7 @@
 
 * {
   overflow: hidden;
-  scrollbar-width: none;
+  /* scrollbar-width: none; */
 
   field-sizing: content;
 }
@@ -204,7 +204,8 @@
   background-color: var(--color-surface);
 }
 
-.app, .modal {
+.app,
+.modal {
   font-family: var(--typeface-sans);
   font-size: var(--text-lg-font-size);
   line-height: var(--text-lg-line-height);
@@ -507,9 +508,15 @@
       flex-shrink: 0;
     }
 
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-scrollbar-thumb) transparent;
-
+    &::-webkit-scrollbar-button,
+    &::-webkit-scrollbar-button:single-button,
+    &::-webkit-scrollbar-button:start:decrement,
+    &::-webkit-scrollbar-button:end:increment {
+      display: none;
+      width: 0;
+      height: 0;
+      background: transparent;
+    }
     &::-webkit-scrollbar {
       width: var(--spacing-3);
       height: var(--spacing-3);
@@ -526,6 +533,13 @@
     &::-webkit-scrollbar-thumb:active {
       background-color: var(--color-scrollbar-thumb-click);
     }
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .scroll .scroll_content {
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-scrollbar-thumb) transparent;
   }
 }
 

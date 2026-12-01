@@ -1,8 +1,8 @@
 import { go } from 'fuzzysort'
 import { Input } from '@base-ui/react/input'
 import { text } from 'utility/text'
-import { Modal } from './Modal'
-import { Scroll } from './Scroll'
+import { Modal } from 'web/component/Modal'
+import { Scroll } from 'web/component/Scroll'
 
 const max_search_results = 100
 const command_prefix = '>'

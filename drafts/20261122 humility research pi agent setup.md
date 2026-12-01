@@ -2192,3 +2192,77 @@ daily.dev·NeuralNine
 Pi Coding Agent is now my absolute favorite...  
 The PI coding agent is a lightweight, customizable agent harness for open-weight models like GLM 5.2 and Kimmy K3\. Unlike Open Cod...  
 [13:20](https://daily.dev/posts/pi-coding-agent-is-now-my-absolute-favorite--yxzsptoyy)
+
+# how to hide files for rg by default
+
+To ignore specific files or directories by default in `ripgrep` (`rg`),  \[Highlight start\] use a **`.ignore` file** or configure a **global `ripgrep` config file** \[Highlight end\] . Note that `rg` already skips dotfiles (files starting with `.`), binary files, and `.gitignore` entries out of the box. [](https://ripgrep.dev/docs/guide/)
+
+### 1\. Project-Level Exclusions (`.ignore` file)
+
+If you want `rg` to skip specific files in a project without modifying `.gitignore`, create a **`.ignore`** (or **`.rgignore`**) file in your project root. [](https://ripgrep.dev/docs/guide/)
+
+* **Create the file.** Add `.ignore` in the root directory of your project or any parent directory.
+* **Add ignore patterns.** Use standard `.gitignore` syntax to list the files or folders you want to skip.  
+gitignore  
+```  
+# Ignore lock files and generated folders  
+package-lock.json  
+dist/
+*.min.js  
+```  
+
+* **Check precedence.** Rules in `.ignore` take precedence over `.gitignore`, and `.rgignore` takes precedence over `.ignore`. [](https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md)
+
+---
+
+### 2\. Global Exclusions (`RIPGREP_CONFIG_PATH`)
+
+To hide specific file patterns across all directories on your system, set up a global configuration file using the [ripgrep configuration documentation](https://ripgrep.dev/docs/guide/). 
+
+1. **Set the environment variable.** Add the following line to your shell profile (`~/.bashrc`, `~/.zshrc`, etc.):  
+bash  
+```  
+export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"  
+```  
+
+2. **Create `~/.ripgreprc`.** Add `--glob` flags prefixed with `!` to exclude patterns globally, placing one argument per line:  
+text  
+```
+--glob=!*.log
+--glob=!*.lock
+--glob=!node_modules/  
+```  
+
+3. **Reload your shell.** Run `source ~/.zshrc` (or your respective config file) to apply the changes. [](https://factory.com/open-source-wikis/ripgrep?page=reference%2Fconfiguration.md)
+
+---
+
+### 3\. Global Git Ignore (Alternative)
+
+If you use Git, `rg` automatically respects your global Git ignore file (`core.excludesFile`, usually `~/.config/git/ignore`). Adding patterns there hides them from both `git` and `rg` without extra configuration. [](https://factory.com/open-source-wikis/ripgrep?page=features%2Fgitignore-handling.md)
+
+* **Note on hidden dotfiles.** If you actually meant the opposite—showing hidden dotfiles by default—add `--hidden` to your `~/.ripgreprc` file or alias `rg='rg --hidden'`. [](https://github.com/BurntSushi/ripgrep/issues/623)
+
+If you have a specific **file type**, **directory**, or **operating system** in mind, let me know and I can write the exact ignore rules for your setup.
+
+* [](https://github.com/BurntSushi/ripgrep/issues/623)  
+GitHub  
+hidden files to be searched by default · Issue #623 - GitHub  
+October 6, 2017 — Excluding hidden/dot files by default is common for this class of tool … dot files in that context are usually just noise. this is...
+* [](https://ripgrep.dev/docs/guide/)  
+ripgrep.dev  
+ripgrep User Guide  
+ripgrep can read default flags from a configuration file, Always search hidden files --hidden
+* [](https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md)  
+GitHub  
+ripgrep/GUIDE.md at master - GitHub  
+By default, when you search a directory, ripgrep will ignore all of the following: .gitignore files in parent directories that are...
+
+Show all
+
+# . ignore
+
+```
+# .rgignore
+history/
+```

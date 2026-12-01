@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
 
 type ScrollProps = {
+  noscrollbar?: boolean
   children?: ReactNode
   ref?: any
 }
 
-export function Scroll({ children, ref }: ScrollProps) {
+export function Scroll({ noscrollbar, children, ref }: ScrollProps) {
   const scroll_element = use_ref()
   const scroll_content = use_ref()
 
@@ -54,7 +55,7 @@ export function Scroll({ children, ref }: ScrollProps) {
   }, [])
 
   return (
-    <div className="scroll" ref={scroll_element}>
+    <div className="scroll" ref={scroll_element} noscrollbar={flag(noscrollbar)}>
       <div className="scroll_content" ref={scroll_content}>
         {children}
       </div>

@@ -12,11 +12,11 @@ import { trim } from 'utility/string'
 import { connect, perform } from 'utility/web/websocket'
 import { init_localstorage_prefix } from 'lib/web/state'
 
-import { ModalPrompt } from './ModalPrompt'
-import { ModalSearch } from './ModalSearch'
-import { Markdown } from './Markdown'
-import { Scroll } from './Scroll'
-import { Textarea } from './Textarea'
+import { ModalPrompt } from 'web/component/ModalPrompt'
+import { ModalSearch } from 'web/component/ModalSearch'
+import { Markdown } from 'web/component/Markdown'
+import { Scroll } from 'web/component/Scroll'
+import { Textarea } from 'web/component/Textarea'
 import { convert_thread_index_to_files } from 'utility/search'
 
 const max_title_length = 65 * 2
