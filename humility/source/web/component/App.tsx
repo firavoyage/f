@@ -104,14 +104,24 @@ export function App({
     set_modal_prompt_placeholder(placeholder)
   }
 
+  function get_thread_url(id?: id) {
+    let url = new URL(window.location.href)
+
+    if (id) {
+      url.searchParams.set('thread', JSON.stringify(id))
+    } else {
+      url.searchParams.delete('thread')
+    }
+
+    return url.href
+  }
+
   let commands = {
     new_thread() {
       set_thread_id(nil)
     },
-    new_thread_on_new_tab() {
-      let url = new URL(window.location.href)
-      url.searchParams.delete('thread')
-      window.open(url.href, '_blank')
+    new_thread_on_new_tab(id?: id) {
+      window.open(get_thread_url(id), '_blank')
     },
     open_settings() {
       set_modal_settings_open(true)
@@ -415,7 +425,14 @@ export function App({
                   >
                     <button
                       className="link threads_set_thread"
-                      onClick={() => set_thread_id(id)}
+                      onClick={(event) => {
+                        if (event.ctrlKey) {
+                          commands.new_thread_on_new_tab(id)
+                          return
+                        }
+
+                        set_thread_id(id)
+                      }}
                     >
                       {label || 'Untitled'}
                     </button>
@@ -617,7 +634,7 @@ export function App({
           commands={commands}
           shortcuts={shortcuts}
         />
-        </div>
+      </div>
     </>
   )
 }

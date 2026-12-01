@@ -23,7 +23,8 @@ export function ModalSearch({ files, commands, shortcuts }: ModalSearchProps) {
   map(shortcuts, (shortcut) => {
     const { command, key, when = true } = shortcut
     shortcut_map[command] = key
-    use_keyboard(key, commands[command], { when })
+    use_keyboard(key, () => commands[command](), { when })
+    // use_keyboard(key, commands[command], { when })
   })
 
   use_keyboard('ctrl+p', () => {
