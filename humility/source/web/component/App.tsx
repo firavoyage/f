@@ -89,17 +89,6 @@ export function App({
     set_modal_prompt_placeholder(placeholder)
   }
 
-  // extensions
-  use_effect(() => {
-    let cleanups = set()
-
-    if (should_use_vimium) {
-      cleanups.add(vimium())
-    }
-
-    return () => map(cleanups, call)
-  }, [should_use_vimium])
-
   let commands = {
     new_thread() {
       set_thread_id(nil)
@@ -344,6 +333,17 @@ export function App({
   use_effect(() => {
     handle(() => scroll_to_bottom(content, last_user_message))
   }, [last_user_message?.current?.id])
+
+  // load extensions
+  use_effect(() => {
+    let cleanups = set()
+
+    if (should_use_vimium) {
+      cleanups.add(vimium())
+    }
+
+    return () => map(cleanups, call)
+  }, [should_use_vimium])
 
   let thread_hierarchy = build_thread_hierarchy(
     thread_index ?? {},

@@ -1,25 +1,10 @@
 components
 
-# atom
+wip
 
-- button
-- checkbox
-- input
-- textarea
-- radio group
-- select
-- slider
-- switch
-- markdown
+# atom
 
 # pattern
 
-- modal
-- modal prompt
-- modal search
-
 # page
 
-- app
-- conversation
-- sidebar
