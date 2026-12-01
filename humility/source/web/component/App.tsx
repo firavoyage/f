@@ -396,7 +396,11 @@ export function App({
             {map(thread_hierarchy, ({ type, label, id }) => {
               if (type == 'file') {
                 return (
-                  <div className="threads_thread" {...{ focus: thread_id == id }} key={id}>
+                  <div
+                    className="threads_thread"
+                    {...{ focus: thread_id == id }}
+                    key={id}
+                  >
                     <button
                       className="link threads_set_thread"
                       onClick={() => set_thread_id(id)}
@@ -415,7 +419,11 @@ export function App({
 
               if (type == 'folder') {
                 return (
-                  <div className="threads_folder" {...{ focus: thread_id == id }} key={id}>
+                  <div
+                    className="threads_folder"
+                    {...{ focus: thread_id == id }}
+                    key={id}
+                  >
                     <button
                       className="threads_toggle_folder"
                       onClick={() => controls.toggle_folder(id)}
@@ -445,7 +453,9 @@ export function App({
         <div className="page">
           <Scroll ref={content} noscrollbar>
             <div className="page_content">
-              {!is_new_thread && <div className="messages">{render_messages(thread)}</div>}
+              {!is_new_thread && (
+                <div className="messages">{render_messages(thread)}</div>
+              )}
             </div>
           </Scroll>
         </div>
@@ -453,7 +463,12 @@ export function App({
           <div className="prompt_field" {...{ empty: !prompt }}>
             <Scroll>
               <div className="prompt_textarea">
-                <Textarea className="textarea" value={prompt} set_value={set_prompt} ref={prompt_field} />
+                <Textarea
+                  className="textarea"
+                  value={prompt}
+                  set_value={set_prompt}
+                  ref={prompt_field}
+                />
               </div>
             </Scroll>
           </div>
@@ -467,11 +482,23 @@ export function App({
     let last_index = conversation.length - 1
 
     return map(conversation, (message: conversation_message, index) => {
-      const { role, content = '', reasoning = '', id, parent, siblings } = message
+      const {
+        role,
+        content = '',
+        reasoning = '',
+        id,
+        parent,
+        siblings,
+      } = message
       let last = index == last_index
 
       return (
-        <div className="message" {...{ role, last, id }} ref={role == 'user' ? last_user_message : undefined} key={id}>
+        <div
+          className="message"
+          {...{ role, last, id }}
+          ref={role == 'user' ? last_user_message : undefined}
+          key={id}
+        >
           {role == 'user' ? (
             <div className="message_content">
               <Textarea
@@ -493,7 +520,9 @@ export function App({
                 }}
                 onBlur={() => set_current_edit_parent(nil)}
               />
-              <div className="message_controls">{versions(siblings, id, parent)}</div>
+              <div className="message_controls">
+                {versions(siblings, id, parent)}
+              </div>
             </div>
           ) : (
             <div className="message_content">
@@ -510,7 +539,9 @@ export function App({
               <div className="message_prose">
                 <Markdown markdown={content} />
               </div>
-              <div className="message_controls">{versions(siblings, id, parent)}</div>
+              <div className="message_controls">
+                {versions(siblings, id, parent)}
+              </div>
             </div>
           )}
         </div>
@@ -568,6 +599,48 @@ export function App({
         />
       </div>
     </>
+  )
+}
+
+function vimium(on: bool) {
+  const content = document.querySelector('.page .scroll_content')
+  const prompt_field = document.querySelector('.prompt_textarea .textarea')
+
+  const jk_scroll_distance = 60
+  const du_scroll_percentage = 0.5
+  const space_scroll_percentage = 0.9
+  const distances = {
+    j: jk_scroll_distance,
+    k: -jk_scroll_distance,
+    d: du_scroll_percentage,
+    u: -du_scroll_percentage,
+    space: space_scroll_percentage,
+    'shift+space': -space_scroll_percentage,
+  }
+  const field_tags = ['input', 'textarea']
+
+  function is_inserting() {
+    return has(field_tags, document.activeElement?.tagName.toLowerCase())
+  }
+
+  use_keyboard(
+    'esc',
+    () => {
+      document.activeElement?.blur()
+    },
+    {
+      when: () => on && is_inserting(),
+    },
+  )
+
+  use_keyboard('i', () => prompt_field?.focus(), {
+    when: () => on && !is_inserting(),
+  })
+
+  map(distances, ([key, distance]) =>
+    use_keyboard(key, () => scroll_by(content, distance), {
+      when: () => on && !is_inserting(),
+    }),
   )
 }
 

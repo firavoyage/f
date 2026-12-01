@@ -3,15 +3,16 @@ export function scroll_by(
   distance: number,
   scroll_behavior: 'smooth' | 'instant' = 'instant',
 ) {
-  if (!ref.current) {
-    return
-  }
+  let element = ref.current ?? ref
+  if (!element) {
+    return 
+  } 
 
   if (abs(distance) <= 1) {
-    distance = ref.current.clientHeight * distance
+    distance = element.clientHeight * distance
   }
 
-  ref.current.scrollBy({
+  element.scrollBy({
     top: distance,
     behavior: scroll_behavior,
   })
