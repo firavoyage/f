@@ -3660,6 +3660,984 @@ Read-only calls can run in parallel; state-mutating or unverifiable ones act as 
 
 Show all
 
+# how do you write extensions for deepseek harness to customize web ui
+
+To customize the Web UI in **DeepSeek Harness**, you build plugins on top of the **Cordis framework** (`@deepseek-ai/cordis`), which treats every interface element, theme token, and panel as a modular plugin. You can either code these plugins manually in TypeScript or generate them using natural language in **Creator Mode**. [](https://thetricontinental.org/how-to-use-deepseek-harness/)
+
+### Method 1: Manual Development (TypeScript + Cordis)
+
+Writing a plugin manually gives you direct control over UI slots, theme tokens, and live agent event streams without modifying the core codebase. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+**1\. Create the Plugin Entry File**  
+A minimal plugin exports a `name`, an optional `inject` array for required services, and an `apply(ctx)` function. Anything registered on `ctx` automatically cleans up when the plugin is disabled or unloaded. [](https://www.ssdnodes.com/learn/write-your-own-dsh-plugin)
+
+typescript
+
+```
+import type { Context } from '@deepseek-ai/cordis'
+
+export const name = 'custom-web-ui'
+// Inject UI or agent services you want to extend (e.g., 'theme', 'agents', 'forgePanel')
+export const inject = ['theme'] 
+
+export function apply(ctx: Context) {
+  // Example: Override CSS design tokens safely
+  ctx.theme.overrideTokens({
+    // custom token overrides
+  })
+}
+
+```
+
+
+
+**2\. Use Official UI Extension Hooks**  
+Depending on which part of the Web UI you want to customize, use the appropriate API from the [DeepSeek Harness Extension Cookbook](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md):
+
+* **Themes & Colors.** Call `ctx.theme.overrideTokens()` to adjust surface colors and styling without breaking browser compatibility.
+* **Settings Panels.** Inject components into UI slots such as `settings.general.item` to add custom configuration toggles.
+* **Chat Rows & Streams.** Register a `ConversationNodeDefinition` and a keyed Chat renderer to add custom rows to the conversation feed, or listen to `ctx.on('agent/assistant-stream', ...)` for live token rendering.
+* **Code Review & Forge Views.** Inject `forgePanel` and call `ctx.forgePanel.registerLens()` to filter files and highlight specific line ranges in the changes view. [](https://github.com/deepseek-ai/deepseek-harness/discussions/4353)
+
+**3\. Load and Test via `cordis.yml`**  
+During development, you do not need to publish an npm package. Create a `cordis.yml` patch file next to your script using the absolute path to your plugin: [](https://www.ssdnodes.com/learn/write-your-own-dsh-plugin)
+
+yaml
+
+```
+- insert:
+    - id: custom-ui
+      name: '/absolute/path/to/your-folder/custom-web-ui.ts'
+
+```
+
+
+
+Launch the Web UI with your patch applied: [](https://www.ssdnodes.com/learn/write-your-own-dsh-plugin)
+
+bash
+
+```
+dsh web --patch ./your-folder/cordis.yml
+
+```
+
+
+
+_(Once packaged or published, others can install it directly via `dsh plugin --profile <name> add <plugin-name>`.)_ [](https://github.com/deepseek-ai/deepseek-harness/discussions/4353)
+
+---
+
+### Method 2: No-Code Generation via Creator Mode
+
+If you want to prototype a UI widget quickly, you can use the built-in **Creator Mode**. [](https://www.youtube.com/watch?v=3xprBcuJKDA&t=63)
+
+* **Enable the Mode.** Start a new conversation in the Web UI, open **Settings**, and switch the agent preset to **Creator Mode** (granting workspace/file access permissions when prompted). [](https://offloop.org/learn/deepseek-harness-creator-mode)
+* **Prompt the Interface.** Describe the exact UI change in plain English, such as _"add a plugin for a calculator overlay in the bottom right"_. The agent will write the Cordis plugin file, wire it into your profile, and reload it. [](https://www.youtube.com/watch?v=3xprBcuJKDA&t=63)
+* **Manage in Settings.** You can toggle your custom plugins on or off anytime from the **Plugins** menu in Settings and refresh the browser to apply changes. [](https://www.youtube.com/watch?v=3xprBcuJKDA&t=63)
+
+_Note on reliability:_ On [Reddit](https://www.reddit.com/r/DeepSeek/comments/1vthl6g/deepseek%5Fharness%5Fthe%5Feverything%5Fis%5Fa%5Fplugin%5Fpitch/), opinions are mixed regarding Creator Mode—while users agree the underlying Cordis architecture is very flexible for manual coding, some note that prompting the agent to build complex, non-trivial UI plugins from scratch can require manual debugging. [](https://www.reddit.com/r/DeepSeek/comments/1vthl6g/deepseek%5Fharness%5Fthe%5Feverything%5Fis%5Fa%5Fplugin%5Fpitch/)
+
+If you'd like to dive deeper into code examples, let me know which part of the Web UI you want to customize:
+
+* **Visual styling** (themes, CSS tokens, layout)
+* **Custom chat components** (interactive message cards, tool outputs)
+* **New panels or overlays** (sidebars, floating tools, settings tabs)
+
+I can put together a starter template tailored to that specific UI hook.
+
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)  
+GitHub  
+extension-cookbook.md - deepseek-harness - GitHub  
+A browser plugin contributing a business row to the built-in Web Client instead registers a ConversationNodeDefinition and keyed C...
+* [](https://github.com/deepseek-ai/deepseek-harness/discussions/4353)  
+GitHub  
+A fully customizable appearance plugin for DeepSeek ...  
+The plugin uses the official DeepSeek Harness plugin mechanisms, Install dsh plugin --profile add dsh-ui-appearance. This is a com...
+* [](https://www.ssdnodes.com/learn/write-your-own-dsh-plugin)  
+SSD Nodes  
+Write your own dsh plugin for DeepSeek Harness - SSD Nodes  
+October 27, 2026 — Load a single file, prove the runtime calls your code, then package it. Create a folder outside the harness checkout and put one f...
+
+Show all
+
+# how do you write extensions in code for deepseek harness to customize web ui
+
+To customize the Web UI in **DeepSeek Harness (`dsh`)**, you  \[Highlight start\] write a **Cordis client plugin** that registers React components, themes, or message renderers into the interface's typed **Slot system** \[Highlight end\] . Because the entire Web UI is a tree of pluggable slots rather than a hardcoded layout, your extension mounts cleanly without modifying core source code. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/ui-workspace/README.md)
+
+---
+
+### 1\. Core Architecture: The Slot System
+
+The Web Shell starts with a single `root` slot. Built-in layout plugins mount onto `root` and declare child slots that your plugin can target: [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/ui-slots/README.md)
+
+* **Top-level layout slots.** Include `sidebar`, `conversation`, `details`, and `shell.overlay` (ideal for floating widgets or modals).
+* **Granular UI slots.** Target specific areas like `conversation.composer` (the input bar), `sidebar.workspaces.session.menu.item` (session dropdown menus), and `settings.general.item` (settings rows).
+* **Slot composition kinds.** Slots support five modes: `single` (replaces an occupant), `list` (appends ordered items), `keyed` (renders based on a key), `chain` (entries elect themselves dynamically), and `hoc` (wraps existing child components). [](https://www.deepseek.com/en/harness/)
+
+---
+
+### 2\. Writing a Client UI Plugin
+
+A standard client plugin exports a `name`, an `inject` array of required services (like `slots` or `theme`), and an `apply(ctx)` lifecycle function. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+#### Example A: Adding a UI Component to a Slot
+
+To inject a custom button or panel—such as adding an item to the session menu or a floating overlay—register a React component with `ctx.slots.register()`: [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/ui-conversation/README.md)
+
+Client plugins export a name, an injection array (e.g., `slots` or `theme`), and an `apply(ctx)` lifecycle method. Full sample implementations for registering React components into slots, overriding CSS theme tokens, and handling live chat stream events can be reviewed directly in the [DeepSeek Harness Extension Cookbook](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md) and repository source files. [](https://github.com/deepseek-ai/deepseek-harness)
+
+#### 3\. Packaging, Installing, and Testing
+
+To load extensions into your local Web UI (`http://127.0.0.1:3080`): [](https://teamorouter.com/blogs/dsh-web-ui-guide)
+
+* **Package Structure:** Bundle your compiled client entry file (`client.js`) and a `package.json` inside a dedicated plugin directory.
+* **Installation:** Enable the extension via the Web UI's **Settings → Plugins** panel or the CLI plugin manager (`plugin_manager`).
+* **Inspection & Creator Mode:** Query `runtimeSlots.listSubTree` at runtime to inspect active slots, or enable **Creator mode** under **Settings → Agent Presets** to generate and edit scaffolding code directly via prompts. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/ui-plugin-manager/README.md)
+
+For comprehensive references, consult the [DeepSeek Harness GitHub repository](https://github.com/deepseek-ai/deepseek-harness), the Extension Cookbook, and the [UI Slots Documentation](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/ui-slots/README.md). 
+
+If you'd like to narrow down the exact code structure, let me know:
+
+* **Which area** of the Web UI you want to customize (sidebar, chat composer, floating overlay, or theme)
+* Whether your plugin also needs a **server-side Host tool** or is **client-only**
+
+I can put together a complete `package.json` and TypeScript boilerplate tailored to that setup.
+
+* [](https://github.com/deepseek-ai/deepseek-harness/discussions/4353)  
+GitHub  
+A fully customizable appearance plugin for DeepSeek ...  
+The plugin uses the official DeepSeek Harness plugin mechanisms, including theme. overrideTokens() and the settings. removing the ...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)  
+GitHub  
+extension-cookbook.md - deepseek-harness - GitHub  
+A UI plugin combines durable session/event records (Assistant settlements, turn/step boundaries, and tool activity) with transient...
+* [](https://github.com/deepseek-ai/deepseek-harness)  
+GitHub  
+DeepSeek Harness: Everything is a Plugin. - GitHub  
+November 28, 2026 — DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI. plugin repository for discoverability.
+
+Show all
+
+# how does vscode extension archi work
+
+Visual Studio Code  \[Highlight start\] uses a **microkernel architecture** that separates the core editor UI from an isolated **Extension Host process** \[Highlight end\] . This isolation ensures that poorly performing or crashing extensions never freeze the main editor window. [](https://jessvint.medium.com/vs-code-extensions-basic-concepts-architecture-8c8f7069145c)
+
+### 1\. Process Isolation & Communication
+
+VS Code runs across multiple separate processes built on Electron (Chromium and Node.js), as users on [Stack Overflow](https://stackoverflow.com/questions/62241119/architecture-of-vs-code) note: [](https://stackoverflow.com/questions/62241119/architecture-of-vs-code)
+
+* **Main UI Process (Renderer).** Renders the editor interface, tabs, and panels using Chromium. Extensions cannot directly access or modify the UI DOM. [](https://stackoverflow.com/questions/62241119/architecture-of-vs-code)
+* **Extension Host Process.** A separate Node.js (or Web Worker) process where all extension code runs. It communicates with the UI process asynchronously over an internal RPC message bus. [](https://snyk.io/blog/modern-vs-code-extension-development-basics/)
+* **Language Servers.** Heavy code analysis tools like linters or compilers run in yet another separate process. They talk to the extension via the standardized Language Server Protocol (LSP). [](https://github.com/github/vscode-github-actions/blob/main/docs/project-architecture.md)
+
+### 2\. Core Extension Anatomy
+
+According to the [VS Code Extension Anatomy](https://code.visualstudio.com/api/get-started/extension-anatomy) guide, every extension relies on three primary building blocks: [](https://code.visualstudio.com/api/get-started/extension-anatomy)
+
+* **Manifest (`package.json`).** Declares the extension's metadata, dependencies, and static UI hooks.
+* **Entry File (`extension.ts` or `extension.js`).** Exports an `activate()` function that runs when the extension starts, alongside an optional `deactivate()` function for cleanup.
+* **VS Code API (`vscode` module).** A curated set of JavaScript/TypeScript APIs imported by the entry file to interact with editors, files, and terminals safely. [](https://code.visualstudio.com/api/get-started/extension-anatomy)
+
+### 3\. Lazy Activation & UI Hooks
+
+To keep startup times fast, VS Code does not load extensions until they are actually needed: [](https://code.visualstudio.com/api/get-started/extension-anatomy)
+
+* **Contribution Points.** Static JSON declarations in `package.json` that register UI elements—such as commands, menus, keybindings, or sidebar icons—before the extension's code even runs. [](https://jessvint.medium.com/vs-code-extensions-basic-concepts-architecture-8c8f7069145c)
+* **Activation Events.** Triggers defined in `package.json` (like `onCommand` or `onLanguage`) that tell VS Code exactly when to wake up the extension and execute its `activate()` function. [](https://jessvint.medium.com/vs-code-extensions-basic-concepts-architecture-8c8f7069145c)
+* **Sandboxed Webviews.** When an extension needs custom HTML/CSS interfaces, it renders them inside isolated `<iframe>` sandboxes that pass JSON messages back and forth with the extension host via `postMessage`. [](https://jessvint.medium.com/vs-code-extensions-basic-concepts-architecture-8c8f7069145c)
+
+If you're planning to build an extension or explore deeper, let me know:
+
+* **What type of extension** you want to build (language support, custom UI panel, theme, or CLI wrapper?)
+* Your **preferred programming language** (TypeScript or JavaScript)
+
+I can walk you through a starter project setup or explain the specific APIs you'll need.
+
+* [](https://jessvint.medium.com/vs-code-extensions-basic-concepts-architecture-8c8f7069145c)  
+Medium·Jessvin Thomas  
+Medium  
+January 1, 2025 — Custom Editor Views, Menus, Commands, Webviews run in sandboxed iframes communicating via postMessage and acquireVsCodeApi.
+* [](https://code.visualstudio.com/api/get-started/extension-anatomy)  
+Visual Studio Code  
+Extension Anatomy | Visual Studio Code Extension API  
+October 8, 2025 — Visual Studio Code extensions rely on Activation Events (events upon which your extension becomes active), auto-activates commands...
+* [](https://stackoverflow.com/questions/62241119/architecture-of-vs-code)  
+Stack Overflow  
+Architecture of VS Code - Stack Overflow  
+June 7, 2020 — VS Code leverages Electron, employing JavaScript/TypeScript, Node.js processes, and an embedded Chromium browser for its UI. utili...
+
+Show all
+
+# how does firefox extension archi work
+
+8:45 PM
+
+### how does firefox extension archi work
+
+Modern Firefox extensions  \[Highlight start\] use the **WebExtensions API**, which runs isolated web code (HTML, CSS, and JavaScript) across separate browser processes to keep browsing fast and secure \[Highlight end\] . Rather than modifying Firefox's internal code directly, extensions interact with the browser through structured permissions and message passing. [](https://www.infoq.com/news/2017/12/firefox-quantum-extensions/)
+
+#### Core Extension Components
+
+An extension is packaged as a ZIP archive (`.xpi`) containing a central configuration file and separate scripts that handle different tasks:
+
+* **Manifest (`manifest.json`).** This required JSON file acts as the blueprint for the extension. It declares the extension's name, version, requested permissions, and file paths for all scripts and UI elements.
+* **Background Scripts (or Service Workers).** These act as the central brain of the extension, running independently of any specific web page. In modern Manifest V3 extensions, these run as event-driven scripts that wake up to handle browser triggers (like tab switches or network requests) and go idle to save memory. [](https://www.youtube.com/watch?v=HN6AAIQrs%5FQ&t=361)
+* **Content Scripts.** These are JavaScript files injected directly into active web pages. They can read and modify a page's Document Object Model (DOM), allowing extensions to change page styles or extract text, though they have limited access to privileged browser APIs.
+* **User Interface Pages.** Extensions can provide visible interfaces using standard web pages, including toolbar popups, sidebars, options pages, and custom New Tab overrides. [](https://www.youtube.com/watch?v=Q3AQ5D2QFwc&t=14)
+
+#### Process Isolation and Security
+
+Firefox uses a multi-process architecture (Electrolysis) to separate extension logic from both the main browser interface and individual websites: 
+
+* **Dedicated Extension Process.** Firefox runs background scripts and UI pages in an isolated process separate from web content. If an extension crashes or hangs, it will not crash the entire browser.
+* **Content Script Sandboxing.** Although content scripts execute inside a web page's process, Firefox isolates their JavaScript scope ("Xray vision"). This prevents malicious websites from hijacking the extension's variables or abusing its elevated permissions.
+* **Explicit Permissions.** Extensions cannot access user data, cookies, or specific websites unless declared in `manifest.json` and approved by the user. Firefox also lets users restrict extension access on a per-site basis. [](https://pocketguides.animaldiversity.org/article/how-the-mozilla-firefox-extension-ecosystem-works-and-what-you-re-getting-wrong)
+
+#### Communication and Data Flow
+
+Because background scripts, content scripts, and UI popups live in isolated environments, they cannot directly call each other's functions. Instead, they coordinate in two ways:
+
+* **Message Passing.** Components send JSON messages back and forth using `browser.runtime.sendMessage()` or long-lived ports (`browser.runtime.connect()`). For example, a content script can scrape data from a webpage and send a message to the background script to process it.
+* **Shared Storage.** All contexts within an extension share access to the MDN WebExtensions Storage API (`browser.storage.local` and `browser.storage.sync`). Saving a setting in a popup page immediately makes that data readable by background and content scripts.
+
+#### Cross-Browser Compatibility
+
+Firefox's architecture aligns closely with the W3C Browser Extensions standard used by Chrome and Edge. Firefox supports both the `browser.*` namespace (which uses modern JavaScript Promises) and the callback-based `chrome.*` namespace, allowing developers to port extensions across browsers with minimal changes. For full technical guides, see the MDN Browser Extensions Documentation. [](https://www.infoq.com/news/2017/12/firefox-quantum-extensions/)
+
+Are you looking to **build a new Firefox extension**, or are you exploring how **Manifest V2 vs. Manifest V3** affects existing add-ons? Let me know, and I can walk you through a starter setup or dive deeper into Firefox's specific API differences.
+
++5
+
+* [](https://www.infoq.com/news/2017/12/firefox-quantum-extensions/)  
+infoq.com  
+Firefox Quantum Commits to Cross-Browser Extension ...  
+Firefox now only supports extensions based on the WebExtensions API, joining Chrome and Edge in supporting extension development w...
+* [](https://www.geeksforgeeks.org/techtips/explain-the-architecture-of-mozilla-firefox-browser/)  
+GeeksforGeeks  
+Explain the architecture of Mozilla Firefox Browser - GeeksforGeeks  
+manages UI, add-ons, Content Processes: isolated per web page; handles plugins, network requests, graphics, video, and GPU acceler...
+* [](https://www.youtube.com/watch?v=HN6AAIQrs%5FQ&t=361)  
+YouTube·Mozilla Developer  
+Add-ons for Firefox Android - Everything You Need to Know!  
+Firefox for Android has implemented a more mature multi-process architecture, which properly manages the lifecycle of extensions, ...  
+4m
+
+Show all
+
+## example file structure
+
+example file structure
+
+9:52 PM
+
+### example file structure
+
+A typical Firefox extension organizes its configuration, background logic, page-injection scripts, and UI assets into a **clean root directory anchored by `manifest.json`**.
+
+#### Standard Folder Layout
+
+#### How `manifest.json` Connects the Files
+
+The `manifest.json` file sits at the very top level (never inside a subfolder) and points Firefox to each component using relative paths:
+
+json
+
+```
+{
+  "manifest_version": 3,
+  "name": "My Extension",
+  "version": "1.0",
+  "description": "A sample Firefox extension structure.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "background": {
+    "scripts": ["background/background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*://*"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"]
+    }
+  ],
+  "action": {
+    "default_icon": "icons/icon-48.png",
+    "default_title": "Open Extension",
+    "default_popup": "popup/popup.html"
+  },
+  "options_ui": {
+    "page": "options/options.html"
+  },
+  "permissions": ["storage", "activeTab"]
+}
+
+```
+
+
+
+#### Key File Rules
+
+* **Root-Level Manifest:** When packaging your extension into a `.zip` or `.xpi` file, zip the _contents_ of `my-firefox-extension/` so `manifest.json` is at the archive's root, not nested inside an extra wrapper folder.
+* **No Inline Scripts:** For security (Content Security Policy), Firefox blocks inline `<script>` tags inside `popup.html` or `options.html`—all JavaScript must live in separate `.js` files.
+* **Firefox MV3 Background Scripts:** Unlike Chrome, which strictly requires a single `service_worker` string in Manifest V3, Firefox supports `"scripts": ["background/background.js"]` as a non-persistent event page.
+
+If you tell me **what your extension will do** (e.g., modify page layouts, block requests, add a sidebar tool), I can generate the **starter code** for these files.
+
+## what do you write on each
+
+what do you write on each
+
+9:53 PM
+
+### what do you write on each
+
+Here is **minimal, working starter code for each file** in that structure. Together, these files create a complete extension that highlights links on a webpage when you click a button in the toolbar popup.
+
+---
+
+#### 1\. `manifest.json`
+
+Defines the extension's metadata, permissions, and file mappings.
+
+json
+
+```
+{
+  "manifest_version": 3,
+  "name": "Link Highlighter",
+  "version": "1.0",
+  "description": "Highlights all links on the active tab.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "background": {
+    "scripts": ["background/background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"]
+    }
+  ],
+  "action": {
+    "default_icon": "icons/icon-48.png",
+    "default_title": "Highlight Links",
+    "default_popup": "popup/popup.html"
+  },
+  "options_ui": {
+    "page": "options/options.html"
+  },
+  "permissions": ["storage", "activeTab"]
+}
+
+```
+
+
+
+---
+
+#### 2\. `background/background.js`
+
+Runs in the background to handle browser-level events (like installation defaults) and coordinate state.
+
+javascript
+
+```
+// Set a default highlight color when the extension is first installed
+browser.runtime.onInstalled.addListener(() => {
+  browser.storage.local.set({ highlightColor: "#ffeb3b" });
+  console.log("Extension installed and default color saved.");
+});
+
+```
+
+
+
+---
+
+#### 3\. `content/content.js` & `content/content.css`
+
+Runs directly inside the web page to read or modify the page's DOM.
+
+**`content/content.js`**
+
+javascript
+
+```
+// Listen for messages sent from popup.js
+browser.runtime.onMessage.addListener(async (message) => {
+  if (message.action === "TOGGLE_HIGHLIGHT") {
+    // Read the saved color from storage
+    const { highlightColor } = await browser.storage.local.get("highlightColor");
+    
+    // Toggle a CSS class and custom color on every link
+    document.querySelectorAll("a").forEach((link) => {
+      link.classList.toggle("ext-highlighted");
+      link.style.backgroundColor = link.classList.contains("ext-highlighted")
+        ? highlightColor
+        : "";
+    });
+  }
+});
+
+```
+
+
+
+**`content/content.css`**
+
+css
+
+```
+/* Styling injected into the webpage */
+.ext-highlighted {
+  border-radius: 3px;
+  padding: 1px 3px;
+  color: #000 !important;
+}
+
+```
+
+
+
+---
+
+#### 4\. `popup/popup.html`, `popup.css`, & `popup.js`
+
+Creates the small dropdown window when a user clicks your extension's toolbar icon.
+
+**`popup/popup.html`**
+
+html
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <button id="highlight-btn">Toggle Highlights</button>
+  <script src="popup.js"></script>
+</body>
+</html>
+
+```
+
+
+
+**`popup/popup.css`**
+
+css
+
+```
+body {
+  width: 180px;
+  padding: 12px;
+  font-family: system-ui, sans-serif;
+}
+button {
+  width: 100%;
+  padding: 8px;
+  cursor: pointer;
+}
+
+```
+
+
+
+**`popup/popup.js`**
+
+javascript
+
+```
+document.getElementById("highlight-btn").addEventListener("click", async () => {
+  // Find the currently active tab
+  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  
+  // Send a message to content.js running in that tab
+  if (tab?.id) {
+    browser.tabs.sendMessage(tab.id, { action: "TOGGLE_HIGHLIGHT" });
+  }
+});
+
+```
+
+
+
+---
+
+#### 5\. `options/options.html` & `options.js`
+
+Creates the settings page accessible when a user goes to `about:addons` \-> Preferences.
+
+**`options/options.html`**
+
+html
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+</head>
+<body>
+  <label>
+    Highlight Color:
+    <input type="color" id="color-picker" value="#ffeb3b">
+  </label>
+  <p id="status"></p>
+  <script src="options.js"></script>
+</body>
+</html>
+
+```
+
+
+
+**`options/options.js`**
+
+javascript
+
+```
+const picker = document.getElementById("color-picker");
+const status = document.getElementById("status");
+
+// Load existing setting on open
+browser.storage.local.get("highlightColor").then((res) => {
+  if (res.highlightColor) picker.value = res.highlightColor;
+});
+
+// Save new color whenever the user changes it
+picker.addEventListener("input", async () => {
+  await browser.storage.local.set({ highlightColor: picker.value });
+  status.textContent = "Saved!";
+});
+
+```
+
+
+
+#### How to Test It Locally
+
+1. Open Firefox and type `about:debugging` in the address bar.
+2. Click **This Firefox** on the left sidebar.
+3. Click **Load Temporary Add-on...** and select your `manifest.json` file.
+
+If you tell me **what specific feature you want to build** (e.g., an API fetcher, a page blocker, a note-taking sidebar), I can adapt these files to match your exact use case.
+
+## minimal file structure
+
+minimal file structure
+
+9:53 PM
+
+### minimal file structure
+
+At its absolute bare minimum, a working Firefox extension only requires **two files** inside a single folder: `manifest.json` and one JavaScript file.
+
+#### Bare-Minimum Folder Layout
+
+text
+
+```
+my-minimal-extension/
+├── manifest.json    # Required configuration
+└── content.js       # Your actual code
+
+```
+
+
+
+---
+
+#### What Goes in Each File
+
+**1\. `manifest.json`**
+
+json
+
+```
+{
+  "manifest_version": 3,
+  "name": "Minimal Extension",
+  "version": "1.0",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
+
+```
+
+
+
+**2\. `content.js`**
+
+javascript
+
+```
+// Runs automatically on every page you visit
+document.body.style.border = "5px solid red";
+
+```
+
+
+
+#### Why This Works
+
+* **Icons are optional:** Firefox automatically supplies a default puzzle-piece icon if you omit the `icons` field.
+* **No background script or UI needed:** If your extension simply modifies web pages automatically when they load, you do not need `background.js`, `popup.html`, or `options.html`.
+
+Would you like to add a **toolbar button click trigger** (replacing the automatic page load with a 2-file `background.js` setup), or are you ready to **build a specific feature**?
+
+## what more can you define
+
+what more can you define
+
+9:54 PM
+
+### what more can you define
+
+Beyond basic content scripts, popups, and background scripts, `manifest.json` supports **over 30 specialized keys** that let you integrate directly into Firefox's interface, network layer, and developer tools.
+
+#### 1\. User Interface & Browser Surfaces
+
+You can add custom views and entry points throughout Firefox:
+
+* **`sidebar_action`**: Adds a persistent panel to the left or right side of the browser window (great for note-taking, bookmarks, or AI assistants).
+* **`devtools_page`**: Adds a custom tab inside Firefox's Developer Tools (F12) for inspecting page data or network traffic.
+* **`chrome_url_overrides`**: Replaces built-in pages, such as overriding the **New Tab** page (`newtab`) with a custom dashboard.
+* **`omnibox`**: Registers a custom keyword in the address bar (e.g., typing `wiki cats` triggers your extension's search suggestions).
+* **`commands`**: Binds custom keyboard shortcuts (like `Ctrl+Shift+Y`) to trigger background actions or open your popup.
+
+#### 2\. Permissions & Capabilities
+
+To access sensitive browser features, you declare specific permissions in `manifest.json`:
+
+| Permission / Key              | What It Unlocks                                                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **permissions**               | Built-in APIs like tabs, bookmarks, history, cookies, notifications, contextMenus (right-click items), and webRequest (network monitoring). |
+| **host\_permissions**         | Explicit permission to read or modify data on specific websites (e.g., \*://\*://\*) or make cross-origin fetch() calls.                    |
+| **optional\_permissions**     | Features the user only grants when they actually click a specific button, reducing upfront permission warnings.                             |
+| **declarative\_net\_request** | Fast, privacy-preserving rulesets (JSON files) for blocking or redirecting network requests—used by modern ad blockers.                     |
+
+#### 3\. Resources & Security Rules
+
+* **`web_accessible_resources`**: Lists internal extension files (like custom fonts, images, or injected scripts) that regular websites are allowed to load.
+* **`content_security_policy`**: Customizes what external scripts, styles, or remote servers your extension pages are permitted to connect to.
+* **`incognito`**: Controls whether your extension shares state with Private Browsing windows (`spanning`), runs separately (`split`), or is disabled (`not_allowed`).
+
+#### 4\. Localization & Firefox-Specific Settings
+
+* **`default_locale` \+ `_locales/` folder**: Translates your extension's name, description, and UI text into multiple languages automatically.
+* **`browser_specific_settings`**: Stores Firefox-only metadata under `"gecko"`, such as your unique add-on ID (`id`) and the oldest Firefox version you support (`strict_min_version`).
+
+For a complete breakdown of every supported key, check the [MDN manifest.json Reference](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json).
+
+Which of these capabilities fits what you want to build—such as **right-click context menus**, **blocking/modifying network requests**, or a **custom sidebar**? Let me know and I can show you the exact `manifest.json` keys and code for it.
+
+## what more can you have on file structure
+
+what more can you have on file structure
+
+9:54 PM
+
+### what more can you have on file structure
+
+Beyond the basic folders, a full-featured or production-ready Firefox extension adds  \[Highlight start\] **specialized directories for localization, network rules, dev tools, shared utilities, and build tooling** \[Highlight end\] .
+
+#### Advanced Extension File Structure
+
+#### What Each Extra Folder Does
+
+* **`_locales/` (Reserved Name):** If you use `default_locale` in `manifest.json`, Firefox _requires_ this exact folder name. Each subfolder (`en`, `fr`, `ja`) holds a `messages.json` file with translated text.
+* **`sidebar/`:** Holds the HTML/CSS/JS for Firefox's native sidebar (`sidebar_action`), letting users keep your UI open alongside web pages.
+* **`devtools/`:** Contains a hidden `devtools.html` page that registers a custom panel inside Firefox's F12 DevTools (`devtools_page`).
+* **`pages/`:** Stores full-screen extension pages like a custom New Tab override (`chrome_url_overrides`), an onboarding page opened via `runtime.onInstalled`, or your settings page.
+* **`rules/`:** Contains static JSON rule files used by `declarative_net_request` to block or redirect URLs without running background JavaScript.
+* **`shared/`:** Keeps common helper modules (such as storage wrappers or API clients) in one place so `popup.js`, `background.js`, and `options.js` don't duplicate code.
+* **`web_accessible/`:** Organizes assets declared under `web_accessible_resources` (like custom fonts or page-level scripts) that websites are allowed to load.
+
+#### Production / Build Tooling Files (Outside the Extension)
+
+When developers use bundlers (like Vite, Webpack, or TypeScript) or Mozilla's official CLI tool (`web-ext`), the repository usually separates source code from the packaged output:
+
+text
+
+```
+project-repo/
+├── src/               # All the extension folders listed above (TypeScript/React/etc.)
+├── dist/              # Compiled output folder (what you actually load into Firefox)
+├── web-ext-artifacts/ # Final packaged .zip / .xpi files generated by `web-ext build`
+├── package.json       # Build scripts and dependencies
+└── .web-ext-config.mjs # Configuration for Mozilla's `web-ext` testing CLI
+
+```
+
+
+
+_(Note: Apart from `manifest.json` at the root and `locales/` for translations, Firefox does not enforce any specific folder names—you can organize your folders however you prefer as long as the paths in `manifest.json` match.)_
+
+Are you planning to write this in **plain JavaScript**, or do you want to set up a **modern build pipeline** (like TypeScript, React/Svelte, or Mozilla's `web-ext` CLI)? Let me know and I can show you how to configure it.
+
+## all files you can have. ignore those imports, like sidebar css for sidebar html, if they are not auto recognized by firefox
+
+all files you can have. ignore those imports, like sidebar css for sidebar html, if they are not auto recognized by firefox
+
+9:55 PM
+
+### all files you can have. ignore those imports, like sidebar css for sidebar html, if they are not auto recognized by firefox
+
+Firefox only automatically recognizes **specific files and entry points defined by the WebExtensions specification or explicitly mapped in `manifest.json`**. Everything else (like CSS files linked inside HTML or helper JS modules) is just standard web assets loaded by your own pages.
+
+Here is the complete inventory of **every file type Firefox itself natively recognizes, parses, or executes**.
+
+#### 1\. Automatically Recognized (No Path Needed in `manifest.json`)
+
+Firefox looks for these exact filenames and paths automatically by convention:
+
+* **`manifest.json`** _(Root)_ — The mandatory entry point for the entire extension.
+* **`_locales/<lang>/messages.json`** — Automatically loaded for i18n translations whenever `default_locale` is set in `manifest.json` (e.g., `_locales/en/messages.json`).
+* **`META-INF/`** _(Signed `.xpi` packages only)_ — Contains `manifest.mf`, `mozilla.sf`, and `mozilla.rsa`, automatically generated and verified by Mozilla when your extension is signed for distribution.
+
+---
+
+#### 2\. Natively Parsed or Executed via `manifest.json` Keys
+
+These are the **only** files that Firefox's extension engine directly loads, injects, or parses based on manifest declarations:
+
+##### Scripts & Styles (Injected or Executed by Firefox)
+
+* **Background Scripts / Service Worker** (`background.scripts` or `background.service_worker`) — `.js` files run in the isolated background context.
+* **Content Scripts** (`content_scripts[].js`) — `.js` files injected directly into matching web pages.
+* **Content Stylesheets** (`content_scripts[].css`) — `.css` files injected directly into matching web pages.
+* **User Scripts** (`user_scripts.api_script`) — A `.js` file that registers and manages third-party user scripts via the `browser.userScripts` API.
+
+##### HTML Entry Points (Rendered in Firefox UI Surfaces)
+
+* **Toolbar Popup** (`action.default_popup` / `browser_action.default_popup`) — `.html` rendered when clicking the toolbar button.
+* **Page Action Popup** (`page_action.default_popup`) — `.html` rendered for address-bar page actions.
+* **Sidebar Panel** (`sidebar_action.default_panel`) — `.html` rendered inside Firefox's native sidebar.
+* **Options Page** (`options_ui.page`) — `.html` rendered inside `about:addons` preferences.
+* **DevTools Page** (`devtools_page`) — Hidden `.html` loaded when F12 Developer Tools opens.
+* **Built-in Page Overrides** (`chrome_url_overrides.newtab` / `bookmarks` / `history`) — `.html` replacing Firefox's native New Tab, Bookmarks, or History pages.
+* **Background Page** (`background.page`, Manifest V2 only) — Hidden `.html` page hosting background scripts.
+
+##### Configuration, Rules, & Dictionaries
+
+* **Declarative Net Request Rulesets** (`declarative_net_request.rule_resources[].path`) — Static `.json` files containing URL blocking/redirecting rules parsed natively by Firefox's network engine.
+* **Spellcheck Dictionaries** (`dictionaries`) — `.dic` and `.aff` (Hunspell) files that add custom spellcheck languages to Firefox.
+* **Protocol Handler Templates** (`protocol_handlers[].uriTemplate`) — Local `.html` pages registered to handle custom URL schemes (like `web+myapp://`).
+
+##### Images & Icons (Rendered in Browser Chrome)
+
+Firefox natively renders **`.png`**, **`.svg`**, **`.jpg`**, **`.gif`**, and **`.ico`** files declared in:
+
+* **`icons`** — Add-on manager and notification icons.
+* **`action.default_icon` / `page_action.default_icon` / `sidebar_action.default_icon`** — Toolbar, address bar, and sidebar icons (plus `theme_icons` for light/dark mode variants).
+* **`chrome_settings_overrides.search_provider.favicon_url`** — Custom search engine icon.
+
+##### Exposed Web Assets
+
+* **`web_accessible_resources`** — Any file type (`.js`, `.css`, `.png`, `.svg`, `.woff2`, `.json`, `.wasm`, etc.) explicitly allowlisted so normal web pages or injected scripts can fetch them via `moz-extension://<UUID>/...`.
+
+Would you like to see a **single master `manifest.json`** showing how these specialized entries (like `dictionaries`, `protocol_handlers`, or `user_scripts`) are written, or focus on a specific one?
+
+## file structure of recognized
+
+file structure of recognized
+
+9:55 PM
+
+### file structure of recognized
+
+10 sites
+
+#### Here are top web results for exploring this topic:
+
+[](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/web%5Faccessible%5Fresources)
+
+MDN Web Docs·https://developer.mozilla.org
+
+**web\_accessible\_resources** \- **Mozilla** \- MDN Web Docs
+
+To make the selected image visible, the extension adds elements whose src attribute points to the beast's image. For the web page to be able to load the images, they must be made web accessible. With 
+
+[](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Anatomy%5Fof%5Fa%5FWebExtension)
+
+MDN Web Docs·https://developer.mozilla.org
+
+Anatomy of an **extension** \- **Mozilla** \- MDN Web Docs
+
+In this article. manifest.json; Background scripts; Sidebars, popups, and options pages; Extension pages; Content scripts; Web accessible resources. Google Cloud. $300 Free Credits to Build on Google 
+
+[](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json)
+
+MDN Web Docs·https://developer.mozilla.org
+
+**manifest**.**json** \- **Mozilla** \- MDN Web Docs
+
+The manifest.json file is the only file that every extension using WebExtension APIs must contain.
+
+[](https://extensionworkshop.com/extension-basics/)
+
+Firefox Extension Workshop·https://extensionworkshop.com
+
+**Extension** Basics
+
+Learn the basics of Firefox extension development. Explore the anatomy of a browser add-on, WebExtensions API concepts, and the manifest.json file.
+
+[](https://github.com/cezaraugusto/browser-extension-manifest-fields)
+
+GitHub·https://github.com
+
+Parse and resolve browser **extension manifest** fields to absolute paths.
+
+HTML, icons, JSON, and scripts declared in the manifest are resolved to absolute file system paths, with public-root inputs normalized (e.g., /something , /public/something , public/something ). Brows
+
+[](https://stackoverflow.com/questions/41876439/how-to-access-the-manifest-json-file-of-a-firefox-extension)
+
+Stack Overflow·https://stackoverflow.com
+
+How to access the **manifest**.**json file** of a **Firefox extension**?
+
+Highest score (default), Trending (recent votes count more), Date modified (newest first), Date created (oldest first). This answer is useful. 8\. This answer is not useful. Save this answer. Loading w
+
+[](https://developer.chrome.com/docs/extensions/reference/manifest/web-accessible-resources)
+
+Chrome for Developers·https://developer.chrome.com
+
+**Manifest** \- Web Accessible Resources | Chrome **Extensions**
+
+Only pages or scripts loaded from an extension's origin can access that extension's resources. Manifest declaration. Use the web\_accessible\_resources manifest property to declare which resources are e
+
+[](https://www.pentest-book.com/others/browser-extension-security)
+
+Pentest Book·https://www.pentest-book.com
+
+Browser **Extension** Security | Pentest Book
+
+Chrome Web Store https://chrome.google.com/webstore/category/extensions # Firefox Add-ons https://addons.mozilla.org/en-US/firefox/extensions/ # Enterprise extension policies # Windows registry reg qu
+
+[](https://kaiwern.com/posts/2022/02/12/writing-a-simple-firefox-extension/)
+
+kaiwern.com·https://kaiwern.com/posts/2022/02/12/writing-a-simple-firefox-extension/
+
+Writing a simple **Firefox Extension**
+
+Basic structure of web extension. Web extension is HTML, CSS and JavaScript that run on the web browser with some restrictions and permissions. Before writing any new kind of project, is always good t
+
+[](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/action)
+
+MDN Web Docs·https://developer.mozilla.org
+
+action - MDN Web Docs - Mozilla
+
+Firefox remembers the default\_area setting for an extension, even if that extension is uninstalled and subsequently reinstalled. To force the browser to acknowledge a new value for default\_area , the 
+
+## file structure
+
+file structure
+
+9:55 PM
+
+### file structure
+
+Here is the **file tree containing strictly the files Firefox itself natively recognizes, parses, or executes**—with zero internal HTML imports (like popup CSS/JS) or helper modules included:
+
+text
+
+```
+firefox-extension/
+├── manifest.json                 # [Auto] Required root blueprint
+├── _locales/                     # [Auto] Native i18n folder (requires default_locale)
+│   └── en/
+│       └── messages.json
+├── META-INF/                     # [Auto] Added by Mozilla upon signing (.xpi only)
+│   ├── manifest.mf
+│   ├── mozilla.sf
+│   └── mozilla.rsa
+│
+├── background.js                 # background.scripts / background.service_worker
+├── content.js                    # content_scripts[].js
+├── content.css                   # content_scripts[].css
+├── user-script-api.js            # user_scripts.api_script
+│
+├── popup.html                    # action.default_popup / browser_action.default_popup
+├── page-action.html              # page_action.default_popup
+├── sidebar.html                  # sidebar_action.default_panel
+├── options.html                  # options_ui.page
+├── devtools.html                 # devtools_page
+├── newtab.html                   # chrome_url_overrides.newtab (or bookmarks / history)
+├── protocol-handler.html         # protocol_handlers[].uriTemplate
+│
+├── ruleset.json                  # declarative_net_request.rule_resources[].path
+├── dictionary.dic                # dictionaries (Hunspell word list)
+├── dictionary.aff                # dictionaries (Hunspell affix rules)
+│
+├── icon.png                      # icons / action / sidebar / theme_icons (png/svg/ico)
+└── web-accessible-asset.js       # web_accessible_resources (any exposed file)
+
+```
+
+
+
+#### Summary of Path Rules
+
+* **Fixed Paths (`[Auto]`):** Only `manifest.json`, `_locales/<lang>/messages.json`, and `META-INF/*` have hardcoded locations enforced by Firefox.
+* **Custom Paths:** Every other file above can live in any subfolder or have any filename you choose, provided its exact relative path is registered under its corresponding key in `manifest.json`.
+
+Would you like to see the **corresponding `manifest.json`** that maps all of these recognized files, or are you ready to start building with a specific subset?
+
+## why can firefox extension archi be engineered this way unlike many heavy apps like vscode, requiring dep injection context and massive specific loading or cleanup apis
+
+why can firefox extension archi be engineered this way unlike many heavy apps like vscode, requiring dep injection context and massive specific loading or cleanup apis
+
+9:57 PM
+
+### why can firefox extension archi be engineered this way unlike many heavy apps like vscode, requiring dep injection context and massive specific loading or cleanup apis
+
+Firefox can keep its extension architecture so declarative and lightweight because  \[Highlight start\] **browsers already have a built-in sandboxed runtime, strict process isolation, and a fixed document lifecycle** \[Highlight end\] , whereas heavy desktop apps like VS Code have to invent an entire plugin platform from scratch on top of a single shared application core.
+
+#### 1\. The Browser Already _Is_ a Sandboxed Runtime
+
+Firefox's entire job is to download untrusted code (websites), execute it in isolated processes, render HTML/CSS UIs, and destroy all memory when a tab closes.
+
+* **No manual cleanup APIs needed:** When you close a toolbar popup or a browser tab, Firefox's rendering engine (Gecko) automatically tears down that window's DOM, JavaScript heap, and event listeners. In VS Code, plugins share a long-lived Extension Host process, so VS Code must force developers to register every event listener into `context.subscriptions` (`Disposable` pattern) to prevent memory leaks.
+* **Out-of-the-box UI sandboxes:** Firefox natively renders popups, sidebars, and options pages as standard, isolated web views. VS Code does not let extensions freely inject arbitrary HTML/CSS into its core workbench DOM (which would break layout or security); instead, VS Code must expose rigid, programmatic UI APIs (`TreeDataProvider`, `WebviewPanel`, `StatusBarItem`) that require dependency injection (`ExtensionContext`) to wire up.
+
+#### 2\. Declarative Registration vs. Imperative Activation
+
+* **Firefox registers capabilities statically (`manifest.json`):** Because web pages and browser events follow predictable patterns (URL matches, tab updates, toolbar clicks), Firefox reads `manifest.json` at install time and sets up lightweight native listeners. Your code does not even load into memory until a matching URL is visited or a button is clicked.
+* **VS Code wires capabilities dynamically (`activate(context)`):** IDE features—like language servers, AST parsers, custom debuggers, and workspace-dependent commands—cannot be expressed purely in static JSON. VS Code must wake up the extension's Node.js runtime, pass it a live `ExtensionContext` object, and let the extension imperatively construct and register stateful services at runtime.
+
+#### 3\. Standardized Surface vs. Deep Core Integration
+
+* **WebExtensions talk to a narrow, standardized API:** Firefox extensions interact with the browser through an asynchronous, JSON-serializable message bridge (`browser.*` APIs). Because every boundary is a process/IPC boundary, extensions cannot hold direct memory references to Firefox's internal C++/Rust objects.
+* **IDE plugins integrate deeply with live workspace state:** A VS Code extension needs synchronous or high-frequency access to active text buffers, syntax trees, terminal streams, and file watchers. That deep coupling requires dependency injection, service containers, and explicit lifecycle hooks (`activate` / `deactivate`) to keep the editor responsive.
+
+#### Summary Comparison
+
+| Architectural Trait    | Firefox (WebExtensions)                                        | Heavy Apps (e.g., VS Code)                                           |
+| ---------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **Underlying Runtime** | Multi-process web engine (built for ephemeral, untrusted code) | Node.js / Electron host process (built for stateful desktop tooling) |
+| **Memory & Cleanup**   | Automatic via browser tab/popup teardown                       | Manual via Disposable / context.subscriptions                        |
+| **UI Rendering**       | Native isolated HTML/CSS documents                             | Restricted programmatic APIs + isolated Webviews                     |
+| **Wiring & State**     | Declarative JSON manifest + async message passing              | Imperative activate(context) \+ dependency injection                 |
+
+_(Historically, Firefox actually used to work like VS Code! Prior to 2017, Firefox's legacy XUL/XPCOM add-ons injected code directly into the browser's live UI and C++ internals, requiring complex startup/shutdown hooks and causing frequent crashes and memory leaks whenever Firefox updated—which is the exact reason Mozilla migrated to the declarative WebExtensions model.)_
+
+Are you designing a **plugin system for your own application**, or comparing **extension architectures** to decide how to structure a project? Let me know, and we can explore how to apply declarative vs. dependency-injected patterns to your use case.
+
 
 
 
