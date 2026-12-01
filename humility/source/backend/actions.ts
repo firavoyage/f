@@ -20,7 +20,8 @@ export let subscribers: Record<id, Set<WebSocket>> = {}
 
 export const actions: Record<action, fn> = {
   models() {
-    return get_model_list()
+    let config = handle(() => resolve_model_config())
+    return get_model_list(is_error(config) ? undefined : config.key)
   },
   subscribe({ thread_id, client }) {
     subscribers[thread_id] ??= set()

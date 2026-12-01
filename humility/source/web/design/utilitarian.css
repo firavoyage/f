@@ -912,3 +912,17 @@
   color: var(--color-on-surface-low);
 }
 
+
+.model_list_search {
+  width: 100%;
+  height: var(--spacing-12);
+  padding-inline: var(--spacing-3);
+  background-color: var(--color-surface-higher);
+}
+
+.model_list_search .input {
+  padding-inline: var(--spacing-2);
+  font-size: var(--text-base-font-size);
+}
+
+
