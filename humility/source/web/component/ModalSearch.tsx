@@ -127,7 +127,7 @@ export function ModalSearch({ files, commands, shortcuts }: ModalSearchProps) {
                 <button
                   className="modal_search_result"
                   key={id ?? `${label}-${index}`}
-                  {...{ focus: focus == index }}
+                  focus={flag(focus == index)}
                   onClick={() => controls.select(index)}
                   ref={focus == index ? focus_element : undefined}
                 >

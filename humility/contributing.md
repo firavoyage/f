@@ -44,6 +44,8 @@ they are from `lib/global.ts`. they are generally self explanatory and you may g
 
 # Web
 
+for component filenames specifically, name in pascal case.
+
 component structure
 
 ```
@@ -58,9 +60,7 @@ you may have simple names wo reflecting full nesting hierarchy, such as `.messag
 
 you can have many semantic classes (and their hierarchy) inside one component function, e.g. `.app` `.sidebar, .sidebar_logo, .sidebar_nav` `.main .main...` inside one `App`, whether or not separated as distinct functions.
 
-do not write any role aria attrs. write `focus` instead of `data-focus`.
-
-# React Hooks
+on tsx, do not write any role aria attrs. write `foo` instead of `data-foo`. for strings and numbers, you may write `size={value}` directly. for booleans, write `focus={flag(value)}` and you will see the presence or omission of such attr on dom.
 
 use `use_state`, `use_ref`, `use_effect`, `use_layout_effect`, `use_mount`, `forward(...refs): { current }` from `lib/web/react.ts`. `use_state` returns `[value, set_value]`, calling `set_value()` wo args behaves like `toggle_value()` for booleans. `set_value((value) => { do sth })` can mutate value directly wo return statement. `set_value(promise)` behaves as `promise.then set value`. use effect deps are automatically stringified. effect fn can be async.
 

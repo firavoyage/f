@@ -722,3 +722,17 @@ In large or complex applications (like design tools, IDEs, or data-heavy dashboa
 * **Custom Workspace / Canvas -> Lightweight Primitives:** Use `Popover` (with `modal={false}`) or raw Floating UI hooks (`useFloating`, `useInteractions`) for floating toolbars, inspector palettes, and canvas overlays where you own the keyboard shortcuts and focus rules.
 
 Would you like to see a quick **code example of overriding Base UI's dismissal/modal behavior** (like `modal={false}` or intercepting `onOpenChange`), or are you planning a **specific complex widget** where we can map out which layer to use?
+
+# . sh
+
+interesting
+
+```
+ ...f/humility/source % cd ..
+ ...Documents/f/humility % link contributing.md docs/contributing.md
+ ...Documents/f/humility % link contributing.md ./docs/contributing.md
+ ...Documents/f/humility % cd docs
+ ...f/humility/docs % link ../contributing.md contributing.md
+```
+
+
