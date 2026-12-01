@@ -2981,6 +2981,685 @@ MIT-licensed open-source coding agent framework … tool registry, router, sessi
 
 Show all
 
+# how do you customize deepseek harness backend in code
+
+To customize the **DeepSeek Harness (DSH)** backend in code, you  \[Highlight start\] write a **TypeScript plugin** using the **Cordis** framework and mount it via a YAML patch overlay \[Highlight end\] . Because DSH follows an "everything is a plugin" architecture, backend components like tools, model adapters, session logs, and the agent loop itself are swappable Cordis plugins rather than hardcoded core files. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)
+
+### 1\. Set Up Your Plugin Environment
+
+If you are developing locally against the DeepSeek Harness repository, clone and build the workspace first: [](https://www.sitepoint.com/deepseek-harness-developer-preview/)
+
+bash
+
+```
+git clone https://github.com/deepseek-ai/deepseek-harness.git
+cd deepseek-harness
+pnpm install
+pnpm run build
+
+```
+
+
+
+Create a directory for your custom plugin (for example, `scratch-plugin/src`) and add a `tsconfig.json` that extends the root config so TypeScript resolves `@deepseek-ai/cordis` types: [](https://github.com/deepseek-ai/deepseek-harness/discussions/4803)
+
+json
+
+```
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "noEmit": true
+  },
+  "include": ["src"]
+}
+
+```
+
+
+
+### 2\. Write a Custom Backend Plugin
+
+A Cordis plugin is a TypeScript module that exports a `name` and an `apply(ctx)` function. DSH passes a shared Cordis `Context` object (`ctx`) into `apply`, which you use to register tools, listen to lifecycle events, or provide/replace backend services. [](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/)
+
+Create `scratch-plugin/src/my-plugin.ts`:
+
+You can define your plugin in `scratch-plugin/src/my-plugin.ts` using `@deepseek-ai/cordis` to hook into lifecycle events, register background tasks, or inject services. (For the full sample plugin code structure, consult the project files or tutorial references). [](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/)
+
+#### 3\. Choose the Right Plugin Pattern
+
+Depending on your customization depth, Cordis supports three plugin shapes: [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cordis-tutorial/01-first-plugin.md)
+
+* **Function Plugin (`export function apply(ctx)`):** Ideal for registering tools, handling events, or adding middleware without exposing a new public API.
+* **Service Subclass (`class MyService extends Service`):** Best for replacing core backend capabilities like file providers, subprocess runners, or model adapters via dependency injection.
+* **Object Plugin (`export const plugin = { name, apply }`):** Used to bundle multiple inline sub-plugins or configuration schemas together. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cordis-tutorial/index.md)
+
+#### 4\. Mount Your Plugin via Configuration Overlay
+
+DSH loads its plugin tree through layered YAML configurations. Create a configuration patch (`scratch-plugin/cordis.yml`) pointing to your plugin file: [](https://www.mindstudio.ai/blog/deepseek-harness-plugin-architecture)
+
+yaml
+
+```
+- insert:
+    - id: custom-backend
+      name: '/absolute/path/to/deepseek-harness/scratch-plugin/src/my-plugin.ts'
+
+```
+
+
+
+_To disable or override existing built-in backend plugins, target their plugin ID in `cordis.patch.yml` and set `disabled: true`._ [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)
+
+#### 5\. Run and Verify
+
+Start DSH with the `--patch` flag to apply your overlay to the chosen profile (`web`, `headless`, `sdk`, or `acp`): [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)
+
+bash
+
+```
+pnpm dsh web --patch ./scratch-plugin/cordis.yml
+
+```
+
+
+
+* **Persistent Installation:** Register your plugin permanently by placing its entry into `$DSH_HOME/profiles/<profile>/cordis.patch.yml` or packaging it as an npm bundle with a `dsh.bundle` field in `package.json`.
+* **Inspecting the Tree:** Run the DSH configuration dump command to verify that your plugin loaded in the expected order. [](https://deepseek-harness.github.io/deepseek-harness/en/guide/providers)
+
+If you'd like, let me know what specific **backend capability** you want to build or override—such as a **custom model-callable tool**, a **custom LLM provider**, or a **modified agent loop**—and I can write the exact TypeScript code for it.
+
+AI can make mistakes, so double-check responses 
+
+* [](https://www.youtube.com/watch?v=rE9WXccdtsw&t=16)  
+YouTube·Julian Goldie Agency  
+Customize any software interface with this Deepseek Harness ...  
+Aug 30, 2026 — To disable a plugin, open \`cordis.patch.y\` in a text editor, add the plugin's ID, and then add an indented line that says \`disable...  
+1m
+* [](https://deepseek-harness.github.io/deepseek-harness/en/guide/providers)  
+![](https://encrypted-tbn1.gstatic.com/faviconV2?url=https://deepseek-harness.github.io&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL)  
+GitHub Pages documentation  
+Configure models | DeepSeek Harness  
+DeepSeek Harness: Settings → Models configures DeepSeek, third-party providers (\`anthropic\`, \`openai\`, \`moonshotai\`, \`zai\`), and c...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)  
+GitHub  
+deepseek-harness/docs/architecture.md at master - GitHub  
+November 27, 2026 — dsh-web-app adds the browser application, dsh-headless adds a one-shot runner with no server, --patch overlays.
+
+Show all
+
+# how do you customize deepseek harness backend in code
+
+8:36 PM
+
+### how do you customize deepseek harness backend in code
+
+You customize the **DeepSeek Harness (DSH)** backend in code by writing **TypeScript/JavaScript plugins** built on its **Cordis** microkernel runtime (`@deepseek-ai/cordis`) and wiring them into a profile configuration. Because DSH follows an "everything is a plugin" architecture, you extend or replace backend capabilities—such as tools, middleware hooks, model adapters, and the agent loop—without modifying core source files. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cordis-tutorial/index.md)
+
+#### 1\. Build a Custom Backend Plugin
+
+In DSH, a backend plugin is a TypeScript module that exports an `apply(ctx, config)` function and declares any required host services via an `inject` array. Cordis automatically handles dependency resolution and tracks registrations so resources clean up cleanly when a plugin reloads. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cordis-tutorial/01-first-plugin.md)
+
+* **Create a custom tool.** Use `defineTool` from `@deepseek-ai/dsh-tools` and register it onto the `tools` service inside `apply(ctx)`. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/extensions/tool-cordis/src/index.ts)
+* **Declare service dependencies.** Export `export const inject = ['tools']` (or other services like `'agents'` or `'cordisInspect'`) so Cordis waits until those backend services mount before running your plugin. [](https://rits.shanghai.nyu.edu/ai/deepseek-harness-cordis-everything-is-a-plugin/)
+* **Intercept events with middleware.** Use `ctx.on()` or `ctx.effect()` to hook into lifecycle events (such as guarding shell commands before execution) using Cordis's `waterfall`, `serial`, or `parallel` event modes. [](https://www.youtube.com/watch?v=9F9x3MufdMQ)
+
+typescript
+
+```
+import type { Context } from '@deepseek-ai/cordis'
+import { defineTool } from '@deepseek-ai/dsh-tools'
+
+export const name = 'my-backend-plugin'
+export const inject = ['tools']
+
+export function apply(ctx: Context) {
+  // Register a custom backend tool
+  ctx.effect(() => {
+    return ctx.tools.register(
+      defineTool({
+        name: 'check_deployment_status',
+        description: 'Checks the current staging deployment status.',
+        parameters: {
+          type: 'object',
+          properties: {
+            service: { type: 'string' },
+          },
+          required: ['service'],
+        },
+        async execute({ service }) {
+          return { status: 'healthy', service }
+        },
+      })
+    )
+  })
+}
+
+```
+
+
+
+_For full type definitions and step-by-step examples, see the official DeepSeek Harness Cordis Tutorial._
+
+#### 2\. Swap Core Backend Components
+
+Because the agent runtime is composed of swappable Cordis services, you can override fundamental backend behavior by mounting alternative plugins: [](https://teamorouter.com/blogs/dsh-plugin-architecture-cordis)
+
+* **Replace the agent loop.** The default `dsh-agent-loop` handles standard model requests, tool dispatch, and session persistence. If you need custom state machines or non-standard execution flows, disable the default loop and mount your own `Agent` implementation. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md)
+* **Add custom LLM providers.** Configure OpenAI-compatible or Anthropic-compatible endpoints programmatically or via settings to route requests to self-hosted models or custom proxies. [](https://www.youtube.com/watch?v=tp9LGHeOia8&t=181)
+* **Bootstrap via Creator Mode.** If you want DSH to scaffold the boilerplate for you, switch to **Creator Mode** in the UI and describe the backend tool or hook you need. The harness will generate the plugin files, install them, and verify them against the live runtime. [](https://www.youtube.com/watch?v=1ePouMEPyrQ)
+
+#### 3\. Load and Configure Plugins via Code/CLI
+
+DSH organizes backend setups into **profiles** (such as `web` or `sdk`), stored in `$DSH_HOME/profiles/<profile>/cordis.patch.yml`. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/python/sdk/README.md)
+
+* **Edit `cordis.patch.yml`.** Add your custom plugin package or local path to mount it, or set `disabled: true` under an existing plugin ID to strip out built-in backend features.
+* **Install via CLI.** Add local directories, npm packages, or Git repositories directly to a profile using the DeepSeek Harness CLI:  
+bash  
+```  
+# Add a plugin to the web profile  
+dsh plugin --profile web add ./path/to/my-backend-plugin  
+# Start the server with a custom patch file  
+dsh web --patch ./cordis.patch.yml  
+```  
+
+* **Embed programmatically via SDKs.** If you are driving the backend from Python or TypeScript, initialize `DeepSeekHarness` with an isolated `dsh_home` directory pointing to your customized `sdk` profile. Check the DeepSeek Harness Python SDK Docs for programmatic session control. [](https://www.orcarouter.ai/blog/deepseek-harness-plugins)
+
+If you'd like to dive deeper into a specific implementation, let me know:
+
+* **What backend behavior** you want to build or override (e.g., a custom tool, command/file guard middleware, model adapter, or a custom agent loop)
+* **Which runtime interface** you are targeting (Web UI server, Electron desktop app, or the Python/TypeScript SDK)
+
+I can provide a complete, working code template and `cordis.patch.yml` setup for your exact use case.
+
++16
+
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/extensions/tool-cordis/src/index.ts)  
+GitHub  
+deepseek-harness/packages/extensions/tool  
+Read-only Host and Client runtime API discovery for plugin development. 'tool-cordis' export const inject = \['tools', Register run...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cordis-tutorial/01-first-plugin.md)  
+GitHub  
+deepseek-harness/docs/cordis-tutorial/01-first-plugin.md at master  
+a Cordis plugin module named-exports an apply function. When Cordis loads it, it calls apply with a context — the ctx object throu...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cordis-tutorial/index.md)  
+GitHub  
+deepseek-harness/docs/cordis-tutorial/index.md at master - GitHub  
+Type annotations describe values without changing runtime behavior: It vanishes at runtime, so a plugin file that needs. It genera...
+
+Show all
+
+## how do you replace the agent
+
+how do you replace the agent
+
+8:48 PM
+
+### how do you replace the agent
+
+You replace the agent in DeepSeek Harness (DSH) by **disabling the built-in `@deepseek-ai/dsh-agent-loop` plugin** in your profile configuration and **mounting your own Cordis plugin** that registers a custom `AgentFactory` onto the `ctx.agents` registry (`AgentRegistry`). [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md)
+
+Because all UI components, tools, and session logs depend on the abstract `dsh-agent` package's events and services rather than the default loop implementation, swapping the loop preserves the rest of the harness. [](https://medium.com/@kaliarch/deepseek-harness-when-the-agent-loop-itself-becomes-a-plugin-7fad0aa9de1c)
+
+---
+
+#### Step 1: Implement a Custom Agent Plugin
+
+In DSH, `AgentRegistry` admits **one active `AgentFactory`** per runtime. Your custom plugin must inject the `'agents'` service (and any optional services like `'tools'` or `'sessions'`), register your factory inside `ctx.effect()`, and emit the standard `agent/*` lifecycle events so the UI and session log stay in sync. [](https://github.com/deepseek-ai/deepseek-harness/discussions/7245)
+
+typescript
+
+```
+import type { Context } from '@deepseek-ai/cordis'
+import type { AgentFactory, AgentHandle, CreateAgentOptions } from '@deepseek-ai/dsh-agent'
+
+export const name = 'my-custom-agent-loop'
+export const inject = ['agents', 'tools'] // Add 'sessions' or model services as needed
+
+export function apply(ctx: Context) {
+  const customFactory: AgentFactory = {
+    async create(options: CreateAgentOptions): Promise<AgentHandle> {
+      const abortController = new AbortController()
+
+      // 1. Run your custom orchestration, state machine, or external CLI/ACP bridge
+      const runLoop = async () => {
+        // Use ctx.tools.execute(...) to dispatch harness tools
+        // Emit agent/* events (e.g., streamed text, tool calls) to update the UI/session
+      }
+
+      // Start execution asynchronously
+      const done = runLoop()
+
+      // 2. Return an AgentHandle for cancellation and teardown
+      return {
+        sessionId: options.sessionId,
+        done,
+        async dispose() {
+          abortController.abort()
+        },
+      }
+    },
+
+    async resume(sessionId: string): Promise<AgentHandle> {
+      // Load persisted state from session storage and restart your loop
+      return this.create({ sessionId })
+    },
+  }
+
+  // 3. Register your factory as a reversible Cordis effect
+  ctx.effect(() => {
+    return ctx.agents.registerFactory(customFactory)
+  })
+}
+
+```
+
+
+
+_Review the [dsh-agent-loop README](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md) and the DeepSeek Harness Architecture Docs for the exact `AgentHandle`, inbox splice, and event contracts._
+
+---
+
+#### Step 2: Swap the Plugin in `cordis.patch.yml`
+
+Because `AgentRegistry` only accepts a single factory, you must explicitly disable the default `@deepseek-ai/dsh-agent-loop` row before mounting yours. [](https://github.com/deepseek-ai/deepseek-harness/discussions/7245)
+
+1. **Install your plugin** into your target profile (e.g., `web`, `headless`, or `sdk`):  
+bash  
+```  
+dsh plugin --profile web add ./path/to/my-custom-agent-loop  
+```  
+
+2. **Edit `$DSH_HOME/profiles/<profile>/cordis.patch.yml`** (or pass a custom patch via `--patch`) to disable the built-in loop and enable your replacement:  
+yaml  
+```  
+# Disable the default "call model, run tools, repeat" loop
+- id: agent-loop  
+  name: '@deepseek-ai/dsh-agent-loop'  
+  disabled: true  
+# Mount your replacement agent loop plugin
+- id: custom-agent-loop  
+  name: my-custom-agent-loop  
+  config:  
+    # Optional custom configuration passed to apply(ctx, config)  
+    maxSteps: 20  
+```  
+
+3. **Launch the harness** with your patched profile: [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)  
+bash  
+```  
+dsh web --profile web  
+```  
+
+
+---
+
+#### Common Alternatives to a Full Replacement
+
+Before writing a full `AgentFactory` from scratch, verify whether a lighter hook fits your goal:
+
+* **System prompt or active plugin changes only:** Use [dsh-custom-mode](https://github.com/deepseek-ai/deepseek-harness/discussions/7078) or a preset patch to swap `prompt.md` and toggle tools per session without replacing the execution engine. [](https://github.com/deepseek-ai/deepseek-harness/discussions/7078)
+* **Wrapping an external coding agent (e.g., Claude Code, Codex, or ACP):** Check community implementations like `dsh-loop-engine` or [ACP middleware patterns](https://discuss.ai.google.dev/t/can-deepseek-harness-replace-its-agent-loop-with-agy-acp-under-a-personal-plan/204265?gl=us) that bridge stdio/JSON-RPC processes into DSH's session projection. [](https://github.com/deepseek-ai/deepseek-harness/discussions/7245)
+
+If you'd like specific code for your implementation, tell me:
+
+* **What your custom agent is doing** (e.g., a custom multi-step state machine, calling a local Python/HTTP backend, or wrapping an external CLI agent)
+* **Whether you need session persistence and UI streaming** wired into the DSH web/desktop interface
+
+I can write out the exact event emissions and `ctx.tools` / `ctx.sessions` wiring for that architecture.
+
++3
+
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md)  
+GitHub  
+deepseek-harness/packages/core/agent-loop/README.md at ...  
+dsh-agent-loop creates fresh agents or resumes persisted sessions, then drives each turn through model requests, streamed response...
+* [](https://medium.com/@kaliarch/deepseek-harness-when-the-agent-loop-itself-becomes-a-plugin-7fad0aa9de1c)  
+Medium·kaliarch  
+DeepSeek Harness: When the Agent Loop Itself Becomes a ...  
+Adding a capability should mean placing a new plugin next to existing ones, never touching the heart. The result is that dsh ships...
+* [](https://github.com/deepseek-ai/deepseek-harness/discussions/7245)  
+GitHub  
+Support runtime agent-loop engine switching: the ... - GitHub  
+It adds a Settings-page picker for the agent loop engine: the built-in in-process loop, plus hosted claude-code , codex , pi , and...
+
+Show all
+
+## why do ppl replace the agent
+
+why do ppl replace the agent
+
+8:53 PM
+
+### why do ppl replace the agent
+
+People replace the default `dsh-agent-loop` in DeepSeek Harness (DSH)  \[Highlight start\] because **the built-in loop is a generic, single-agent ReAct ("call model, execute tools, repeat") engine** that cannot handle specialized orchestration, external agent runtimes, or strict deterministic workflows out of the box \[Highlight end\] .
+
+Because DSH separates the execution engine (`dsh-agent-loop`) from the UI, permissions, session storage, and tool ecosystem, developers swap the loop when they want to keep DSH's frontend and sandboxed tools while changing _how_ decisions are made:
+
+#### 1\. Bridging External Agents & Subscriptions (ACP / CLI Wrappers)
+
+* **Using existing coding subscriptions:** Many developers already pay for fixed-tier plans (such as Claude Code, Codex CLI, or Cursor/Antigravity) rather than raw pay-per-token APIs. They write an adapter loop using the **Agent Client Protocol (ACP)** or stdio/JSON-RPC to route DSH's UI and session logs into an external agent CLI.
+* **Comparing agents side-by-side:** Teams replace the loop to evaluate different third-party agent engines inside the exact same DSH environment, toolset, and workspace.
+
+#### 2\. Custom Multi-Agent & Graph Orchestration
+
+* **Deterministic state machines:** A standard ReAct loop lets the LLM freely decide every next step, which can drift on complex tasks. Developers swap in graph-based or finite-state workflows (like Plan → Code → Test → Review loops) where transitions are enforced in code rather than left to model discretion.
+* **Specialized sub-agent routing:** Instead of one monolithic prompt, a custom loop can act as a router—dispatching planning to a reasoning model, file edits to a fast coding model, and code review to a separate isolated context window.
+
+#### 3\. Domain-Specific Context & Memory Management
+
+* **Custom context compaction:** The default loop handles conversation history and compaction generically. For massive codebases or long-running autonomous tasks, engineers replace the loop to implement custom AST-aware pruning, vector retrieval, or sliding-window memory rules before every LLM call.
+* **Non-standard model pipelines:** If a workflow requires custom speculative decoding, ensemble voting across multiple LLMs, or human-in-the-loop approval gates between specific reasoning steps, replacing the loop gives full control over the turn lifecycle.
+
+#### 4\. Integrating Existing Python/Enterprise Backends
+
+* **Reusing legacy agent frameworks:** Organizations that already built complex orchestration in **LangGraph, CrewAI, AutoGen, or custom Python microservices** replace `dsh-agent-loop` with a thin TypeScript proxy. This lets them expose their existing backend logic through DSH's web/desktop UI, file diff viewer, and terminal sandbox without rewriting their core AI logic in TypeScript.
+
+If you are deciding whether to replace the loop for your project, let me know:
+
+* **Your primary goal** (e.g., connecting an external CLI/subscription, enforcing a strict multi-step workflow, or hooking up an existing Python backend)
+* **Whether you still want to use DSH's built-in tools** (file editing, terminal, browser) or bring your own
+
+I can tell you if a full agent replacement is necessary or if a lighter DSH plugin/hook will solve it with less code.
+
+## example
+
+example
+
+8:55 PM
+
+### example
+
+Here is a complete, real-world example of replacing `dsh-agent-loop` with a **deterministic Plan → Code → Verify agent** in TypeScript.
+
+Instead of letting a single LLM loop freely forever, this custom agent enforces three explicit phases in code while still using DSH's built-in tools (`ctx.tools`) and updating the DSH Web/Desktop UI (`ctx.emit`).
+
+---
+
+#### 1\. The Custom Agent Plugin (`index.ts`)
+
+Create a directory `./my-plan-code-agent` with a `package.json` (`"main": "index.ts"`) and this `index.ts` file:
+
+typescript
+
+```
+import type { Context } from '@deepseek-ai/cordis'
+import type { AgentFactory, AgentHandle, CreateAgentOptions } from '@deepseek-ai/dsh-agent'
+
+export const name = 'plan-code-verify-agent'
+export const inject = ['agents', 'tools', 'models'] // Inject DSH's core services
+
+export interface Config {
+  maxRetries: number
+}
+
+export function apply(ctx: Context, config: Config = { maxRetries: 2 }) {
+  const factory: AgentFactory = {
+    async create(options: CreateAgentOptions): Promise<AgentHandle> {
+      const abortController = new AbortController()
+      const { sessionId } = options
+
+      // Helper to stream status updates directly to the DSH Web/Desktop UI
+      const sendUiMessage = (text: string) => {
+        ctx.emit('agent/message', {
+          sessionId,
+          role: 'assistant',
+          content: text,
+        })
+      }
+
+      const runWorkflow = async () => {
+        try {
+          // --- PHASE 1: PLAN (Read-only model call) ---
+          sendUiMessage('### Phase 1: Generating implementation plan...\n')
+          const planResponse = await ctx.models.chat({
+            messages: [
+              { role: 'system', content: 'You are a software architect. Output a concise, step-by-step plan.' },
+              { role: 'user', content: options.prompt ?? 'Inspect the workspace.' },
+            ],
+            signal: abortController.signal,
+          })
+          sendUiMessage(`${planResponse.content}\n\n`)
+
+          // --- PHASE 2: EXECUTE (Model + DSH File/Shell Tools) ---
+          sendUiMessage('### Phase 2: Applying changes...\n')
+          const codeResponse = await ctx.models.chat({
+            messages: [
+              { role: 'system', content: 'Execute the following plan using available tools.' },
+              { role: 'user', content: `Plan:\n${planResponse.content}` },
+            ],
+            tools: ctx.tools.list(), // Expose DSH's built-in edit/bash tools
+            signal: abortController.signal,
+          })
+
+          // Dispatch any tool calls the model requested through DSH's permission/sandbox layer
+          for (const call of codeResponse.toolCalls ?? []) {
+            if (abortController.signal.aborted) return
+            const result = await ctx.tools.execute(call.name, call.arguments, { sessionId })
+            sendUiMessage(`*Ran \`${call.name}\`*\n`)
+          }
+
+          // --- PHASE 3: DETERMINISTIC VERIFY (Hardcoded test runner) ---
+          sendUiMessage('### Phase 3: Running automated verification...\n')
+          for (let attempt = 1; attempt <= config.maxRetries; attempt++) {
+            // Directly invoke DSH's built-in bash tool without asking the LLM first
+            const testResult = await ctx.tools.execute(
+              'bash',
+              { command: 'npm test' },
+              { sessionId }
+            )
+
+            if (testResult.exitCode === 0) {
+              sendUiMessage('All tests passed!')
+              break
+            }
+            sendUiMessage(`Attempt ${attempt} failed. Output:\n\`\`\`\n${testResult.stderr}\n\`\`\`\n`)
+          }
+        } catch (err: any) {
+          if (!abortController.signal.aborted) {
+            sendUiMessage(`Agent workflow error: ${err.message}`)
+          }
+        } finally {
+          // Notify DSH that this turn is finished so the UI input box unlocks
+          ctx.emit('agent/idle', { sessionId })
+        }
+      }
+
+      return {
+        sessionId,
+        done: runWorkflow(),
+        async dispose() {
+          abortController.abort()
+        },
+      }
+    },
+
+    async resume(sessionId: string): Promise<AgentHandle> {
+      return this.create({ sessionId })
+    },
+  }
+
+  // Register this factory as the sole agent engine
+  ctx.effect(() => ctx.agents.registerFactory(factory))
+}
+
+```
+
+
+
+---
+
+#### 2\. Wire It Into `cordis.patch.yml`
+
+Register your local plugin and turn off the default loop in `$DSH_HOME/profiles/web/cordis.patch.yml`:
+
+yaml
+
+```
+# 1. Disable the built-in ReAct loop
+- id: agent-loop
+  name: '@deepseek-ai/dsh-agent-loop'
+  disabled: true
+
+# 2. Mount your custom state-machine agent
+- id: custom-agent
+  name: ./my-plan-code-agent
+  config:
+    maxRetries: 3
+
+```
+
+
+
+---
+
+#### 3\. Run It
+
+Start the DSH server using your patched profile:
+
+bash
+
+```
+dsh web --profile web
+
+```
+
+
+
+When you type a prompt in the browser, DSH still uses its normal UI, workspace permissions, and `bash`/file tools—but instead of an open-ended loop, it strictly executes **Plan → Code → `npm test`**.
+
+Would you like to see a different pattern instead, such as:
+
+* **Wrapping an external CLI/ACP agent** (e.g., piping prompts to Claude Code or Codex CLI over `child_process` stdio)
+* **Forwarding turns to a Python FastAPI/LangGraph server** over HTTP/SSE
+
+Let me know which architecture matches what you want to build, and I can share that exact template.
+
+## real world example
+
+real world example
+
+8:55 PM
+
+### real world example
+
+In actual production and community projects, developers rarely write a brand-new loop from scratch just for fun—they replace `dsh-agent-loop` to solve concrete architectural problems. Here are **three documented real-world examples** of how DeepSeek's own team and the open-source community replace the agent loop:
+
+---
+
+#### 1\. DeepSeek's Own "Super Agent" (Router + Parallel Worker Loop)
+
+DeepSeek built **Super Agent**—an autonomous, always-on coding agent that monitors GitHub issues and chat channels—entirely as a set of DSH plugins rather than forking the codebase. [](https://www.youtube.com/watch?v=frQqgYRDnAc)
+
+* **Why they replaced the loop:** A standard single-session ReAct loop gets bogged down by context bloat when handling multiple concurrent GitHub issues, and loses state if a local terminal closes. [](https://www.youtube.com/watch?v=frQqgYRDnAc)
+* **How it works:** They replaced the monolithic `dsh-agent-loop` with a **lightweight router loop** paired with **isolated worker agents**. When a GitHub webhook or chat message arrives, the router loop schedules tasks and spawns isolated sub-sessions (`ctx.agents.create()`) for each coding task. Each worker gets a clean context window to edit files and run tests, then reports its summary back to the router. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md)
+
+---
+
+#### 2\. The ACP / External Subscription Bridge (Wrapping Claude Code, Codex, or AGY)
+
+One of the most common community replacements is swapping DSH's loop for an **Agent Client Protocol (ACP) bridge**—such as wrapping `claude-code`, `codex`, or `agy acp`. [](https://discuss.ai.google.dev/t/can-deepseek-harness-replace-its-agent-loop-with-agy-acp-under-a-personal-plan/204265?gl=us)
+
+* **Why developers do it:** Developers who already pay for fixed-tier coding subscriptions (rather than pay-per-token API keys) want to use DSH's open-source Web UI, trajectory viewer, and plugin ecosystem without paying twice for LLM API calls. [](https://www.deepseek.com/en/harness/)
+* **How it works:** As documented in [community ACP discussions](https://discuss.ai.google.dev/t/can-deepseek-harness-replace-its-agent-loop-with-agy-acp-under-a-personal-plan/204265?gl=us), they disable `@deepseek-ai/dsh-agent-loop` and mount a middleware plugin that spawns the external CLI over `stdio` / JSON-RPC:  
+```  
+User Prompt → DSH Web UI → Custom ACP Agent Plugin → External CLI (stdio)  
+```  
+The external CLI handles its own planning and tool execution under the user's existing subscription, while the DSH plugin translates its stdout JSON-RPC stream into DSH session events so diffs, terminal outputs, and permission prompts render natively in DSH's UI. [](https://discuss.ai.google.dev/t/can-deepseek-harness-replace-its-agent-loop-with-agy-acp-under-a-personal-plan/204265?gl=us)
+
+---
+
+#### 3\. Context Ablation & Replay Harness (Automated Agent Debugging)
+
+A developer shared a [real-world debugging plugin on Reddit](https://www.reddit.com/r/LLMDevs/comments/1vyaxxw/i%5Fbuilt%5Fa%5Fdeepseek%5Fharness%5Fplugin%5Fthat%5Fproves%5Fwhy/) that replaces standard live execution with a **deterministic replay and ablation loop**. [](https://www.reddit.com/r/LLMDevs/comments/1vyaxxw/i%5Fbuilt%5Fa%5Fdeepseek%5Fharness%5Fplugin%5Fthat%5Fproves%5Fwhy/)
+
+* **Why they built it:** When an agent makes a bad tool call on step 15 of a long session, it is hard to know whether a system instruction, a previous file read, or a tool error caused the hallucination.
+* **How it works:** Because DSH records everything in an append-only session log, their custom loop reads a historical step from the session log, systematically **removes ("ablates") one piece of context at a time** (a specific file snippet, rule, or prior tool output), and replays the exact model call k times per piece. By measuring whether removing a piece of context changes the model's decision, the custom loop mathematically proves which context caused the failure. [](https://levelup.gitconnected.com/deepseek-harness-isnt-a-coding-agent-7d2de021b2d0)
+
+---
+
+#### 4\. Programmatic Tool Calling (PTC) Mode
+
+Built directly into DSH as an alternative execution mode, **PTC (Programmatic Tool Calling)** changes the standard "call one tool → wait for LLM → call next tool" loop. [](https://www.youtube.com/watch?v=9F9x3MufdMQ)
+
+* **Why it exists:** Chaining 10 sequential file searches or API lookups through full LLM turns wastes tokens and latency.
+* **How it works:** Instead of emitting individual tool calls, the PTC agent loop instructs the model to write a single executable script that orchestrates multiple tool calls, loops, and data transformations in one pass, returning only the final filtered output back into the model's context window. [](https://levelup.gitconnected.com/deepseek-harness-isnt-a-coding-agent-7d2de021b2d0)
+
+Are you looking to build something similar to one of these patterns—like **bridging an existing CLI/subscription**, **running parallel sub-agents**, or **customizing context/replay**? Let me know your setup and I can point you to the exact DSH packages (`dsh-agent`, `dsh-sessions`, or ACP adapters) to use.
+
++8
+
+* [](https://discuss.ai.google.dev/t/can-deepseek-harness-replace-its-agent-loop-with-agy-acp-under-a-personal-plan/204265?gl=us)  
+Google AI Developers Forum  
+Can DeepSeek Harness replace its agent loop with agy ACP ...  
+DeepSeek Harness (DSH) has a pluggable agent loop. middleware that launches the official, unmodified agy acp process locally and c...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md)  
+GitHub  
+deepseek-harness/packages/core/agent-loop/README.md at master · deepseek-ai/deepseek-harness · GitHub  
+Default agent driver creating fresh agents or resuming persisted sessions; drives turns through model requests, streamed responses...
+* [](https://levelup.gitconnected.com/deepseek-harness-isnt-a-coding-agent-7d2de021b2d0)  
+Level Up Coding  
+DeepSeek Harness Isn't a Coding Agent  
+\# Plugins have no permission model. DeepSeek Harness vs Others? DeepSeek Harness (dsh) is an open-source agent harness released by...
+
+Show all
+
+## can it parallel tool calls by default wo ptc
+
+can it parallel tool calls by default wo ptc
+
+8:58 PM
+
+### can it parallel tool calls by default wo ptc
+
+ \[Highlight start\] **Yes — DeepSeek Harness executes parallel tool calls by default in Standard mode without PTC** \[Highlight end\] **.** 
+
+When the LLM emits multiple `tool_use` blocks in a single assistant turn, the default `dsh-agent-loop` and tool executor automatically schedule and run **concurrency-safe (read-only) tool calls simultaneously** in the same step, rather than running them one by one. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md)
+
+#### How Default Parallel Execution Works (Without PTC)
+
+* **Read-only calls run concurrently.** Tools marked as concurrency-safe (such as reading multiple files, running `grep`/search queries, or inspecting status) are dispatched in parallel up to the executor's `maxParallelToolCalls` concurrency limit. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/tools.md)
+* **State-mutating calls act as barriers.** Tools that mutate shared state (such as writing/editing files or running arbitrary shell commands) are treated as execution barriers and serialized so parallel calls do not corrupt files or hit race conditions.
+* **Subagents also support parallel fan-out.** Even in standard mode, the model can invoke multiple `spawn` or `fork` subagent calls in a single turn to run isolated tasks concurrently.
+
+#### How This Differs from PTC Mode
+
+| Feature                   | Default Standard Mode                                                                    | PTC (Programmatic Tool Calling) Mode                                                           |
+| ------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Mechanism**             | Model emits multiple JSON tool\_call blocks in one turn.                                 | Model writes a single executable Python/JS script calling tool stubs.                          |
+| **Concurrency**           | Runs independent read-only calls in parallel via maxParallelToolCalls.                   | Runs loops, Promise.all / async logic, and data filtering inside a sandboxed subprocess.       |
+| **Context Window Impact** | Every raw tool result is appended back into the LLM's conversation history.              | Intermediate results stay in the script; only the final printed output enters the LLM context. |
+| **When to Use**           | Parallel lookups (e.g., reading 4 files at once) where the model needs the raw contents. | Multi-step pipelines (e.g., searching 20 files, filtering matches, and aggregating results).   |
+
+#### Customizing Concurrency Limits
+
+If you are writing a custom tool or tuning the executor in code, you control parallel behavior in two places (documented in the DeepSeek Harness Tools Subsystem Docs):
+
+1. **Tool definition safety:** Mark custom read-only tools as concurrency-safe in `defineTool` so the scheduler knows they can run alongside other calls without acting as a barrier. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/tools.md)
+2. **Batch concurrency cap:** Override `maxParallelToolCalls` on the tool executor configuration (or per `ToolBatchInput`) to raise or throttle how many calls execute simultaneously. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/tools.md)
+
+Are you trying to **tune concurrency limits** for your own custom tools, or **prevent rate limits / hardware overload** when the model fans out too many parallel calls at once? Let me know and I can show you the exact `defineTool` flags or `cordis.patch.yml` config to adjust it.
+
++5
+
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md)  
+GitHub  
+deepseek-harness/packages/core/agent-loop/README.md at master · deepseek-ai/deepseek-harness · GitHub  
+dsh-agent-loop creates fresh agents or resumes persisted sessions, then drives each turn through model requests, streamed response...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/tools.md)  
+GitHub  
+deepseek-harness/docs/subsystems/tools.md at master  
+Positive integer overriding the executor's concurrency limit for this batch. \* Applies to concurrency-safe root calls; program sub...
+* [](https://www.reddit.com/r/DeepSeek/comments/1vnamjq/the%5Fdeeseek%5Fharness/)  
+Reddit·r/DeepSeek  
+The DeeSeek Harness : r/DeepSeek - Reddit  
+Read-only calls can run in parallel; state-mutating or unverifiable ones act as barriers. The system also distinguishes queued mes...
+
+Show all
+
 
 
 
