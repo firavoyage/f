@@ -371,6 +371,10 @@ create repo pre commit hook or script of `file_metadata: path -> ctime mtime ...
 
 on repo management, you may have a `file_metadata.yaml` on root
 
+doesnt always matter. could be implied sometimes.
+
+nice to have though.
+
 # misc
 
 ## use cases

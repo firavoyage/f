@@ -267,8 +267,6 @@ export function app({
       set_thread_index(thread_index)
     },
     set_thread({ thread, is_active }) {
-      log(thread)
-
       set_thread(thread)
       set_is_active(is_active)
     },

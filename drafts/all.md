@@ -1091,6 +1091,7 @@ repo: <!-- init, clone, save/checkpoint, sync, restore -->
 - plan
 - research git filter repo non text binary file history
 - analyze forgejo
+- extension file metadata
 
 glaze:
 

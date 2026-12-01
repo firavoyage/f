@@ -22,9 +22,7 @@ use modern tech such as es module
 
 tsconfig path starts from source
 
-avoid typescriptism. define types. do not fix types.
-
-be straightforward. do not create typing contract files. do not write any role aria attrs on web. write `foo` instead of `data-foo`.
+be straightforward and avoid typescriptism. define types. do not fix types. do not create typing contract files. 
 
 skip git, build, or test by default
 
@@ -43,6 +41,18 @@ you may see `log`, an alias of `console.log`.
 `sleep` from `lib/time` takes seconds.
 
 they are from `lib/global.ts`. they are generally self explanatory and you may guess their behavior. you can check their implementation when debugging.
+
+# Component Structure
+
+```
+.message
+  .message_content
+    .message_prose
+    .message_controls
+      .message_set_focus
+```
+
+do not write any role aria attrs on web. write `foo` instead of `data-foo`.
 
 # React Hooks
 
@@ -64,3 +74,8 @@ you may define `search_threads: Search threads by title` on `localization/en.yam
 
 only en for now
 
+# Docs
+
+before writing css, read corresponding design guidelines if existings, e.g. `web/design/utilitarian.md` for `utilitarian.css`
+
+before writing components, read `node_modules/@base-ui/react/docs/index.md`
