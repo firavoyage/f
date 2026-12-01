@@ -1692,3 +1692,41 @@ pi-updater · Packages - Pi coding agent
 November 19, 2026 — Manual /update checks still offer it. If the automatic version check fails, it can use a cached result. After an update restarts P...
 
 
+
+# . sh
+
+```
+ ~ % pi install npm:pi-better-edit
+Installing npm:pi-better-edit...
+npm warn Unknown user config "prefer-frozen-lockfile". This will stop working in the next major version of npm.
+npm warn Unknown user config "resolution-mode". This will stop working in the next major version of npm.
+
+added 13 packages in 4s
+Installed npm:pi-better-edit
+ ~ % pi install npm:@narumitw/pi-plan-mode
+
+Installing npm:@narumitw/pi-plan-mode...
+npm warn Unknown user config "prefer-frozen-lockfile". This will stop working in the next major version of npm.
+npm warn Unknown user config "resolution-mode". This will stop working in the next major version of npm.
+
+added 5 packages in 5s
+Installed npm:@narumitw/pi-plan-mode
+```
+
+```
+
+ ▀▀█  v1.6.0
+ █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+ Press ctrl+o to show full startup help and loaded resources.
+
+ Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+
+
+[Context]
+  .pi/agent/AGENTS.md
+
+[Extensions]
+  @narumitw/pi-plan-mode:dist, pi-bar:status-footer.ts, pi-better-edit:dist, pi-usage-widget, pi-web-access:dist
+
+```
+

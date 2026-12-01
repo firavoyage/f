@@ -1,3 +1,5 @@
+# Coding Style
+
 use typescript, bun, vite.
 
 on naming, use snake case, verb noun for actions, predicate for bools, plural for iterables and records
@@ -14,17 +16,17 @@ use type, no interface
 
 use `==` and `!=`, no `===`.
 
-tsconfig path starts from source
-
 use modern tech such as es module
 
 avoid typescriptism. you may define types. you do not have to fix types.
 
-# Workflow
+# Notes
+
+tsconfig path starts from source
 
 skip git, build, or test by default
 
-use edit to find and replace text that only occurs once. use shell when it fails.
+use edit to find and replace text that occurs exactly once. use shell when it fails.
 
 read spec/readme before writing specs
 

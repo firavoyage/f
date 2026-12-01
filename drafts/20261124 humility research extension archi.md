@@ -1838,6 +1838,149 @@ The Agent2Agent (A2A) Protocol is an open standard designed to facilitate commun
 
 Show all
 
+# how do you write extensions for deepseek harness
+
+To write extensions (called plugins) for **DeepSeek Harness (`dsh`)**, you  \[Highlight start\] create a **TypeScript module built on the `@deepseek-ai/cordis` framework** and register it using a YAML patch file \[Highlight end\] . [](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/)
+
+Because DeepSeek Harness uses an "everything is a plugin" architecture, every capability—from custom agent tools to UI panels—is registered through a scoped `Context` object passed into an `apply(ctx)` function. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+---
+
+### 1\. Create the Basic Plugin Module
+
+According to the DeepSeek Harness Developer Docs, the simplest way to start is by creating a standalone `.ts` file outside your main repository. [](https://www.ssdnodes.com/learn/write-your-own-dsh-plugin)
+
+Create a file named `my-plugin.ts`:
+
+typescript
+
+```
+import type { Context } from '@deepseek-ai/cordis'
+
+// Optional metadata used to label the plugin in logs and diagnostics
+export const name = 'my-plugin'
+
+// Optional: declare services this plugin requires before running
+export const inject = ['tools'] 
+
+// The main entry point called by Cordis when the plugin loads
+export function apply(ctx: Context) {
+  console.log('[my-plugin] Plugin loaded successfully!')
+  
+  // Anything registered on `ctx` is automatically cleaned up when unloaded
+}
+
+```
+
+
+
+* **Lifecycle Management.** Cordis manages plugins using "fibers". Any event listeners, tools, or UI elements you register on `ctx` are automatically torn down if the plugin is disabled or reloaded. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+---
+
+### 2\. Register a Custom Tool (Common Use Case)
+
+If you want to give the agent a new capability, import `defineTool` from `@deepseek-ai/dsh-tools` and register it inside `apply(ctx)`. As shown in this [Medium Step-by-Step Tutorial](https://medium.com/@breathofcode/building-your-first-deepseek-harness-plugin-a-step-by-step-tutorial-df8451fec66a), tools require three things: `parameters`, `output`, and `execute`. [](https://medium.com/@breathofcode/building-your-first-deepseek-harness-plugin-a-step-by-step-tutorial-df8451fec66a)
+
+typescript
+
+```
+import type { Context } from '@deepseek-ai/cordis'
+import { defineTool } from '@deepseek-ai/dsh-tools'
+
+export const name = 'greet-tool'
+export const inject = ['tools']
+
+export function apply(ctx: Context) {
+  ctx.tools.register(
+    defineTool({
+      name: 'greet_user',
+      description: 'Generates a custom greeting for a user.',
+      // Flat property map (do not wrap in a top-level JSON Schema object)
+      parameters: {
+        userName: {
+          type: 'string',
+          description: 'The name of the person to greet.',
+        },
+      },
+      // Output schema and render function are strictly required
+      output: {
+        schema: { type: 'object', additionalProperties: true },
+        render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
+      },
+      async execute(args: { userName: string }) {
+        return { message: `Hello, ${args.userName}!` }
+      },
+    })
+  )
+}
+
+```
+
+
+
+* **Strict Output Requirement.** Omitting the `output: { schema, render }` block will cause DeepSeek Harness to fail during boot. [](https://medium.com/@breathofcode/building-your-first-deepseek-harness-plugin-a-step-by-step-tutorial-df8451fec66a)
+
+---
+
+### 3\. Load and Run Your Extension
+
+To test your plugin without modifying the core codebase, create a `cordis.yml` overlay file next to your script and point it to the **absolute path** of your TypeScript file. [](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/)
+
+Create `cordis.yml`:
+
+yaml
+
+```
+- insert:
+    - id: my-custom-plugin
+      name: '/absolute/path/to/your/my-plugin.ts'
+
+```
+
+
+
+Launch DeepSeek Harness with the `--patch` flag to inject your configuration: [](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/)
+
+bash
+
+```
+dsh web --patch ./cordis.yml
+
+```
+
+
+
+Once running, open the local Web UI (typically `http://127.0.0.1:3080`) and check your terminal to confirm your plugin's startup log appears. [](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/)
+
+---
+
+### Alternative Extension Methods
+
+Depending on what you are trying to build, you do not always need to write a Cordis plugin from scratch:
+
+* **Use Creator Mode.** DeepSeek Harness includes a built-in "Creator mode" where you can describe a tool or UI overlay in plain English, and the agent will generate and wire up the Cordis plugin file for you. (Note: Opinions on [Reddit](https://www.reddit.com/r/DeepSeek/comments/1vthl6g/deepseek%5Fharness%5Fthe%5Feverything%5Fis%5Fa%5Fplugin%5Fpitch/) are mixed—while great for simple tools, users note that complex extensions still require manual coding.) [](https://www.deepseek.com/en/harness/)
+* **Connect an MCP Server.** If you just want to connect external APIs or databases, DeepSeek Harness natively supports the **Model Context Protocol (MCP)**. You can install existing MCP servers directly via prompt or configuration without writing TypeScript. [](https://www.youtube.com/watch?v=1ePouMEPyrQ)
+* **Build UI & Review Extensions.** For advanced interface changes, consult the [DeepSeek Harness Extension Cookbook](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md) to hook into `agent/assistant-stream` events or register custom `forgePanel` code-review lenses. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+Are you looking to build a **custom agent tool**, a **UI/overlay extension**, or connect an **external API**? Let me know what you have in mind, and I can put together a starter template for your specific use case.
+
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)  
+GitHub  
+deepseek-harness/docs/cookbook/extension-cookbook.md at master · deepseek-ai/deepseek-harness · GitHub  
+A UI plugin combines durable session/event records (Assistant settlements, turn/step boundaries, and tool activity) with transient...
+* [](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/)  
+![](https://encrypted-tbn1.gstatic.com/faviconV2?url=https://deepseek-harness.github.io&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL)  
+GitHub Pages documentation  
+Your first plugin | DeepSeek Harness - GitHub Pages  
+In Harness, a plugin is a TypeScript module that exports an apply function. Web overlay that inserts the local plugin. Start the W...
+* [](https://www.deepseek.com/en/harness/)  
+DeepSeek  
+DeepSeek Harness | Explore the limits of intelligence  
+Install plugins, or create them through chat in “Creator mode”, to extend tools, skills, and the interface. Creator mode Write a P...
+
+Show all
+
 # how do you write extensions in code for deepseek harness to customize web ui
 
 8:44 AM

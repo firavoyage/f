@@ -1,6 +1,5 @@
 import { use_sync_theme } from 'lib/web/use sync theme'
 import { use_window_active } from 'lib/web/use window active'
-// import 'web/design/app.css'
 import 'web/design/utilitarian.css'
 
 import { copy } from 'lib/web/clipboard'
