@@ -108,6 +108,11 @@ export function App({
     new_thread() {
       set_thread_id(nil)
     },
+    new_thread_on_new_tab() {
+      let url = new URL(window.location.href)
+      url.searchParams.delete('thread')
+      window.open(url.href, '_blank')
+    },
     open_settings() {
       set_modal_settings_open(true)
     },
@@ -139,6 +144,10 @@ export function App({
     {
       command: 'new_thread',
       key: 'alt+n',
+    },
+    {
+      command: 'new_thread_on_new_tab',
+      key: 'ctrl+alt+n',
     },
     {
       command: 'open_settings',
@@ -380,7 +389,17 @@ export function App({
     return (
       <div className="sidebar">
         <div className="nav">
-          <button className="link nav_new_thread" onClick={commands.new_thread}>
+          <button
+            className="link nav_new_thread"
+            onClick={(event) => {
+              if (event.ctrlKey) {
+                commands.new_thread_on_new_tab()
+                return
+              }
+
+              commands.new_thread()
+            }}
+          >
             {text('new_thread')}
           </button>
         </div>

@@ -52,10 +52,6 @@ t3.chat
 
 > you dont have to review them manually. take them as an impl that _just_ works. clone them as ref for llms.
 
----
-
-integrate w model catalog, provide useful metadata for model picker
-
 ## s
 
 find use cases:

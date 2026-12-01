@@ -162,4 +162,8 @@ make vimium a plugin, remove react ref injection in favor of dom api
 
 > 0.14
 
+integrate w model catalog, provide useful metadata for model picker. show model picker on settings on web.
+
+> 0.15
+
 
