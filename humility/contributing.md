@@ -42,7 +42,9 @@ you may see `log`, an alias of `console.log`.
 
 they are from `lib/global.ts`. they are generally self explanatory and you may guess their behavior. you can check their implementation when debugging.
 
-# Component Structure
+# Web
+
+component structure
 
 ```
 .message
@@ -52,7 +54,11 @@ they are from `lib/global.ts`. they are generally self explanatory and you may g
       .message_set_focus
 ```
 
-do not write any role aria attrs on web. write `foo` instead of `data-foo`.
+you may have simple names wo reflecting full nesting hierarchy, such as `.message_set_focus` instead of `.message_controls_set_focus`.
+
+you can have many semantic classes (and their hierarchy) inside one component function, e.g. `.app` `.sidebar, .sidebar_logo, .sidebar_nav` `.main .main...` inside one `App`, whether or not separated as distinct functions.
+
+do not write any role aria attrs. write `focus` instead of `data-focus`.
 
 # React Hooks
 
