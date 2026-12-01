@@ -1,6 +1,7 @@
 // import mousetrap from 'mousetrap';
 // import 'mousetrap-global-bind';
 import './_mousetrap'
+import { use_keyboard } from './use keyboard'
 
 const { max } = Math
 
@@ -72,15 +73,25 @@ export function bind(
     global = true,
     priority = 0,
     when = true,
-  } = {},
+  }: use_keyboard = {},
 ): number {
   shortcut = normalize(shortcut)
+  let handler = (e) => {
+    if (is(when, 'function') && !when() || is(when, 'boolean') && !when) {
+      return
+    }
+
+    prevent_default && e.preventDefault?.()
+    stop_propagation && e.stopPropagation?.()
+
+    action(e)
+  }
 
   if (!shortcuts.has(shortcut)) {
     shortcuts.set(shortcut, new Set())
   }
   shortcuts.get(shortcut)?.add(shortcutid)
-  bindings.set(shortcutid, { shortcut, action, priority })
+  bindings.set(shortcutid, { shortcut, action: handler, priority })
 
   // it will work whether it overrides or not
   if (global) {

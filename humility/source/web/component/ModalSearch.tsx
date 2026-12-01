@@ -122,7 +122,7 @@ export function ModalSearch({ files, commands, shortcuts }: ModalSearchProps) {
             />
           </div>
           <div className="modal_search_results">
-            <Scroll>
+            <Scroll noscrollbar>
               {map(results, ({ id, label, info }, index) => (
                 <button
                   className="modal_search_result"

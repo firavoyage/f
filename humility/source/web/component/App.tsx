@@ -18,6 +18,7 @@ import { Markdown } from 'web/component/Markdown'
 import { Scroll } from 'web/component/Scroll'
 import { Textarea } from 'web/component/Textarea'
 import { convert_thread_index_to_files } from 'utility/search'
+import { bind, unbind } from 'lib/web/keyboard'
 
 const max_title_length = 65 * 2
 
@@ -88,46 +89,16 @@ export function App({
     set_modal_prompt_placeholder(placeholder)
   }
 
-  function use_vimium(on) {
-    const jk_scroll_distance = 60
-    const du_scroll_percentage = 0.5
-    const space_scroll_percentage = 0.9
-    const distances = {
-      j: jk_scroll_distance,
-      k: -jk_scroll_distance,
-      d: du_scroll_percentage,
-      u: -du_scroll_percentage,
-      space: space_scroll_percentage,
-      'shift+space': -space_scroll_percentage,
-    }
-    const field_tags = ['input', 'textarea']
+  // extensions
+  use_effect(() => {
+    let cleanups = set()
 
-    function is_inserting() {
-      return has(field_tags, document.activeElement?.tagName.toLowerCase())
+    if (should_use_vimium) {
+      cleanups.add(vimium())
     }
 
-    use_keyboard(
-      'esc',
-      () => {
-        document.activeElement?.blur()
-      },
-      {
-        when: () => on && is_inserting(),
-      },
-    )
-
-    use_keyboard('i', () => prompt_field?.current?.focus(), {
-      when: () => on && !is_inserting(),
-    })
-
-    map(distances, ([key, distance]) =>
-      use_keyboard(key, () => scroll_by(content, distance), {
-        when: () => on && !is_inserting(),
-      }),
-    )
-  }
-
-  use_vimium(should_use_vimium)
+    return () => map(cleanups, call)
+  }, [should_use_vimium])
 
   let commands = {
     new_thread() {
@@ -602,7 +573,7 @@ export function App({
   )
 }
 
-function vimium(on: bool) {
+function vimium() {
   const content = document.querySelector('.page .scroll_content')
   const prompt_field = document.querySelector('.prompt_textarea .textarea')
 
@@ -623,25 +594,35 @@ function vimium(on: bool) {
     return has(field_tags, document.activeElement?.tagName.toLowerCase())
   }
 
-  use_keyboard(
-    'esc',
-    () => {
-      document.activeElement?.blur()
-    },
-    {
-      when: () => on && is_inserting(),
-    },
+  let listeners = set()
+
+  listeners.add(
+    bind(
+      'esc',
+      () => {
+        document.activeElement?.blur()
+      },
+      {
+        when: () => is_inserting(),
+      },
+    ),
   )
 
-  use_keyboard('i', () => prompt_field?.focus(), {
-    when: () => on && !is_inserting(),
-  })
-
-  map(distances, ([key, distance]) =>
-    use_keyboard(key, () => scroll_by(content, distance), {
-      when: () => on && !is_inserting(),
+  listeners.add(
+    bind('i', () => prompt_field?.focus(), {
+      when: () => !is_inserting(),
     }),
   )
+
+  map(distances, ([key, distance]) =>
+    listeners.add(
+      bind(key, () => scroll_by(content, distance), {
+        when: () => !is_inserting(),
+      }),
+    ),
+  )
+
+  return () => map(listeners, unbind)
 }
 
 declare global {

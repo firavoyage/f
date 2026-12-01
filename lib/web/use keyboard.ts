@@ -1,7 +1,6 @@
 import { bind, unbind } from 'lib/web/keyboard'
-import { useEffect } from 'react'
 
-type use_keyboard = Partial<{
+export type use_keyboard = Partial<{
   prevent_default: boolean
   stop_propagation: boolean
   global: boolean
@@ -24,32 +23,11 @@ export function use_keyboard(
   action: (event: KeyboardEvent) => void,
   options: use_keyboard = {},
 ) {
-  const {
-    prevent_default = true,
-    stop_propagation = true,
-    global = true,
-    priority = 0,
-    when = true,
-  } = options
-
-  useEffect(() => {
-    if (is(when, 'boolean') && !when) {
-      return
-    }
-
+  use_effect(() => {
     const shortcutid = bind(
       shortcut,
-      (e) => {
-        if (is(when, 'function') && !when()) {
-          return
-        }
-
-        prevent_default && e.preventDefault?.()
-        stop_propagation && e.stopPropagation?.()
-
-        action(e)
-      },
-      { global, priority },
+      action,
+      options,
     )
 
     return () => unbind(shortcutid)
