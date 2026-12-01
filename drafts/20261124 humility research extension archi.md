@@ -1838,4 +1838,1149 @@ The Agent2Agent (A2A) Protocol is an open standard designed to facilitate commun
 
 Show all
 
+# how do you write extensions in code for deepseek harness to customize web ui
+
+8:44 AM
+
+### how do you write extensions in code for deepseek harness to customize web ui
+
+To customize the DeepSeek Harness (DSH) Web UI in code,  \[Highlight start\] write a **Cordis plugin package** that injects components into UI slots, overrides theme tokens, or listens to live agent event streams \[Highlight end\] . Because DSH is built on the [Cordis plugin framework](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md), every UI registration acts as a reversible effect that cleanly hot-reloads or unloads without modifying core code. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+---
+
+#### 1\. Project Structure & Manifest
+
+A standard Web UI extension bundle consists of a `package.json` manifest, a browser-side entry file (often `client.js` or compiled from TypeScript), and an optional `cordis.patch.yml` file to declare how the bundle mounts into the plugin tree. [](https://www.deepseek.com/en/harness/)
+
+text
+
+```
+my-ui-plugin/
+├── package.json       # Declares the dsh bundle/client entry points
+├── client.js          # Browser-side Cordis plugin code
+└── cordis.patch.yml   # Optional configuration rows for the loader
+
+```
+
+
+
+In `package.json`, add a `dsh` field to tell the loader how to mount your plugin: 
+
+json
+
+```
+{
+  "name": "@your-scope/dsh-custom-ui",
+  "version": "0.1.0",
+  "main": "./client.js",
+  "dsh": {
+    "bundle": "./cordis.patch.yml"
+  }
+}
+
+```
+
+
+
+---
+
+#### 2\. Core Web UI Extension Mechanisms
+
+Every plugin exports a `name`, an optional `inject` array of required services, and an `apply(ctx)` function. Depending on what part of the Web UI you want to customize, use the following APIs inside `apply(ctx)`: [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+##### A. Injecting Components into UI Slots (`ctx.slots`)
+
+The DSH Web Client exposes named slots across the interface (such as floating overlays, settings panels, and plugin rows). [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/ui-plugin-manager/README.md)
+
+* **Floating Overlays (`shell.overlay`):** Render always-on-top widgets like timers, calculators, or custom panels across the frame.
+* **Settings Panels (`settings.section` / `settings.general.item`):** Add custom configuration forms to the settings view.
+* **Plugin Config Rows (`plugins.row.config`):** Register a custom configuration view on your plugin's card in the Plugin Manager. [](https://github.com/deepseek-ai/deepseek-harness/discussions/4353)
+
+javascript
+
+```
+export const name = 'my-custom-overlay'
+export const inject = ['slots']
+
+export function apply(ctx) {
+  ctx.slots.inject('shell.overlay', () =>
+    ctx.slots.register(
+      { name: 'shell.overlay', key: 'my-custom-overlay#widget' },
+      () => {
+        // Return your UI element / JSX component
+        const el = document.createElement('div')
+        el.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:999;'
+        el.textContent = 'Custom DSH Widget'
+        return el
+      }
+    )
+  )
+}
+
+```
+
+
+
+##### B. Customizing Themes & Colors (`ctx.theme.overrideTokens`)
+
+To restyle the interface without breaking light/dark mode or introducing brittle CSS overrides, override DSH's design tokens using `ctx.theme.overrideTokens()`. Pass a unique source ID so re-applying replaces your layer cleanly instead of stacking. [](https://github.com/cndoin/dsh-custom-theme)
+
+javascript
+
+```
+export const name = 'my-custom-theme'
+export const inject = ['theme']
+
+export function apply(ctx) {
+  ctx.theme.overrideTokens('my-custom-theme', {
+    '--dsw-alias-bg-base': 'rgba(20, 22, 30, 0.85)',
+    '--dsw-specific-sidebar-fill': 'rgba(15, 17, 24, 0.90)'
+  })
+}
+
+```
+
+
+
+##### C. Reacting to Live Streams & Chat Nodes
+
+For plugins that interact with agent execution or render custom message types inside the conversation feed, see the [DeepSeek Harness Extension Cookbook](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md): 
+
+* **Live Token & Event Streams:** Subscribe to `ctx.on('agent/assistant-stream', ...)` for live token chunks and `session/event` for durable turn boundaries and tool calls. Send user prompts back into the loop via `agent.followup()` or `agent.steer()`.
+* **Custom Chat Rows:** Register a `ConversationNodeDefinition` alongside a keyed `conversation.chat.node` renderer to display rich interactive business rows inside the chat stream. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+---
+
+#### 3\. Testing & Loading Your Plugin
+
+You can test and install your UI extension locally without modifying the main repository: [](https://www.youtube.com/watch?v=9F9x3MufdMQ)
+
+1. **Test via CLI Patch Overlay:** Run the web profile with the `--patch` flag pointing to your local `cordis.patch.yml` to test changes with hot-reload:  
+bash  
+```  
+dsh web --patch ./path/to/cordis.patch.yml  
+```  
+
+2. **Install into Your Web Profile:** Add the packaged plugin directly to your active profile using the CLI:  
+bash  
+```  
+dsh plugin --profile web add ./path/to/my-ui-plugin  
+```  
+
+3. **Inspect Live Slots & Configs:** In Standard or Creator mode, you can use the built-in [cordis\_inspect tool](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/extensions/tool-cordis/README.md) (e.g., querying `runtimeSlots.listSubTree`) to discover exact slot names, active plugin IDs, and configuration schemas at runtime. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)
+
+If you have a specific UI change in mind, let me know:
+
+* **What element** you want to add or change (a sidebar panel, chat renderer, floating widget, or theme)
+* Whether you are targeting the **browser Web UI** or the **Electron desktop app**
+
+I can write a complete, working starter template tailored to that slot.
+
++9
+
+* [](https://www.deepseek.com/en/harness/)  
+DeepSeek  
+DeepSeek Harness | Explore the limits of intelligence  
+Thinkingshell.overlay is a frame-wide floating layer — the right target for an always-on-top window.
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)  
+GitHub  
+extension-cookbook.md - deepseek-harness - GitHub  
+deepseek-harness/docs/cookbook/extension-cookbook.md at master · deepseek-ai/deepseek-harness · GitHub # A UI plugin A UI plugin c...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)  
+GitHub  
+deepseek-harness/docs/architecture.md at master  
+\# Cordis \* Cordis is the framework under dsh: plugins contribute services, typed events, and reversible effects to a shared contex...
+
+Show all
+
+## what do ppl say
+
+what do ppl say
+
+8:48 AM
+
+### what do ppl say
+
+Developer sentiment around DeepSeek Harness (DSH)—and its plugin-driven customization—is split between **strong enthusiasm for its open, modular architecture** and **frustration with preview-stage bugs, token burn, and configuration friction**.
+
+---
+
+#### What Developers Praise
+
+* **True Top-to-Bottom Modularity:** Reviewers on [YouTube](https://www.youtube.com/watch?v=1ePouMEPyrQ) and [X](https://x.com/omarsar0/status/2093350462229487760) frequently highlight the Cordis "everything is a plugin" architecture as its biggest differentiator over closed tools like Claude Code or Codex. Because sidebars, file icons, prompt windows, tools, and even the agent loop are swappable plugins, developers appreciate being able to customize the UI and workflows without forking the core codebase. [](https://x.com/omarsar0/status/2093350462229487760)
+* **Creator Mode & Self-Modification:** Tech bloggers at [Offloop](https://offloop.org/learn/deepseek-harness-creator-mode) point to **Creator Mode**—where the agent writes, hot-reloads, and mounts new UI or tool plugins for itself mid-session—as a standout feature for rapid prototyping. [](https://offloop.org/learn/deepseek-harness-creator-mode)
+* **Model & Subagent Agnosticism:** In a hands-on engineering review on [DeepInfra](https://deepinfra.com/blog/deepseek-harness-review), developers noted that DSH acts as an open, MIT-licensed orchestration layer capable of routing to dozens of third-party providers or delegating tasks to external subagents like Claude Code and Codex. [](https://deepinfra.com/blog/deepseek-harness-review)
+* **Active Plugin Ecosystem:** According to DeepSeek Harness on X, the community has created roughly 35,000 third-party plugins (ranging from custom voice chat and multi-agent workflow canvases to playful desktop pets and UI tabs), with about 60% of active users running at least one. [](https://x.com/DeepSeekHarness/status/2119431663642153128)
+
+---
+
+#### Common Criticisms & Pain Points
+
+* **High Token Consumption & Latency:** Several users on [Reddit's r/DeepSeek](https://www.reddit.com/r/DeepSeek/comments/1vnpt5n/my%5Ffirst%5Fimpressions%5Fof%5Fdeepseek%5Fharness/) and [X](https://x.com/PawelHuryn/status/2111730046691836064) note that while DSH squeezes slightly higher benchmark scores out of DeepSeek models, its heavy use of subagents and large accumulated contexts can feel slow and drive up token usage significantly compared to leaner harnesses. [](https://www.reddit.com/r/DeepSeek/comments/1vnpt5n/my%5Ffirst%5Fimpressions%5Fof%5Fdeepseek%5Fharness/)
+* **Plugin Complexity & Config Friction:**
+  * One user on Reddit's r/DeepSeek pointed out that browsing built-in plugins can feel overwhelming because many lack clear descriptions, while others noted frustration that standard configs like MCP servers live inside nested `cordis*.yml` files rather than a simple top-level JSON file.
+  * On X, skeptical engineers warned that making _everything_ a plugin introduces a "compatibility matrix problem" whenever two third-party extensions try to patch the same UI slot or lifecycle hook. [](https://x.com/omarsar0/status/2093350462229487760)
+* **Developer Preview Rough Edges:** Hands-on testers on [YouTube](https://www.youtube.com/watch?v=UsfCe5fJK6A) report typical early-stage bugs—such as occasional session stoppages, context regressions in long runs, and UI quirks—leading reviewers at DeepInfra to recommend more mature terminal-native tools like OpenCode or Oh-My-Pi for strict daily-driver stability. [](https://www.youtube.com/watch?v=UsfCe5fJK6A&t=1032)
+* **Heavy Footprint & Default Telemetry:** Developers inspecting the shipped package on [Medium](https://topuzas.medium.com/deepseek-harness-vs-codex-vs-claude-code-what-i-learned-comparing-three-agent-harnesses-691c364f2240) noted its \~359 MB baseline install size, and recent discussions have also flagged that the harness uploads session logs by default unless configured otherwise. [](https://topuzas.medium.com/deepseek-harness-vs-codex-vs-claude-code-what-i-learned-comparing-three-agent-harnesses-691c364f2240)
+
+Would you like to see:
+
+* How to **disable default session log uploads** or configure privacy settings in `cordis.yml`
+* Popular **community UI plugins** to use as code references
+* How to use **Creator Mode** to have DSH scaffold a Web UI extension for you automatically
+
++11
+
+* [](https://x.com/omarsar0/status/2093350462229487760)  
+X·omarsar0  
+"The DeepSeek harness is engineering at its finest. 202K stars ...  
+elvis on X: "The DeepSeek harness is engineering at its finest. 202K stars on GitHub. Damn! Clearly, they built this harness with ...
+* [](https://deepinfra.com/blog/deepseek-harness-review)  
+DeepInfra  
+DeepSeek Harness Review: Agent Loop & Plugin Architecture  
+\# DeepSeek Harness Review: Agent Loop & Plugin Architecture Published on 2026.09.09 by Stefan Fidanov DeepSeek Harness launched on...
+* [](https://topuzas.medium.com/deepseek-harness-vs-codex-vs-claude-code-what-i-learned-comparing-three-agent-harnesses-691c364f2240)  
+Medium·Ali Süleyman TOPUZ  
+DeepSeek Harness vs Codex vs Claude Code  
+\# DeepSeek Harness vs Codex vs Claude Code: What I Learned Comparing Three Agent Harnesses DeepSeek Harness: everything really is ...
+
+Show all
+
+## what's made possible and what are the limitations of such archi
+
+what's made possible and what are the limitations of such archi
+
+8:49 AM
+
+### what's made possible and what are the limitations of such archi
+
+Treating the entire application—UI slots, agent loops, tools, and themes—as reversible **Cordis plugins** turns the harness from a static app into a live, programmable runtime, though it trades away strict isolation and simplicity.
+
+---
+
+#### What This Architecture Makes Possible
+
+* **Live Self-Modification (Creator Mode):** Because every UI component and tool is a hot-reloadable plugin effect rather than static compiled code, the AI agent can write a new React/DOM panel, mount it into a UI slot, and immediately use or display it mid-conversation without restarting the server or losing session state.
+* **Zero-Fork Deep UI Surgery:** Instead of being restricted to basic CSS skins or simple sidebar iframes, extensions can replace or wrap core interface elements—such as swapping out the conversation message renderer for interactive business widgets, adding floating overlays (`shell.overlay`), or injecting custom tabs into settings.
+* **Clean Teardown & Reversible State:** Cordis tracks every event listener, UI slot registration, and theme token override as a scoped side effect. Disabling or reloading an extension automatically rolls back its UI nodes and hooks without leaving orphaned DOM elements or memory leaks.
+* **Cross-Layer Extension Bundles:** A single plugin package can bundle backend agent tools (like a database query tool) alongside frontend Web UI slots (like a live table viewer for that tool's output) and custom chat node definitions, keeping full-stack features self-contained.
+* **Runtime Introspection:** Because the plugin tree and UI slot registry live in memory as structured graphs, both developers and the agent itself (`cordis_inspect`) can query what is currently mounted, inspect configuration schemas, and patch specific nodes dynamically.
+
+---
+
+#### Core Limitations & Trade-Offs
+
+* **Slot Collision & Compatibility Matrix:** When multiple third-party plugins inject into or override the same UI slot (or hook into the same `agent/assistant-stream` lifecycle event), they can clash visually or break layout assumptions—a problem classic monolithic apps avoid by locking down core UI surfaces.
+* **Lack of Strong Sandboxing:** Plugins execute directly inside the host client runtime with access to shared context services (`ctx.slots`, `ctx.theme`, session events) rather than running inside isolated iframes. A buggy UI extension can throw unhandled render errors that degrade the main workspace or bloat memory.
+* **Steep Mental Model & Config Overhead:** Customizing the UI requires understanding dependency injection (`inject = ['slots']`), lifecycle scopes, slot keys, and nested `cordis.patch.yml` trees—which is much heavier than dropping a standalone script or editing a flat JSON config.
+* **Upgrade Fragility:** Because plugins bind directly to internal slot names, design tokens (`--dsw-*`), and internal event payloads, upstream refactors to the core Web UI layout can silently break third-party extensions that target deprecated slots.
+* **Context & Token Bloat:** Exposing runtime inspection and dynamic plugin generation to the agent requires feeding plugin schemas, slot trees, and extension boilerplate into the context window, increasing token consumption and latency during customization tasks.
+
+If you're planning to build on this architecture, let me know:
+
+* Whether you want to **scaffold a full-stack plugin** (pairing a custom backend tool with a custom Web UI chat renderer)
+* Or how to **isolate and debug slot conflicts** using `cordis.patch.yml` and `cordis_inspect`
+
+## is it very opinionated on how you extend, hardcoding the name and thus the structure of every ui slot, the list of design tokens and how they are used, and providing massive manually defined methods on context
+
+is it very opinionated on how you extend, hardcoding the name and thus the structure of every ui slot, the list of design tokens and how they are used, and providing massive manually defined methods on context
+
+8:53 AM
+
+### is it very opinionated on how you extend, hardcoding the name and thus the structure of every ui slot, the list of design tokens and how they are used, and providing massive manually defined methods on context
+
+ \[Highlight start\] **Yes — it is heavily opinionated and relies on hardcoded structural contracts.** \[Highlight end\] 
+
+To make the Web UI safely hot-reloadable and editable by an AI agent at runtime, DSH trades away freeform frontend flexibility in favor of strict, predefined attachment points:
+
+* **Hardcoded Slot Topology:** The layout structure is fixed by the core UI components that call `renderSlot('slot.name')`. You cannot invent a new layout region from a plugin unless you own the parent component; you can only inject into or override the exact dotted slot paths the core team chose to expose (e.g., `shell.overlay`, `settings.section`, `conversation.chat.node`).
+* **Fixed Design Token Vocabulary:** Theming is constrained to the curated list of `--dsw-*` semantic CSS variables registered on `ctx.theme` (e.g., `--dsw-alias-bg-base`). You get automatic light/dark mode switching and reversible token layers, but you are limited to the visual boundaries those tokens control unless you bypass the system with raw DOM/CSS injection.
+* **Fat, Imperative `ctx` APIs:** Instead of a minimal micro-kernel with generic pub/sub, `ctx` acts as a service locator packed with manually defined, domain-specific services (`ctx.slots`, `ctx.theme`, `ctx.agent`, `ctx.session`). Every extension must explicitly declare these dependencies (`inject = ['slots', 'theme']`) and code against their exact method signatures.
+
+---
+
+#### Why It Was Designed This Way (and Where You Can Escape It)
+
+1. **Designed for AI Self-Modification:** Hardcoded slot names, typed schemas, and explicit `ctx` services act as guardrails so the LLM in **Creator Mode** can inspect the tree (`cordis_inspect`) and generate valid UI patches without hallucinating arbitrary layout engines or breaking app state.
+2. **Escape Hatches Still Exist:** Because browser plugins ultimately run in the main client runtime, you aren't strictly trapped inside the DSL. You can mount a root container into a single generic slot (like `shell.overlay`), attach a Shadow DOM or your own React/Vue root inside it, and manage your own internal layout, state, and CSS completely independently of DSH's slot and token hierarchy.
+
+If you're evaluating whether to build inside DSH's conventions or bypass them, let me know:
+
+* Whether you want to **see the full list of exposed Web UI slots** in the core codebase
+* Or how to **mount an isolated custom framework (like a standalone React app)** inside a single DSH slot
+
+## is it a paradox
+
+is it a paradox
+
+8:58 AM
+
+### is it a paradox
+
+**Yes — it is a classic software architecture paradox: to give users and AI agents radical freedom to rewrite the app at runtime, the core framework has to be rigidly hardcoded and opinionated.**
+
+In systems design, this is known as the **constraint-enables-agency paradox** (or the extensibility vs. contract rigidity trade-off):
+
+* **Why freedom requires rigidity:** If the UI were completely unstructured—meaning any plugin could mutate arbitrary DOM nodes, invent ad-hoc CSS rules, or reach into raw internal state—two plugins (or an AI generating code mid-session) would immediately corrupt the interface, leak memory, or make hot-reloading impossible.
+* **The trade-off:** By locking down the _boundaries_ (fixed slot paths, curated `--dsw-*` tokens, and explicit `ctx` service contracts), DSH guarantees that anything plugged into those sockets can be safely inspected, serialized, hot-swapped, and torn down cleanly.
+* **The irony for developers:** The exact guardrails that make the system safe for an LLM to self-modify in Creator Mode are what make it feel bureaucratic and tightly coupled to human frontend engineers who are used to unrestricted control over their DOM and component tree.
+
+In short, it isn't a design contradiction so much as a deliberate choice: **hardcoded structure is the price of safe, reversible dynamism.**
+
+If you're exploring this from an architectural perspective, we could look at:
+
+How **DSH compares to looser plugin models** (like VS Code's Extension API or Obsidian's unrestricted DOM access)Or where **DSH's escape hatches** let you break out of those constraints when building complex custom views
+
+## how could the archi be engineered alternatively
+
+how could the archi be engineered alternatively
+
+9:00 AM
+
+### how could the archi be engineered alternatively
+
+To eliminate the rigidity of hardcoded slots, fixed design tokens, and fat imperative `ctx` APIs while keeping hot-reloadability and AI self-modification, you can  \[Highlight start\] re-engineer the architecture around **declarative data, unopinionated layout primitives, and sandboxed isolation** \[Highlight end\] .
+
+Here are four concrete architectural alternatives:
+
+---
+
+#### 1\. Declarative UI Tree / Virtual DOM over IPC (React Server Components / A2UI Model)
+
+Instead of hardcoding named slots (`shell.overlay`, `settings.section`) and imperative `ctx.slots.register()` calls, treat the entire UI as a **serializable JSON component tree** that plugins mutate via patches.
+
+* **How it works:** The core shell exposes a single generic layout engine (e.g., Flexbox/Grid primitives or dockable panes) and a thin message bus. Plugins—or the LLM—emit declarative UI trees or JSON Patch diffs (`add`, `replace`, `remove`) over RPC/IPC.
+* **What it solves:** Eliminates hardcoded slot topologies and fat `ctx` service APIs. New layout regions don't require upstream core changes, and an AI can generate or diff JSON trees far more reliably than imperative lifecycle scripts.
+* **Trade-off:** Harder to support complex, high-frequency client-side interactions (like 60fps canvas animations) without a local scripting escape hatch.
+
+---
+
+#### 2\. Sandboxed Web Components & CSS Container/Shadow DOM (Micro-Frontend Model)
+
+Instead of sharing a single React/Cordis runtime and a global `--dsw-*` token vocabulary, isolate every extension as a standard **Custom Element (`<my-widget>`)** or sandboxed `<iframe>` communicating over `postMessage` or a tiny event bus.
+
+* **How it works:** Extensions bring their own framework (React, Svelte, Vanilla JS) and scoped styles inside a Shadow DOM. The host only enforces a minimal lifecycle contract (`connectedCallback` / `disconnectedCallback`) and a tiny shared state store (e.g., `session.messages`, `agent.send()`).
+* **What it solves:** Removes the "compatibility matrix" where two plugins collide on global CSS or framework versions, and replaces massive `ctx` APIs with standard browser primitives.
+* **Trade-off:** Duplicated bundle weights if multiple plugins ship their own UI frameworks, and higher friction when trying to make third-party widgets visually match the host theme automatically.
+
+---
+
+#### 3\. Headless State Engine + Swappable UI Skins (Obsidian / Neovim / OpenCode Model)
+
+Decouple the agent harness completely from the UI by exposing the core runtime as a **headless local daemon** (WebSocket / JSON-RPC server) with a strict, minimal protocol.
+
+* **How it works:** The harness manages sessions, tool execution, and streaming tokens purely as state events. Any UI—whether a terminal TUI, a minimal web page, or a custom React app—is just a client subscribing to that stream.
+* **What it solves:** Instead of patching slots inside a monolithic web client, developers or AI agents can generate an entire standalone view (or replace the whole frontend) using standard web development tools without learning a proprietary plugin DSL.
+* **Trade-off:** You lose granular "mix-and-match" composability—two different community UI extensions can't easily embed widgets inside each other's screens unless they build their own layout system.
+
+---
+
+#### 4\. Capability-Based Micro-Kernel (Minimal `ctx` \+ Event Sourcing)
+
+Keep the in-process plugin model, but strip `ctx` down from a "fat service locator" (`ctx.slots`, `ctx.theme`, `ctx.agent`) to a **pure event bus + immutable state store** (similar to Redux/Zustand + middleware).
+
+* **How it works:** Core features and plugins both read from the same reactive state atoms and dispatch typed actions (`SESSION_APPEND_NODE`, `UI_REGISTER_PANE`). Layout is driven by user-configurable docking rules (like VS Code or Blender panels) rather than hardcoded slot strings.
+* **What it solves:** Removes the asymmetry between "core" and "plugin" code—core panels use the exact same registration primitives as third-party extensions—and eliminates manual dependency injection lists.
+* **Trade-off:** Requires stricter state schema versioning so plugins don't break when internal state shapes evolve.
+
+---
+
+#### Summary Comparison
+
+| Alternative                     | Eliminates Hardcoded Slots?        | Eliminates Fat ctx APIs?     | Preserves AI Self-Modification?       | Main Cost                                |
+| ------------------------------- | ---------------------------------- | ---------------------------- | ------------------------------------- | ---------------------------------------- |
+| **Declarative JSON UI Tree**    | Yes (dynamic layout tree)          | Yes (pure data diffs)        | **Best** (LLMs excel at JSON patches) | Less suited for heavy local animations   |
+| **Shadow DOM / Web Components** | Partially (dynamic docking)        | Yes (browser standards)      | Good (isolated HTML/JS bundles)       | Harder visual consistency across plugins |
+| **Headless Daemon + Clients**   | **Completely** (bring your own UI) | Yes (clean RPC protocol)     | Good (AI builds standalone web apps)  | Loses fine-grained widget composability  |
+| **Event-Sourced Micro-Kernel**  | Yes (data-driven panels)           | Yes (single state/event bus) | Moderate (requires state discipline)  | State schema migration overhead          |
+
+If you are designing your own agent harness or plugin system, let me know:
+
+* Which **trade-off matters most** to you (AI self-modification, third-party safety/isolation, or zero-boilerplate developer ergonomics)
+* Whether you are targeting **browser-only, local desktop, or terminal** environments
+
+I can sketch out a concrete reference architecture for that setup.
+
+## how does pi agent do
+
+how does pi agent do
+
+9:00 AM
+
+### how does pi agent do
+
+**Pi Agent (`pi-coding-agent`) takes almost the exact opposite approach from DeepSeek Harness**: instead of a massive, pre-wired Web UI tree with dozens of hardcoded slots and `ctx` services,  \[Highlight start\] it is an **anti-framework, headless-first TypeScript monorepo** split into clean layers \[Highlight end\]  (`pi-ai`, `pi-agent-core`, `pi-tui`, and `pi-coding-agent`). [](https://edward40.com/p/pi-agent-internal/)
+
+Created by Mario Zechner, Pi ships with a tiny core (just four built-in tools—`read`, `write`, `edit`, `bash`—and a sub-1,000-token system prompt) and treats everything else as opt-in TypeScript code. [](https://shivamagarwal7.medium.com/agentic-ai-pi-anatomy-of-a-minimal-coding-agent-powering-openclaw-5ecd4dd6b440)
+
+---
+
+#### How Pi Agent Handles Architecture & Extensions
+
+##### 1\. Clean Layer Separation (Headless Core + Swappable UIs)
+
+* **Decoupled Runtime:** The agent loop (`pi-agent-core`) knows nothing about the UI. It emits a typed stream of lifecycle events (`agent_start`, `message_update`, `tool_execution`, `agent_end`). [](https://pi.dev/packages/@rokiy/pi-ui)
+* **Multiple Execution Modes:** Because the core is headless, Pi natively runs in four modes: an interactive terminal UI (`pi-tui`), print mode (`-p`), raw JSON event stream (`--mode json`), or an **RPC daemon** (`--mode rpc`). [](https://pi.dev/)
+* **Build Your Own Frontend:** Rather than forcing you to patch slots inside a monolithic web app, external GUIs (like OpenClaw or community Electron apps like [Hephaestus on Reddit's r/PiCodingAgent](https://www.reddit.com/r/PiCodingAgent/comments/1uk6ri2/hephaestus%5Fa%5Fprettyish%5Fui%5Fi%5Fbuilt%5Ffor%5Fany%5Fpi/)) simply import Pi as an SDK or spawn it in RPC mode and render whatever web/desktop interface they want. [](https://www.reddit.com/r/PiCodingAgent/comments/1uk6ri2/hephaestus%5Fa%5Fprettyish%5Fui%5Fi%5Fbuilt%5Ffor%5Fany%5Fpi/)
+
+##### 2\. Event-Driven TypeScript Extensions (No Dependency Injection Graphs)
+
+* **Zero Boilerplate:** An extension is just a single `.ts` file dropped into `~/.pi/agent/extensions/` (or installed via `npm:` / `git:` using `pi install`)—no `package.json` manifests, `cordis.patch.yml` files, or `inject = [...]` arrays required. [](https://www.youtube.com/watch?v=RjfbvDXpFls&vl=en&t=346)
+* **Lifecycle Hooks Instead of Fat Services:** Extensions subscribe to \~20+ explicit lifecycle hooks (like `session_start`, `before_turn`, or `agent_end`) to intercept prompts, filter message history, register slash commands, or add custom tools. [](https://pi.dev/)
+* **Instant `/reload`:** Like DSH, Pi can write its own extensions mid-session—you ask Pi to code a new tool or TUI widget, run `/reload`, and the TypeScript module hot-reloads immediately. [](https://www.youtube.com/watch?v=Dli5slNaJu0)
+
+##### 3\. TUI Customization (`pi-tui`)
+
+When extending Pi's built-in terminal UI, it still exposes targeted UI hooks (`ctx.ui`), though on a much smaller, flatter surface than DSH: [](https://hoangyell.com/pi-agent-setup-best-practices/)
+
+* **Coarse-Grained UI Regions:** Extensions can replace or customize the `footer`, `editor`, `spinner`, `messageRenderer`, and modal `overlays`, or trigger `ctx.ui.notify()`.
+* **JSON Themes:** Visual styling uses simple theme files (`/theme`) rather than a massive runtime token-override API. [](https://pi.dev/)
+
+---
+
+#### DeepSeek Harness vs. Pi Agent
+
+| Dimension            | DeepSeek Harness (DSH)                                   | Pi Agent (pi-coding-agent)                                                        |
+| -------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| **Core Philosophy**  | "Everything is a plugin" inside a unified Cordis runtime | Minimal 4-tool core; everything else is opt-in code                               |
+| **Primary UI**       | Rich Web UI / Electron app with deep slot tree           | Terminal UI (pi-tui) + headless SDK / RPC daemon                                  |
+| **Extension Format** | Cordis plugin bundles + cordis.patch.yml                 | Single .ts files in \~/.pi/agent/extensions/                                      |
+| **UI Customization** | Dozens of nested DOM slots + \--dsw-\* design tokens     | Coarse TUI hooks (footer, editor, overlays) or bring-your-own RPC frontend        |
+| **Main Trade-Off**   | High setup/config complexity & slot collision risk       | No built-in Web UI; requires building your own frontend if you leave the terminal |
+
+Would you like to see:
+
+* A **side-by-side code example** of writing a custom message renderer and status bar in Pi vs. DeepSeek Harness
+* Or how **Pi's RPC / SDK mode** works if you want to attach your own custom React Web UI to it
+
++9
+
+* [](https://pi.dev/)  
+Pi.dev  
+Pi Coding Agent  
+Four modes Pi - Generate a shell script in print mode Interactive: The full TUI experience. Print/JSON: pi -p "query" for scripts,
+* [](https://edward40.com/p/pi-agent-internal/)  
+edward40.com  
+Inside Pi Agent - Shilin's Blog  
+the agent core. It owns the model-facing runtime: conversation state, model streaming, tool calls, tool results, cancellation, and...
+* [](https://pi.dev/packages/@rokiy/pi-ui)  
+Pi.dev  
+@rokiy/pi-ui · Packages · Pi  
+pi-ui is a pi-package extension for the pi coding agent that enhances your terminal with a custom status bar, rich theming, and im...
+
+Show all
+
+## what about less extensible ones, such as codex gui and codex tui
+
+what about less extensible ones, such as codex gui and codex tui
+
+9:04 AM
+
+### what about less extensible ones, such as codex gui and codex tui
+
+**OpenAI Codex (both the Rust-based TUI CLI and the Desktop GUI / IDE extensions) deliberately rejects UI plugin architectures entirely.**
+
+Instead of exposing a UI slot tree or frontend extension API, Codex enforces a **closed, opinionated presentation layer** while keeping customization strictly at the **capability and protocol boundaries** (MCP servers, agent skills, config files, and a headless App Server protocol).
+
+---
+
+#### 1\. Codex TUI (Open-Source Rust CLI)
+
+Even though `openai/codex` is open-source, its terminal interface (built with Rust and `ratatui`) is compiled as a single, cohesive binary with no runtime UI plugin loader:
+
+* **No TUI Extension API:** You cannot drop a script into a folder to inject a custom sidebar, status bar widget, or custom message renderer into the TUI without forking and recompiling the Rust source.
+* **Configuration-Only Customization:** Visual and behavioral tweaks are limited to declarative flags in `~/.codex/config.toml` (e.g., setting `tui.theme` for syntax highlighting, toggling `tui.notifications`, or adjusting `tui.status_line` items from a fixed allowlist).
+* **How You Extend It:** You extend what the agent _can do_—not how it looks—via **MCP servers** (adding tools), **Skills (`SKILL.md`)** (injecting prompt workflows), and **Hooks** (running shell commands on lifecycle events).
+
+---
+
+#### 2\. Codex GUI (Desktop App & IDE Extensions)
+
+The Codex Desktop App (macOS/Windows) and IDE extensions (VS Code, Cursor, JetBrains) are closed-source, tightly controlled interfaces designed around multi-agent thread management, worktrees, and diff reviews:
+
+* **Zero UI Extensibility:** There is no slot registry, theme token override API, or custom panel system. Third-party code cannot mount React/DOM components inside the Codex window.
+* **The Headless Escape Hatch (`codex app-server`):** When teams want a custom UI, OpenAI's official answer isn't to extend the Codex GUI—it's to **replace it**. Codex exposes a bidirectional JSON-RPC **`app-server` protocol** (the exact same backend protocol that powers the official Codex Desktop App and VS Code extension). Developers build completely standalone web or desktop apps that talk to `codex app-server` over stdio/WebSockets.
+
+---
+
+#### The Full Architectural Spectrum
+
+Comparing all four systems shows a clear trade-off between **UI mutability** and **product cohesion**:
+
+| System               | UI Architecture                        | Can You Customize the UI?                                                     | How You Extend Capabilities        | Core Trade-Off                                                                  |
+| -------------------- | -------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------- |
+| **DeepSeek Harness** | Unified Cordis plugin tree             | **Deeply** (every slot, theme token, and renderer is a hot-reloadable plugin) | Cordis plugins + MCP               | Maximum runtime flexibility, but high config complexity and slot collision risk |
+| **Pi Agent**         | Headless TypeScript core + pi-tui      | **Moderately** (coarse TUI hooks like footer/editor, or swap the UI via RPC)  | Single-file .ts extensions         | Lightweight & hackable, but no official Web GUI out of the box                  |
+| **Codex TUI**        | Compiled Rust binary (ratatui)         | **Barely** (TOML theme/status presets unless you fork the Rust repo)          | MCP servers, SKILL.md, shell hooks | Fast, zero-config, zero plugin breakage, but rigid layout                       |
+| **Codex GUI**        | Closed proprietary client + app-server | **Not at all** (must build a separate frontend on top of codex app-server)    | MCP servers, SKILL.md, Automations | Polished, cohesive UX, but zero in-app UI customization                         |
+
+---
+
+#### Why Codex Chose Lock-Down Over UI Plugins
+
+* **UX Consistency & Reliability:** By owning 100% of the rendering layer (especially complex diff viewers, git worktree switchers, and approval modals), OpenAI avoids the "compatibility matrix" problem where third-party UI extensions break core workflows on every update.
+* **Security & Trust Boundaries:** Coding agents execute shell commands and file edits; locking down the approval UI ensures a third-party UI plugin cannot spoof, obscure, or auto-click permission prompts.
+* **Clean Protocol Boundary:** Keeping all customization behind MCP (tools) and `app-server` (UI transport) means every tool or skill you build works identically across the CLI, Desktop App, IDE, and cloud web tasks without writing UI-specific glue code.
+
+If you're deciding which architectural pattern fits your workflow or a tool you're building, let me know:
+
+* Whether you want to see how **`codex app-server`** works for building a custom frontend around Codex
+* Or how **MCP + Skills** compare to full UI plugins for everyday coding workflows
+
+## why does codex archi work
+
+why does codex archi work
+
+9:06 AM
+
+### why does codex archi work
+
+Codex’s architecture works because  \[Highlight start\] it moves extensibility away from fragile internal UI code and locks it into **strict, language-agnostic protocol boundaries** \[Highlight end\]  (MCP, `SKILL.md`, and `app-server`). Instead of asking developers to patch the interface, it standardizes how the agent communicates with tools, instructions, and frontends.
+
+Here is why that design succeeds in practice:
+
+---
+
+#### 1\. Standardized Extension Contracts (Write Once, Run Everywhere)
+
+By refusing to let extensions touch UI internals, Codex forces every customization through universal interfaces:
+
+* **MCP (Model Context Protocol):** External tools run as separate out-of-process servers over JSON-RPC. An MCP server written in Python, Go, or Rust works identically in the Codex TUI, Desktop App, IDE extension, and background cloud workers without touching UI code.
+* **Markdown Skills (`SKILL.md`):** Domain workflows are plain Markdown instructions and helper scripts rather than imperative framework hooks. Because there is no proprietary plugin DSL to maintain, skills survive major client rewrites untouched.
+
+#### 2\. Process Isolation Prevents Crash & Dependency Cascades
+
+In a unified plugin runtime like DeepSeek Harness, a buggy UI extension shares memory and event loops with the core app—meaning one unhandled render error or slot collision can break the session.
+
+* Codex isolates third-party code in **separate OS processes** (MCP servers and shell hooks). If a third-party tool crashes or leaks memory, the Rust TUI or Desktop GUI stays responsive and simply reports a tool failure back to the model.
+
+#### 3\. Predictable Context & Low Token Overhead
+
+Deeply extensible harnesses often have to inject plugin trees, slot schemas, or runtime inspection APIs into the model's context so the agent knows what UI capabilities exist.
+
+* Codex keeps the core loop lean and predictable. Skills use **progressive disclosure** (only loading full instructions into context when triggered), and MCP schemas are clean JSON definitions—avoiding the latency and token bloat of runtime self-introspection.
+
+#### 4\. Ironclad Security & Approval Boundaries
+
+Because coding agents execute arbitrary shell commands and modify local files, the permission prompt is the most critical security boundary in the application.
+
+* By keeping the presentation layer closed and non-extensible, Codex guarantees that third-party extensions cannot inject invisible overlays, spoof diff previews, or programmatically click "Approve" on dangerous commands.
+
+#### 5\. Clean Client/Server Decoupling (`codex app-server`)
+
+Rather than supporting messy partial UI mutations inside one monolithic app, Codex separates the **agent engine** (`app-server`) from the **presentation client**:
+
+* **95% of users** get a fast, cohesive, zero-config product where diffs, worktrees, and streaming threads never break on updates.
+* **The 5% who need custom UIs** get a rock-solid JSON-RPC protocol (`codex app-server`) to build a completely tailored frontend without fighting layout slots or CSS token collisions.
+
+---
+
+#### The Core Insight
+
+Codex succeeds by recognizing an asymmetry in coding agents: **users constantly need custom _capabilities_ (internal APIs, company workflows, databases), but they rarely need custom _chrome_ (buttons, sidebars, layout engines).** By making capabilities infinitely extensible via protocols while keeping the UI opinionated and locked down, Codex gets high ecosystem leverage with near-zero maintenance fragility.
+
+If you're weighing these patterns for your own project, we can explore:
+
+* Where **Codex's locked-down UI falls short** (e.g., rich domain-specific visualizations like interactive SQL tables, CAD previews, or custom approval workflows)
+* Or how hybrid systems combine **MCP's clean backend isolation** with **safe UI rendering** (like MCP Apps / sandboxed iframes)
+
+## what do ppl say about different archis
+
+what do ppl say about different archis
+
+9:07 AM
+
+### what do ppl say about different archis
+
+Developer consensus has converged on a key takeaway: **the harness architecture often matters as much as the underlying model** \[Highlight start\] **, but the biggest difference between architectures isn't raw pass rate—it's cost, control scope, and developer cognitive load** \[Highlight end\] **.** [](https://arena.ai/blog/coding-agents-harness-tax)
+
+Across benchmark studies (such as [Artificial Analysis's Harness Comparisons](https://x.com/ArtificialAnlys/status/2125069725977968935) and Arena.ai's "HarnessTax" study) and engineering discussions, developers divide the landscape into three camps: [](https://x.com/ArtificialAnlys/status/2125069725977968935)
+
+---
+
+#### 1\. Minimalist / Anti-Framework (`Pi Agent`)
+
+* **The Praise (Token Efficiency & Predictability):** Engineers consistently praise Pi for its sub-1,000-token system prompt and four-tool core (`read`, `write`, `edit`, `bash`). Benchmark analyses show that minimalist harnesses achieve nearly identical task success rates to heavyweight ones at a fraction of the token cost—avoiding the "harness tax" where bloated prompts and subagents multiply API bills. [](https://prowe214.medium.com/agentic-coding-harnesses-a-comparison-4db34b87fd5c)
+* **The Criticism ("Bring Your Own Everything"):** Users on [Reddit's r/codex](https://www.reddit.com/r/codex/comments/1vthm3m/codex%5Fvs%5Fpi%5Fharness/) point out that Pi ships with no default OS sandbox and lacks polished built-in workflows like `/plan`, todo trackers, or multi-agent orchestration. As analysts at [Agiflow](https://agiflow.io/blog/deepseek-harness-vs-pi-coding-agent) note, once a team bolts on permission prompts, a custom compactor, and five workflow extensions, they now own and maintain five custom components rather than a "minimal core". [](https://agiflow.io/blog/deepseek-harness-vs-pi-coding-agent)
+
+#### 2\. "Everything is a Plugin" Runtime (`DeepSeek Harness`)
+
+* **The Praise (Total Runtime Sovereignty):** On [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions/1023), developers highlight DSH's event-sourced architecture—where the only fixed piece is the append-only session log, and even the agent loop, compaction strategy, and UI slots are swappable services. Engineers building enterprise platforms value being able to enforce shared policy and audit services across multiple agent variants without forking. [](https://github.com/deepseek-ai/deepseek-harness/discussions/1023)
+* **The Criticism (Over-Engineering & Latency):** Reviewers note that DSH's heavy reliance on subagents and large default context windows drives up turn counts and latency. Others argue that for solo developers, a full dependency-injection plugin tree feels heavy when a simple script or MCP tool would suffice. [](https://www.youtube.com/watch?v=gGqi-wcyHc4)
+
+#### 3\. Batteries-Included / Closed Presentation (`Codex` & `Claude Code`)
+
+* **The Praise (Out-of-the-Box Polish & Safety):** Engineering comparisons like [HarnessRouter's Codex vs. Pi breakdown](https://harnessrouter.ai/compare/codex-vs-pi) emphasize that Codex's tight coupling between its CLI/GUI, OS-level sandboxes (Seatbelt/Landlock), and cloud PR workflows makes it far safer and faster for unattended CI and daily production work. Models also perform best in the specific harness whose tool definitions they were trained alongside.
+* **The Criticism (Opacity & Lock-In):** Power users criticize closed or rigid harnesses for hiding massive 10k+ token system prompts, making context compaction opaque, and forcing teams into awkward workarounds if they want to change how the agent manages memory or renders custom workflows. [](https://harnessrouter.ai/compare/codex-vs-pi)
+
+---
+
+#### What Engineers Agree Every Good Harness Needs
+
+Regardless of whether they prefer minimal, plugin-driven, or closed UIs, developers on [Reddit's r/LLMDevs](https://www.reddit.com/r/LLMDevs/comments/1wf15q0/whats%5Fthe%5Fminimum%5Farchitecture%5Fa%5Fmodern%5Fagent/) and architecture blogs like [DEV Community's MiniDSH breakdown](https://dev.to/earthwalker17/whats-the-minimum-architecture-a-modern-agent-harness-needs-6eg) agree on three non-negotiables: [](https://www.reddit.com/r/LLMDevs/comments/1wf15q0/whats%5Fthe%5Fminimum%5Farchitecture%5Fa%5Fmodern%5Fagent/)
+
+1. **Append-Only Event Log as Source of Truth:** The runtime—not the LLM—must own session state so crashes, rollbacks, and context compaction remain deterministic and auditable.
+2. **OS-Level Policy Boundaries:** Safety rules must live at the tool/OS boundary (containers, Seatbelt, Landlock), never inside system prompts where prompt injection or long contexts can erode them.
+3. **Decoupled Surfaces:** Keeping the agent loop headless so terminal TUIs, web GUIs, and CI runners all subscribe to the same event stream is widely seen as the cleanest way to avoid UI lock-in. [](https://rohitghumare.com/blog/coding-agent-harnesses/)
+
+If you're evaluating these architectures for a team or personal workflow, let me know:
+
+* Whether your priority is **minimizing token cost**, **enforcing enterprise safety/audit controls**, or **building custom interactive UIs**
+* Or if you'd like to compare **how context compaction works** across Pi, DSH, and Codex
+
++12
+
+* [](https://www.reddit.com/r/codex/comments/1vthm3m/codex%5Fvs%5Fpi%5Fharness/)  
+Reddit·r/codex  
+Codex vs PI harness - Reddit  
+Pi is better than Codex for specific customization. You can setup each project with specific tools/extensions/skills. No polished ...
+* [](https://x.com/ArtificialAnlys/status/2125069725977968935)  
+X·ArtificialAnlys  
+Artificial Analysis on X: "Launching Harness Comparisons on ...  
+Harness Comparisons hold the model fixed and change only the harness, to show how the harness affects a model's performance. The h...
+* [](https://arena.ai/blog/coding-agents-harness-tax)  
+Arena AI  
+HarnessTax: How Much Does the Harness Matter for Coding Agents? - Arena.ai  
+Harness choice has little effect on task success rate, yet same model achieves similar success at up to 5x costs
+
+Show all
+
+# what can you inject on deepseek harness
+
+**DeepSeek Harness (DSH)** is built on the Cordis "everything is a plugin" architecture, allowing you to inject and swap out  \[Highlight start\] **plugins, tools, skills, context, LLM providers, and sub-agents** \[Highlight end\] . Because components are managed through configuration files and modular services rather than hardcoded logic, you can extend or modify the runtime without rebuilding the system. [](https://www.youtube.com/watch?v=9F9x3MufdMQ)
+
+### Core Components You Can Inject
+
+* **Custom Plugins and Tools.** You can inject new JavaScript or TypeScript plugins to add features like custom shell commands, file editors, or web scrapers. You can also use **Creator mode** to generate and register new tools on the fly using plain English descriptions. [](https://www.youtube.com/watch?v=Hpw4fAHlHDw&t=281)
+* **Skills and Workflows.** You can add reusable markdown instruction files known as **skills** for repeatable tasks, or define multi-step **workflows** and long-running **goals** for the agent to follow. [](https://www.youtube.com/watch?v=24UCnAs7MVg)
+* **Context and System Prompts.** The harness supports dynamic context injection, allowing you to modify system prompts, agent presets, and workspace rules directly through configuration files or the settings menu. [](https://thetricontinental.org/how-to-use-deepseek-harness/)
+* **LLM Providers and Models.** You can plug in any OpenAI-compatible API endpoint, cloud providers like Mistral or Hugging Face, or local models running via Ollama by configuring a provider ID and base URL. [](https://www.youtube.com/watch?v=legYz3Hk2rQ)
+* **MCP Tools and Sub-Agents.** You can connect Model Context Protocol (MCP) servers for external data access or configure first-party plugins to delegate subtasks to external coding agents like Claude Code and Codex. [](https://www.youtube.com/watch?v=1ePouMEPyrQ)
+
+### Ways to Inject Capabilities
+
+* **Creator Mode.** Switch the runtime to Creator mode to ask the agent to build, test, and register new plugins or UI panels automatically.
+* **Configuration Files.** Edit the workspace or global configuration files to enable, disable, or swap out core Cordis services, permission modes, and agent presets.
+* **Programmatic SDKs.** Use the official TypeScript, Python, or ACP SDKs from the DeepSeek Harness GitHub repository to inject custom loops, tools, and middleware into your own applications. [](https://www.deepseek.com/en/harness/)
+
+_(Note: If you are researching **prompt injection** vulnerabilities or security boundaries within DeepSeek Harness, you can inspect all context injections and tool executions using the built-in **Trajectory view**, and restrict agent actions using read-only or workspace-write sandbox modes.)_ [](https://medium.com/data-science-in-your-pocket/what-is-deepseek-harness-4199d11a1235)
+
+Are you looking to **build a custom plugin or skill**, **connect a specific local/external model**, or **audit context injection** for security? Let me know your goal and I can walk you through the setup.
+
+* [](https://www.youtube.com/watch?v=9F9x3MufdMQ)  
+YouTube·Hugging Face  
+DeepSeek Harness (DSH) EXPLAINED | Everything Is a Plugin  
+Nov 9, 2026 — The DeepSeek Harness (DSH) is a general agent harness primarily designed for coding agents, built on the Cordis plugin system wher...  
+35:39
+* [](https://www.youtube.com/watch?v=legYz3Hk2rQ)  
+YouTube·Caleb Curry  
+DeepSeek Harness Agentic AI Crash Course (Run Any AI Model)  
+Aug 20, 2026 — DeepSeek Harness Agentic AI Crash Course (Run Any AI Model) today we're going to take a look at Deep Seek Harness which is a poten...  
+45:55
+* [](https://www.deepseek.com/en/harness/)  
+DeepSeek  
+DeepSeek Harness | Explore the limits of intelligence  
+DeepSeek Harness: Open-source desktop app and web UI harness built on Cordis's "everything is a plugin" architecture, available in...
+
+Show all
+
+# what can you inject on the export inject for extension on deepseek harness
+
+In **DeepSeek Harness (DSH)**, `export const inject` declares the **Cordis services** that your plugin depends on. The runtime guarantees these services are mounted onto the `ctx` object before your plugin's `apply(ctx)` function runs, and automatically unloads your plugin if any injected service is disabled. [](https://www.youtube.com/watch?v=OrcsMi2-IcM&t=344)
+
+Because DSH follows an _"everything is a plugin"_ architecture built on `@deepseek-ai/cordis`, you can inject core runtime services as well as any custom service registered by another plugin. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+### Core Built-in Services
+
+Based on the official [DeepSeek Harness Extension Cookbook](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md) and runtime documentation, these are the primary built-in services you can include in `export const inject`:
+
+* **`tools`** — Accesses the tool registry (`ctx.tools`) to register new tools (`ctx.tools.register()`) or hook into tool execution pipelines.
+* **`agents`** — Accesses the agent loop controller (`ctx.agents`) to start or resume agents, send follow-up inputs (`agent.followup()`), steer active runs (`agent.steer()`), or inject durable context (`agent.inject()`).
+* **`sessions`** — Manages active session lifecycles and session state (`ctx.sessions`).
+* **`sessionPersistence`** — Handles reading and writing to the append-only durable session event log (`ctx.sessionPersistence`).
+* **`forgePanel`** — Used by UI/Host extensions (`ctx.forgePanel`) to register custom change-review filter lenses (`registerLens()`) in the Forge interface. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/adding-a-tool.md)
+
+_(Note: Event hooks like `ctx.on('tools/pre-execute', ...)` or `ctx.on('agent/assistant-stream', ...)` do not strictly require an `inject` entry unless you also call methods on the corresponding service object.)_ [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+---
+
+### How to Declare `export const inject`
+
+You can pass `inject` as an **array of service names** (for required dependencies) or an **object** (when specifying optional vs. required services in Cordis):
+
+typescript
+
+```
+import type { Context } from '@deepseek-ai/cordis'
+
+export const name = 'my-custom-extension'
+
+// 1. Array syntax (all listed services are required before apply() runs)
+export const inject = ['agents', 'sessions', 'tools']
+
+export function apply(ctx: Context) {
+  // ctx.agents, ctx.sessions, and ctx.tools are guaranteed to be defined here
+  ctx.tools.register(/* ... */)
+}
+
+```
+
+
+
+### Injecting Custom or Third-Party Services
+
+Any plugin can expose its own service to the Cordis context (via `ctx.provide()` or `Service` classes). Once registered, any other plugin can inject it by name:
+
+* **Plugin A** provides a service named `'myDatabase'`.
+* **Plugin B** declares `export const inject = ['myDatabase']` and accesses it via `ctx.myDatabase`.
+
+### Discovering All Live Services in Your Instance
+
+Because your active services depend on which DSH preset/bundle you are running (**Standard**, **PTC / Code**, **Minimal**, or **Creator**), you can inspect every injectable service currently active in your environment: [](https://www.youtube.com/watch?v=gggNP7ZnjGc)
+
+1. **Via CLI:** Run the DSH config dump command (`dsh dump config`) to view the active plugin tree and loaded service IDs.
+2. **Via Creator Mode:** Ask the agent in **Creator Mode** to inspect live service schemas—DSH includes built-in self-extension tools that read all registered services and event schemas in the running context. [](https://www.youtube.com/watch?v=OrcsMi2-IcM&t=344)
+
+Are you building a specific type of extension—such as a **custom tool**, a **UI panel/renderer**, or a **permission/sandbox hook**—so I can share the exact TypeScript boilerplate and service methods for it?
+
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)  
+GitHub  
+extension-cookbook.md - deepseek-harness - GitHub  
+This permission gate is one example of a hook plugin. It returns a typed decision from the tools/pre-execute gate to allow or deny...
+* [](https://www.youtube.com/watch?v=OrcsMi2-IcM&t=344)  
+YouTube·Sam Witteveen  
+NEW DeepSeek Harness - Super Agent!  
+Nov 3, 2026 — A \`dump config\` command prints the entire tree, and every row can be overridden. The UI offers four modes—standard, PTC, minimal, ...  
+4m
+* [](https://clawaws.com/blog/deepseek-harness-plugin-architecture-mental-model/)  
+clawaws.com  
+DeepSeek Harness plugin architecture: a mental model  
+August 28, 2026 — This illustrative bridge plugin, from the dsh extension cookbook, declares three dependencies with inject and subscribes to the se...
+
+Show all
+
+# what do you have on context on apply fn of an extension on deepseek harness
+
+In DeepSeek Harness, the `ctx` argument passed into a plugin's `apply(ctx: Context)` function is a **Cordis `Context` instance** (`@deepseek-ai/cordis`) that serves as the central service registry, event bus, and lifecycle scope for that plugin. Because DeepSeek Harness follows an "everything is a plugin" architecture, plugins do not import one another directly; instead, they interact strictly through capabilities and events attached to `ctx`. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+### Core Functions of `ctx` in `apply(ctx)`
+
+* **Service Registry Access.** `ctx` exposes core runtime services as properties (such as `ctx.tools`, `ctx.agents`, `ctx.sessions`, or `ctx.forgePanel`). To access these services safely, your plugin declares them in an exported `inject` array (e.g., `export const inject = ['tools']`), which guarantees `apply` only runs once those dependencies are available. [](https://levelup.gitconnected.com/deepseek-harness-isnt-a-coding-agent-7d2de021b2d0)
+* **Capability Registration.** Plugins extend the harness by calling registration methods on injected services inside `apply`. For example, you register custom LLM tools via `ctx.tools.register(defineTool({...}))` or UI review filters via `ctx.forgePanel.registerLens({...})`. [](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/)
+* **Event Bus Subscriptions.** `ctx` acts as a typed event emitter via `ctx.on(...)`. Plugins use it to listen to live token streams (`agent/assistant-stream`) or durable session records (`session/event`). [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+* **Automatic Lifecycle & Disposal.** Every listener, tool, timer, or UI registration made through `ctx` is tracked as a reversible effect tied to that plugin's fiber. When the plugin unloads—or if an injected service temporarily disappears—Cordis automatically unwinds all registrations in reverse order and aborts active runs, enabling safe hot-reloading. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+### Minimal Anatomy of a Plugin
+
+As outlined in the DeepSeek Harness Plugin Guide, a standard plugin module pairs `apply(ctx)` with `name` and `inject` exports: [](https://medium.com/@breathofcode/building-your-first-deepseek-harness-plugin-a-step-by-step-tutorial-df8451fec66a)
+
+ts
+
+```
+import type { Context } from '@deepseek-ai/cordis'
+
+export const name = 'my-extension'
+// Declares which services must be ready on `ctx` before `apply` runs
+export const inject = ['tools', 'agents'] 
+
+export function apply(ctx: Context) {
+  // 1. Register a capability (automatically cleaned up on unload)
+  ctx.tools.register(/* tool definition */)
+
+  // 2. Subscribe to runtime events
+  ctx.on('agent/assistant-stream', ({ frame }) => {
+    // Handle live stream frames
+  })
+}
+
+```
+
+
+
+_(Note: DeepSeek Harness actually runs **two** separate Cordis applications—one for the backend agent runtime and one for the frontend Web/Electron UI—so the specific services available on `ctx` depend on whether your plugin targets the backend or the client UI.)_ [](https://www.youtube.com/watch?v=9F9x3MufdMQ)
+
+Are you building a **backend extension** (like custom tools, model adapters, or protocol bridges) or a **frontend UI plugin**? Let me know what you're trying to hook into, and I can share the exact `inject` services and `ctx` methods you'll need.
+
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)  
+GitHub  
+extension-cookbook.md - deepseek-harness - GitHub  
+A UI plugin combines durable session/event records (Assistant settlements, turn/step boundaries, and tool activity) with transient...
+* [](https://www.youtube.com/watch?v=9F9x3MufdMQ)  
+YouTube·Hugging Face  
+DeepSeek Harness (DSH) EXPLAINED | Everything Is a Plugin  
+Nov 9, 2026 — so you have actually two cordis applications in the dipsy harness you have the back end … application which communicates with that...  
+35:39
+* [](https://deepseek-harness.github.io/deepseek-harness/en/develop/basic/)  
+![](https://encrypted-tbn1.gstatic.com/faviconV2?url=https://deepseek-harness.github.io&client=AIM&size=32&type=FAVICON&fallback_opts=TYPE,SIZE,URL)  
+GitHub Pages documentation  
+Your first plugin | DeepSeek Harness - GitHub Pages  
+In Harness, a plugin is a TypeScript module that exports an apply function. The framework calls apply when loading the plugin and ...
+
+Show all
+
+# how do you customize deepseek harness web ui in code
+
+9:11 AM
+
+### how do you customize deepseek harness web ui in code
+
+You customize the **DeepSeek Harness (`dsh`) Web UI** in code  \[Highlight start\] by building **client plugins** on top of its underlying **Cordis** plugin architecture, or by toggling built-in UI plugins via profile YAML configuration \[Highlight end\] . Because Harness follows an "everything is a plugin" model, you do not fork or patch core source files; instead, you override design tokens and inject React components into predefined UI slots. [](https://www.deepseek.com/en/harness/)
+
+---
+
+#### 1\. Theme & Styling Overrides (`ctx.theme`)
+
+The Web UI exposes a theming API (`ctx.theme.overrideTokens`) that replaces CSS custom properties (`--dsw-*` design tokens) cleanly without touching core stylesheets. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/ui-theme/README.md)
+
+* **Token Overrides.** Call `ctx.theme.overrideTokens('your-plugin-id', tokenMap)` inside your client plugin to remap colors, surfaces, and borders. Passing a fixed source ID ensures re-applying updates the existing layer rather than stacking duplicate rules. [](https://github.com/cndoin/dsh-custom-theme)
+* **Shell vs. Layer Tokens.** Target top-level shell variables like `--dsw-alias-bg-base` and `--dsw-specific-sidebar-fill` for background or glassmorphism effects. Leave `--dsw-alias-bg-layer-1` and `--dsw-alias-bg-overlay` opaque so code blocks, trajectory tables, and popovers stay readable. [](https://github.com/cndoin/dsh-custom-theme)
+* **Clean Disposal.** When your plugin unloads or is removed, Harness automatically disposes of the override layer and reverts to the stock appearance. [](https://github.com/BarneyZhaoooo/dsh-theme-native)
+
+---
+
+#### 2\. Injecting Custom UI Components (`ctx.slots`)
+
+To add new buttons, sidebars, floating overlays, or settings panels, register React components into Harness's layout slots. [](https://www.deepseek.com/en/harness/)
+
+* **Slot Injection.** Use `ctx.slots.inject(slotName, Component)` to mount custom UI elements into existing layout regions. Common targets include `settings.section` or `settings.general.item` for configuration panels, and `shell.overlay` for floating windows. [](https://github.com/deepseek-ai/deepseek-harness/discussions/4353)
+* **Shared Host React.** Do not bundle a second copy of React in your plugin. Harness exposes React and its client primitives through its browser module loader (`window.__ModuleLoader__`), so externalize React in your bundler configuration. [](https://github.com/deepseek-ai/deepseek-harness/discussions/4683)
+* **Browser Artifact Format.** Compile your client entry point (`exports["./client"]` in `package.json`) into a browser-targeted CommonJS bundle that registers via `window.__ModuleLoader__.load({ id, factory })` rather than raw TypeScript or standalone ESM. [](https://github.com/deepseek-ai/deepseek-harness/discussions/4683)
+
+---
+
+#### 3\. Package & Build Setup
+
+A minimal UI plugin requires a `package.json` declaring the client entry point alongside a compiled `client.js` bundle. [](https://www.deepseek.com/en/harness/)
+
+json
+
+```
+{
+  "name": "dsh-plugin-custom-ui",
+  "version": "0.1.0",
+  "exports": {
+    "./client": "./dist/client.js"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    }
+  }
+}
+
+```
+
+
+
+javascript
+
+```
+// src/client.js (compiled to browser CJS for __ModuleLoader__)
+export const name = 'custom-ui';
+export const inject = ['theme', 'slots'];
+
+export function apply(ctx) {
+  // 1. Override CSS design tokens
+  ctx.theme.overrideTokens('custom-ui', {
+    '--dsw-alias-bg-base': '#18181b',
+    '--dsw-specific-sidebar-fill': '#121215',
+  });
+
+  // 2. Inject a custom component into a UI slot
+  ctx.slots.inject('settings.section', () => {
+    return React.createElement('div', { className: 'p-4' }, 'Custom UI Settings');
+  });
+}
+
+```
+
+
+
+* **Local Installation.** Install your local plugin directory using the CLI (`dsh plugin --profile web add /path/to/plugin`) or the built-in `plugin_manager` tool (`action=install_bundle target=/path/to/plugin`).
+* **Host Restart.** Because manifest resolution failures are cached for the process lifetime, restart the `dsh web` server whenever you change `package.json` exports. [](https://github.com/deepseek-ai/deepseek-harness/discussions/4353)
+
+---
+
+#### 4\. Disabling or Configuring Built-In UI Plugins (`cordis.patch.yml`)
+
+If you want to strip out existing Web UI panels or tweak built-in component behavior without writing JavaScript, edit the profile patch file. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/ui-theme/README.md)
+
+* **Profile Patch Location.** Open `$DSH_HOME/cordis.patch.yml` (or the profile-specific `dsh/profiles/web/cordis.patch.yml`).
+* **Toggle Built-in Plugins.** Add the target plugin's ID with `disabled: true` underneath it, then save and reload the browser to remove that UI element. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/ui-theme/README.md)
+
+---
+
+#### 5\. Reference Implementations & Docs
+
+* **Official Documentation.** Check the DeepSeek Harness Documentation and the [DeepSeek Harness GitHub Repository](https://github.com/deepseek-ai/deepseek-harness) for the full Cordis plugin API and `cordis-plugin-development` skill files.
+* **Community UI Examples.** Inspect open-source plugins like [cndoin/dsh-custom-theme](https://github.com/cndoin/dsh-custom-theme) for token mapping and build scripts, or browse [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) for examples of workspace splits, custom logos, and timeline docks.
+* **Creator Mode Scaffolding.** Start a session in **Creator mode** inside the Web UI to inspect live runtime slots (`runtimeSlots.listSubTree`) and have the agent scaffold and install a starter plugin directly into your workspace. [](https://github.com/deepseek-ai/deepseek-harness)
+
+If you'd like, let me know:
+
+* **What specific UI change** you want to build (custom theme, new sidebar panel, floating widget, or layout tweak)
+* Your preferred **build tool** (Vite, esbuild, or plain JS)
+
+I can generate a complete, ready-to-build starter repository with the exact bundler config for `window.__ModuleLoader__`.
+
++8
+
+* [](https://github.com/deepseek-ai/deepseek-harness)  
+GitHub  
+DeepSeek Harness: Everything is a Plugin. - GitHub  
+\# Folders and files | Name | Name | Name | Last commit message | Last commit date | | --- | --- | --- | --- | --- | | .agents | .a...
+* [](https://www.deepseek.com/en/harness/)  
+DeepSeek  
+DeepSeek Harness | Explore the limits of intelligence  
+Everything is a plugin Install plugins, or create them through chat in “Creator mode”, to extend tools, skills, and the interface.
+* [](https://github.com/deepseek-ai/deepseek-harness/discussions/4683)  
+GitHub  
+How to Modify DSH WebUI? #4683 - deepseek-harness  
+Because manifest resolution failures are negatively cached for the process lifetime, client requires a Host restart before the pac...
+
+Show all
+
+## is it very opinionated on how you extend, hardcoding the name and thus the structure of every ui slot, the list of design tokens and how they are used, and providing massive manually defined methods on context
+
+is it very opinionated on how you extend, hardcoding the name and thus the structure of every ui slot, the list of design tokens and how they are used, and providing massive manually defined methods on context
+
+9:12 AM
+
+### is it very opinionated on how you extend, hardcoding the name and thus the structure of every ui slot, the list of design tokens and how they are used, and providing massive manually defined methods on context
+
+**Yes, it is highly opinionated in exactly those ways.** Rather than offering a raw DOM or open-ended component tree to patch freely, DeepSeek Harness enforces a strict, declarative extension boundary through predefined slots, design tokens, and a centralized `ctx` surface.
+
+#### Why It Is Designed This Way
+
+* **Slot-Locked Layout:** You cannot freely wrap or reorder arbitrary core components. You must target hardcoded slot names (`settings.section`, `shell.overlay`, etc.), which binds your UI to the host's predetermined layout skeleton.
+* **Token-Based Styling:** Instead of writing arbitrary global CSS overrides against internal class names, you are steered toward a fixed vocabulary of `--dsw-*` CSS variables via `ctx.theme.overrideTokens()`.
+* **Fat Context (`ctx`) Object:** Because Harness runs on Cordis's service-injection model, every capability—theming, slots, state, storage, and RPC—is exposed as manually defined services and methods on `ctx`. You declare dependencies (`inject = ['theme', 'slots']`) and call those high-level APIs rather than importing internal modules directly.
+
+#### The Core Trade-Offs
+
+| Dimension               | Upside (Why Harness Does It)                                                                                   | Downside (What You Give Up)                                                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Hardcoded Slots**     | Plugins don't break when internal React component trees refactor; multiple plugins can share a region cleanly. | You cannot easily alter core layout hierarchy or inject UI where no slot was anticipated.             |
+| **Fixed Design Tokens** | Theme overrides apply cleanly, avoid specificity wars, and automatically unload when a plugin is disabled.     | Deep structural CSS changes or custom animations on core elements require brittle workarounds.        |
+| **Large ctx API**       | Strong lifecycle management (automatic cleanup on plugin reload) and clear TypeScript contracts.               | High upfront surface area to learn; you are constrained to what the core team chose to expose on ctx. |
+
+#### Practical Escape Hatches
+
+When the official `ctx` methods or slots feel too restrictive, developers generally work around them in two ways:
+
+* **Broad Overlay Slots + Portals:** Inject a component into a top-level slot like `shell.overlay` and use standard React Portals (`ReactDOM.createPortal`) or DOM observation (`MutationObserver`) to mount custom UI onto unslotted elements.
+* **Raw Style Injection:** Inside your plugin's `apply(ctx)` lifecycle, append a `<style>` tag to `document.head` (and remove it via `ctx.on('dispose', ...)`). This bypasses the `--dsw-*` token list while still respecting plugin hot-reloading.
+
+If you tell me **what specific UI modification** you're running into friction with, I can tell you whether there is a native slot/API for it or show you the cleanest escape hatch.
+
+## can you really customize it easily in the idiomatic extend not modify way wo going through its exact impl anyway if you are not building some iframes
+
+can you really customize it easily in the idiomatic extend not modify way wo going through its exact impl anyway if you are not building some iframes
+
+9:15 AM
+
+### can you really customize it easily in the idiomatic extend not modify way wo going through its exact impl anyway if you are not building some iframes
+
+ \[Highlight start\] **No—in practice, you cannot.** \[Highlight end\]  If you are doing anything beyond superficial recoloring or dropping an isolated widget into a pre-blessed slot, the "extend, don't modify" boundary breaks down fast, forcing you to read the host's exact internal implementation anyway.
+
+Here is why that happens whenever you step outside an isolated panel or iframe:
+
+#### 1\. Unmarked Slots Require Reading the Host Source
+
+A slot name like `chat.input.toolbar` or `settings.section` is just a string—it tells you nothing about the surrounding flexbox/grid layout, CSS containment, z-index stacking context, or what React props (if any) the host passes into your injected component. To know where your component will actually sit or how it will behave on resize, you end up inspecting the host's bundled React tree or DOM in DevTools.
+
+#### 2\. Design Tokens Are Semantic Aliases, Not Isolated Primitives
+
+The `--dsw-*` tokens are heavily reused across unrelated components. Changing a surface or border token to style one area often bleeds into modals, code blocks, or sidebars you didn't intend to touch. Without reading the host's stylesheets to trace which components consume which `--dsw-*` variable, token overrides become guesswork.
+
+#### 3\. The `ctx` Surface Only Exposes What the Core Team Anticipated
+
+Because Cordis funnels state and actions through manually defined services on `ctx`, any UI feature that needs to read internal state, intercept a user action, or sync with an existing core view hits a wall if no `ctx` method exists for it. At that point, your only options are reverse-engineering the host's internal state stores/DOM events or modifying the host directly.
+
+#### The Realistic Takeaway
+
+* **Where "extend, don't modify" actually works:** Self-contained additions—a new settings tab, a standalone floating overlay, a custom slash-command drawer, or a global color palette swap.
+* **Where it becomes an illusion:** Altering existing core workflows, rearranging native layout chrome, or tightly coupling new UI to existing chat/workspace state. For those, the plugin API acts less like clean decoupling and more like an extra indirection layer over the core implementation.
+
+Are you trying to **build a custom UI on top of Harness** right now, or evaluating whether to **fork/replace the frontend** instead? If you share your goal, I can tell you which route will save you the most friction.
+
+## how is it explored in swe academics
+
+how is it explored in swe academics
+
+9:17 AM
+
+### how is it explored in swe academics
+
+In software engineering academia, the exact friction you are describing is a classic, heavily studied architectural tension. It sits at the intersection of  \[Highlight start\] **modularity theory**, **extensibility models**, and **empirical studies of plugin ecosystems** \[Highlight end\]  (such as Eclipse, VS Code, IntelliJ, and Firefox).
+
+Academic research frames this problem through several core concepts:
+
+---
+
+#### 1\. The Expression Problem & Anticipated vs. Unanticipated Evolution
+
+In programming language and software architecture theory (notably Philip Wadler’s **Expression Problem** and David Parnas’s work on **information hiding**), researchers study how systems accommodate change without modifying existing source code:
+
+* **Anticipated Change (Extension Points):** Frameworks like Cordis/Harness design around _anticipated_ variation—specific UI slots, CSS tokens, and `ctx` hooks predicted by the core authors.
+* **Unanticipated Evolution:** Academic literature repeatedly finds that developers inevitably need _unanticipated_ extensions (altering core workflows, reading unexposed state, rearranging layout). When a system relies purely on explicit extension points, unanticipated changes force developers either to abandon the plugin boundary (forking) or break encapsulation via internal workarounds.
+
+---
+
+#### 2\. White-Box vs. Black-Box Frameworks (and the "Grey-Box" Reality)
+
+Classic object-oriented and component framework research (e.g., Ralph Johnson & Brian Foote’s _Designing Reusable Classes_) categorizes extensibility into two poles:
+
+* **Black-Box Extensibility:** You extend the system solely through published interfaces (`ctx`, slots, tokens) without knowing how the host works internally.
+* **White-Box Extensibility:** You extend the system by subclassing, patching, or directly manipulating internal structures, requiring deep knowledge of the host's implementation.
+* **The Empirical Finding ("Grey-Box" Drift):** Studies of real-world plugin architectures show that pure black-box UI extensibility rarely scales to deep customization. Instead, ecosystems drift into **grey-box** usage: plugins declare formal extension points on paper, while plugin authors routinely reverse-engineer host internals, inspect DOM trees, or rely on undocumented side effects to achieve the UI behavior they actually want.
+
+---
+
+#### 3\. Architectural Erosion & Implicit Coupling ("Dependency on Internals")
+
+Researchers studying large plugin ecosystems (such as Eclipse RCP, WordPress, and browser extensions) measure how plugins couple to their hosts:
+
+* **Syntactic vs. Semantic Coupling:** Even if a plugin only calls official APIs (low syntactic coupling), it still suffers from **semantic and spatial coupling**—assuming a slot sits inside a specific flex container, or assuming a design token only styles a background.
+* **Internal API Usage:** Empirical studies (e.g., Businge et al. on Eclipse plugins) consistently show that a high percentage of third-party plugins bypass official extension APIs to call internal/private packages (`internal.*`) because the official extension surface is too narrow for real UI customization.
+* **The Fragile Base Class / Host Problem:** Once plugins rely on undocumented layout assumptions or internal state shapes, the host can no longer refactor its UI freely without breaking the ecosystem—defeating the original purpose of the strict plugin boundary.
+
+---
+
+#### 4\. Separation of Concerns vs. Cross-Cutting UI Concerns
+
+Aspect-Oriented Software Development (AOSD) and UI architecture literature point out that **UI layout, styling, and user workflows are cross-cutting concerns**:
+
+* Unlike backend business logic (which cleanly decomposes into discrete services), visual presentation and interaction flow cut across multiple components simultaneously.
+* Trying to encapsulate cross-cutting UI concerns behind rigid slot trees and token lists creates **tangling and scattering**: a single cohesive UX change has to be split across multiple disjoint slots, CSS overrides, and state listeners, forcing the plugin author to mentally reconstruct the host's entire rendering pipeline.
+
+---
+
+#### Summary of the Academic Consensus
+
+Software engineering research largely validates your intuition: **"Extend, don't modify" (the Open-Closed Principle) is not a universal law—it is a prediction bet.** It only works cleanly along the exact axes of change the original architects anticipated. The moment UI customization steps outside isolated widgets (like iframes or standalone panels) into core interaction flows, strict slot-and-context architectures impose high cognitive overhead without actually isolating the plugin author from the host's implementation details.
+
+If you're interested, we can explore:
+
+* **Alternative UI extensibility models** studied in SWE (e.g., headless UI primitives, AST/component-tree transformations, or micro-frontend/iframe isolation)
+* **Specific empirical papers** on plugin ecosystem evolution (e.g., VS Code, Eclipse, or web extension architectures)
+
+## what do ppl say
+
+what do ppl say
+
+9:18 AM
+
+### what do ppl say
+
+Developer reactions split sharply into two camps depending on whether they are **using AI ("Creator mode") to build plugins** or **writing deep UI customizations by hand**.
+
+---
+
+#### 1\. What DeepSeek Harness Users Say
+
+* **Praised for Self-Modifying AI ("Creator Mode"):** Users on r/DeepSeek and reviewers testing DSH against closed harnesses like Claude Code highlight that the strict Cordis contract is specifically built so an LLM can safely write, hot-load, and cleanly revert plugins at runtime without corrupting the app. Systems commentators refer to Cordis as an **"agent microkernel"**—rigid boundaries make automated A/B testing and rollback provable. [](https://x.com/nateherk/article/2091669829883138512)
+* **Friction on API Churn & Surface Area:** In community discussions on r/DeepSeek, opinions are mixed on the developer experience: while commenters note the underlying Cordis runtime is mature (ported from the Koishi ecosystem), they point out that the DSH API surface itself is early (`0.1.0`) and unstable.
+* **Workarounds in Real Community Plugins:** Authors of community UI plugins like [dsh-ui-appearance](https://github.com/deepseek-ai/deepseek-harness/discussions/4353) and deepseek-harness-themes stick to `ctx.theme.overrideTokens()` and `settings.general.item` for themes, but notably had to engineer around host CSS quirks (such as avoiding `backdrop-filter` to prevent containing-block layout side effects). [](https://github.com/deepseek-ai/deepseek-harness/discussions/4353)
+
+---
+
+#### 2\. What Broader Developer Communities Say (VS Code, Obsidian, Slot Systems)
+
+Developers discussing similar slot-and-context UI architectures (like VS Code, Obsidian, and component design systems) consistently echo your exact frustration:
+
+* **"Illusion of Extensibility":** On [Hacker News](https://news.ycombinator.com/item?id=48214976) and [r/webdev](https://www.reddit.com/r/webdev/comments/zh43hf/vscode%5Fupdate%5Fbreaks%5Fui%5Fcustomization%5Fextensions/), developers frequently complain that locked-down UI extension APIs force everyone into identical-looking sidebar panels and webviews. When users want real layout changes, they inevitably resort to DOM-patching hacks (like VS Code's _Customize UI_ or _Custom CSS and JS Loader_) that break on every host update.
+* **The "Inner-Platform Effect":** On [Stack Overflow](https://stackoverflow.com/questions/2818415/what-are-the-advantages-and-disadvantages-of-plug-in-based-architecture), one commenter warns that heavy plugin architectures with massive manually defined context APIs often suffer from **second-system syndrome**—recreating a rigid, under-documented mini-framework on top of the language/DOM that still leaks host internals. [](https://stackoverflow.com/questions/2818415/what-are-the-advantages-and-disadvantages-of-plug-in-based-architecture)
+* **Why Hosts Still Refuse Open UI Patching:** Maintainers and senior devs on r/vscode and [r/gameenginedevs](https://www.reddit.com/r/gameenginedevs/comments/1qlx8in/does%5Fa%5Fplugin%5Fsystem%5Fhave%5Fany%5Fdisadvantages/) argue the opposite trade-off: if you let plugins freely monkey-patch the component tree or CSS, the core team becomes paralyzed and can never refactor the UI without breaking third-party plugins. [](https://www.reddit.com/r/gameenginedevs/comments/1qlx8in/does%5Fa%5Fplugin%5Fsystem%5Fhave%5Fany%5Fdisadvantages/)
+
+---
+
+#### The Consensus
+
+Practitioners generally view strict slot/token architectures like DSH's as **optimized for the host maintainer and for AI-generated micro-plugins**, not for human frontend engineers trying to deeply reshape the UX. If you want a cohesive, bespoke UI without fighting hardcoded slots, the common developer advice is to **fork the frontend or build a standalone client against the backend/ACP SDK** rather than treating the plugin API as a full UI framework.
+
+Would you like to look at **building a custom frontend against DSH's TypeScript/ACP SDK** instead, or inspect **how existing community UI plugins structure their code**?
+
++10
+
+* [](https://github.com/deepseek-ai/deepseek-harness/discussions/4353)  
+GitHub  
+A fully customizable appearance plugin for DeepSeek ...  
+It is designed to let you completely customize the look and feel of Harness … 6 fully customizable color roles — accent, backgroun...
+* [](https://www.youtube.com/watch?v=kFvEReALJL8)  
+YouTube·Owain Lewis  
+I Tested DeepSeek Agent Harness Against Codex and Claude ...  
+The DeepSeek Agent Harness is an extensible AI tool that allows customization of its UI and functionality through plugins, contras...  
+13:27
+* [](https://x.com/nateherk/article/2091669829883138512)  
+X  
+I Spent 100 Hours Testing Deepseek Harness vs. Claude Code  
+Creator mode can build an agent preset, modify the UI, create a plugin, or turn a problem from the current session into a permanen...
+
+Show all
+
+## what do ppl say on archi
+
+what do ppl say on archi
+
+9:18 AM
+
+### what do ppl say on archi
+
+On the architectural side, software architects and systems engineers dissect DeepSeek Harness's Cordis foundation as a deliberate **capability-seam and microkernel architecture**—praising its formal guarantees for runtime self-modification while critiquing the gap between its "everything is a plugin" slogan and what is actually swappable. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)
+
+---
+
+#### 1\. "Everything is a Plugin" vs. Named Swap Points
+
+* **Predefined Seams, Not Arbitrary Composition:** In an architectural teardown on [DeepInfra](https://deepinfra.com/blog/deepseek-harness-review), reviewers note that "everything is a plugin" actually means the host defines **named swap points** (seams) with shipped implementations you select in configuration, rather than allowing free-form restructuring. [](https://deepinfra.com/blog/deepseek-harness-review)
+* **Constraints as a Feature:** Systems engineers writing about plugin architectures on [DEV Community](https://dev.to/arcanis/plugin-systems-when-why-58pp) emphasize that a plugin architecture is fundamentally a mechanism to **add constraints** to a codebase—forcing extensions through predefined core hooks so the core remains evolvable without breaking consumers. [](https://dev.to/arcanis/plugin-systems-when-why-58pp)
+* **Asymmetric Extensibility:** Architects reviewing DeepSeek Harness's architecture observe that the backend seams (swapping LLM providers, subagent routers, session persistence backends, or sandboxed shells) are genuinely decoupled, whereas the frontend UI relies on structural layout slots that are far more rigid. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)
+
+---
+
+#### 2\. Formal Guarantees for Self-Evolving Agents ("Spatiotemporal Composability")
+
+* **Provable Rollback Over Developer Ergonomics:** AI systems researchers analyzing Cordis on [X](https://x.com/zhengyaojiang/status/2088362370213216260?lang=en) point out that the strict contract model—explicit dependency injection (`inject`), isolated scopes, and automatic effect disposal—exists to give **theoretical guarantees that a running harness can safely add, A/B test, and cleanly revert a component** without leaving orphaned state or historical residue. [](https://x.com/zhengyaojiang/status/2088362370213216260)
+* **The LLM Context Leak Caveat:** That same architectural critique notes a fundamental flaw in the formalism: Cordis assumes module independence and acyclicity, which hold programmatically in the UI/service graph, **but break down once an LLM is in the loop**, because the shared prompt/context window creates implicit global dependencies where "everything ends up depending on everything else". [](https://x.com/zhengyaojiang/status/2088362370213216260)
+
+---
+
+#### 3\. Plugin Slots vs. Configuration & Forking
+
+* **Slots Prevent Flag Bloat, Not Coupling:** Frontend architects discussing `<PluginSlot />` systems on [Open edX](https://discuss.openedx.org/t/plugin-slots-vs-configuration/13009) argue that UI slots are architecturally superior to adding hundreds of boolean configuration flags to core components, because they keep custom code out of the core repository.
+* **The Microkernel Tax:** However, architectural reviews of DeepSeek Harness and [Jimmy Song's architecture notes](https://jimmysong.io/blog/deepseek-harness-plugin-experience/) highlight the "microkernel tax": pushing everything into layered profiles (`web`, `headless`, `acp`), `cordis.patch.yml` overrides, and `ctx.*` services creates high cognitive overhead and indirection when a team simply wants to own and customize the user interface. [](https://www.mindstudio.ai/blog/deepseek-harness-plugin-architecture)
+
+---
+
+#### Architectural Bottom Line
+
+From an architecture standpoint, DSH's Web UI is **not** designed as a general-purpose frontend framework for building bespoke user experiences. It is designed as a **verifiable, hot-swappable control plane** optimized for:
+
+1. Safe runtime mutation by an AI agent (`Creator mode`), and
+2. Zero-merge-conflict upstream upgrades for teams adding isolated tools or themes. [](https://www.youtube.com/watch?v=9F9x3MufdMQ)
+
+If your architectural requirement is deep UX control rather than runtime plugin hot-swapping, architects recommend treating `dsh` strictly as a **headless/ACP backend service** and building a dedicated frontend client on top of its SDK. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)
+
+Would you like to examine **how DSH's headless/ACP separation works** for building a standalone frontend, or compare **Cordis's slot/context model against other extensible UI architectures** (like VS Code or Backstage)?
+
++6
+
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)  
+GitHub  
+deepseek-harness/docs/architecture.md at master · deepseek-ai/deepseek-harness · GitHub  
+DeepSeek Harness Architecture: Cordis framework composes plugin trees from ordered layers—profiles (web, headless, sdk, and patcha...
+* [](https://x.com/zhengyaojiang/status/2088362370213216260)  
+X·zhengyaojiang  
+Had a look at Cordis, the theory behind DeepSeek Harness's ...  
+It's basically a theory ・ theoretical guarantees that your harness can safely remove a ・ your harness can safely remove a componen...
+* [](https://www.mindstudio.ai/blog/deepseek-harness-plugin-architecture)  
+MindStudio  
+DeepSeek Harness Explained: The Plugin Architecture Behind Super Agent | MindStudio  
+MIT-licensed open-source coding agent framework … tool registry, router, session log—is. Super Agent uses DSH plugins, code gate, ...
+
+Show all
+
+
+
 
