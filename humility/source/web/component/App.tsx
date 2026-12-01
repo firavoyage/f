@@ -2,7 +2,6 @@ import { use_sync_theme } from 'lib/web/use sync theme'
 import { use_window_active } from 'lib/web/use window active'
 import 'web/design/utilitarian.css'
 
-import { copy } from 'lib/web/clipboard'
 import { random_id } from 'lib/random'
 
 import { render_conversation, empty_thread } from 'utility/thread'
@@ -41,7 +40,7 @@ export const use_prompt_drafts = s({} as Record<id | nil, string>, {
   localstorage: 'prompt_drafts',
 })
 
-export function app({
+export function App({
   should_use_vimium = true,
   should_show_reasoning = false,
   scroll_behavior = 'auto' as 'auto' | 'instant' | 'smooth',
@@ -387,11 +386,11 @@ export function app({
 
     return (
       <div className="sidebar">
-        <nav className="nav">
+        <div className="nav">
           <button className="link nav_new_thread" onClick={commands.new_thread}>
             {text('new_thread')}
           </button>
-        </nav>
+        </div>
         <div className="threads">
           <Scroll>
             {map(thread_hierarchy, ({ type, label, id }) => {
@@ -454,7 +453,7 @@ export function app({
           <div className="prompt_field" {...{ empty: !prompt }}>
             <Scroll>
               <div className="prompt_textarea">
-                <Textarea value={prompt} set_value={set_prompt} ref={prompt_field} />
+                <Textarea className="textarea" value={prompt} set_value={set_prompt} ref={prompt_field} />
               </div>
             </Scroll>
           </div>
@@ -472,7 +471,7 @@ export function app({
       let last = index == last_index
 
       return (
-        <div className="message" {...{ role, last, id }} ref={role == 'user' && last_user_message} key={id}>
+        <div className="message" {...{ role, last, id }} ref={role == 'user' ? last_user_message : undefined} key={id}>
           {role == 'user' ? (
             <div className="message_content">
               <Textarea
@@ -554,7 +553,7 @@ export function app({
       <title>Humility</title>
       <div className="app">
         {sidebar()}
-        <main>{conversation()}</main>
+        <div className="main">{conversation()}</div>
         <ModalPrompt
           open={modal_prompt_open}
           set_open={set_modal_prompt_open}

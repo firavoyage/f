@@ -6,7 +6,46 @@ type ScrollProps = {
 }
 
 export function Scroll({ children, ref }: ScrollProps) {
+  const scroll_element = use_ref()
   const scroll_content = use_ref()
+
+  use_layout_effect(() => {
+    let element = scroll_element.current
+    let content = scroll_content.current
+    let parent = element?.parentElement
+    if (!element || !content || !parent) {
+      return
+    }
+
+    function fit_height() {
+      element.style.maxHeight = ''
+      let overflow = parent.scrollHeight - parent.clientHeight
+      if (overflow > 0) {
+        let height = Math.max(0, element.clientHeight - overflow)
+        element.style.maxHeight = `${height}px`
+      }
+    }
+
+    let frame = 0
+    function schedule_fit_height() {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(fit_height)
+    }
+
+    fit_height()
+
+    let observer = new ResizeObserver(schedule_fit_height)
+    observer.observe(parent)
+    observer.observe(element)
+    observer.observe(content)
+    window.addEventListener('resize', schedule_fit_height)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', schedule_fit_height)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
 
   use_effect(() => {
     if (ref) {
@@ -15,7 +54,7 @@ export function Scroll({ children, ref }: ScrollProps) {
   }, [])
 
   return (
-    <div className="scroll">
+    <div className="scroll" ref={scroll_element}>
       <div className="scroll_content" ref={scroll_content}>
         {children}
       </div>

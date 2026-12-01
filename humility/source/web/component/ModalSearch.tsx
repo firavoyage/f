@@ -18,7 +18,7 @@ export function ModalSearch({ files, commands, shortcuts }: ModalSearchProps) {
   const [query, set_query] = use_state('')
   const field = use_ref()
   const focus_element = use_ref()
-  let shortcut_map = {}
+  let shortcut_map: Record<string, string> = {}
 
   map(shortcuts, (shortcut) => {
     const { command, key, when = true } = shortcut
@@ -126,6 +126,7 @@ export function ModalSearch({ files, commands, shortcuts }: ModalSearchProps) {
               {map(results, ({ id, label, info }, index) => (
                 <button
                   className="modal_search_result"
+                  key={id ?? `${label}-${index}`}
                   {...{ focus: focus == index }}
                   onClick={() => controls.select(index)}
                   ref={focus == index ? focus_element : undefined}

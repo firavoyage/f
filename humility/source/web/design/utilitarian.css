@@ -201,10 +201,13 @@
 .app {
   display: flex;
   height: var(--spacing-screen-height);
+  background-color: var(--color-surface);
+}
+
+.app, .modal {
   font-family: var(--typeface-sans);
   font-size: var(--text-lg-font-size);
   line-height: var(--text-lg-line-height);
-  background-color: var(--color-surface);
   color: var(--color-on-surface);
 }
 
@@ -504,60 +507,23 @@
       flex-shrink: 0;
     }
 
-    /* use custom scrollbar */
-    scrollbar-width: none;
-  }
-  .scroll_vertical_scrollbar {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 100;
-  }
-  .scroll_vertical_track {
-    width: var(--spacing-3);
-    height: 100%;
-    opacity: 0;
-    transition-property: opacity;
-    transition-duration: 0.5s;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar-thumb) transparent;
 
-    &[show] {
-      opacity: 1;
+    &::-webkit-scrollbar {
+      width: var(--spacing-3);
+      height: var(--spacing-3);
     }
-  }
-  .scroll_vertical_thumb {
-    width: 100%;
-    background-color: var(--color-scrollbar-thumb);
-  }
-  .scroll_horizontal_scrollbar {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 100;
-  }
-  .scroll_horizontal_track {
-    width: 100%;
-    height: var(--spacing-3);
-    opacity: 0;
-    transition-property: opacity;
-    transition-duration: 0.5s;
-
-    &[show] {
-      opacity: 1;
+    &::-webkit-scrollbar-track {
+      background-color: transparent;
     }
-  }
-  .scroll_horizontal_thumb {
-    height: 100%;
-    background-color: var(--color-scrollbar-thumb);
-  }
-
-  .scroll_vertical_thumb, .scroll_horizontal_thumb {
-    &:hover {
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--color-scrollbar-thumb);
+    }
+    &::-webkit-scrollbar-thumb:hover {
       background-color: var(--color-scrollbar-thumb-hover);
     }
-
-    &:active {
+    &::-webkit-scrollbar-thumb:active {
       background-color: var(--color-scrollbar-thumb-click);
     }
   }
