@@ -2012,4 +2012,26 @@ you may clone their repos, and just copy. names dont matter, as long as they are
 
 you may have a few ideas implementing in parallel. less about speed or efficiency. more about how you see things.
 
+# dec 2026
+
+## 01
+
+extensions are of limitations. unlikely you would really need to hack hyperscript, e.g. overriding some specific components.
+
+you may take app entirely.
+
+yes so in this archi, upstream would be stable. app would be itself minimal.
+
+for dx, syntactically, you may define all page/pattern components within app. so if you swap an import of button on top of app, everything will follow.
+
+on impl, index renders an app on root (after clearing innerhtml if needed). to swap, it await import (well, can you? on web?).
+
+(wait, can you await import tsx? you may just build it.)
+
+rather swap on backend. you simply serve another app build. and you can really have many frontend running simultaneously, thanks to ws.
+
+so you just put sth new on source/extension. everything will work, thanks to tsconfig path. you dev here. you build here.
+
+ui slots (iframes, overlays, sidebars, commands) are common. they broadcast. it can work if your app impl supports. that's most of the case.
+
 ---
