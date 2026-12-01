@@ -2035,3 +2035,13 @@ so you just put sth new on source/extension. everything will work, thanks to tsc
 ui slots (iframes, overlays, sidebars, commands) are common. they broadcast. it can work if your app impl supports. that's most of the case.
 
 ---
+
+gemma 4 is fun.
+
+it says _a lot_ wo system prompt. just like google ai mode.
+
+it outputs trailing questions though...
+
+(claude haiku does the same, idk. maybe it should, sometimes, when conversational. one question is fine. a list is like interviewing.)
+
+---

@@ -2708,3 +2708,239 @@ I can help you add the right conditional guards to your `~/.zshrc`.
 idk if have to.
 
 `b`, yk.
+
+# . sh
+
+```
+ ...Documents/f/humility % open ~/.pi/agent/web-search.json
+gio: file:///home/fira/.pi/agent/web-search.json: Error when getting information for file “/home/fira/.pi/agent/web-search.json”: No such file or directory
+ ...Documents/f/humility % touch ~/.pi/agent/web-search.json
+ ...Documents/f/humility % open ~/.pi/agent/web-search.json
+ ...Documents/f/humility % open ~/.zshrc.private
+ ...Documents/f/humility % open ~/.zshrc.private
+ ...Documents/f/humility % open ~/.zshrc.private
+```
+
+# how to config pi-web-access web search w key, use provider of more generous free rate limit
+
+6:51 AM
+
+### how to config pi-web-access web search w key, use provider of more generous free rate limit
+
+To configure `pi-web-access` with a custom API key, create or edit **`~/.pi/agent/web-search.json`** (or `~/.pi/web-search.json` on older versions). Among the supported providers, **Exa** and **Parallel** offer the most generous monthly free search allowances. [](https://github.com/nicobailon/pi-web-access/issues/82)
+
+#### 1\. Best Supported Free-Tier Providers
+
+`pi-web-access` supports several search APIs out of the box. These two provide the largest free monthly quotas: [](https://github.com/nicobailon/pi-web-access)
+
+| Provider         | Free Monthly Allowance                                                 | Credit Card Required? | Rate Limit | Config Key Name |
+| ---------------- | ---------------------------------------------------------------------- | --------------------- | ---------- | --------------- |
+| **Exa**          | **$10/month** (\~2,500 Lite or 1,400 Auto searches) + $10 signup bonus | No                    | 10 QPS     | exaApiKey       |
+| **Parallel**     | **$5/month** (up to 5,000 requests) + up to $80 signup bonus           | Yes                   | 600 RPM    | parallelApiKey  |
+| **Tavily**       | **1,000 credits/month** (1,000 basic searches)                         | No                    | 100 RPM    | tavilyApiKey    |
+| **Brave Search** | **$5/month** (\~1,000 searches)                                        | Yes                   | 50 QPS     | braveApiKey     |
+
+* **Best overall without a card.** Choose Exa for the highest no-card monthly allowance and built-in page text extraction.
+* **Best overall with a card.** Choose Parallel if you want the highest raw request count and burst tolerance.
+* **Unlimited local alternative.** You can point `pi-web-access` to a self-hosted **SearXNG** instance or use the default public **degoog** endpoint (`https://degoog.org`) to avoid API quotas completely. [](https://exa.ai/blog/best-free-web-search-apis)
+
+---
+
+#### 2\. How to Configure `web-search.json`
+
+1. **Create the configuration directory and file.**  
+Open your terminal and create `~/.pi/agent/web-search.json`: [](https://github.com/nicobailon/pi-web-access)  
+bash  
+```  
+mkdir -p ~/.pi/agent  
+nano ~/.pi/agent/web-search.json  
+```  
+
+2. **Add your provider and API key.**  
+Paste the configuration below using **Exa** (recommended):  
+json  
+```  
+{  
+  "provider": "exa",  
+  "exaApiKey": "$EXA_API_KEY"  
+}  
+```  
+
+
+  * **Environment variable support.** You can reference environment variables like `"$EXA_API_KEY"` or `"$BRAVE_API_KEY"` instead of hardcoding secrets in the file.
+  * **Automatic fallback.** If you omit `"provider"` or set `"provider": "auto"`, `pi-web-access` automatically uses your keyed provider first and falls back to other configured keys or keyless Exa MCP if a limit is hit. [](https://pi.dev/packages/pi-web-access-lean?page=37)
+3. **Export your API key and restart Pi.**  
+Add the key to your shell profile (`~/.zshrc` or `~/.bashrc`) and reload Pi:  
+bash  
+```  
+export EXA_API_KEY="your-api-key-here"  
+```  
+  
+Inside an active Pi session, run `/reload` or restart the CLI for the changes to take effect. [](https://pi.dev/packages/@alexion42/pi-web-search?page=27)
+
+---
+
+#### 3\. Using Free SearXNG / Degoog (Zero Key Limits)
+
+If you hit free-tier caps often, configure `pi-web-access` to use a metasearch endpoint instead of a metered API: [](https://github.com/nicobailon/pi-web-access)
+
+json
+
+```
+{
+  "provider": "degoog",
+  "degoogUrl": "https://degoog.org"
+}
+
+```
+
+
+
+Or if you run a local Docker container for SearXNG: [](https://www.reddit.com/r/PiCodingAgent/comments/1tyef4b/pi%5Fdevs%5Fi%5Fhave%5Fsome%5Fquestions%5Fregarding%5Fbrowsers/)
+
+json
+
+```
+{
+  "provider": "searxng",
+  "searxngUrl": "http://localhost:8080"
+}
+
+```
+
+
+
+If you'd like help finalizing your setup, let me know:
+
+* Which **provider** you want to use (e.g., Exa, Parallel, Tavily, or self-hosted SearXNG)
+* Whether you want **multi-provider fallback** configured across multiple free tiers
+
+I can generate the exact **`web-search.json`** snippet for your setup.
+
++8
+
+## are these mostly vc backed to capture market and will charge much more in the feature, or is such approach to attract new customers sustainable given no exploitation
+
+are these mostly vc backed to capture market and will charge much more in the feature, or is such approach to attract new customers sustainable given no exploitation
+
+6:54 AM
+
+### are these mostly vc backed to capture market and will charge much more in the feature, or is such approach to attract new customers sustainable given no exploitation
+
+ \[Highlight start\] **Yes, the majority of these AI-first search providers are heavily VC-backed startups pricing aggressively to capture developer market share, meaning their generous free tiers are likely temporary loss leaders rather than permanently sustainable baselines.** \[Highlight end\]  However, their core business models are structurally profitable at scale, so future price changes will likely look like tighter free caps rather than exorbitant paid pricing.
+
+#### 1\. Funding & Unit Economics Breakdown
+
+| Provider                            | Funding / Backing Model                                                                                                                           | Core Business Reality                                                                                                                                                                            | Free-Tier Sustainability                                                                                                                                                             |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **[Exa](https://exa.ai)**           | **VC-backed** (\~$107M+ raised across Seed, Series A, and Series B from Lightspeed, Nvidia, Y Combinator)                                         | Operates its own proprietary neural web index. Crawling and embedding the web has massive fixed infrastructure costs, making the marginal cost per query relatively low once the index is built. | **Low–Moderate.** The $10/month recurring free credit is a classic developer-acquisition subsidy. Expect free tiers to shrink as enterprise revenue scales.                          |
+| **[Parallel](https://parallel.ai)** | **VC-backed** ($100M Series A in late 2025 led by Kleiner Perkins and Index Ventures)                                                             | Builds web search/extraction infrastructure specifically for AI agents. Currently in a hyper-growth land-grab phase to become the default search layer for agent frameworks.                     | **Low.** Up to $80 in signup credits and $5/month recurring is classic VC-subsidized market capture.                                                                                 |
+| **[Tavily](https://tavily.com)**    | **VC-backed** (\~$25M raised from Insight Partners, Alpha Wave)                                                                                   | Acts primarily as an aggregation, scraping, and reranking layer over existing search indexes and live web pages. Higher variable compute/proxy cost per query than a pure index.                 | **Moderate.** 1,000 basic searches/month is carefully capped so light hobbyists cost pennies while production agents convert quickly to paid plans.                                  |
+| **Brave Search**                    | **Mature / Revenue-generating** (Brave Software; earlier token/VC funding, now sustained by browser ads, subscriptions, and enterprise API deals) | Runs an independent web index built for its 70M+ browser users. Selling API access monetizes infrastructure it already has to maintain for its consumer browser.                                 | **High.** Brave already shrunk its free tier once (from 2,000 free queries/month to $5/month credit in early 2026) to align with real costs, making its current tier fairly durable. |
+
+---
+
+#### 2\. Why Free Tiers Shrink (Even Without "Exploitation")
+
+Even without predatory "bait-and-switch" intent, three structural pressures push developer APIs to tighten free tiers over time:
+
+* **Inference & crawling inflation.** AI search isn't just returning 10 blue links—it fetches full pages, parses HTML into clean Markdown, runs neural rerankers, and generates embeddings. Those steps carry real GPU and bandwidth costs on every call.
+* **Agentic loop volume.** Human users run 10–20 searches a day. An autonomous coding or research agent running in a loop can burn 1,000 queries in an afternoon. Providers inevitably tighten free tiers to stop automated abuse and unmonetized production workloads.
+* **The "Freemium Funnel" norm.** In developer tooling, a $5–$10/month free tier costs a startup roughly $0.50–$2.00 in actual compute per active hobbyist—effectively a cheap marketing expense compared to paid ads. Once a company hits market maturity, marketing budgets shift from broad freebies to enterprise sales.
+
+---
+
+#### 3\. How to Future-Proof Your `pi-web-access` Setup
+
+Because `pi-web-access` abstracts the search provider behind a single tool interface, you have zero vendor lock-in:
+
+1. **Ride the VC subsidies with auto-fallback.** Configure keys for **Exa**, **Parallel**, and **Tavily** in `~/.pi/agent/web-search.json` with `"provider": "auto"`. You get the combined free monthly quotas of all three, and if one tightens its free tier later, Pi automatically fails over to the next.
+2. **Keep a zero-cost escape hatch.** Self-hosting **SearXNG** (via Docker) or pointing to a public **degoog** instance gives you an independent fallback that relies on upstream public search engines rather than a startup's VC runway.
+
+If you'd like to set up a resilient, zero-lock-in config, tell me:
+
+* Which **API keys** you already have or plan to grab
+* Whether you want **SearXNG / degoog** included as the final fallback
+
+I can write the exact multi-provider **`web-search.json`** for you.
+
+## what would a sustainable reasonable free limit be in the future
+
+what would a sustainable reasonable free limit be in the future
+
+6:55 AM
+
+### what would a sustainable reasonable free limit be in the future
+
+A sustainable, non-subsidized free tier for an AI search API will likely settle around  \[Highlight start\] **200 to 500 basic searches per month** \[Highlight end\]  (roughly **$1 to $2.50 in raw compute value**) with strict rate limits of **1 to 5 requests per second**.
+
+#### 1\. The Unit Economics Behind a Sustainable Free Tier
+
+Unlike standard web search (which is subsidized by ads), developer search APIs have zero ad revenue. Every free query is a direct line-item expense for the provider:
+
+* **Raw cost per 1,000 queries.** Serving a basic search result costs an index-owning provider roughly **$0.50 to $1.50 per 1,000 requests** in compute, storage, and bandwidth. If the API also scrapes full page text and runs neural reranking, costs climb to **$3.00 to $8.00 per 1,000 requests**.
+* **Marketing CAC ceiling.** Developer-focused SaaS companies typically budget **$5 to $15 per year** in infrastructure costs to acquire and retain a free-tier developer who might later convert at work.
+* **The resulting math.** At $1.50/year ($0.125/month) in pure infrastructure spend per active free user, a provider can sustainably give away **\~250 basic searches/month** indefinitely without burning VC cash.
+
+---
+
+#### 2\. What Mature Search APIs Have Already Settled On
+
+You can see this equilibrium by looking at legacy search APIs that no longer rely on hyper-growth VC subsidies:
+
+| Provider Type                          | Mature Free-Tier Equilibrium                                            | Paid Baseline (Post-Free)         | Why It Works Long-Term                                                                                      |
+| -------------------------------------- | ----------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Google Custom Search JSON API**      | **100 queries/day** (\~3,000/month), heavily restricted to custom sites | $5.00 per 1,000 queries           | Strict daily cap prevents automated scraping while letting devs test integrations.                          |
+| **Brave Search API (2026+)**           | **$5.00/month credit** (\~1,000 searches) with credit card required     | $5.00 per 1,000 queries           | Card verification eliminates multi-account farming; Brave already pays to crawl the web for its browser.    |
+| **Serper / SerpApi (Google scrapers)** | **100 to 2,500 one-time credits** (no recurring monthly free tier)      | $0.30 to $10.00 per 1,000 queries | One-time sandboxes let developers prototype without creating permanent monthly liability.                   |
+| **Future AI Search Equilibrium**       | **250–500 basic searches/month** (or $1–$2 recurring credit)            | $2.00 to $5.00 per 1,000 queries  | Covers light personal/CLI agent use (\~10–15 searches/day) while forcing production agents onto paid plans. |
+
+---
+
+#### 3\. Three Guardrails Providers Will Enforce
+
+Even when a free tier remains permanent, expect three constraints to become standard to prevent agentic abuse:
+
+1. **Credit-card verification.** Requiring a valid card on file (like Brave and Parallel already do) stops users from spinning up 50 throwaway accounts to bypass monthly caps.
+2. **Tiered feature gating.** Basic link/snippet searches will remain free, while expensive operations—like deep research agents, full-page JS rendering, and large neural embeddings—will be metered at 5x–10x the credit cost or restricted to paid tiers.
+3. **Daily or per-minute throttling.** Instead of letting you burn 500 queries in 10 seconds inside an infinite agent loop, sustainable free tiers enforce low concurrency (e.g., **1 request/second** and **20–50 requests/day**).
+
+For individual CLI usage like `pi-web-access` (typically 5–20 web lookups a day during coding sessions), even a tightened future equilibrium of **300–500 searches/month**—especially when split across 2–3 providers—will comfortably cover personal workflows without paying out of pocket.
+
+If you'd like to lock in a setup now while the generous tiers are active, let me know:
+
+* Which **free-tier API keys** you want to combine
+* Whether you want a **local SearXNG** fallback configured alongside them
+
+I can generate the ready-to-use **`web-search.json`** config for your machine.
+
+## what does export mean in shell
+
+what does export mean in shell
+
+7:02 AM
+
+### what does export mean in shell
+
+In a shell (like `bash` or `zsh`), **`export` makes a variable available to any child processes or programs launched from that shell session.**
+
+#### Why `export` is Necessary
+
+* **Without `export` (Shell Variable):** Setting `EXA_API_KEY="abc123"` creates a local variable that exists _only_ inside your current terminal shell. If you launch `pi` from that terminal, `pi` won't see the key.
+* **With `export` (Environment Variable):** Running `export EXA_API_KEY="abc123"` marks the variable to be copied into the environment of every command or program you run from that shell (like `pi`, `node`, or `python`).
+
+---
+
+#### Temporary vs. Permanent `export`
+
+1. **Temporary (Current Terminal Tab Only):**  
+Typing `export EXA_API_KEY="abc123"` directly in your terminal works immediately, but the variable disappears as soon as you close that terminal window.
+2. **Permanent (Every Future Terminal):**  
+Adding `export EXA_API_KEY="abc123"` to your shell's startup file (`~/.zshrc` on macOS or `~/.bashrc` on most Linux systems) runs that command automatically every time you open a new terminal.
+
+If you'd like help setting up your environment variables cleanly, let me know:
+
+* Which **operating system and shell** you're using (e.g., macOS `zsh`, Linux `bash`, Windows WSL)
+* Whether you want to use a **`.env` file** instead of editing your shell profile
+
+I can show you the exact commands to persist your API keys safely.

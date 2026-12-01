@@ -4838,3 +4838,1211 @@ Oct 23, 2024 — It’s all about control. Firefox lets users take charge of the
 [0:46](https://www.facebook.com/TheRakyatPost/videos/why-do-people-use-firefox-instead-of-google-chrome/1243833476759571/)
 
 
+
+# how does deepseek harness hot load extensions on web
+
+2:51 AM
+
+### how does deepseek harness hot load extensions on web
+
+**DeepSeek Harness (DSH)** hot-loads extensions on the web  \[Highlight start\] using the **Cordis meta-framework** \[Highlight end\] , which treats every component—including UI widgets, tools, and agent loops—as a runtime-swappable plugin. When you launch the Web UI (via `npx @deepseek-ai/dsh web`), a local Node.js backend manages the plugin tree and pushes live updates to the browser interface. [](https://www.deepseek.com/en/harness/)
+
+#### How the Hot-Load Architecture Works
+
+* **Runtime Mounting and Unmounting.** The [Cordis kernel](https://note.com/lunamen%5Fdou/n/n63ee1aabb88c?hl=en) dynamically mounts and unmounts plugin components during active execution. It tracks dependency trees so adding a plugin loads its requirements immediately without restarting the server.
+* **Reversible Side Effects (`ctx.effect`).** Extensions register capabilities through [context APIs](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md) like `ctx.effect` and `ctx.tools`. When a plugin is disabled or updated, Cordis automatically rolls back all registered hooks, tools, and UI elements to prevent memory leaks or orphaned state. [](https://medium.com/@cdcore/deepseeks-new-harness-has-one-rule-everything-is-a-plugin-bfc0f39d92ed)
+* **Layered Configuration Patches.** DSH assembles its active plugin tree from layered YAML files (`cordis.patch.yml`), spanning global bundles, user profiles, and CLI flags. Modifying a patch file updates the active configuration tree in memory. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+* **Web UI Event Streaming.** UI extensions hook directly into browser session streams (`agent/assistant-stream` and `session/event`). When a plugin mounts on the local host (`127.0.0.1:3080`), the Web UI dynamically injects new dashboard widgets, overlays, or review slots into your active session. [](https://xcloud.host/what-is-deepseek-harness-features-architecture-use-cases/)
+
+#### Ways to Hot-Load Extensions
+
+* **Creator Mode (In-Chat Generation).** Switching the Web UI to **Creator Mode** allows the agent to inspect its own runtime. When you describe a new feature in chat, the agent writes the plugin file, asks for a single approval click, and hot-loads the extension directly into your live session. (On [Reddit](https://www.reddit.com/r/DeepSeek/comments/1vthl6g/deepseek%5Fharness%5Fthe%5Feverything%5Fis%5Fa%5Fplugin%5Fpitch/), opinions are mixed on Creator Mode: some users find it difficult to prompt complex plugins reliably, while others note that writing plugins manually is straightforward once you learn the Cordis structure.)
+* **Zero-Boilerplate File Drops.** Adding a custom capability requires dropping a single script file into your local plugin directory without a build step or manifest file. The harness detects the file and registers it into the active context.
+* **Profile Patching.** You can toggle existing plugins or wire up external Model Context Protocol (MCP) servers by editing your profile's `cordis.patch.yml` file. [](https://www.youtube.com/watch?v=9F9x3MufdMQ&t=61)
+
+If you're looking to build or install a specific extension, let me know:
+
+* What **type of capability** you want to add (a custom UI widget, a tool hook, or an MCP integration)
+* Whether you are **writing it manually** or using **Creator Mode**
+
+I can share the exact `ctx` registration pattern or `cordis.patch.yml` snippet you need.
+
++7
+
+* [](https://www.youtube.com/watch?v=9F9x3MufdMQ&t=61)  
+YouTube·Hugging Face  
+DeepSeek Harness (DSH) EXPLAINED | Everything Is a Plugin  
+The DeepSeek Harness application is primarily used as an Electron-based desktop application, which is a wrapper around a previous ...  
+2m
+* [](https://www.deepseek.com/en/harness/)  
+DeepSeek  
+DeepSeek Harness | Explore the limits of intelligence  
+DeepSeek Harness: Open-source desktop app and web UI harness built on Cordis's "everything is a plugin" architecture, available in...
+* [](https://medium.com/@cdcore/deepseeks-new-harness-has-one-rule-everything-is-a-plugin-bfc0f39d92ed)  
+Medium·Cordero Core  
+DeepSeek's New Harness Has One Rule: Everything Is a Plugin  
+harness scaffolds, builds, and hot-loads a new plugin into your. The demos making the rounds are toys, little dashboard widgets, a...
+
+Show all
+
+## does it send code to frontend
+
+does it send code to frontend
+
+3:20 AM
+
+### does it send code to frontend
+
+**It depends on what type of plugin you load.** DeepSeek Harness splits its architecture cleanly between server-side `host/` packages and browser-side `client/` packages, so frontend code is only sent to the browser when an extension registers browser-visible UI behavior. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+#### How Code Delivery Works by Plugin Type
+
+* **Backend-Only Plugins (No Frontend Code Sent).** Tools, LLM adapters, sandboxes, and agent loops execute entirely inside the local Node.js runtime (`127.0.0.1:3080`). When you hot-load a backend tool, the server simply emits standard JSON session events (`session/event` or `agent/assistant-stream`) over WebSocket/HTTP to update the existing UI. [](https://open-vsx.org/extension/floatinghotpot/deepseek-harness-for-vscode)
+* **Browser UI Plugins (Client Code Sent).** If an extension registers a custom React component, conversation row, or dashboard panel via the [packages/client/](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md) APIs (such as registering a `ConversationNodeDefinition` and a keyed Chat renderer), the host server delivers that client bundle to the browser so the React 19 frontend can mount the new component. [](https://github.com/deepseek-ai/deepseek-harness)
+* **Host-Driven UI Hooks (Data Only, No Client JS).** Some UI features—like Forge review lenses—run their logic on the server side (`host/`) and only pass structured data (like file paths and line ranges) to the existing frontend viewer. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+#### Security and Runtime Boundaries
+
+* **Local Loopback Execution.** Because `dsh web` runs locally on your machine rather than on a remote cloud server by default, any "frontend" code delivered to the browser is served directly from your local filesystem (`~/.dsh` or your project directory). [](https://github.com/deepseek-ai/deepseek-harness)
+* **Approval Gateways.** In **Creator Mode**, when the agent writes a new plugin, it pauses and requires explicit user approval before mounting the plugin or injecting any code into the active host or client context. [](https://www.youtube.com/watch?v=9F9x3MufdMQ)
+
+Are you trying to:
+
+* **Build a custom UI widget** that needs to run React code in the browser
+* **Audit security/sandboxing** for third-party plugins
+
+Let me know your goal, and I can point you to the exact `host/` vs. `client/` registration pattern.
+
++6
+
+* [](https://github.com/deepseek-ai/deepseek-harness)  
+GitHub  
+DeepSeek Harness: Everything is a Plugin. - GitHub  
+DeepSeek Harness ( dsh ) is an open-source agent harness developed by DeepSeek AI. An SSH launch only prints the host URL because ...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)  
+GitHub  
+extension-cookbook.md - deepseek-harness - GitHub  
+A UI plugin combines durable session/event records (Assistant settlements, turn/step boundaries, and tool activity) with transient...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md)  
+GitHub  
+deepseek-harness/packages/client/README.md at master  
+The client/ group provides the browser experience for the dsh web GUI, including conversation, navigation, settings, approvals, fi...
+
+Show all
+
+## does it send code to frontend for web customization
+
+does it send code to frontend for web customization
+
+3:21 AM
+
+### does it send code to frontend for web customization
+
+ \[Highlight start\] **Yes, for custom UI components and browser-side behavior, DeepSeek Harness sends compiled client JavaScript directly to the frontend.** \[Highlight end\]  However, simple layout tweaks (like pinning items) only send configuration state.
+
+#### How Web Customization Delivery Works
+
+* **Custom UI Slots and Widgets (Sends Client JS).** When a plugin adds new React components—such as custom settings forms, sidebar panels, or slash-command popups—it declares a browser half (`./client` export and `dsh.client` manifest). The local host server (`@deepseek-ai/dsh-web-app`) serves that compiled client bundle to the browser, where [ctx.clientModules](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md) loads it and [ctx.uiRenderer](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md) mounts it into the active React 19 UI slots.
+* **Development Hot-Reloading (Sends Updated Client Modules).** During plugin development, the `hmr/` client package refreshes updated browser modules in place without requiring a full page reload. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md)
+* **Built-In Launcher & Layout Tweaks (Data/State Only).** Features like pinning or unpinning plugin launchers in menus (handled by `ui-entry-customization`) or toggling existing plugin settings only synchronize JSON state over `ctx.connection` RPC calls rather than shipping new executable code. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md)
+
+#### Key Takeaway on Execution
+
+Because DSH runs locally (`127.0.0.1:3080`) and injects custom UI plugins straight into the browser DOM without an iframe sandbox, any client-side web customization runs with full access to your browser session. [](https://www.orcarouter.ai/blog/deepseek-harness-plugins)
+
+If you're exploring web customization, let me know:
+
+* Whether you want to **build a custom UI slot** (like a sidebar widget or settings page)
+* Or if you're evaluating **browser security/isolation** for untrusted plugins
+
+I can show you the exact `ctx.slots.register` pattern or trust-fence setup.
+
++4
+
+* [](https://github.com/deepseek-ai/deepseek-harness)  
+GitHub  
+DeepSeek Harness: Everything is a Plugin. - GitHub  
+prepares the repository artifacts. pnpm dsh web uses those built artifacts without rebuilding.
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/AGENTS.md)  
+GitHub  
+deepseek  
+\# New plugin package checklist ・ package images, dsh.client manifest, files list), tsconfig.json ・ using CSS Modules, README.md wi...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md)  
+GitHub  
+deepseek-harness/packages/client/README.md at master  
+The client/ group provides the browser experience for the dsh web GUI, including conversation, navigation, settings, approvals, fi...
+
+Show all
+
+## what web api does it use under the hood
+
+what web api does it use under the hood
+
+3:21 AM
+
+### what web api does it use under the hood
+
+Under the hood, DeepSeek Harness uses **standard ES Modules (ESM)** paired with a **custom runtime module loader (`@deepseek-ai/dsh-client-modules`)** and  \[Highlight start\] **HTTP/WebSocket RPC** \[Highlight end\] —rather than browser sandboxing APIs like `<iframe>` or Shadow DOM.
+
+#### Core Web APIs & Browser Mechanisms
+
+* **ES Modules (`import` / ESM Bundles).** Client plugins are compiled as standard JavaScript ES modules. The host server exposes these bundles over HTTP under a `/plugins` route (or via a `fetchBundle()` carrier), and the browser shell (`@deepseek-ai/dsh-web`) fetches and evaluates them dynamically. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/modules/README.md)
+* **Shared Module Table (Singleton Dependency Injection).** Instead of browser Import Maps, DSH uses a custom client module registry (`ctx.clientModules`). When a plugin bundle loads, it registers a lazy factory function; when materialized, the shell resolves shared dependencies (like React 19) from a single host-managed module table so every plugin shares the exact same library instances. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md)
+* **Fetch API & WebSockets (`ctx.connection`).** To trigger hot-loads, sync UI state, and stream agent events, the browser communicates with the local Node.js server (`127.0.0.1:3080`) over persistent JSON-RPC connections (`ctx.connection`), while [ctx.fileUpload](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md) uses standard `fetch` streams and `Blob` objects for binary transfers. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md)
+* **Direct DOM Mounting (React Portals / Slots).** Rather than isolating custom UI inside Web Components or `<iframe>` elements, [ctx.uiRenderer](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md) binds plugin React components directly into named slot trees in the main document DOM.
+* **Custom HMR (Hot Module Replacement).** During development, the `@deepseek-ai/dsh-client-hmr` package tracks static module dependency links, swaps out updated ESM modules in memory, and re-runs Cordis's `apply()` lifecycle hook without refreshing the page. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md)
+
+Are you looking to:
+
+* **Write a client plugin** and need to know how `dsh.client.external` handles third-party ESM dependencies
+* **Inspect the `/plugins` network requests** or module boot graph in browser DevTools
+
+Let me know which direction you'd like to explore!
+
++3
+
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/README.md)  
+GitHub  
+deepseek-harness/packages/client/README.md at master  
+The client/ group provides the browser experience for the dsh web GUI, including conversation, navigation, settings, approvals, fi...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/modules/README.md)  
+GitHub  
+deepseek-ai/dsh-client-modules - GitHub  
+Plugin bundles execute lazily — running a bundle only registers a factory, and module side effects run at materialization — so not...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/web/README.md)  
+GitHub  
+deepseek-harness/packages/client/web/README.md at master  
+Built-in and installed browser plugins in the same page receive the same module instances. The shell supplies the dependency versi...
+
+Show all
+
+## how do they make serialized code live, like new function?
+
+how do they make serialized code live, like new function?
+
+3:22 AM
+
+### how do they make serialized code live, like new function?
+
+No—it **does not use `new Function()`, `eval()`, or `Blob` URLs** to execute serialized code. Instead, it turns plugin code into live JavaScript  \[Highlight start\] using **DOM `<script>` tag injection** paired with a **Lazy CommonJS (CJS) factory registry** inside \[Highlight end\] `@deepseek-ai/dsh-client-modules`.
+
+#### How Serialized Code Becomes Live Execution
+
+* **1\. Boot Graph Injection (`window.__DSH_BOOT__`).** When the page loads (or updates), the Node.js host injects an inline `<script>` block setting `window.__DSH_BOOT__` (escaping `<` characters so plugin strings cannot break out of the tag). This JSON boot graph lists every enabled client plugin along with its versioned combo-bundle URL under `/plugins`. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/modules/README.md)
+* **2\. Dynamic `<script>` Transport.** Rather than fetching raw code strings and evaluating them via `new Function()`, the client module loader injects standard `<script>` elements pointing to the host's `/plugins` HTTP route (or resolves them through a `fetchBundle()` carrier). The browser's native JS engine parses and executes the script directly. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/modules/src/client/manifest.ts)
+* **3\. Lazy-CJS Factory Registration (No Immediate Side Effects).** Executing the loaded `<script>` bundle does not immediately run your plugin's logic. Instead, the compiled bundle calls a global registration hook on the client module system (`ctx.modules`), handing it a standard JavaScript **factory function** `(require) => exports` and optional metadata. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/modules/README.md)
+* **4\. On-Demand Materialization (`factory(require)`).** When Cordis's `EntryTree.import` actually activates the plugin (or another module `require`s it), the loader invokes that registered factory function (`factory(require) → exports`), passes in its custom `require` resolver for shared dependencies (like React 19), and memoizes the resulting exports in `loadCache`. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/modules/src/client/manifest.ts)
+* **5\. Hot-Swapping via Revisioned `<script>` URLs.** When a plugin is edited or generated in Creator Mode, the host rebuilds the bundle, bumps its content hash, and updates the boot graph. The HMR hook points the updated entry to a new revisioned `/plugins` URL, loads the new `<script>` tag to overwrite the factory in the registry, and re-runs Cordis's `apply()` lifecycle. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/client-modules.md)
+
+If you're digging into the internals of `dsh-client-modules`, let me know if you want to see:
+
+* How **shared dependencies** (like React or `@deepseek-ai/cordis`) are mapped into that custom `require()` function
+* How **HMR disposes** of the old module exports before materializing the new factory
+
++3
+
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/modules/src/client/manifest.ts)  
+GitHub  
+manifest.ts - deepseek-harness - GitHub  
+Materialization \* (factory(require) → exports) happens on first import/require … a factory that requires \* another registered-but-
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/modules/README.md)  
+GitHub  
+deepseek-ai/dsh-client-modules  
+First import or synchronous require materializes JavaScript and caches its exports; recursive require cycles reject.
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/client-modules.md)  
+GitHub  
+client-modules.md - deepseek-harness - GitHub  
+A graph describes desired browser entries without … a new combo-map URL appears only after a bundle revision changes, validates sn...
+
+Show all
+
+## what are the ways dynamic code can be loaded, compare
+
+what are the ways dynamic code can be loaded, compare
+
+3:23 AM
+
+### what are the ways dynamic code can be loaded, compare
+
+There are **six primary ways to load and execute dynamic JavaScript in the browser**, ranging from native browser module loading to raw string evaluation.
+
+DeepSeek Harness chose **Dynamic `<script>` Tag Injection** (paired with a custom CJS factory) because it avoids Content Security Policy (CSP) `unsafe-eval` blocks while keeping full control over shared singleton dependencies like React 19.
+
+#### Comparison of Dynamic Code Loading Techniques
+
+| Method                                       | Mechanism                                                                                                               | CSP Compatibility                                              | Isolation / Security                                                          | Dependency Sharing                                                                  | Best Use Case                                                                   |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **1\. Dynamic <script> Tag** _(Used by DSH)_ | Appends <script src="..."> to the DOM; script calls a global registry function.                                         | **High** (Requires only script-src allowlist; no unsafe-eval). | **None** (Runs in main window scope with full DOM access).                    | **Manual** (Via global registry or custom require wrapper).                         | Trusted local plugins, Webpack/Vite chunk loading, legacy/UMD bundles.          |
+| **2\. Dynamic import()**                     | Native JS expression await import(url) returning an ES Module namespace.                                                | **High** (Follows standard script-src directives).             | **None** (Runs in main window scope, though module-scoped).                   | **Native** (Via <script type="importmap"> or bundler externals).                    | Modern ESM-first web apps, lazy-loading routes/components.                      |
+| **3\. Blob / Data URLs + import()**          | Wraps a code string in new Blob(\[code\], {type: 'text/javascript'}), creates an object URL, and calls import(blobUrl). | **Medium-Low** (Requires blob: or data: in script-src).        | **None** (Still executes in the main window context).                         | **Hard** (Relative imports break unless rewritten to absolute URLs or import maps). | Executing code generated in memory (e.g., AI codegen, live playgrounds) as ESM. |
+| **4\. new Function() / eval()**              | Compiles a raw JS string directly into an executable function in memory.                                                | **Poor** (Blocked by default unless unsafe-eval is enabled).   | **None** (eval accesses local scope; new Function accesses global scope).     | **Easy** (Can pass dependencies directly as function arguments).                    | Legacy template engines, quick math/expression evaluators, JSONP-style loaders. |
+| **5\. Sandboxed <iframe> (srcdoc)**          | Loads HTML/JS inside an isolated frame with <iframe sandbox="allow-scripts">.                                           | **High** (Can enforce its own stricter CSP meta tags).         | **Strong** (Separate DOM, origin, and JS heap; communicates via postMessage). | **None** (Cannot share live JS objects like React instances across frames).         | Untrusted third-party widgets, user-submitted code previews, ads.               |
+| **6\. Web Workers**                          | Runs a script URL or Blob URL on a separate background OS thread via new Worker().                                      | **Medium** (Controlled by worker-src / child-src).             | **Thread-Isolated** (No DOM or window access; communicates via postMessage).  | **None** (Separate memory space; data must be cloned or transferred).               | Heavy CPU tasks, untrusted non-UI logic, data processing plugins.               |
+
+#### Key Architectural Trade-Offs
+
+* **CSP vs. String Execution:** If you fetch code as a string via `fetch()`, running it with `new Function()` triggers `unsafe-eval` CSP violations, and wrapping it in a `Blob` requires `blob:` permissions. Serving a URL to a `<script>` tag or `import()` bypasses both issues because the browser treats it as a standard network resource.
+* **Shared State vs. Sandboxing:** Frameworks like React break if two copies of React run on the same page. Methods 1–4 allow plugins to share a single React instance in the main window, whereas Methods 5–6 (`<iframe>` and Web Workers) isolate untrusted code completely at the cost of serializing every interaction over `postMessage`.
+* **Why DSH Avoided Native `import()`:** Native `import()` relies on browser Import Maps (`<script type="importmap">`) to resolve bare specifiers like `import React from 'react'`. Import maps cannot easily be modified after modules start loading, whereas DSH's `<script>` \+ Lazy-CJS factory lets it hot-swap modules and override `require()` resolutions dynamically at runtime.
+
+Are you designing a plugin architecture yourself? Let me know:
+
+* Whether your plugins are **trusted** (first-party/local) or **untrusted** (third-party user scripts)
+* If they need to **render shared UI** (like React components) or just run background logic
+
+I can help you pick the cleanest loading and sandboxing pattern for your stack.
+
+## example
+
+example
+
+3:25 AM
+
+### example
+
+Below are concrete, minimal code examples showing how each of the **six dynamic code-loading techniques** works in practice—starting with the **Dynamic `<script>` \+ Lazy Factory** pattern that DeepSeek Harness uses.
+
+#### 1\. Dynamic `<script>` Tag + Lazy Factory _(DeepSeek Harness Pattern)_
+
+The host serves a compiled bundle that registers a factory function into a global registry without executing immediately.
+
+**Plugin Bundle (`/plugins/my-widget.js`):**
+
+javascript
+
+```
+// Registers a factory; doesn't run until the host calls it
+window.__DSH_REGISTRY__.register('my-widget', (require) => {
+  const React = require('react'); // Resolves host's shared singleton
+  return {
+    render: () => React.createElement('div', null, 'Hello from DSH Plugin!'),
+  };
+});
+
+```
+
+
+
+**Host Loader:**
+
+javascript
+
+```
+const factories = new Map();
+const sharedDeps = { react: window.React };
+
+window.__DSH_REGISTRY__ = {
+  register: (id, factory) => factories.set(id, factory),
+};
+
+function loadPlugin(id, url) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = url;
+    script.onload = () => {
+      // Materialize on demand with custom require()
+      const factory = factories.get(id);
+      const pluginExports = factory((dep) => sharedDeps[dep]);
+      resolve(pluginExports);
+    };
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+```
+
+
+
+#### 2\. Native Dynamic `import()`
+
+Uses the browser's built-in ES Module loader. Best when dependencies are resolved via `<script type="importmap">` or bundled directly.
+
+**Plugin File (`/plugins/my-widget.mjs`):**
+
+javascript
+
+```
+export function activate(ctx) {
+  console.log('Loaded natively as an ES Module!', ctx);
+}
+
+```
+
+
+
+**Host Loader:**
+
+javascript
+
+```
+async function loadESMPlugin(url, ctx) {
+  // Adding a query param (?v=2) allows hot-reloading a new version
+  const module = await import(`${url}?v=${Date.now()}`);
+  module.activate(ctx);
+}
+
+```
+
+
+
+#### 3\. `Blob` URL + `import()` _(In-Memory ESM)_
+
+Turns raw JavaScript strings (such as AI-generated code) into a virtual file URL so the browser can parse it as a native ES module.
+
+javascript
+
+```
+async function runGeneratedESM(codeString) {
+  const blob = new Blob([codeString], { type: 'text/javascript' });
+  const blobUrl = URL.createObjectURL(blob);
+
+  try {
+    const mod = await import(blobUrl);
+    return mod.default();
+  } finally {
+    URL.revokeObjectURL(blobUrl); // Clean up memory
+  }
+}
+
+// Usage:
+runGeneratedESM(`export default () => "Executed from memory as ESM!"`);
+
+```
+
+
+
+#### 4\. `new Function()` _(Raw String Evaluation)_
+
+Compiles a string directly into a function and passes shared dependencies as explicit arguments. Fast, but blocked by strict Content Security Policies (`unsafe-eval`).
+
+javascript
+
+```
+function runStringPlugin(codeString, sharedContext) {
+  // Wraps the string as: function(ctx) { <codeString> }
+  const factory = new Function('ctx', codeString);
+  return factory(sharedContext);
+}
+
+// Usage:
+const result = runStringPlugin(
+  `return ctx.user.toUpperCase() + " loaded!";`,
+  { user: 'alice' }
+);
+
+```
+
+
+
+#### 5\. Sandboxed `<iframe>` (`srcdoc`) _(Untrusted UI Isolation)_
+
+Runs untrusted HTML/JS in a completely separate DOM and memory space, communicating only via `postMessage`.
+
+javascript
+
+```
+function mountUntrustedWidget(container, pluginHtmlAndJs) {
+  const iframe = document.createElement('iframe');
+  // 'allow-scripts' lets JS run, but blocks access to parent DOM/cookies
+  iframe.setAttribute('sandbox', 'allow-scripts');
+  iframe.srcdoc = `
+    <body>
+      <button onclick="parent.postMessage({ type: 'PING' }, '*')">Click Me</button>
+      <script>${pluginHtmlAndJs}<\/script>
+    </body>
+  `;
+
+  window.addEventListener('message', (event) => {
+    if (event.source === iframe.contentWindow) {
+      console.log('Safe message from sandbox:', event.data);
+    }
+  });
+
+  container.appendChild(iframe);
+}
+
+```
+
+
+
+#### 6\. Web Worker _(Untrusted Background Logic)_
+
+Executes code on a separate OS thread with zero access to `window` or the DOM.
+
+javascript
+
+```
+function runBackgroundPlugin(workerCodeString, inputData) {
+  const blob = new Blob([workerCodeString], { type: 'text/javascript' });
+  const worker = new Worker(URL.createObjectURL(blob));
+
+  worker.onmessage = (e) => {
+    console.log('Result from worker thread:', e.data);
+    worker.terminate();
+  };
+
+  worker.postMessage(inputData);
+}
+
+// Usage:
+runBackgroundPlugin(
+  `self.onmessage = (e) => self.postMessage(e.data * 2);`,
+  21 // Logs: 42
+);
+
+```
+
+
+
+Would you like to see:
+
+* How **hot-swapping / cleanup** works when unloading a plugin in the `<script>` factory pattern (to avoid memory leaks)
+* How to set up an **Import Map** so native `import()` can share libraries like React without a custom `require()` function
+
+## compare script tag and await import
+
+compare script tag and await import
+
+3:26 AM
+
+### compare script tag and await import
+
+**Dynamic `<script>` injection** and **native `await import()`** both load JavaScript over the network without triggering `unsafe-eval` CSP errors, but they differ fundamentally in how they handle **module scope, dependency resolution, caching, and error propagation**.
+
+#### Side-by-Side Comparison
+
+| Dimension                  | Dynamic <script> Tag                                                                                                                   | Native await import(url)                                                                                                                             |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Execution Format**       | Classic script (or type="module" if specified). Classic scripts run in the global window scope.                                        | Always runs in **ES Module (ESM) strict mode** with isolated file scope.                                                                             |
+| **Return Value / Exports** | Returns nothing directly. The script must call a global callback or attach properties to window to hand back exports.                  | Returns a **Promise resolving to a Module Namespace Object** ({ default, myExport }).                                                                |
+| **Dependency Sharing**     | **Programmatic / Flexible.** Can pass a custom require() function at runtime to swap or mock shared libraries (like React) on the fly. | **Declarative / Static.** Relies on relative URLs or <script type="importmap">, which is locked once module loading begins.                          |
+| **Browser Module Cache**   | Removing a <script> tag does not un-run it, but re-inserting a new <script> tag executes the file again.                               | **Permanent per URL.** Calling import('/a.js') twice returns the exact same cached module instance without re-executing.                             |
+| **Hot-Reloading (HMR)**    | Easy to overwrite a global registry entry by loading a new <script> tag; old memory can be garbage-collected once unreferenced.        | Requires cache-busting query strings (import('/a.js?t=123')), and **every old URL stays pinned in the browser's module map** for the tab's lifetime. |
+| **Error Handling**         | script.onerror only catches **network/404 errors**. Runtime syntax or execution errors fire globally on window.onerror.                | try / catch around await import() cleanly catches **network errors, syntax errors, and top-level execution errors** in one place.                    |
+| **Top-Level await**        | Not supported in classic <script> tags.                                                                                                | Supported natively; await import() waits until the child module's top-level await settles.                                                           |
+
+#### Key Trade-Offs
+
+* **When `await import()` is better:**
+  * You are building a standard modern web app with self-contained chunks (e.g., lazy-loading routes or modals).
+  * You want clean `try/catch` error handling and native `export`/`import` syntax without writing custom global registries.
+* **When Dynamic `<script>` is better (Why DeepSeek Harness uses it):**
+  * **Runtime Dependency Injection:** Frameworks like React break if a plugin accidentally bundles its own copy of React. With a `<script>` wrapper `(require) => { ... }`, the host controls the exact dependency graph in JavaScript rather than fighting static browser Import Maps.
+  * **Frequent Hot-Swapping:** During live plugin editing or AI code generation, cache-busting `await import()` leaks memory because browsers never evict old module URLs from the ESM module map. A `<script>` tag registering into a `Map` lets the host replace and garbage-collect old plugin factories cleanly.
+  * **Combo-Bundling:** A single `<script>` request can register dozens of plugins at once (`registry.register('a', ...); registry.register('b', ...);`), whereas native ESM requires separate HTTP requests (or complex virtual URLs) per module.
+
+Are you deciding between these two for a project? Let me know:
+
+* Whether your plugins need to **share framework instances** (like React/Vue) from the host app
+* If you need **live hot-reloading** without page refreshes
+
+I can recommend the simplest setup for your constraints.
+
+## can you use esm the dynamic script tag way
+
+can you use esm the dynamic script tag way
+
+3:30 AM
+
+### can you use esm the dynamic script tag way
+
+ \[Highlight start\] **Yes, you can—by setting**  \[Highlight end\] **`script.type = 'module'`.** However, doing so changes how the script behaves, giving you a hybrid that acts almost identically to `await import()` rather than a classic `<script>` tag.
+
+#### How `<script type="module">` Works Dynamically
+
+javascript
+
+```
+function loadModuleScript(url) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.type = 'module'; // Enables native ESM parsing
+    script.src = url;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+```
+
+
+
+#### What Changes When You Add `type="module"`
+
+| Behavior                   | Classic <script>                                                | <script type="module">                                                                                                                                                 |
+| -------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Syntax & Scope**         | Global scope; import/export throws a SyntaxError.               | Isolated module scope; supports import, export, and top-level await.                                                                                                   |
+| **Re-execution / Caching** | Re-appending the same src URL executes the script again.        | **Cached by URL.** Re-appending <script type="module" src="/a.js"> a second time is a no-op; the browser skips it unless you append a cache-busting query (?v=2).      |
+| **Getting Exports Back**   | Script must call a global function (window.register(...)).      | script.onload fires, **but you still don't get the export object**—the module still has to call a global registry function to pass its exports back to your host code. |
+| **Execution Timing**       | Executes immediately upon download (unless async/defer is set). | Always deferred until the HTML document finishes parsing (even when injected dynamically).                                                                             |
+
+#### The Verdict: Why People Rarely Use Dynamic `<script type="module">`
+
+* **If you write standard `export` statements**, `<script type="module">` gives you no way to read those exports in JavaScript—so `await import(url)` is strictly cleaner because it returns `{ default, ... }` directly.
+* **If you use a global registry callback** (like DeepSeek Harness does), `<script type="module">` adds browser URL-caching overhead without giving you any benefit over a classic `<script>` tag (unless your plugin specifically needs top-level `await` or static `import` statements inside the file).
+
+Are you trying to load **existing ESM files** (written with `import`/`export`) into a plugin system, or are you **compiling plugins with a bundler** (like Vite, esbuild, or Rollup)? Knowing your build setup can help narrow down the cleanest format.
+
+## how do they impl require, do extensions have to be written in cjs, do they analyze deps
+
+how do they impl require, do extensions have to be written in cjs, do they analyze deps
+
+3:31 AM
+
+### how do they impl require, do extensions have to be written in cjs, do they analyze deps
+
+ \[Highlight start\] **No, you do not write extensions in CommonJS (CJS)—you write them in standard TypeScript or ESM (** \[Highlight end\] **`import`/`export`).** The "Lazy-CJS" model is strictly an internal compilation and runtime transport format managed by DeepSeek Harness's bundler and client module loader (`@deepseek-ai/dsh-client-modules`). [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/modules/README.md)
+
+#### 1\. Do Extensions Have to Be Written in CJS?
+
+* **Authoring Format (ESM / TypeScript):** DeepSeek Harness enforces **"ESM everywhere" (`"type": "module"`)** across its codebase and plugins. You write normal `import` and `export` statements (typically in `src/index.ts` and `src/client/index.ts`). [](https://github.com/deepseek-ai/deepseek-harness/discussions/5325)
+* **Build-Time Transformation:** When a plugin is packaged or loaded, DSH's build tooling (such as `tsdown` / Rslib) compiles your ESM source code into a CJS-style wrapper function. That compiled output is what gets wrapped into a factory function and served over `/plugins`. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/client-modules.md)
+
+#### 2\. How `require()` Is Implemented Under the Hood
+
+Inside `@deepseek-ai/dsh-client-modules`, the browser runtime (`ctx.modules` / `ClientModuleSystem`) maintains an in-memory **module registry and `loadCache`** rather than using Node's filesystem `require`: [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/client-modules.md)
+
+* **Factory Registration:** When a `<script>` bundle executes in the browser, it registers a factory callback `(require) => exports` into the module table without running the code yet. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/modules/README.md)
+* **Custom `require(specifier)` Lookup:** When Cordis activates the plugin (`EntryTree.import`), it invokes that factory and passes in a closure-bound `require` function.
+  * If `specifier` matches a **host-provided singleton** (such as `react`, `@deepseek-ai/cordis`, or another loaded plugin), `require()` pulls the already-materialized instance directly from `loadCache`.
+  * If `specifier` points to another registered lazy module that hasn't run yet, `require()` synchronously materializes its factory, caches its exports in `loadCache`, and returns them.
+  * **Cycle Detection:** The loader tracks the active resolution stack and immediately rejects recursive `require` cycles. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/AGENTS.md)
+
+#### 3\. How Dependency Analysis Works
+
+DSH analyzes dependencies across **both build time and runtime**, rather than doing naive regex parsing in the browser:
+
+* **Build-Time Static Analysis (Bundler + `dsh.client.external`):** During compilation (`tsdown.client.ts`), the bundler traverses your static `import` graph. Any package listed in DSH's baseline shared libraries or your `package.json`'s `dsh.client.external` field is left as an external `require('pkg-name')` call. All other third-party npm packages are bundled inline directly into your plugin's `lib/client.js` so the browser doesn't have to fetch extra files. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/AGENTS.md)
+* **Host-Side Graph Composition (`window.__DSH_BOOT__`):** Before sending the page to the browser, the Node.js host scans all enabled plugins declaring `dsh.client`, resolves their package metadata, and builds a deterministic boot graph (`WebBootEntry` rows) injected into `window.__DSH_BOOT__`. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/client-modules.md)
+* **Runtime Edge Tracking:** As `require()` executes in the browser, `ClientModuleSystem` records the **observed dependency edges** and `ownerId` on each module record. When a plugin is hot-reloaded or uninstalled, Cordis uses these tracked edges alongside `ctx.effect` to tear down dependent modules cleanly. [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/extension-cookbook.md)
+
+If you are building a client extension or replicating this architecture, let me know if you'd like to see:
+
+* How **`dsh.client.external`** is configured in `package.json` to share third-party UI libraries
+* How **Creator Mode** skips manual build steps when generating single-file plugins on the fly
+
++4
+
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/client-modules.md)  
+GitHub  
+client-modules.md - deepseek-harness - GitHub  
+It scans the host Loader's entries for packages declaring dsh.client , composes the window.\_\_DSH\_BOOT\_\_ entry graph, serves versio...
+* [](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/AGENTS.md)  
+GitHub  
+deepseek  
+Static libraries are Web-shell build inputs: merges their imports, A dynamic browser half uses the baseline plus dsh.client.extern...
+* [](https://github.com/deepseek-ai/deepseek-harness/discussions/5325)  
+GitHub  
+Validate and build DSH Bundles #5325 - deepseek-harness  
+Configuration is only needed when a project uses different paths or additional patch-module mappings. @deepseek-ai/cordis as a pee...
+
+Show all
+
+## how could it be impl simpler
+
+how could it be impl simpler
+
+3:32 AM
+
+### how could it be impl simpler
+
+If I were building a hot-loadable web plugin system from scratch without needing DeepSeek Harness's massive multi-package Cordis graph, I would drop the custom CJS factory compiler, `<script>` tag registry, and boot graph entirely. Instead, I would use **Native ESM + Browser Import Maps + `await import()`**.
+
+This replaces thousands of lines of custom module-loader code with \~40 lines of standard browser APIs.
+
+#### The Simplest Architecture: Import Maps + `await import()`
+
+##### 1\. Share Framework Dependencies with an Import Map (Zero Custom `require`)
+
+Instead of compiling plugins to CJS and writing a custom `require()` function to share React, declare your host app's singletons once in your `index.html`. The browser natively routes every plugin's `import React from 'react'` to your host's exact instance.
+
+html
+
+```
+<script type="importmap">
+{
+  "imports": {
+    "react": "/vendor/react.esm.js",
+    "react-dom": "/vendor/react-dom.esm.js",
+    "@my-app/sdk": "/sdk/index.js"
+  }
+}
+</script>
+
+```
+
+
+
+##### 2\. Write and Serve Pure ESM Plugins (Zero Custom Bundling)
+
+Plugins are standard `.js` or `.ts` files transpiled with a single `esbuild` call (`format: 'esm'`, `external: ['react', 'react-dom', '@my-app/sdk']`). They simply export a `mount` function that returns a cleanup callback.
+
+javascript
+
+```
+// /plugins/hello-widget.js
+import React from 'react';
+
+export function mount(container, sdk) {
+  const root = sdk.createRoot(container);
+  root.render(React.createElement('div', null, 'Hot-loaded in 20 lines!'));
+
+  // Return a cleanup function for hot-reloading
+  return () => root.unmount();
+}
+
+```
+
+
+
+##### 3\. Hot-Load & Swap in \~25 Lines of Host Code
+
+When your backend notifies the browser over WebSocket/SSE that a plugin changed, run the previous cleanup function and re-import with a cache-busting timestamp (`?t=...`).
+
+javascript
+
+```
+const activeCleanups = new Map();
+
+async function hotLoadPlugin(pluginId, url, container, sdk) {
+  // 1. Tear down the old version if it exists
+  if (activeCleanups.has(pluginId)) {
+    activeCleanups.get(pluginId)();
+    activeCleanups.delete(pluginId);
+  }
+
+  // 2. Fetch and execute the new ESM module natively
+  const mod = await import(`${url}?t=${Date.now()}`);
+
+  // 3. Mount and save the new teardown hook
+  const cleanup = mod.mount(container, sdk);
+  if (cleanup) activeCleanups.set(pluginId, cleanup);
+}
+
+```
+
+
+
+#### What You Gain vs. What You Trade Off
+
+* **What you eliminate:** No custom `window.__REGISTRY__`, no `<script>` tag DOM manipulation, no CJS wrapper compilation, and no manual dependency-edge tracking.
+* **The two main trade-offs:**
+  1. **Memory retention on heavy edits:** Because browsers never garbage-collect URLs from the native ESM module map, reloading a plugin 500 times in one tab session will hold old module code in memory until you refresh the page.
+  2. **Fixed shared dependencies:** Once the first ES module loads on the page, the browser locks the `<script type="importmap">`, meaning plugins can't dynamically add _new_ shared libraries at runtime without bundling them inline.
+
+_(Note: If your host app already uses Vite or Webpack and you can't easily expose `/vendor/react.esm.js` as a standalone URL, a common middle ground is exposing `window.MyAppDeps = { React }` and having a 5-line `esbuild` plugin rewrite `import React from 'react'` into `const React = window.MyAppDeps.React` at compile time.)_
+
+Are you prototyping a plugin system right now? Let me know:
+
+* Which **frontend framework and bundler** your host app uses (e.g., Vite, Next.js, vanilla JS)
+* Whether plugins are **authored by developers** or **generated dynamically at runtime** (like an AI agent writing code)
+
+I can tailor a working starter snippet for your exact setup.
+
+## how does react consider it singleton
+
+how does react consider it singleton
+
+3:35 AM
+
+### how does react consider it singleton
+
+ \[Highlight start\] React doesn't actually enforce a global singleton itself \[Highlight end\] —instead, **React breaks if two different copies of the `react` module run in the same rendering tree** because React stores its internal hook state (`ReactCurrentDispatcher`) inside a private, module-scoped variable.
+
+#### Why Two Copies of React Break
+
+* **Module-Scoped State (`__SECRET_INTERNALS...`):** Inside `react.js`, React creates a hidden internal object (`React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_WILL_BE_FIRED` in React 19) that tracks which component is currently rendering and holds the active `useState` / `useEffect` dispatcher.
+* **The Mismatch:** When `react-dom` starts rendering a component tree, it populates the dispatcher inside **Instance A** of `react`. If a hot-loaded plugin accidentally bundles or imports **Instance B** of `react` and calls `useState()`, Instance B checks its own empty dispatcher, sees `null`, and immediately throws the classic **"Invalid hook call"** error.
+
+#### How Each Loading Pattern Guarantees a Single Reference (`ReactA === ReactB`)
+
+For a plugin to work, the `React` object inside the plugin must pass a strict reference equality check (`pluginReact === hostReact`) with the `React` object used by the host app:
+
+* **1\. Browser Import Maps (Browser Module Map Deduplication):**  
+Browsers cache ES Modules strictly by their **resolved URL**. When both your host app and a hot-loaded plugin execute `import React from 'react'`, the Import Map resolves both specifiers to the exact same canonical URL (e.g., `https://localhost:3080/vendor/react.esm.js`). Because the URL matches, the browser evaluates the file once and hands the exact same module namespace object (`hostReact === pluginReact`) to both.
+* **2\. DeepSeek Harness's Custom `require()` (`loadCache` Lookup):**  
+At startup, the host app registers its own already-loaded `React` instance into `ClientModuleSystem`'s `loadCache` under the key `'react'`. When the plugin's factory `(require) => ...` runs `require('react')`, the custom `require` function intercepts the string `'react'` and returns that exact cached reference from `loadCache` instead of loading a new file.
+* **3\. Global Variable / Bundler Shim (`window.__SHARED_REACT__`):**  
+If the host app attaches `window.__SHARED_REACT__ = React` at boot, and the plugin compiler transforms `import React from 'react'` into `const React = window.__SHARED_REACT__`, both point to the exact same object in memory.
+
+#### The Subtle Pitfall to Watch Out For
+
+Even if you use an Import Map, **URL mismatches will silently create a second React instance**. For example, if your host app loads `/vendor/react.esm.js` (no query string), while a plugin imports `/vendor/react.esm.js?v=1` or imports a submodule like `react/jsx-runtime` that wasn't explicitly mapped in the Import Map, the browser treats it as a brand-new URL and evaluates a second, incompatible copy of React.
+
+Are you running into an **"Invalid hook call" / duplicate React** error in a setup right now, or planning how to configure your bundler? Let me know:
+
+* Your **host app bundler** (Vite, Webpack, Next.js, etc.)
+* How you are **compiling the plugins** (esbuild, Rollup, Vite, or raw browser ESM)
+
+I can show you the exact external/alias configuration to guarantee `pluginReact === hostReact`.
+
+## what about preact
+
+what about preact
+
+3:36 AM
+
+### what about preact
+
+ \[Highlight start\] **Preact has the exact same single-instance requirement as React** \[Highlight end\] —if a hot-loaded plugin bundles its own copy of `preact` or `preact/hooks` instead of sharing the host's instance, hooks (`useState`, `useEffect`, `useContext`) will immediately break.
+
+#### Why Preact Breaks with Two Copies
+
+* **Module-Scoped `options` Object:** Internally, Preact coordinates rendering between `preact` (core) and `preact/hooks` via a shared, module-scoped `options` object (specifically `options.__b`, `options.__r`, and `options.diffed` hooks that track the currently rendering Virtual DOM `vnode`).
+* **The Mismatch:** When the host's `preact` renders a component tree, it updates **Instance A's** `options` object with the active component's hook state array (`component.__H`). If a plugin imports **Instance B** of `preact/hooks` and calls `useState()`, Instance B reads from its own untouched `options` object, sees `undefined` for the current component, and throws `TypeError: Cannot read properties of undefined (reading '__H')`.
+
+#### One Extra Gotcha in Preact: Subpath Exports
+
+Unlike React (where most code only imports `'react'`), Preact splits its runtime across **three separate module entry points** that all talk to each other internally:
+
+1. `preact` (core `h`, `render`, `Component`, `options`)
+2. `preact/hooks` (`useState`, `useEffect`, etc. — imports `options` from `preact`)
+3. `preact/jsx-runtime` (used automatically by modern JSX compilers like esbuild/TypeScript)
+
+If your Import Map or custom `require()` shares `preact` and `preact/hooks`, **but forgets `preact/jsx-runtime`**, the JSX compiler will quietly bundle a second copy of `preact` into your plugin via `jsx-runtime` and break hooks anyway.
+
+#### How to Share Preact Cleanly in an Import Map
+
+Make sure every subpath used by your compiler is mapped to the exact same host vendor files:
+
+html
+
+```
+<script type="importmap">
+{
+  "imports": {
+    "preact": "/vendor/preact.mjs",
+    "preact/hooks": "/vendor/preact-hooks.mjs",
+    "preact/jsx-runtime": "/vendor/preact-jsx-runtime.mjs"
+  }
+}
+</script>
+
+```
+
+
+
+_(Bonus: Because Preact is \~4 KB gzipped with zero complex build wrappers, serving those three ESM files directly from `nodemodules/preact` is much simpler than React, which historically only shipped CommonJS files in npm.)_
+
+#### Alternative: Preact Signals (`@preact/signals`)
+
+If you use **`@preact/signals`** instead of `preact/hooks` inside plugins, signals themselves are standalone reactive objects (`const count = signal(0)`) that don't depend on the active render dispatcher—though the auto-tracking JSX integration still relies on `options` hooks, so sharing the single `preact` instance remains best practice.
+
+Are you considering Preact for a plugin host or widget runtime? Let me know if you want to see:
+
+* How to configure **esbuild** so plugin JSX compiles against your shared `preact/jsx-runtime`
+* How to isolate **plugin crashes** in Preact using `useErrorBoundary` so a buggy hot-loaded plugin doesn't take down the host UI
+
+## what if you run two react, when will it work
+
+what if you run two react, when will it work
+
+3:37 AM
+
+### what if you run two react, when will it work
+
+ \[Highlight start\] **Running two copies of React on the same page works completely fine if each React copy manages its own separate `createRoot()` tree.** \[Highlight end\]  React only crashes when **Copy A** tries to render or call hooks inside a component tree owned by **Copy B**.
+
+#### When Two Copies of React Work
+
+* **Separate Root Mounting (`createRoot` Boundary):** If the host app renders its shell into `#app` using **React A**, and gives a hot-loaded plugin a plain DOM element `<div id="plugin-slot">` where the plugin mounts its own independent root (`ReactDOM_B.createRoot(slot).render(<Plugin />)`), **both run without errors**. Each React instance maintains its own Virtual DOM tree, fiber reconciler, and hook dispatcher independently.
+* **Micro-Frontends & Sandboxed `<iframe>`s:** This is the standard pattern used by micro-frontend frameworks (like single-spa or Module Federation when versions differ) and `<iframe>` embeds—each widget owns its own DOM container and its own React root.
+
+#### When Two Copies of React Break
+
+Even with separate roots, crossing the boundary between **React A** and **React B** causes silent bugs or immediate crashes:
+
+* **Passing JSX Elements Across Trees:** If Host (React A) passes `<Child />` as `children` or a prop into Plugin (React B), React B will either reject the element (`Objects are not valid as a React child` if the internal `$$typeof` symbol mismatches across major versions) or trigger an **Invalid Hook Call** when rendering it.
+* **Sharing React Context (`useContext`):** Context created with `ReactA.createContext()` cannot be read by `ReactB.useContext()`—the plugin will only ever receive the default fallback value.
+* **Nested Portals (`createPortal`):** Calling `ReactDOM_B.createPortal()` inside a tree managed by `ReactA` breaks event bubbling and context propagation.
+* **Memory & Bundle Bloat:** Every plugin that bundles its own React adds \~45–150 KB+ of duplicate JavaScript to parse and keep in memory.
+
+#### How to Make Separate Roots Communicate Cleanly
+
+If you intentionally let plugins bundle their own React (or even mix React in the host with Preact/Vue/Svelte in plugins), treat the plugin boundary like a **plain DOM / Web Component boundary**:
+
+* **Mount via `mount(domElement, props)`:** Pass only plain serializable data (strings, numbers, JSON objects) and plain JS callbacks (`onSave(data)`)—never JSX nodes or React Context objects.
+* **Sync State via External Stores:** Use framework-agnostic event emitters, `CustomEvent` on the DOM node, or tiny vanilla stores (like Zustand's vanilla store or Nano Stores) instead of React Context.
+
+Are you trying to support **plugins written in different frameworks or React versions** without breaking the host app? Let me know if you want to see a small **`mount(el, props)` wrapper pattern** that keeps separate React roots cleanly decoupled.
+
+## can roots be nested in dom
+
+can roots be nested in dom
+
+3:38 AM
+
+### can roots be nested in dom
+
+ \[Highlight start\] **Yes, you can nest a second React root (`createRoot`) inside a DOM element rendered by an outer React root** \[Highlight end\] —as long as the outer React component treats that container DOM node as an empty leaf node (never rendering React children inside it).
+
+#### How Nested Roots Work Safely
+
+When Outer React renders `<div ref={slotRef} />` with **no children**, Outer React's reconciler claims ownership of the `<div>` itself, but **never touches its `innerHTML` or child nodes**. Inner React (`ReactDOM_B.createRoot(slotRef.current)`) is then free to own everything _inside_ that `<div>`.
+
+jsx
+
+```
+// Host App (React A)
+function PluginSlot({ plugin }) {
+  const slotRef = useRef(null);
+
+  useEffect(() => {
+    const el = slotRef.current;
+    if (!el) return;
+
+    // Plugin mounts its own independent React B root inside the DOM node
+    const unmount = plugin.mount(el);
+
+    // Clean up Inner React BEFORE Outer React removes the <div>
+    return () => unmount();
+  }, [plugin]);
+
+  // CRITICAL: Keep this element completely empty in Outer React
+  return <div ref={slotRef} className="plugin-container" />;
+}
+
+```
+
+
+
+#### 3 Rules to Avoid Crashes & Leaks with Nested Roots
+
+1. **Never put JSX children inside the container:** If Outer React renders `<div ref={slotRef}>Loading...</div>` while Inner React also mounts into `slotRef`, both reconcilers will fight over the DOM children and throw `NotFoundError: Failed to execute 'removeChild' on 'Node'`.
+2. **Unmount Inner React before Outer React removes the node:** Always call `innerRoot.unmount()` inside your `useEffect` cleanup function. If Outer React unmounts the parent component without unmounting Inner React first, Inner React's `useEffect` cleanups and subscriptions will leak in memory.
+3. **Avoid React 18+ synchronous unmount race conditions:** Calling `innerRoot.unmount()` synchronously inside an outer `useEffect` cleanup can trigger a React warning (`Attempted to synchronously unmount a root while React was already rendering`). Deferring it by a microtask (`queueMicrotask(() => innerRoot.unmount())`) avoids the warning cleanly.
+
+#### What Happens to DOM Events (`onClick`, etc.)?
+
+* **Native browser events bubble normally** from Inner React up through Outer React's DOM nodes because it is still a single DOM tree.
+* **Synthetic event stopping (`e.stopPropagation()`) across different React versions:** In React 17+, React attaches event listeners to each root container (`slotRef` and `#app`) rather than `document`. Calling `e.stopPropagation()` inside Inner React stops the event at `slotRef`, preventing it from bubbling up to Outer React as expected.
+
+Would you like to see:
+
+* How to wrap this pattern in a **Custom Element (`<plugin-slot>`)** so the browser manages `connectedCallback` / `disconnectedCallback` lifecycles automatically
+* How to pass **reactive props** down into a nested root without unmounting and remounting it on every render
+
+## can you run a string instead of run a script from some url
+
+can you run a string instead of run a script from some url
+
+3:51 AM
+
+### can you run a string instead of run a script from some url
+
+ \[Highlight start\] **Yes, you can run a raw JavaScript string directly in memory without serving it from a URL.** \[Highlight end\]  There are four ways to do this in the browser, depending on whether your code uses `import`/`export` syntax and what your Content Security Policy (CSP) allows.
+
+#### 1\. `Blob` URL + `await import()` _(Best for ESM Strings)_
+
+If your string contains `import` or `export` statements (like modern React/Preact components), wrap it in a `Blob` to give it a temporary in-memory URL and import it natively.
+
+javascript
+
+```
+async function runESMString(codeString) {
+  const blob = new Blob([codeString], { type: 'text/javascript' });
+  const url = URL.createObjectURL(blob);
+
+  try {
+    const mod = await import(url);
+    return mod; // Access mod.default or named exports
+  } finally {
+    URL.revokeObjectURL(url); // Immediately free the memory URL
+  }
+}
+
+// Usage:
+const mod = await runESMString(`
+  export const greet = (name) => "Hello, " + name;
+`);
+console.log(mod.greet('World'));
+
+```
+
+
+
+* **Pros:** Supports `import`/`export`, top-level `await`, and works with browser `<script type="importmap">`.
+* **Cons:** Requires `blob:` in your CSP `script-src` header (if CSP is enabled).
+
+#### 2\. `new Function()` _(Fastest & Cleanest for Dependency Injection)_
+
+If your string doesn't use top-level `import`/`export` syntax (or has already been compiled to a function body), `new Function()` compiles it directly into a JS function without creating URLs or DOM nodes.
+
+javascript
+
+```
+function runFunctionString(codeString, sharedDeps) {
+  // Creates: function(require) { <codeString> }
+  const factory = new Function('require', codeString);
+  return factory((depName) => sharedDeps[depName]);
+}
+
+// Usage:
+const plugin = runFunctionString(
+  `
+    const React = require('react');
+    return () => React.createElement('div', null, 'Loaded from string!');
+  `,
+  { react: window.React }
+);
+
+```
+
+
+
+* **Pros:** Zero network/blob overhead; passes shared singletons (`React`, `sdk`) directly as arguments; garbage-collected automatically when unreferenced.
+* **Cons:** Blocked if the site enforces a strict CSP without `'unsafe-eval'`.
+
+#### 3\. Inline `<script>` Element (`script.textContent`)
+
+You can inject a `<script>` tag and set its `.textContent` instead of `.src`. Unlike `new Function()`, it runs immediately and synchronously when appended to the DOM.
+
+javascript
+
+```
+function runInlineScriptString(codeString) {
+  const script = document.createElement('script');
+  script.textContent = codeString;
+  document.head.appendChild(script);
+  script.remove(); // Clean up the tag; the code has already executed
+}
+
+// Usage (using a global registry callback like DeepSeek Harness):
+runInlineScriptString(`
+  window.__REGISTRY__.register('my-plugin', (require) => ({
+    hello: () => 'Hi from inline script!'
+  }));
+`);
+
+```
+
+
+
+* **Pros:** No `blob:` URLs needed; works with CSP hashes/nonces (`script.nonce = '...'`) without enabling `unsafe-eval`.
+* **Cons:** Cannot return values directly (must push exports into a global registry object).
+
+#### 4\. Data URL + `await import()` _(Zero Cleanup Needed)_
+
+Similar to `Blob` URLs, you can encode the string as a `data:text/javascript` URI.
+
+javascript
+
+```
+async function runDataUrlString(codeString) {
+  const encoded = encodeURIComponent(codeString);
+  return await import(`data:text/javascript;charset=utf-8,${encoded}`);
+}
+
+```
+
+
+
+* **Pros:** No `URL.revokeObjectURL()` cleanup required.
+* **Cons:** Slower for large strings due to string encoding, and every unique string stays cached in the browser's module map for the lifetime of the tab.
+
+#### Quick Summary: Which One Should You Pick?
+
+* **If you control the page (like a local tool or Electron/Webview app):** Use **`new Function()`** for CJS/factory strings, or **`Blob` \+ `import()`** if your string uses `import`/`export`.
+* **If you have a strict CSP (no `unsafe-eval` or `blob:`):** Use **Inline `<script>` with a CSP `nonce`**, passing exports back through a global registry object.
+
+Where is your code string coming from—e.g., **generated by an LLM at runtime**, **fetched from a database/API**, or **compiled in the browser** (like with `esbuild-wasm` or Babel)? Knowing the source format can help pick the safest execution wrapper.
+
+## what is csp, how does it work, what if you control the server, nodejs hono
+
+what is csp, how does it work, what if you control the server, nodejs hono
+
+3:53 AM
+
+### what is csp, how does it work, what if you control the server, nodejs hono
+
+**Content Security Policy (CSP)** is a browser security mechanism delivered via an HTTP response header (`Content-Security-Policy`) that tells the browser **which sources of JavaScript, CSS, images, and connections are allowed to execute or load on your page**.
+
+If you control your Node.js + Hono server, **you have 100% control over CSP**—you can relax it to allow `new Function()`/`blob:` strings, tighten it with per-request nonces, or omit it completely on a local dev tool.
+
+---
+
+#### 1\. How CSP Works Under the Hood
+
+* **Browser Enforcement:** When your server responds to an HTML request with a `Content-Security-Policy` header, the browser's JavaScript engine locks down execution rules for that tab before parsing the HTML.
+* **What It Blocks by Default:** The moment you enable _any_ `script-src` rule (for example, `script-src 'self'`), the browser automatically **blocks four dynamic execution patterns** to prevent Cross-Site Scripting (XSS) attacks:
+  1. Inline `<script>...</script>` blocks (including `script.textContent = ...`)
+  2. `eval()` and `new Function()` (considered `'unsafe-eval'`)
+  3. `blob:` and `data:` URLs in `import()` or `<script src="...">`
+  4. External scripts from unlisted domains
+* **If You Send No CSP Header:** If your Hono server doesn't attach a `Content-Security-Policy` header at all (which is the default for a fresh Hono app), **the browser imposes zero CSP restrictions**—`new Function()`, `Blob` \+ `import()`, and inline `<script>` tags all work out of the box.
+
+---
+
+#### 2\. Configuring CSP in Node.js + Hono
+
+Hono includes a built-in `secureHeaders` middleware (`hono/secure-headers`) that lets you define your exact CSP rules per route.
+
+##### Option A: Allow Dynamic String Execution (`new Function` \+ `Blob` ESM)
+
+If you are building a local tool, playground, or AI-extension harness where you _want_ to run dynamic strings in memory, explicitly allow `'unsafe-eval'` and `blob:` on your app route:
+
+typescript
+
+```
+import { Hono } from 'hono';
+import { secureHeaders } from 'hono/secure-headers';
+
+const app = new Hono();
+
+app.use(
+  '*',
+  secureHeaders({
+    contentSecurityPolicy: {
+      defaultSrc: ["'self'"],
+      // Allows 'self', new Function() ('unsafe-eval'), and Blob URLs (blob:)
+      scriptSrc: ["'self'", "'unsafe-eval'", 'blob:'],
+      connectSrc: ["'self'", 'ws:', 'wss:'],
+    },
+  })
+);
+
+```
+
+
+
+##### Option B: Strict Production CSP Using Per-Request Nonces (No `unsafe-eval`)
+
+If your app is hosted publicly and you want strict XSS protection while still injecting dynamic inline `<script>` tags, generate a cryptographic `nonce` per request in Hono:
+
+typescript
+
+```
+import { Hono } from 'hono';
+import { secureHeaders, NONCE } from 'hono/secure-headers';
+
+const app = new Hono();
+
+app.use(
+  '*',
+  secureHeaders({
+    contentSecurityPolicy: {
+      defaultSrc: ["'self'"],
+      // Only scripts with this exact per-request nonce can execute
+      scriptSrc: ["'self'", NONCE],
+    },
+  })
+);
+
+app.get('/', (c) => {
+  const nonce = c.get('secureHeadersNonce'); // Built-in Hono nonce value
+  return c.html(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <script nonce="${nonce}">
+          window.__APP_NONCE__ = "${nonce}";
+        </script>
+      </head>
+      <body><div id="root"></div></body>
+    </html>
+  `);
+});
+
+```
+
+
+
+With `window.__APP_NONCE__` passed to your frontend, your plugin loader can safely execute string plugins via inline `<script>` tags without enabling `unsafe-eval`:
+
+javascript
+
+```
+function runTrustedStringWithNonce(codeString) {
+  const script = document.createElement('script');
+  script.nonce = window.__APP_NONCE__; // Browser verifies this matches the HTTP header
+  script.textContent = codeString;
+  document.head.appendChild(script);
+  script.remove();
+}
+
+```
+
+
+
+---
+
+#### 3\. Important Caveat: CSP Protects Against _External_ Injection, Not Malicious Plugins
+
+Even if you control the Hono server and use nonces:
+
+* **CSP only gates _whether_ a script is allowed to start running.** Once your frontend calls `new Function(code)` or attaches `<script nonce="...">`, that plugin code has full access to `window`, `document`, `fetch()`, and user cookies/tokens.
+* **If plugins come from untrusted third-party users**, relaxing CSP (`'unsafe-eval'`) or stamping untrusted code with your `nonce` lets that plugin impersonate the user. For untrusted user code, serve the plugin inside a **sandboxed `<iframe>` on a separate subdomain** (e.g., `://yourdomain.com`) with its own isolated CSP header.
+
+Is your Hono app running **locally** (like a developer tool/CLI) or **deployed publicly for multiple users**? Let me know if you want to see how to isolate untrusted user-generated plugins on a separate route or subdomain in Hono.
+
+## what is csp for
+
+what is csp for
+
+3:54 AM
+
+### what is csp for
+
+ \[Highlight start\] **Content Security Policy (CSP) is primarily designed to stop Cross-Site Scripting (XSS) and data-theft attacks** \[Highlight end\]  by acting as a strict allowlist for what your webpage is allowed to run and where it is allowed to send data.
+
+Even when you write clean code, your browser blindly executes any JavaScript it sees on a page—which means if an attacker sneaks a malicious `<script>` tag into your site (for example, through a user comment, a compromised third-party npm library, or a URL parameter), the browser treats it as trusted code. CSP shuts that down.
+
+#### The 4 Main Jobs of CSP
+
+1. **Blocking Injected Scripts (XSS Defense):**  
+If a user submits `<script>stealCookies()</script>` into a text field and your app accidentally renders it onto the page, CSP blocks it because inline scripts are forbidden unless they carry a secret per-request `nonce` or cryptographic hash from your server.
+2. **Preventing Data Exfiltration (`connect-src` / `img-src`):**  
+Even if malicious code somehow runs (e.g., via a supply-chain attack in a dependency), CSP restricts which external servers the browser can talk to. If your policy says `connect-src 'self'`, any attempt by rogue JavaScript to `fetch('https://evil-attacker.com...')` is immediately blocked by the browser.
+3. **Stopping Malicious Third-Party Ads/Trackers:**  
+If you embed external scripts (like analytics or payment widgets), CSP locks down which exact domains (`https://stripe.com`) can load scripts or iframes, preventing compromised third-party CDNs from pulling in secondary malware.
+4. **Preventing Clickjacking (`frame-ancestors`):**  
+CSP replaces the older `X-Frame-Options` header to stop shady websites from embedding your app inside an invisible `<iframe>` to trick users into clicking buttons without realizing it.
+
+#### When You Actually Need It vs. When You Don't
+
+* **You NEED CSP:** When your web app is **hosted publicly**, handles **user logins/tokens/payments**, or renders **user-generated content** (chat messages, markdown, comments, AI outputs).
+* **You DON'T really need CSP:** When you are building a **local-only developer tool** (`127.0.0.1`), an internal single-user prototype, or an offline desktop wrapper where no untrusted users or external websites interact with the page.
+
+Are you building a **public multi-user web app** or a **local/personal tool**? If you share what kind of user input or AI-generated content your app renders, I can tell you the exact 2–3 CSP rules worth keeping without getting in your way.
+
+## what do ppl say on csp, does it just protect you when you are not careful enough
+
+what do ppl say on csp, does it just protect you when you are not careful enough
+
+3:55 AM
+
+### what do ppl say on csp, does it just protect you when you are not careful enough
+
+**Yes—that is one of the most common debates in web security.** Many developers view CSP as a "seatbelt" or "safety net" for when your primary defenses (like proper output escaping and input sanitization) fail, while security engineers argue that in modern apps with dozens of third-party dependencies, **nobody is careful enough 100% of the time**.
+
+#### What Developers Say: The Two Camps
+
+##### Camp 1: "It's a Painful Band-Aid for Bad Escaping" (The Skeptics)
+
+* **First-Line Defense Matters Most:** Critics point out that if you properly escape HTML (which React/Preact do automatically for `{text}`) and sanitize rich HTML/Markdown (with DOMPurify), XSS shouldn't happen in the first place.
+* **High Maintenance & False Sense of Security:** Many teams slap together a loose CSP (`'unsafe-inline'`, `'unsafe-eval'`, or broad CDNs like `*.jsdelivr.net`) just to pass a security audit. Security researchers routinely show that a sloppy CSP provides **zero actual protection** while still breaking analytics, inline styles, and hot-reloading during development.
+* **Doesn't Stop Logic Bugs:** CSP won't stop an attacker if your own JavaScript intentionally reads user input and passes it into `new Function()` or `eval()` when `'unsafe-eval'` is enabled.
+
+##### Camp 2: "Defense-in-Depth Is Mandatory Today" (The Advocates)
+
+* **Supply-Chain & Third-Party Risk:** Modern apps pull in hundreds of npm packages, analytics scripts, and AI-generated outputs. Even if _your_ code is spotless, a compromised dependency or a subtle Markdown parser bug can introduce an XSS hole overnight. CSP ensures one bug doesn't equal full account takeover.
+* **Data Exfiltration Containment (`connect-src`):** Even if an XSS bug slips through, a strict `connect-src` stops the attacker's script from sending stolen session tokens out to an external server.
+* **Compliance & Enterprise Requirements:** Larger customers, browser extension stores, and security audits (SOC 2, PCI-DSS) explicitly require a strict CSP before approving an app.
+
+#### The Practical Rule of Thumb Most Engineers Follow
+
+* **Don't rely on CSP _instead_ of clean code.** Always sanitize user/AI HTML and avoid `dangerouslySetInnerHTML` or `eval()` on untrusted strings.
+* **Use CSP selectively based on blast radius:**
+  * **Local tools, prototypes, or single-user apps:** Skip CSP—the friction isn't worth it.
+  * **Public apps with user accounts/payments:** Add a strict **nonce-based CSP** (and `connect-src`) once your core features stabilize, treating it as a cheap insurance policy against future dependency or parser bugs.
+
+If you're deciding whether to add CSP to your Hono app right now, let me know:
+
+* Whether your app **stores sensitive user tokens/data** or renders **untrusted user/AI HTML**
+* What **third-party scripts or dynamic features** you need to run
+
+I can tell you whether it's worth the setup friction for your specific case.
+
+

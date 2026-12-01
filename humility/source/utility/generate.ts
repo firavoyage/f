@@ -242,13 +242,6 @@ export function resolve_model_config(model_override?: string) {
     key = env[key.env]
   }
 
-  log({
-    base_url,
-    key,
-    provider,
-    model: model_override || default_model,
-  })
-
   return {
     base_url,
     key,

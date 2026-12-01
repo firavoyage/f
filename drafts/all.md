@@ -581,6 +581,7 @@ cp: <!-- algorithms -->
 - cpp lexical scoping shadowing repeat macro
 - time complexity p vs np
 - fft ntt
+- segtree block decomposition
 
 pm:
 
@@ -1313,6 +1314,7 @@ humility:
 - web utilitarian design system baseui storybook component library settings page
 - web utilitarian design system baseui refactor
 - tool edit
+- implement model list
 
 legacy:
 
