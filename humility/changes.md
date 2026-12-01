@@ -160,4 +160,6 @@ refactor to base ui and tsx
 
 make vimium a plugin, remove react ref injection in favor of dom api
 
+> 0.14
+
 

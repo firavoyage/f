@@ -2266,3 +2266,445 @@ Show all
 # .rgignore
 history/
 ```
+
+# . sh
+
+```
+ ~ % pi install npm:@4meta5/pi-zsh
+
+Installing npm:@4meta5/pi-zsh...
+npm warn Unknown user config "prefer-frozen-lockfile". This will stop working in the next major version of npm.
+npm warn Unknown user config "resolution-mode". This will stop working in the next major version of npm.
+
+added 1 package in 2s
+Installed npm:@4meta5/pi-zsh
+ ~ % p
+Error: Failed to load extension "/home/fira/.pi/agent/npm/node_modules/@4meta5/pi-zsh/src/index.ts": Failed to load extension: pi-zsh config invalid: PI_ZSH_ALLOWLIST_FILE is required
+Hint: Start without extensions using "pi -ne".
+```
+
+```
+ ~ % pi install npm:@4meta5/pi-zsh
+
+Installing npm:@4meta5/pi-zsh...
+npm warn Unknown user config "prefer-frozen-lockfile". This will stop working in the next major version of npm.
+npm warn Unknown user config "resolution-mode". This will stop working in the next major version of npm.
+
+added 1 package in 2s
+Installed npm:@4meta5/pi-zsh
+ ~ % pi uninstall npm:@4meta5/pi-zsh
+
+Removing npm:@4meta5/pi-zsh...
+npm warn Unknown user config "prefer-frozen-lockfile". This will stop working in the next major version of npm.
+npm warn Unknown user config "resolution-mode". This will stop working in the next major version of npm.
+
+removed 1 package in 290ms
+Removed npm:@4meta5/pi-zsh
+```
+
+```
+
+ ▀▀█  v1.6.0
+ █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+ Press ctrl+o to show full startup help and loaded resources.
+
+ Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+
+
+[Context]
+  .pi/agent/AGENTS.md
+
+[Extensions]
+  pi-bar:status-footer.ts, pi-better-edit:dist, pi-usage-widget, pi-web-access:dist
+
+
+ what shell are you in. check whether bash tool takes zshrc.
+
+
+
+ $ printf 'SHELL=%s\n' "$SHELL"; printf 'argv0=%s\n' "$0"; ps -p $$ -o comm=,args=; printf 'zshrc=%s\n' "${ZDOTDIR:-$HOME}/.zshrc";
+ if [ -r "${ZDOTDIR:-$HOME}/.zshrc" ]; then echo 'zshrc readable'; else echo 'zshrc not readable'; fi (timeout 10s)
+
+ ... (1 earlier lines, ctrl+o to expand)
+ argv0=/bin/bash
+ bash            /bin/bash -c printf 'SHELL=%s\n' "$SHELL"; printf 'argv0=%s\n' "$0"; ps -p $$ -o comm=,args=; printf 'zshrc=%s\n'
+ "${ZDOTDIR:-$HOME}/.zshrc"; if [ -r "${ZDOTDIR:-$HOME}/.zshrc" ]; then echo 'zshrc readable'; else echo 'zshrc not readable'; fi
+ zshrc=/home/fira/.zshrc
+ zshrc readable
+
+ Took 0.0s
+
+
+ The bash tool runs Bash (/bin/bash -c), even though $SHELL is set to /usr/bin/zsh. It does not automatically read .zshrc; that file
+ is readable at /home/fira/.zshrc, but it’s loaded by zsh, not Bash.
+```
+
+```
+ ~ % open ~/.pi/agent/settings.json
+```
+
+```
+
+ ▀▀█  v1.6.0
+ █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+ Press ctrl+o to show full startup help and loaded resources.
+
+ Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+
+
+[Context]
+  .pi/agent/AGENTS.md
+
+[Extensions]
+  pi-bar:status-footer.ts, pi-better-edit:dist, pi-usage-widget, pi-web-access:dist
+
+
+ what shell are you in, check whether bash tool takes zshrc
+
+
+ Thinking...
+
+
+ $ printf 'SHELL=%s\n' "$SHELL"; printf 'BASH_VERSION=%s\n' "$BASH_VERSION"; ps -p $$ -o comm=,args=; printf 'ZSH_ENV=%s\n'
+ "${ZSH_VERSION:-}"; shopt -q login_shell && echo login_shell=yes || echo login_shell=no; printf 'BASH_ENV=%s\n' "${BASH_ENV:-}";
+ (timeout 10s)
+
+ ... (4 earlier lines, ctrl+o to expand)
+ 'BASH_ENV=%s\n' "${BASH_ENV:-}";
+ ZSH_ENV=5.9
+ zsh:1: command not found: shopt
+ login_shell=no
+ BASH_ENV=
+
+ Took 0.0s
+
+
+ The bash tool is actually running zsh 5.9 (/bin/zsh -c), and it’s non-interactive and non-login. It does not load ~/.zshrc by
+ default; zsh loads that file for interactive shells.
+```
+
+``````
+
+ ▀▀█  v1.6.0
+ █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+ Press ctrl+o to show full startup help and loaded resources.
+
+ Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+
+
+[Context]
+  .pi/agent/AGENTS.md
+
+[Extensions]
+  pi-bar:status-footer.ts, pi-better-edit:dist, pi-usage-widget, pi-web-access:dist
+
+
+ what shell are you in, check whether bash tool takes zshrc
+
+
+
+ $ printf 'shell=%s\n' "$SHELL"; printf 'argv0=%s\n' "$0"; printf 'bash_version=%s\n' "$BASH_VERSION"; printf 'zsh_version=%s\n'
+ "$ZSH_VERSION"; printf 'flags=%s\n' "$-"; printf 'bashrc=%s\n' "${BASH_ENV-}"; printf 'zshrc=%s\n' "${ZDOTDIR:-$HOME}/.zshrc"; ps -p
+ $ -o comm=,args=
+
+ ... (3 earlier lines, ctrl+o to expand)
+ zsh_version=5.9
+ flags=569KXk
+ bashrc=
+ zshrc=/home/fira/.zshrc
+ ps              ps -p 1014731 -o comm=,args=
+
+ Took 0.1s
+
+
+
+ $ if [[ -o interactive ]]; then print interactive=yes; else print interactive=no; fi; if [[ -o login ]]; then print login=yes; else
+ print login=no; fi; print "ZDOTDIR=${ZDOTDIR-<unset>}"; print "HOME=$HOME";
+
+ interactive=no
+ login=no
+ ZDOTDIR=<unset>
+ HOME=/home/fira
+
+ Took 0.0s
+
+
+ The bash tool is running zsh 5.9, not Bash: $0 is /bin/zsh and ZSH_VERSION is set.
+
+ It’s non-interactive and non-login, so zsh does not source ~/.zshrc (that file is read for interactive shells). SHELL=/usr/bin/zsh
+ also confirms the configured shell.
+
+
+ try run npm, three letters
+
+
+ Thinking...
+
+
+ $ npm --version
+
+ npm warn Unknown user config "prefer-frozen-lockfile". This will stop working in the next major version of npm.
+ npm warn Unknown user config "resolution-mode". This will stop working in the next major version of npm.
+ 11.9.0
+
+ Took 0.1s
+
+
+ npm runs successfully: 11.9.0.
+
+
+ just three letters npm
+
+
+ Thinking...
+
+
+ $ npm
+
+ ... (33 earlier lines, ctrl+o to expand)
+
+ npm@11.9.0 /usr/lib/node_modules/npm
+
+
+ Command exited with code 1
+
+ Took 0.1s
+
+
+ Ran npm.
+``````
+
+```
+
+ ▀▀█  v1.6.0
+ █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+ Press ctrl+o to show full startup help and loaded resources.
+
+ Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+
+
+[Context]
+  .pi/agent/AGENTS.md
+
+[Extensions]
+  pi-bar:status-footer.ts, pi-better-edit:dist, pi-usage-widget, pi-web-access:dist
+
+
+ what shell are you in, check whether bash tool takes zshrc
+
+
+
+ $ printf 'BASH_VERSION=%s\nZSH_VERSION=%s\nSHELL=%s\nargv0=%s\n' "$BASH_VERSION" "$ZSH_VERSION" "$SHELL" "$0"; printf
+ 'bash=%s\nzsh=%s\n' "$(command -v bash)" "$(command -v zsh || true)"; printf 'interactive=%s login=%s\n' "$([[ $- == *i* ]] && echo
+ yes || echo no)" "$(shopt -q login_shell && echo yes || echo no)" (timeout 10s)
+
+ ... (4 earlier lines, ctrl+o to expand)
+ argv0=/bin/zsh
+ bash=/usr/bin/bash
+ zsh=/usr/bin/zsh
+ zsh:2: command not found: shopt
+ interactive=no login=no
+
+ Took 0.0s
+
+
+ Thinking...
+
+
+ $ printf 'ZDOTDIR=%s\n' "${ZDOTDIR-<unset>}"; for f in "${ZDOTDIR:-$HOME}/.zshenv" "${ZDOTDIR:-$HOME}/.zprofile"
+ "${ZDOTDIR:-$HOME}/.zshrc"; do if [[ -f "$f" ]]; then printf '\n--- %s ---\n' "$f"; grep -nE 'setopt|interactive|source|\. ' "$f" |
+ head -30; else printf '\n--- %s (missing) ---\n' "$f"; fi; done; printf '\nflags=%s\n' "$-" (timeout 10s)
+
+ ... (29 earlier lines, ctrl+o to expand)
+ 841:  cp -r "$repo_dir/source" "$repo_dir/archive/$version"
+ 868:  [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+ 880:source "/home/fira/.openclaw/completions/openclaw.zsh"
+
+ flags=569KXk
+
+ Took 0.0s
+
+
+ Thinking...
+
+ The bash tool is actually running zsh 5.9 (/bin/zsh), not Bash. It’s non-interactive, so it doesn’t load ~/.zshrc. It does load
+ ~/.zshenv, which here sources Cargo’s environment.
+
+ The zsh:setopt: ... interactive warning indicates some startup command is trying to set an interactive-only option in this
+ non-interactive shell.
+
+
+ npm is aliased to bun in zshrc. run npm, only three letters. test.
+
+
+ Thinking...
+
+
+ $ npm (timeout 10s)
+
+ ... (34 earlier lines, ctrl+o to expand)
+
+ npm@11.9.0 /usr/lib/node_modules/npm
+
+
+ Command exited with code 1
+
+ Took 0.1s
+
+
+ Thinking...
+
+ Ran npm—it invoked npm 11.9.0, not Bun, and printed npm’s usage (exit code 1). That confirms the tool’s non-interactive zsh session
+ doesn’t load the npm alias from ~/.zshrc.
+```
+
+# how to make pi agent use zsh
+
+5:21 AM
+
+### how to make pi agent use zsh
+
+By default, the **Pi coding agent** executes commands using Bash (`/bin/bash` or `bash` on your `PATH`) via `bash -c`. To make Pi use **Zsh** instead, you can either  \[Highlight start\] update Pi's built-in shell configuration or install a dedicated Zsh extension \[Highlight end\] . [](https://docs.pi.dev/latest/shell-aliases)
+
+#### Method 1: Configure `shellPath` in Pi Settings (Built-in)
+
+You can point Pi's native shell runner directly to your Zsh executable in its global configuration file. [](https://docs.pi.dev/latest/shell-aliases)
+
+* **Find your Zsh path.** Run `which zsh` in your terminal to verify its location (typically `/bin/zsh` on macOS or `/usr/bin/zsh` on Linux).
+* **Edit `settings.json`.** Open `~/.pi/agent/settings.json` and add the `shellPath` property:  
+json  
+```  
+{  
+  "shellPath": "/bin/zsh"  
+}  
+```  
+
+* **Load Zsh aliases or functions (optional).** Because Pi runs shell commands in a non-interactive subshell, `~/.zshrc` is not loaded automatically. If you want Pi to access specific aliases or environment setups, add `shellCommandPrefix` to your settings:  
+json  
+```  
+{  
+  "shellPath": "/bin/zsh",  
+  "shellCommandPrefix": "source ~/.zshrc"  
+}  
+```  
+  
+_Note: Ensure your `~/.zshrc` does not contain interactive prompts (such as Powerlevel10k configuration wizards or commands waiting for keyboard input), as these will cause Pi commands to hang._
+* **Apply the changes.** Run `/reload` inside an active Pi session or restart Pi. You can verify it works by running `!echo $ZSH_VERSION` inside Pi. [](https://pi-web.dev/install)
+
+#### Method 2: Install a Pi Zsh Extension
+
+If you prefer to keep Pi's default Bash tool intact for model compatibility while routing your own `!` commands or interactive features through Zsh, use a community package from the Pi Packages Registry:
+
+* **Full Zsh integration.** Install [@4meta5/pi-zsh](https://pi.dev/packages/@4meta5/pi-zsh?page=58) by running `pi install npm:@4meta5/pi-zsh` in your terminal. [](https://pi.dev/packages/@4meta5/pi-zsh?page=58)
+* **User `!` commands with Zsh functions.** Install [@fgladisch/pi-zsh-shell](https://www.npmjs.com/package/@fgladisch/pi-zsh-shell) via `pi install npm:@fgladisch/pi-zsh-shell` to execute user bash commands through Zsh while sourcing functions from `~/.pi/agent/zsh-functions`. [](https://www.npmjs.com/package/@fgladisch/pi-zsh-shell)
+* **Zsh history and completions.** Install [pi-zsh-bang-complete](https://pi.dev/packages/pi-zsh-bang-complete?page=29) via `pi install npm:pi-zsh-bang-complete` to get Zsh history suggestions and autocomplete when typing `!` commands in Pi. [](https://pi.dev/packages/pi-zsh-bang-complete?page=29)
+
+If you run into any issues after reloading, let me know:
+
+* Your **operating system** (macOS or Linux)
+* Whether you want **both the AI model and `!` commands** to use Zsh, or just your manual `!` commands
+
+I can help you troubleshoot your `settings.json` or tailor a clean, non-interactive Zsh profile for Pi.
+
++2
+
+* [](https://docs.pi.dev/latest/shell-aliases)  
+Pi.dev  
+Configure shell commands · Pi Documentation  
+Choose a Bash executable Set shellPath in \~/.pi/agent/settings.json when Pi should use a specific executable: Run /reload after ch...
+* [](https://pi.dev/packages/@4meta5/pi-zsh?page=58)  
+Pi.dev  
+4meta5/pi-zsh · Packages - Pi coding agent  
+Install @4meta5/pi-zsh from npm and Pi will load the resources declared by the package manifest. $ pi install npm:@4meta5/pi-zsh @
+* [](https://pi.dev/packages/pi-zsh-bang-complete?page=29)  
+Pi.dev  
+pi-zsh-bang-complete · Packages  
+After installing, run /reload in a pi session (or restart pi), then type ! followed by a command to see completions and suggestion...
+
+Show all
+
+## how to load zshrc as if in interactive
+
+how to load zshrc as if in interactive
+
+5:26 AM
+
+### how to load zshrc as if in interactive
+
+To load `~/.zshrc` as if Zsh were running interactively inside Pi,  \[Highlight start\] **use a wrapper script that invokes Zsh with the `-i` flag**, or set the interactive option in \[Highlight end\] `shellCommandPrefix`.
+
+Simply running `source ~/.zshrc` in a non-interactive shell often fails because Zsh frameworks (like Oh My Zsh or Powerlevel10k) and standard `.zshrc` files check `[[ $- == *i* ]]` and exit early if the shell is not marked interactive.
+
+#### Method 1: Use a Zsh Wrapper Script (Recommended)
+
+Pi executes commands by appending `-c "<command>"` to whatever executable is defined in `shellPath`. You can intercept this with a tiny wrapper script that passes `-ic` (interactive + command) to Zsh.
+
+* **Create a wrapper script.** Save the following to `~/.pi/agent/zsh-interactive.sh`:  
+bash  
+```  
+#!/bin/zsh  
+# Replace -c with -ic so Zsh treats the session as interactive  
+if [[ "$1" == "-c" ]]; then  
+  shift  
+  exec /bin/zsh -ic "$@"  
+else  
+  exec /bin/zsh "$@"  
+fi  
+```  
+
+* **Make it executable.** Run `chmod +x ~/.pi/agent/zsh-interactive.sh` in your terminal.
+* **Point Pi to the wrapper.** Update `~/.pi/agent/settings.json`:  
+json  
+```  
+{  
+  "shellPath": "/Users/YOUR_USERNAME/.pi/agent/zsh-interactive.sh"  
+}  
+```  
+  
+_(Use the full absolute path rather than `~` in `settings.json`.)_
+
+#### Method 2: Force Interactive Mode in `shellCommandPrefix`
+
+If you prefer not to create a wrapper script, you can toggle Zsh's interactive option (`setopt interactive`) right before sourcing `~/.zshrc` in your `~/.pi/agent/settings.json`:
+
+json
+
+```
+{
+  "shellPath": "/bin/zsh",
+  "shellCommandPrefix": "setopt interactive; source ~/.zshrc 2>/dev/null"
+}
+
+```
+
+
+
+_Note: `setopt interactive` tricks scripts into seeing `i` in `$-`, though Method 1 (`zsh -ic`) is more reliable for plugins that check standard file descriptors or Zsh initialization hooks._
+
+#### Important Caveats for Interactive `.zshrc` in Pi
+
+Because Pi captures `stdout` and `stderr` without a real TTY attached, forcing interactive mode can trigger unwanted side effects:
+
+* **Suppress TTY warnings.** Interactive Zsh without a terminal often prints `zsh: can't change option: zle` or `setpgid failed` to `stderr`, which can confuse the AI model. Add `[[ -o zle ]] || return` before any `bindkey` or widget commands in your `~/.zshrc`.
+* **Guard visual prompts and wizards.** Wrap prompt themes (like Powerlevel10k, Starship, or Oh My Zsh themes) in a check so they don't inject ANSI escape codes or prompt for input when Pi runs:  
+zsh  
+```  
+# Add to the top of ~/.zshrc to skip UI/prompt setup inside Pi  
+if [[ -n "$PI_AGENT" ]] || [[ ! -t 1 ]]; then  
+  # Load aliases/PATHs here, then return before prompt/ZLE setup  
+fi  
+```  
+
+
+If you see any warnings or hangs when running commands in Pi, share:
+
+* Any **Zsh frameworks or plugins** you use (e.g., Oh My Zsh, Powerlevel10k, Starship, NVM)
+* The **exact error output** from running a test command like `!echo hello`
+
+I can help you add the right conditional guards to your `~/.zshrc`.
+
+# . thinking
+
+idk if have to.
+
+`b`, yk.
