@@ -10,11 +10,8 @@ import { clients, broadcast } from './websocket'
 import { monotonic, now } from 'lib/time'
 import { append_message, build_context, empty_thread } from 'utility/thread'
 import { random_id } from 'lib/random'
-import {
-  base_url_model_key,
-  generate_stream_openai,
-  generate_stream_openai_mock,
-} from 'utility/generate'
+import { resolve_model_config, generate_stream_openai, generate_stream_openai_mock } from 'utility/generate'
+import { get_model_list, record_model_usage } from 'utility/model_list'
 
 export const non_mutative_actions: action[] = ['subscribe', 'unsubscribe']
 
@@ -22,6 +19,9 @@ export const non_mutative_actions: action[] = ['subscribe', 'unsubscribe']
 export let subscribers: Record<id, Set<WebSocket>> = {}
 
 export const actions: Record<action, fn> = {
+  models() {
+    return get_model_list()
+  },
   subscribe({ thread_id, client }) {
     subscribers[thread_id] ??= set()
 
@@ -52,10 +52,11 @@ export const actions: Record<action, fn> = {
 
     broadcast('set_thread', { thread_id, thread })
   },
-  generate({ thread_id }) {
+  generate({ thread_id, model }) {
     let message_id = random_id()
 
     let context = build_context(read_thread(thread_id))
+    let model_config = resolve_model_config(model)
 
     let thread = update_thread(thread_id, (thread) => {
       append_message(
@@ -75,7 +76,7 @@ export const actions: Record<action, fn> = {
       generate_stream_openai(
         {
           messages: context,
-          ...base_url_model_key(),
+          ...model_config,
         },
         (delta) => {
           const { content, reasoning } = delta
@@ -88,6 +89,7 @@ export const actions: Record<action, fn> = {
           broadcast('append_message', { thread_id, message_id, delta })
         },
         (message) => {
+          record_model_usage(model_config.model, message.perf)
           update_thread(thread_id, (thread) => {
             thread.messages[message_id] = message
           })

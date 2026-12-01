@@ -13,6 +13,7 @@ import { connect, perform } from 'utility/web/websocket'
 import { init_localstorage_prefix } from 'lib/web/state'
 
 import { ModalPrompt } from 'web/component/ModalPrompt'
+import { ModalSettings } from 'web/component/ModalSettings'
 import { ModalSearch } from 'web/component/ModalSearch'
 import { Markdown } from 'web/component/Markdown'
 import { Scroll } from 'web/component/Scroll'
@@ -39,6 +40,15 @@ export const use_folder = s('', {
 
 export const use_prompt_drafts = s({} as Record<id | nil, string>, {
   localstorage: 'prompt_drafts',
+})
+
+
+export const use_model = s('', {
+  localstorage: 'model',
+})
+
+export const use_pinned_models = s<string[]>([], {
+  localstorage: 'pinned_models',
 })
 
 export function App({
@@ -69,6 +79,11 @@ export function App({
 
   const [sidebar_open, set_sidebar_open] = use_sidebar_open()
 
+
+
+  let [model, set_model] = use_model()
+  let [pinned_models, set_pinned_models] = use_pinned_models()
+  let [modal_settings_open, set_modal_settings_open] = use_state(false)
   const [modal_prompt_open, set_modal_prompt_open] = use_state(false)
   const [modal_prompt_initial_value, set_modal_prompt_initial_value] =
     use_state()
@@ -92,6 +107,9 @@ export function App({
   let commands = {
     new_thread() {
       set_thread_id(nil)
+    },
+    open_settings() {
+      set_modal_settings_open(true)
     },
     change_current_folder() {
       open_prompt_modal({
@@ -122,6 +140,10 @@ export function App({
       command: 'new_thread',
       key: 'alt+n',
     },
+    {
+      command: 'open_settings',
+      key: 'ctrl+,',
+    },
   ]
 
   let controls = {
@@ -146,7 +168,7 @@ export function App({
         options: {},
       })
 
-      await perform('generate', { thread_id })
+      await perform('generate', { thread_id, model: model || undefined })
 
       set_prompt('')
     },
@@ -217,7 +239,7 @@ export function App({
         options: {},
       })
 
-      await perform('generate', { thread_id })
+      await perform('generate', { thread_id, model: model || undefined })
     },
   }
 
@@ -563,12 +585,20 @@ export function App({
           set_value={modal_prompt_set_value}
           placeholder={modal_prompt_placeholder}
         />
+        <ModalSettings
+          open={modal_settings_open}
+          set_open={set_modal_settings_open}
+          model={model}
+          set_model={set_model}
+          pinned={pinned_models}
+          set_pinned={set_pinned_models}
+        />
         <ModalSearch
           files={convert_thread_index_to_files(thread_index, set_thread_id)}
           commands={commands}
           shortcuts={shortcuts}
         />
-      </div>
+        </div>
     </>
   )
 }
@@ -708,6 +738,7 @@ declare global {
   >
 
   type action =
+    | 'models'
     | 'subscribe'
     | 'unsubscribe'
     | 'init'

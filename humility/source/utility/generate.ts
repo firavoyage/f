@@ -232,13 +232,10 @@ export async function generate_stream_openai_mock(
   }
 }
 
-// todo
-export function base_url_model_key() {
+export function resolve_model_config(model_override?: string) {
   let config = deserialize(read(config_file))
   let env = deserialize(read(env_file))
-
-  let { provider, model } = config.default_model
-
+  let { provider, model: default_model } = config.default_model
   let { base_url, key = { env: provider } } = config.providers[provider]
 
   if (has(key, 'env')) {
@@ -249,6 +246,6 @@ export function base_url_model_key() {
     base_url,
     key,
     provider,
-    model,
+    model: model_override || default_model,
   }
 }
