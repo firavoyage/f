@@ -144,4 +144,12 @@ fix branching/editing state outsync quirks
 
 > 0.10
 
+# dec 2026
+
+## 01
+
+archive as a reference and prepare for base ui refactor
+
+> 0.11
+
 

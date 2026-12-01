@@ -4638,6 +4638,60 @@ _(Historically, Firefox actually used to work like VS Code! Prior to 2017, Firef
 
 Are you designing a **plugin system for your own application**, or comparing **extension architectures** to decide how to structure a project? Let me know, and we can explore how to apply declarative vs. dependency-injected patterns to your use case.
 
+# . thinking
 
+firefox has no features.
+
+you could not even "register a command", like in userscript.
+
+you have to build yourself on web, in extension specific ways.
+
+and if you wanna override sth on some real apps, it's the same difficult, if not more.
+
+# are chromium and firefox extension archi similar
+
+ \[Highlight start\] **Yes, Chromium and Firefox extension architectures are very similar on the surface because both are built on the [WebExtensions API](https://faraazansari.medium.com/chrome-vs-firefox-extensions-the-real-differences-every-developer-should-know-fde1077079cb) standard** \[Highlight end\] **.** However, they diverge significantly under the hood in how they handle background execution, API promises, and network interception. [](https://faraazansari.medium.com/chrome-vs-firefox-extensions-the-real-differences-every-developer-should-know-fde1077079cb)
+
+### Shared Foundation
+
+At a structural level, extensions for both browsers use the same core building blocks, meaning simple add-ons can often be ported with minimal changes. [](https://metadesignsolutions.com/blog/cross-browser-extension-development-chrome-vs-firefox-vs-edge)
+
+* **Manifest File.** Both require a `manifest.json` file to define permissions, metadata, and entry points.
+* **Content Scripts.** Both inject JavaScript and CSS into isolated worlds alongside web pages to read or modify the DOM.
+* **UI Components.** Both use standard HTML, CSS, and JavaScript for popups, options pages, and developer tools panels.
+* **Core APIs.** Both share standard interfaces for storage, tabs, bookmarks, and message passing between isolated contexts. [](https://faraazansari.medium.com/chrome-vs-firefox-extensions-the-real-differences-every-developer-should-know-fde1077079cb)
+
+### Key Architectural Differences
+
+Once you move past basic UI and DOM manipulation, the underlying execution models differ in several critical ways. [](https://faraazansari.medium.com/chrome-vs-firefox-extensions-the-real-differences-every-developer-should-know-fde1077079cb)
+
+| Feature                  | Chromium (Chrome, Edge, Brave)                                                                             | Firefox (Gecko)                                                                                                                    |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Manifest Support**     | Strictly enforces **Manifest V3 (MV3)**.                                                                   | Supports both **Manifest V2 (MV2)** and **MV3**.                                                                                   |
+| **Background Execution** | Uses non-persistent, event-driven **Service Workers** with no DOM access that terminate when idle.         | Supports persistent background pages/scripts (in MV2) alongside event pages and service workers, making long-running state easier. |
+| **API Namespace**        | Primarily uses the chrome.\* namespace (historically callback-based, with gradual Promise support in MV3). | Uses the standard Promise-based browser.\* namespace (while also supporting chrome.\* for compatibility).                          |
+| **Network Interception** | Relies heavily on the declarative declarativeNetRequest API, restricting real-time request modification.   | Retains full support for the blocking webRequest API, allowing dynamic, programmatic interception.                                 |
+| **Message Routing**      | Allows direct messaging from popups to content scripts.                                                    | Generally favors routing messages through a central background hub.                                                                |
+
+### Practical Impact for Developers
+
+* **Cross-Browser Polyfills.** Developers commonly use Mozilla's `webextension-polyfill` library to normalize the `chrome.*` and `browser.*` namespaces so a single codebase works across both engines. [](https://faraazansari.medium.com/chrome-vs-firefox-extensions-the-real-differences-every-developer-should-know-fde1077079cb)
+* **State Management.** Because Chromium aggressively terminates idle service workers, developers must persist state to `chrome.storage` rather than relying on global variables in memory. [](https://faraazansari.medium.com/chrome-vs-firefox-extensions-the-real-differences-every-developer-should-know-fde1077079cb)
+
+Are you planning to **port an existing extension** or **build a new cross-browser extension** from scratch? If you share what **APIs or features** it relies on (like ad-blocking, background timers, or DOM scraping), I can highlight the exact compatibility hurdles you'll run into.
+
+* [](https://faraazansari.medium.com/chrome-vs-firefox-extensions-the-real-differences-every-developer-should-know-fde1077079cb)  
+Medium·Faraaz Ansari  
+Medium  
+February 22, 2026 — Chrome uses Manifest V3 (service workers, non-persistent, event-driven, no direct DOM access, frequent state re-initialization, st...
+* [](https://metadesignsolutions.com/blog/cross-browser-extension-development-chrome-vs-firefox-vs-edge)  
+MetaDesign Solutions  
+Cross-Browser Extension Development: Chrome vs. Firefox vs ...  
+Jul 13, 2026 — A simple extension that injects CSS or reads page content can often run on Chrome, aggressively each browser terminates idle proce...
+* [](https://www.facebook.com/TheRakyatPost/videos/why-do-people-use-firefox-instead-of-google-chrome/1243833476759571/)  
+Facebook·The Rakyat Post  
+It's all about control. Firefox lets users take charge of their ...  
+Oct 23, 2024 — It’s all about control. Firefox lets users take charge of their browsing experience with extensions that actually work the way th...  
+[0:46](https://www.facebook.com/TheRakyatPost/videos/why-do-people-use-firefox-instead-of-google-chrome/1243833476759571/)
 
 
