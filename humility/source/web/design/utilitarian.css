@@ -193,7 +193,6 @@
 
 * {
   overflow: hidden;
-  /* scrollbar-width: none; */
 
   field-sizing: content;
 }
@@ -500,7 +499,13 @@
   display: flex;
   flex: 1;
 
+  &[noscrollbar] .scroll_content {
+    scrollbar-width: none;
+  }
+
   .scroll_content {
+    /* scrollbar-gutter: stable both-edges; */
+
     flex: 1;
     overflow: auto;
 

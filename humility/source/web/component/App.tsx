@@ -443,7 +443,7 @@ export function App({
           </div>
         )}
         <div className="page">
-          <Scroll ref={content}>
+          <Scroll ref={content} noscrollbar>
             <div className="page_content">
               {!is_new_thread && <div className="messages">{render_messages(thread)}</div>}
             </div>
