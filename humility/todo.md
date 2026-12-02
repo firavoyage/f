@@ -327,6 +327,22 @@ use case: analyze py intro pre issues
 
 ## backlog
 
+web(ixd): support jump to message
+
+since there is no "line" here. you may just ctrl g (vscode jump to line) as to msg.
+
+wo a separate "jump to symbol".
+
+you can just show buttons on hover and you do not (yeah, you should not) solely rely on a linear tab seq for navigation for power users.
+
+---
+
+utility/scroll: know what methods you need, centralize them
+
+like, scroll by, scroll into view, scroll to some element (e.g. make last user msg top of screen).
+
+---
+
 web: fix scroll component
 
 currently it resets scrolltop on resize.
@@ -391,7 +407,7 @@ utility/model list: integrate w benches and translate useful metrics
 
 ---
 
-web: model settings perf
+web(perf): qa model settings
 
 check whether it matches expected behavior.
 
@@ -403,7 +419,7 @@ on ux, it should not show loading on the first half of a sec for example. just b
 
 ---
 
-web: modal settings label
+web(ia): modal settings
 
 translate to human familiar capabilities, like vision (instead of in img).
 

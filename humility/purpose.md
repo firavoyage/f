@@ -2078,11 +2078,48 @@ it's static.
 
 and apps are fundamentally state machines.
 
-actions (or state transitions) generally have static params and dynamic ones. that is config  and data and local state.
+actions (or state transitions) generally have static params and dynamic ones. that is config (options, secrets) and data (threads, latest or event sourcing) and local state (the prompt).
 
+for config, they have persistence and controls.
 
+(i dont quite know.)
+
+extensions are part of the app. you may see it as pre installed. or you may document the addition separately. they are generally self explanatory.
 
 ---
 
-to generate mulitple visible responses in 
+to generate mulitple visible responses for one prompt,
+
+a codex user may simply have some custom instructions, if appliable, such as "check my grammar", or "teach me how to ask".
+
+to fuse, they may spawn subagents.
+alternatively, they may new thread (or just build a simple in memory thread state machine), send messages programmatically, and summarize all the results.
+
+to debate, it's just a tool call (or post finish hook) to wake up the competitor.
+
+they can create docs to show you all raw outputs.
+
+they might not have the direct capability to extend the ui to show literal multiple answers like openrouter. and that's not a practical problem. what are you doing? benching? testing?
+
+---
+
+really user sentiment intelligence solely tells a lot. maybe everything, if they are not all standing on some baseline you lack.
+
+---
+
+interesting. if you say web(ia/ixd/ui), when would you say "ux" anymore?
+
+(ui for visual design).
+
+fine. you can say ux when it blends. and times are you just say like `web: + ...`.
+
+---
+
+alternatively, you may think this way
+
+you already have many unfulfilled use cases.
+
+it would be very powerful to satisfy all these in a general elegant way.
+
+---
 
