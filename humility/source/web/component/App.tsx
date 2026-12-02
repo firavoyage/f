@@ -372,7 +372,8 @@ export function App({
   // scroll to bottom on new user message
   use_effect(() => {
     handle(() => scroll_to_bottom(content, last_user_message))
-  }, [last_user_message?.current?.id])
+  }, [last_user_message?.current])
+  use_debug(last_user_message?.current)
 
   // load extensions
   use_effect(() => {

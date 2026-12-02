@@ -327,6 +327,30 @@ use case: analyze py intro pre issues
 
 ## backlog
 
+backend: save config
+
+you may primarily work on the web page on localhost of the same port when dev.
+
+and you would go cross platform soon. like cross browsers.
+
+right now, dev server is slow. the build is fast. they are on different ports.
+
+current model and pinned can be saved.
+
+there should not be a default model by default in the config. it's quite opinionated and a hardcoded one would soon go obsolete.
+
+---
+
+web: customize (fix?) scroll to bottom
+
+there are a few ways
+
+- do nothing when they send new msg
+- make the msg on top (ideally, default)
+- scroll by incoming token
+
+---
+
 web: render richer markdown
 
 gfm latex. oai styled latex.
