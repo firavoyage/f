@@ -6,13 +6,13 @@ export default defineConfig({
   logLevel: 'silent',
   plugins: [
     react(),
-    {
-      name: 'force-full-reload',
-      handleHotUpdate({ server }) {
-        server.ws.send({ type: 'full-reload' })
-        return []
-      },
-    },
+    // {
+    //   name: 'force-full-reload',
+    //   handleHotUpdate({ server }) {
+    //     server.ws.send({ type: 'full-reload' })
+    //     return []
+    //   },
+    // },
     yaml(),
   ],
   resolve: {

@@ -340,6 +340,13 @@
       box-shadow: var(--focus-outline);
     }
   }
+
+  .katex {
+    &,
+    & * {
+      overflow: visible;
+    }
+  }
 }
 
 .message {
@@ -830,7 +837,6 @@
   transform: translateX(-50%);
 }
 
-
 .modal:has(.modal_settings) .modal_content {
   width: min(1100px, 96vw);
   max-height: 90dvh;
@@ -875,7 +881,9 @@
   display: grid;
   min-width: 760px;
   height: var(--spacing-9);
-  grid-template-columns: 4.5rem 4.5rem minmax(10rem, 2fr) minmax(10rem, 1.2fr) minmax(7rem, 0.9fr) minmax(12rem, 1.7fr);
+  grid-template-columns:
+    4.5rem 4.5rem minmax(10rem, 2fr) minmax(10rem, 1.2fr) minmax(7rem, 0.9fr)
+    minmax(12rem, 1.7fr);
   align-items: center;
   gap: var(--spacing-2);
   padding-inline: var(--spacing-3);
@@ -916,7 +924,6 @@
   color: var(--color-on-surface-low);
 }
 
-
 .model_list_search {
   width: 100%;
   height: var(--spacing-12);
@@ -928,5 +935,3 @@
   padding-inline: var(--spacing-2);
   font-size: var(--text-base-font-size);
 }
-
-
