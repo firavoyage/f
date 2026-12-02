@@ -399,6 +399,7 @@ web: <!-- frontend, web, ts/js -->
 - vite setup dev build preview
 - fix react dangerously set inner html perf lag
 - css app dvh unit lolicon here site quirk mobile dynamic navigation bar
+- vite fix snake case hook hot reload
 
 backend:
 

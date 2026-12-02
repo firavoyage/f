@@ -4,7 +4,17 @@ import yaml from '@rollup/plugin-yaml'
 
 export default defineConfig({
   logLevel: 'silent',
-  plugins: [react(), yaml()],
+  plugins: [
+    react(),
+    {
+      name: 'force-full-reload',
+      handleHotUpdate({ server }) {
+        server.ws.send({ type: 'full-reload' })
+        return []
+      },
+    },
+    yaml(),
+  ],
   resolve: {
     tsconfigPaths: true,
   },
@@ -12,7 +22,8 @@ export default defineConfig({
     exclude: ['lib'],
   },
   server: {
-    port: 0,
+    port: 4096,
+    // port: 0,
     open: true,
     proxy: {
       '/api': {

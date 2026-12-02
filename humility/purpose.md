@@ -2156,3 +2156,34 @@ you should just ask
 you absolutely have the codebase of a foss product. you dont have to focus on those derived from codebase, if the analysis is not code/archi oriented. even if you really do that.
 
 ---
+
+to run many models,
+
+you may have an extension that
+
+- adds a settings option, enable fuse
+  - override model picker maybe, allow multi select
+  - it can be a native option
+- hook send
+  - send once, map models generate
+- hook build context
+  - for consecutive replies, keep the corresponding model one, or first one
+    - you may pass model to build context?
+  - trim trailing replies
+- render normally
+
+---
+
+to spawn subagents...
+
+well you can have such abstracted tool.
+
+by default it may take a prompt and run to the end,
+
+alternatively, you may instruct it to call itself (e.g. dedicated backend actions, normal websocket, or cli). and inspect as if a user. that's much easier.
+
+a naive approach would be calling cli directly. lots of irrelevant sub threads.
+
+
+
+---
