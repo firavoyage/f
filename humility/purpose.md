@@ -2052,3 +2052,12 @@ it's circular
 
 ---
 
+i dont have to "run agents" when im doing sth else (e.g. maimai).
+
+once automated, time is trivial.
+
+> Questions > Answers
+
+> Problems > Solutions
+
+---
