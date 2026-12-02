@@ -55581,6 +55581,10 @@ https://nyaa.si/view/2130518
 
 <!-- interesting, no results on mewtype -->
 
+<!-- wow, 2mb/s upload on campus (dorm installed) wifi?! -->
+
+<!-- a bit rate limit after 12mb/s -->
+
 
 
 <!-- be explicit and organized. focus and timebox. -->
