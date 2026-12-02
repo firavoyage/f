@@ -2123,3 +2123,22 @@ it would be very powerful to satisfy all these in a general elegant way.
 
 ---
 
+extension/vimium
+
+it seems (shift) space is almost always easier than du.
+
+(well, of different distances)
+
+---
+
+whenever they say "legal" "threat" "privacy" "compliance" "scale" "business model"...
+
+you are asking the wrong question.
+
+<!-- maybe not completely wrong. -->
+
+---
+
+you are asking the wrong question and you do not have to analyze their codebase, if you consider them completely irrelevant.
+
+---
