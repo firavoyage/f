@@ -42,7 +42,6 @@ export const use_prompt_drafts = s({} as Record<id | nil, string>, {
   localstorage: 'prompt_drafts',
 })
 
-
 export const use_model = s('', {
   localstorage: 'model',
 })
@@ -78,8 +77,6 @@ export function App({
   const [current_edit_prompt, set_current_edit_prompt] = use_state('')
 
   const [sidebar_open, set_sidebar_open] = use_sidebar_open()
-
-
 
   let [model, set_model] = use_model()
   let [pinned_models, set_pinned_models] = use_pinned_models()
@@ -192,6 +189,8 @@ export function App({
       set_prompt('')
     },
     async edit(prompt = current_edit_prompt, parent = currnet_edit_parent) {
+      set_current_edit_parent(nil)
+
       await perform('edit', {
         thread_id,
         parent,
@@ -525,8 +524,8 @@ export function App({
         <div
           className="message"
           {...{ role, last, id }}
-          ref={role == 'user' ? last_user_message : undefined}
-          key={id}
+          ref={role == 'user' ? last_user_message : nil}
+          key={index}
         >
           {role == 'user' ? (
             <div className="message_content">
@@ -588,7 +587,7 @@ export function App({
       map(siblings, (sibling, index) => (
         <button
           className="button message_set_focus"
-          {...{ focus: id == sibling }}
+          focus={flag(id == sibling)}
           onClick={() => controls.set_focus(parent, sibling)}
           key={sibling}
         >

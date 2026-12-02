@@ -166,4 +166,8 @@ integrate w model catalog, provide useful metadata for model picker. show model 
 
 > 0.15
 
+web: use index instead of id as key to preserve focus when switching edits, normalize entering edit as blurring current edit prompt, use flag properly
+
+> 0.15.2
+
 
