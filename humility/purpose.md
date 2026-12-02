@@ -2061,3 +2061,28 @@ once automated, time is trivial.
 > Problems > Solutions
 
 ---
+
+to analyze the codebase of a foss app, 
+you may really just analyze the features.
+
+ideally on ux layer. impl doesnt matter. popular ones are all big ones.
+big players, whether corps or formerly individuals, do not create good archi.
+and archi is simple once you see the big picture.
+
+for example, you may document the screens.
+you may simple run it (and record screen) and walkthrough it yourself.
+
+in docs, you may describe what do you see and where they are on a screen, i.e. ia. wo visual design.
+
+it's static.
+
+and apps are fundamentally state machines.
+
+actions (or state transitions) generally have static params and dynamic ones. that is config  and data and local state.
+
+
+
+---
+
+to generate mulitple visible responses in 
+
