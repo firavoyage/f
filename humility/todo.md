@@ -327,7 +327,63 @@ use case: analyze py intro pre issues
 
 ## backlog
 
-implement timeout
+web: render richer markdown
+
+gfm latex. oai styled latex.
+
+mermaid and genui maybe.
+
+---
+
+web: support more settings
+
+like the general baseline ones.
+
+such as color theme, accent, density?, animation.
+
+---
+
+web: integrate w icon lib.
+
+you may prefer text, or text only somewhere.
+
+and unicode doesnt make sense. icons are more predictable.
+
+for "selected" and "pinned", a check or pin icon would be much clearer.
+
+---
+
+utility/model list: integrate w benches and translate useful metrics
+
+---
+
+web: model settings perf
+
+check whether it matches expected behavior.
+
+initially, it should just the main model list. fetch changeable details like popularity speed bench progressively, and then send back the whole model list.
+
+backend should read the model list in memory. so do web.
+
+on ux, it should not show loading on the first half of a sec for example. just be blank.
+
+---
+
+web: modal settings label
+
+translate to human familiar capabilities, like vision (instead of in img).
+
+strip non standard capabilities.
+
+---
+
+backend: use async file op
+
+would not be simply faster on small scale. rather reduce io (file/network) instead (e.g. in memory cache).
+
+---
+
+implement timeout on fetch, like on generate
 
 idk why it does nothing when wifi is disabled
 
