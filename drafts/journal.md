@@ -55583,7 +55583,7 @@ https://nyaa.si/view/2130518
 
 <!-- wow, 2mb/s upload on campus (dorm installed) wifi?! -->
 
-<!-- a bit rate limit after 12mb/s -->
+<!-- a bit rate limit after 12mb/s for like 10min, some dormmates could no longer play mobile games. lol. -->
 
 
 
