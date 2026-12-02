@@ -176,4 +176,8 @@ yet another flag prop issue.
 
 > 0.15.3
 
+web: support gfm and oai styled latex rendering
+
+> 0.15.4
+
 

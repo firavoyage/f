@@ -1,11 +1,16 @@
 import { marked } from 'marked'
+import marked_katex from 'marked-katex-extension'
+import 'katex/dist/katex.min.css'
 
 type MarkdownProps = {
   markdown: string
   ref?: any
 }
 
-export function Markdown({ markdown: value, ref: forwarded_ref }: MarkdownProps) {
+export function Markdown({
+  markdown: value,
+  ref: forwarded_ref,
+}: MarkdownProps) {
   const markdown_ref = use_ref<HTMLElement>()
 
   use_effect(() => {
@@ -28,6 +33,14 @@ export function Markdown({ markdown: value, ref: forwarded_ref }: MarkdownProps)
 }
 
 function render(value: string) {
+  marked.use(
+    marked_katex({
+      throwOnError: false,
+      nonStandard: true,
+      output: 'html',
+    }),
+  )
+
   return marked.parse(value, {
     gfm: true,
     breaks: true,
