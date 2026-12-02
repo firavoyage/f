@@ -55573,6 +55573,14 @@ dec 2026
 
 00 30 new month.
 
+02
+
+12 30 dl `BanG Dream! Yume∞Mita (2026)`.
+
+https://nyaa.si/view/2130518
+
+<!-- interesting, no results on mewtype -->
+
 
 
 <!-- be explicit and organized. focus and timebox. -->
