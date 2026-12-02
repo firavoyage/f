@@ -2182,8 +2182,12 @@ by default it may take a prompt and run to the end,
 
 alternatively, you may instruct it to call itself (e.g. dedicated backend actions, normal websocket, or cli). and inspect as if a user. that's much easier.
 
-a naive approach would be calling cli directly. lots of irrelevant sub threads.
+a naive approach would be to call cli via bash tool directly. lots of irrelevant sub threads.
 
+you may use a tool that curries and auto attaches parent id. (or have a separate root. not recommended for perf/impl complexity though, i guess.) that's it.
 
+fundamentally, you may expose a way to generate. that's it. for workflows, most are simple. like, to write some ts code that uses some utils on global this. and you may run on backend directly (e.g. prepending bun global).
+
+simply put, you may have a backend tool to "automate" as if a web frontend is there. i.e. on change, auto gen, auto run.
 
 ---
