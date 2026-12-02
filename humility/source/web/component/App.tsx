@@ -92,6 +92,7 @@ export function App({
   const content = use_ref()
   const prompt_field = use_ref()
   const last_user_message = use_ref()
+  const last_user_message_id = use_ref()
 
   function open_prompt_modal({ value, set_value, placeholder }) {
     set_modal_prompt_open(true)
@@ -372,8 +373,8 @@ export function App({
   // scroll to bottom on new user message
   use_effect(() => {
     handle(() => scroll_to_bottom(content, last_user_message))
-  }, [last_user_message?.current])
-  use_debug(last_user_message?.current)
+  }, [last_user_message_id?.current])
+  use_debug(last_user_message_id?.current)
 
   // load extensions
   use_effect(() => {
@@ -520,11 +521,15 @@ export function App({
         siblings,
       } = message
       let last = index == last_index
+      if (role == 'user' && last) {
+        last_user_message_id.current = id
+      }
 
       return (
         <div
           className="message"
-          {...{ role, last, id }}
+          {...{ role, id }}
+          last={flag(last)}
           ref={role == 'user' ? last_user_message : nil}
           key={index}
         >

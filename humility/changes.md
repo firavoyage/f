@@ -170,4 +170,10 @@ web: use index instead of id as key to preserve focus when switching edits, norm
 
 > 0.15.2
 
+web: fix scroll to bottom
+
+yet another flag prop issue.
+
+> 0.15.3
+
 

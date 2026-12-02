@@ -327,6 +327,16 @@ use case: analyze py intro pre issues
 
 ## backlog
 
+web: fix scroll component
+
+currently it resets scrolltop on resize.
+
+could be expected. better to be customizable at least.
+
+(or do you resize, like ctrl shift i devtools, a lot?)
+
+---
+
 backend: save config
 
 you may primarily work on the web page on localhost of the same port when dev.

@@ -2044,4 +2044,11 @@ it outputs trailing questions though...
 
 (claude haiku does the same, idk. maybe it should, sometimes, when conversational. one question is fine. a list is like interviewing.)
 
+## 02
+
+you may not convert a dom node to json.
+
+it's circular
+
 ---
+
