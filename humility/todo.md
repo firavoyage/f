@@ -371,6 +371,12 @@ doesnt always matter. could be implied sometimes.
 
 nice to have though.
 
+---
+
+handle ctrl enter on button links
+
+currently it doesnt even fire onclick handler
+
 # misc
 
 ## use cases
