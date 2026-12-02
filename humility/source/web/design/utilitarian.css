@@ -193,8 +193,7 @@
 }
 
 * {
-  overflow: hidden;
-
+  overflow: clip;
   field-sizing: content;
 }
 
@@ -338,13 +337,6 @@
   & summary {
     &:focus-visible {
       box-shadow: var(--focus-outline);
-    }
-  }
-
-  .katex {
-    &,
-    & * {
-      overflow: visible;
     }
   }
 }

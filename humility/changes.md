@@ -178,6 +178,8 @@ yet another flag prop issue.
 
 web: support gfm and oai styled latex rendering
 
+use overflow clip instead of hidden. no more quirks!
+
 > 0.15.4
 
 
