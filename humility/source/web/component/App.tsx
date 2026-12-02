@@ -650,7 +650,8 @@ function vimium() {
 
   const jk_scroll_distance = 60
   const du_scroll_percentage = 0.5
-  const space_scroll_percentage = 0.9
+  const space_scroll_percentage = 0.5
+  // const space_scroll_percentage = 0.9
   const distances = {
     j: jk_scroll_distance,
     k: -jk_scroll_distance,

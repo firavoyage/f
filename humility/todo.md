@@ -381,7 +381,9 @@ web: render richer markdown
 
 gfm latex. oai styled latex.
 
-mermaid and genui maybe.
+<!-- support both. seems oai often uses its raw \(\) \[\] syntax, while gemma uses gfm dollar symbol. -->
+
+mermaid and genui maybe. (later!)
 
 ---
 

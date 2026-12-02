@@ -2142,3 +2142,17 @@ you are asking the wrong question.
 you are asking the wrong question and you do not have to analyze their codebase, if you consider them completely irrelevant.
 
 ---
+
+yes! it's wrong to ask
+
+> how to do a through b
+
+<!-- yet you often imply that -->
+
+you should just ask
+
+> how to do a
+
+you absolutely have the codebase of a foss product. you dont have to focus on those derived from codebase, if the analysis is not code/archi oriented. even if you really do that.
+
+---
