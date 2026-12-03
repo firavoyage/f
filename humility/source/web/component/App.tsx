@@ -446,7 +446,7 @@ export function App({
                 return (
                   <div
                     className="threads_thread"
-                    {...{ focus: thread_id == id }}
+                    focus={flag(thread_id == id)}
                     key={id}
                   >
                     <button
@@ -476,7 +476,7 @@ export function App({
                 return (
                   <div
                     className="threads_folder"
-                    {...{ focus: thread_id == id }}
+                    focus={flag(thread_id == id)}
                     key={id}
                   >
                     <button

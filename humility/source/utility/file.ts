@@ -1,14 +1,15 @@
 import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, resolve, sep } from 'node:path'
+import { workspace_root } from 'utility/workspace'
 
-// resolves a path inside the working directory and keeps symlinks contained.
+// resolves a path inside the workspace root and keeps symlinks contained.
 // with create, missing parents are made and a missing leaf is allowed.
 export async function resolve_file(path: string, create = false) {
   if (!path || isAbsolute(path) || path.includes('\0')) {
     throw err('path should be a non-empty relative path')
   }
 
-  let root = await realpath(process.cwd())
+  let root = await realpath(workspace_root())
   let full_path = resolve(root, path)
   if (full_path != root && !full_path.startsWith(`${root}${sep}`)) {
     throw err('path should stay inside the working directory')

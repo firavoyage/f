@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process'
-import { homedir } from 'node:os'
+import { workspace_root } from 'utility/workspace'
 import { truncate_tail } from 'utility/hashline'
 
 export const MAX_BASH_BYTES = 100 * 1024
@@ -8,7 +8,7 @@ export async function run_command(
   command: string,
   append: (text: string) => any = () => {},
   timeout = 60,
-  cwd = homedir(),
+  cwd = workspace_root(),
 ) {
   // its own process group so a timeout can take the whole tree, not just the shell.
   let child = spawn(command, { cwd, shell: true, env: process.env, detached: true })
