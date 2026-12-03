@@ -226,6 +226,25 @@ polish tool calling and close the gaps w pi agent. fix quirks.
 
 > 0.16.3
 
-fix scrollbar.
+web/component/scroll: fix scrolltop jumping on resize.
 
+<!-- idk if it's still irrelevant. the hack. as you use native scrollbar. you may have it anyway. -->
+
+web: fix scroll component
+
+currently it resets scrolltop on resize.
+
+could be expected. better to be customizable at least.
+
+(or do you resize, like ctrl shift i devtools, a lot?)
+
+<!-- upd: wait! it jumps on sidebar open. quite weird. -->
+
+---
+
+web(ux): polish tool calling display, merge tool calling request and actual stream
+
+make ia human, rather a representation of the technical context.
+
+> 0.16.4
 

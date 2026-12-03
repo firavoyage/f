@@ -1,21 +1,5 @@
 # plan
 
-web: fix scroll component
-
-currently it resets scrolltop on resize.
-
-could be expected. better to be customizable at least.
-
-(or do you resize, like ctrl shift i devtools, a lot?)
-
-<!-- upd: wait! it jumps on sidebar open. quite weird. -->
-
----
-
-web(ux): polish tool calling display, merge tool calling request and actual stream
-
----
-
 steer message.
 
 # todo
