@@ -22,9 +22,9 @@ use modern tech such as es module
 
 tsconfig path starts from source
 
-be straightforward and avoid typescriptism. define types. do not fix types. do not create typing contract files. 
+be straightforward and avoid typescriptism. define types. do not fix types. do not create typing contract files.
 
-skip git, build, or test by default
+skip git, build, test, or typecheck by default, as long as it's syntactically correct and can technically run
 
 # Prelude
 

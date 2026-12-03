@@ -13,9 +13,9 @@ import { random_id } from 'lib/random'
 import { resolve_model_config, generate_stream_openai } from 'utility/generate'
 import { get_model_list, record_model_usage } from 'utility/model_list'
 import { call_tool, list_tool_names, list_tools } from 'backend/tools'
-import 'extension/read'
-import 'extension/write'
-import 'extension/bash'
+// both packages register the same tool names; the better one wins by being loaded last.
+import 'extension/naive'
+import 'extension/better'
 
 type active_generation = {
   controller: AbortController
