@@ -1,23 +1,5 @@
 # plan
 
-maintain is_active state on web. when send or edit, before generate, set is active on current web client. on backend, broadcast set is active as well to all clients before generate. after finish, set to inactive.
-
-support abort command, bind to ctrl z. on backend, finish all ongoing generation or tool calls w current already streamed or empty content and set inactive.
-
-web search native tool calling. support tools on generate. make tool role first class rather than user msg on utility/thread build context, do not handle specifically. create source/extension/read, write, bash. tools have schema, such as optional default 60s timeout for bash.
-
-<!-- web search native tool calling schema. stream tool calls like reasoning. on web, display between reasoning and content. on backend, after generation, whenever tool calls exist, parse tool calls and call them (append tool message, stream into such message like generation) and generate again. set inactive when done. have read write bash tool. create utility/file, utility/subprocess, which looks like generate, async, takes options, append, and finish (and stream? like generate, but leave it unused for now). append when possible, like bash. no need to call append for read write. add generate_mock_tool on utility/generate, which makes a few non mutative tool calls for message count less than 10 for example before done. -->
-
-have backend/tools, an in memory tool reg. on web settings, show tools after models, a multiselect of current available tools, default empty.
-
-have extension/tool/read, write, bash. they look like any extensions. they are just builtin and auto loaded via config file.
-
----
-
-steer message.
-
----
-
 web(ixd): support jump to message
 
 since there is no "line" here. you may just ctrl g (vscode jump to line) as to msg.
@@ -25,6 +7,28 @@ since there is no "line" here. you may just ctrl g (vscode jump to line) as to m
 wo a separate "jump to symbol".
 
 you can just show buttons on hover and you do not (yeah, you should not) solely rely on a linear tab seq for navigation for power users.
+
+...
+
+on web modal search, support jump to message, of `@` prefix. bind to both ctrl g and ctrl k.
+
+---
+
+maintain is_active state on web. when send or edit, before generate, set is active on current web client. on backend, broadcast set is active as well to all clients before generate. after finish, set to inactive.
+
+support abort command, bind to ctrl z. on backend, finish all ongoing generation or tool calls w current already streamed or empty content, mark error aborted, and set inactive.
+
+web search native tool calling. support tools on generate. make tool role first class rather than user msg on utility/thread build context, do not handle specifically. create source/extension/read, write, bash. tools have schema, such as optional default 60s timeout for bash, and `fn(options, append, finish)` (just like generate). no fourth param `stream?` for raw output for now. tools are expected to finish. append is optional (bash may append progressively, write may simply finish w `wrote some chars to somewhere`). create utility/file and utility/subprocess for these (rather than sync ones on lib). on generate action, keep generating, call tools sequentially, and generate again, until it outputs no tools, and make inactive. have an in memory `tools` on `backend/tools` and export load (override if existing same name), unload, call tool, list tools. load read write bash extensions directly for now. on web settings, show tools after model list, a multiselect.
+
+<!-- web search native tool calling schema. stream tool calls like reasoning. on web, display between reasoning and content. on backend, after generation, whenever tool calls exist, parse tool calls and call them (append tool message, stream into such message like generation) and generate again. set inactive when done. have read write bash tool. create utility/file, utility/subprocess, which looks like generate, async, takes options, append, and finish (and stream? like generate, but leave it unused for now). append when possible, like bash. no need to call append for read write. add generate_mock_tool on utility/generate, which makes a few non mutative tool calls for message count less than 10 for example before done. -->
+
+<!-- have backend/tools, an in memory tool reg. on web settings, show tools after models, a multiselect of current available tools, default empty. -->
+
+<!-- have extension/tool/read, write, bash. they look like any extensions. they are just builtin and auto loaded via config file. -->
+
+---
+
+steer message.
 
 # todo
 
@@ -353,6 +357,12 @@ use case: analyze py intro pre issues
 
 ## backlog
 
+have some abstractions to read and reference stuff
+
+so you can chat w books such as literature, classics (e.g. sicp, man month), pdfs, academic papers
+
+---
+
 utility/scroll: know what methods you need, centralize them
 
 like, scroll by, scroll into view, scroll to some element (e.g. make last user msg top of screen).
@@ -501,7 +511,7 @@ handle ctrl enter on button links
 
 currently it doesnt even fire onclick handler
 
-# use cases
+## use cases
 
 create cp guide
 
