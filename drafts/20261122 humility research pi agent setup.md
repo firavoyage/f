@@ -2944,3 +2944,50 @@ If you'd like help setting up your environment variables cleanly, let me know:
 * Whether you want to use a **`.env` file** instead of editing your shell profile
 
 I can show you the exact commands to persist your API keys safely.
+
+# how to edit prev message on pi agent
+
+You can edit a previous message in Pi Agent natively using the **`/tree`** command or by installing an extension like **`pi-edit-last`** for a one-step shortcut. [](https://pi.dev/packages/pi-edit-last?page=62)
+
+Because Pi manages sessions as branching trees rather than linear logs, editing an earlier message creates a new conversation branch while preserving your original history. [](https://www.youtube.com/watch?v=8Dt0HM8HIq4&vl=en)
+
+### 1\. Built-in Method: Using `/tree` (No Extensions Needed)
+
+Pi's core harness includes session tree navigation out of the box. [](https://www.youtube.com/watch?v=8Dt0HM8HIq4&vl=en)
+
+* **Open the session tree.** Type `/tree` in the prompt editor and press Enter.
+* **Select the message.** Navigate to the earlier user message you want to edit and select it.
+* **Edit and resubmit.** Your previous prompt will load back into the editor so you can modify the text and send it. The old branch remains saved in the session file if you ever want to switch back. [](https://www.youtube.com/watch?v=8Dt0HM8HIq4&vl=en)
+
+### 2\. Shortcut Method: Installing `pi-edit-last`
+
+If you frequently edit your immediately preceding prompt and want a faster workflow, you can install a community package from the [Pi Packages directory](https://pi.dev/packages/pi-edit-last?page=62). 
+
+* **Install the extension.** Run `pi install npm:pi-edit-last` in your terminal, then run `/reload` inside your active Pi session. _(Note: `pi-edit-last-message` is another similar package that provides the `/last` command)._ [](https://pi.dev/packages/pi-edit-last-message)
+* **Trigger the edit.** Type `/last` or press **`Ctrl+Shift+E`** when the agent is idle. [](https://pi.dev/packages/pi-edit-last?page=62)
+* **Modify and send.** Your most recent text prompt is restored to the input box without auto-sending, letting you edit it and press Enter when ready. [](https://pi.dev/packages/pi-edit-last?page=62)
+
+### Important Caveats
+
+* **File changes are not reverted.** Commenters on [r/PiCodingAgent](https://www.reddit.com/r/PiCodingAgent/comments/1vlzuja/undo%5Fin%5Fpi/) agree that branching back with `/tree` only rewinds the conversation context—it does **not** undo code edits or file modifications the model already made. [](https://www.reddit.com/r/PiCodingAgent/comments/1vlzuja/undo%5Fin%5Fpi/)
+* **Reverting code alongside messages.** If you need to roll back both your prompt and the files Pi modified, install the [pi-undo-redo](https://pi.dev/packages/pi-undo-redo) extension and use `/undo`. [](https://pi.dev/packages/pi-undo-redo)
+
+Are you trying to fix a **typo in your prompt**, or do you also need to **roll back file changes** the agent already made? Let me know and I can walk you through the exact setup.
+
+AI can make mistakes, so double-check responses 
+
+* [](https://pi.dev/packages/pi-edit-last?page=62)  
+Pi agent  
+pi-edit-last · Packages - Pi coding agent  
+Oct 10, 2026 — Edit the restored text and press Enter when you are ready to send it. The extension does not send restored text automatically.
+* [](https://pi.dev/packages/pi-edit-last-message)  
+Pi.dev  
+pi-edit-last-message · Packages - Pi coding agent  
+April 30, 2026 — Pi extension package adding /last to restore the most recent user-authored text message into the editor for editing and resubmissi...
+* [](https://www.youtube.com/watch?v=8Dt0HM8HIq4&vl=en)  
+YouTube·Brandon Melville  
+Learn 90% Of Pi Agent in Under 17 Minutes  
+May 15, 2026 — Sessions are managed as trees, allowing users to jump to earlier messages, edit them, and resubmit using the \`/tree\` command, whil...  
+16:50
+
+Show all

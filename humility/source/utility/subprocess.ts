@@ -1,10 +1,11 @@
 import { spawn } from 'node:child_process'
+import { homedir } from 'node:os'
 
 export async function run_command(
   command: string,
   append: (text: string) => any = () => {},
   timeout = 60,
-  cwd = process.cwd(),
+  cwd = homedir(),
 ) {
   let child = spawn(command, { cwd, shell: true, env: process.env })
   let output = ''

@@ -541,10 +541,10 @@ export function App({
         role,
         content = '',
         reasoning = '',
+        tool_calls = [],
         id,
         parent,
         siblings,
-      } = message
       let last = index == last_index
       if (role == 'user' && last) {
         last_user_message_id.current = id
@@ -595,6 +595,15 @@ export function App({
                   </details>
                 </div>
               )}
+              {tool_calls.length > 0 && (
+                <div className="message_tool_calls">
+                  <details>
+                    <summary>Tool calls</summary>
+                    <pre>{JSON.stringify(tool_calls, null, 2)}</pre>
+                  </details>
+                </div>
+              )}
+
               <div className="message_prose">
                 <Markdown markdown={content} />
               </div>

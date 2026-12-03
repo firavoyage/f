@@ -4,7 +4,7 @@ import { run_command } from 'utility/subprocess'
 load({
   name: 'bash',
   description:
-    'Run a shell command in the working directory. Runs through the system shell, so pipes, redirects, multiple commands, and scripts all work. Output streams as it arrives.',
+    'Run a shell command. Runs through the system shell, so pipes, redirects, multiple commands, and scripts all work. Output streams as it arrives.',
   parameters: {
     type: 'object',
     properties: {
@@ -19,7 +19,7 @@ load({
       },
       cwd: {
         type: 'string',
-        description: 'Working directory. Defaults to the process working directory.',
+        description: 'Working directory. Defaults to the home directory.'
       },
     },
     required: ['command'],

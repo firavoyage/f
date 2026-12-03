@@ -1,7 +1,5 @@
 import { go } from 'fuzzysort'
 import { Input } from '@base-ui/react/input'
-import { Checkbox } from '@base-ui/react/checkbox'
-import { CheckboxGroup } from '@base-ui/react/checkbox-group'
 import { perform } from 'utility/web/websocket'
 import { text } from 'utility/text'
 import { Modal } from 'web/component/Modal'
@@ -40,8 +38,6 @@ export function ModalSettings({
   let [models, set_models] = use_state<model_info[]>([])
   let [is_loading, set_is_loading] = use_state(true)
   let [query, set_query] = use_state('')
-  let [tools_open, set_tools_open] = use_state(false)
-  let tools_field = use_ref()
 
   let [tool_names, set_tool_names] = use_state<string[]>([])
   use_effect(() => {
@@ -82,14 +78,15 @@ export function ModalSettings({
   }
 
 
-  use_keyboard('escape', () => set_tools_open(false), { when: () => tools_open })
+  function toggle_tool(name: string) {
+    set_enabled_tools(
+      enabled_tools.includes(name)
+        ? enabled_tools.filter((item) => item != name)
+        : [...enabled_tools, name],
+    )
+  }
 
-  use_effect(() => {
-    if (!tools_open) return
-    listen('click', (event) => {
-      if (!tools_field.current?.contains?.(event.target)) set_tools_open(false)
-    })
-  }, [tools_open])
+
 
   if (!open) return null
 
@@ -102,6 +99,8 @@ export function ModalSettings({
             close
           </button>
         </div>
+        <Scroll>
+
         <div className="modal_settings_section">{text('model')}</div>
         <div className="model_list_search">
           <Input
@@ -121,6 +120,7 @@ export function ModalSettings({
         </div>
         <div className="model_list">
           <Scroll>
+
             {is_loading ? (
               <div className="model_list_empty">loading models…</div>
             ) : filtered_models.length == 0 ? (
@@ -163,46 +163,25 @@ export function ModalSettings({
               ))
             )}
           </Scroll>
+
         </div>
         <div className="modal_settings_section">{text('tools')}</div>
-        <div className="multiselect" ref={tools_field}>
-          <button
-            className="multiselect_control"
-            {...{ focus: flag(tools_open) }}
-            onClick={() => set_tools_open()}
-          >
-            <div className="multiselect_value">
-              {enabled_tools.length ? (
-                enabled_tools.map((name) => (
-                  <span className="multiselect_chip" key={name}>
-                    {name}
-                  </span>
-                ))
-              ) : (
-                <span className="multiselect_placeholder">{text('none')}</span>
-              )}
-            </div>
-            <span className="multiselect_arrow">{tools_open ? '▲' : '▼'}</span>
-          </button>
-          {tools_open && (
-            <CheckboxGroup
-              className="multiselect_popup"
-              value={enabled_tools}
-              onValueChange={set_enabled_tools}
+        <div className="tool_list">
+          {tool_names.map((name) => (
+            <button
+              className="tool_list_row"
+              onClick={() => toggle_tool(name)}
+              key={name}
             >
-              {(tool_names.length ? tool_names : enabled_tools).map((name) => (
-                <label className="multiselect_option" key={name}>
-                  <Checkbox.Root className="multiselect_checkbox" value={name}>
-                    <Checkbox.Indicator className="multiselect_checkbox_indicator">
-                      ✓
-                    </Checkbox.Indicator>
-                  </Checkbox.Root>
-                  {name}
-                </label>
-              ))}
-            </CheckboxGroup>
-          )}
+              <span className="tool_list_state">
+                {enabled_tools.includes(name) ? 'enabled' : 'disabled'}
+              </span>
+              <span className="tool_list_name">{name}</span>
+            </button>
+          ))}
         </div>
+        </Scroll>
+
 
         </div>
     </Modal>
