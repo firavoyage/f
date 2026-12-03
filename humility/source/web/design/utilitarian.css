@@ -440,7 +440,8 @@
   .modal_content {
     position: fixed;
     z-index: 800;
-    width: var(--spacing-prose);
+    width: var(--spacing-3xl);
+    /* width: var(--spacing-prose); */
     background-color: var(--color-surface-high);
     pointer-events: auto;
   }

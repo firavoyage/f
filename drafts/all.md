@@ -1317,6 +1317,7 @@ humility:
 - tool edit
 - implement model list
 - implement render markdown latex fix overflow hidden quirk use overflow clip
+- implement tool call
 
 legacy:
 

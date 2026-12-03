@@ -192,4 +192,18 @@ remove call tool action.
 
 > 0.16
 
+web(ixd): support jump to message
+
+since there is no "line" here. you may just ctrl g (vscode jump to line) as to msg.
+
+wo a separate "jump to symbol".
+
+you can just show buttons on hover and you do not (yeah, you should not) solely rely on a linear tab seq for navigation for power users.
+
+...
+
+on web modal search, support jump to message, of `@` prefix. bind to both ctrl g and ctrl k. fuzzy search all user messages on current thread. on select, focus its input. you may use dom query selector directly, like `#id .message_prose`.
+
+> 0.16.1
+
 

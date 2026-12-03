@@ -636,6 +636,7 @@ export function App({
         />
         <ModalSearch
           files={convert_thread_index_to_files(thread_index, set_thread_id)}
+          messages={render_conversation(thread).filter(({ role }) => role == 'user')}
           commands={commands}
           shortcuts={shortcuts}
         />

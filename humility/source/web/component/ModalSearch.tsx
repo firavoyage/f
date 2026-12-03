@@ -7,13 +7,15 @@ import { Scroll } from 'web/component/Scroll'
 const max_search_results = 100
 const command_prefix = '>'
 
+const message_prefix = '@'
 type ModalSearchProps = {
   files: any[]
+  messages: { id: id; content?: string }[]
   commands: Record<string, () => any>
   shortcuts: { command: string; key: string; when?: any }[]
 }
 
-export function ModalSearch({ files, commands, shortcuts }: ModalSearchProps) {
+export function ModalSearch({ files, messages, commands, shortcuts }: ModalSearchProps) {
   const [open, set_open] = use_state(false)
   const [query, set_query] = use_state('')
   const field = use_ref()
@@ -27,6 +29,14 @@ export function ModalSearch({ files, commands, shortcuts }: ModalSearchProps) {
     // use_keyboard(key, commands[command], { when })
   })
 
+  function open_message_search() {
+    set_query(message_prefix)
+    set_open(true)
+  }
+
+  use_keyboard('ctrl+g', open_message_search, { when: !open })
+  use_keyboard('ctrl+k', open_message_search, { when: !open })
+
   use_keyboard('ctrl+p', () => {
     set_query('')
     set_open(true)
@@ -36,7 +46,6 @@ export function ModalSearch({ files, commands, shortcuts }: ModalSearchProps) {
     set_query(command_prefix)
     set_open(true)
   })
-
   use_keyboard(
     'esc',
     () => {
@@ -60,17 +69,28 @@ export function ModalSearch({ files, commands, shortcuts }: ModalSearchProps) {
       info: shortcut_map[command] ?? '',
       fn,
     }))
+  } else if (query.startsWith(message_prefix)) {
+    items = map(messages, ({ id, content = '' }) => ({
+      id,
+      label: content,
+      info: '',
+      fn() {
+        requestAnimationFrame(() => {
+          document.getElementById(id)?.querySelector('.message_prose')?.focus()
+        })
+      },
+    }))
   } else {
     items = files
   }
 
   let results = search(normalize_query(query), items)
   let first_index = 0
-  let last_index = items.length - 1
+  let last_index = results.length - 1
   const [focus, set_focus] = use_state(0)
-
   let controls = {
     down() {
+      if (!results.length) return
       if (focus == last_index) {
         set_focus(first_index)
       } else {
@@ -78,6 +98,7 @@ export function ModalSearch({ files, commands, shortcuts }: ModalSearchProps) {
       }
     },
     up() {
+      if (!results.length) return
       if (focus == first_index) {
         set_focus(last_index)
       } else {
@@ -118,7 +139,9 @@ export function ModalSearch({ files, commands, shortcuts }: ModalSearchProps) {
               className="input"
               value={query}
               onValueChange={set_query}
-              placeholder={text('search_threads')}
+              placeholder={text(
+                query.startsWith(message_prefix) ? 'search_messages' : 'search_threads',
+              )}
               ref={field}
             />
           </div>
@@ -162,7 +185,7 @@ function search(query, items) {
 }
 
 function normalize_query(query: string) {
-  if (query.startsWith(command_prefix)) {
+  if (query.startsWith(command_prefix) || query.startsWith(message_prefix)) {
     query = query.slice(1)
   }
 

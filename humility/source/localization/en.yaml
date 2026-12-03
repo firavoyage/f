@@ -2,7 +2,9 @@ new_thread: New Chat
 new_thread_on_new_tab: New Chat on New Tab
 change_current_folder: Change Current Folder...
 toggle_sidebar: Toggle Sidebar
-search_threads: Search threads by title
+search_threads: Search threads by title (append @ to jump to user message or > to call commands)
+search_messages: Search messages in this thread
+message: Message
 
 search_models: Search models by name or id
 folder: Folder
