@@ -226,4 +226,6 @@ polish tool calling and close the gaps w pi agent. fix quirks.
 
 > 0.16.3
 
+fix scrollbar.
+
 

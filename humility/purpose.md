@@ -2204,4 +2204,11 @@ nothing wrong w `homedir` from `node:os` though.
 
 ---
 
+> database disk image is malformed
+
+interesting. for some race cond lock purpose, idk, 
+
+read/edit tool from pi better edit doesnt work well on the second concurrent agent.
+
+---
 

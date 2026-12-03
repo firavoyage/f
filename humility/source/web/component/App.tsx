@@ -659,26 +659,29 @@ export function App({
               )}
               {tool_calls.length > 0 && (
                 <div className="message_tool_calls">
-                  {map(tool_calls, (tool_call, index) => (
-                    <div
-                      className="message_tool_call"
-                      key={tool_call.id || index}
-                    >
-                      <div className="message_tool_call_name">
-                        {tool_call.function.name}
-                      </div>
-                      <pre className="message_tool_call_arguments">
-                        <code>
-                          {format_tool_arguments(tool_call.function.arguments)}
-                        </code>
-                      </pre>
-                      {tool_results[tool_call.id] && (
-                        <pre className="message_tool_call_result">
-                          <code>{tool_results[tool_call.id].content}</code>
+                  <details>
+                    <summary>Tool calls</summary>
+                    {map(tool_calls, (tool_call, index) => (
+                      <div
+                        className="message_tool_call"
+                        key={tool_call.id || index}
+                      >
+                        <div className="message_tool_call_name">
+                          {tool_call.function.name}
+                        </div>
+                        <pre className="message_tool_call_arguments">
+                          <code>
+                            {format_tool_arguments(tool_call.function.arguments)}
+                          </code>
                         </pre>
-                      )}
-                    </div>
-                  ))}
+                        {tool_results[tool_call.id] && (
+                          <pre className="message_tool_call_result">
+                            <code>{tool_results[tool_call.id].content}</code>
+                          </pre>
+                        )}
+                      </div>
+                    ))}
+                  </details>
                 </div>
               )}
               <div className="message_prose">
