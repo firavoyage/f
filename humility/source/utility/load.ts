@@ -1,10 +1,11 @@
 import {
   serialize,
   deserialize,
+  config_file,
   get_thread_file,
   thread_index_file,
 } from 'action/index'
-import { read, write } from 'lib/file'
+import { home, read, write } from 'lib/file'
 import { empty_thread } from 'utility/thread'
 
 export let threads: Record<id, thread> = {}
@@ -68,4 +69,27 @@ export function update_thread_index(
   write(thread_index_file, serialize(thread_index))
 
   return new_thread_index
+}
+
+export type config = {
+  default_cwd: string
+  providers?: Record<string, any>
+  default_model?: Record<string, any>
+}
+
+export let default_config: config = {
+  default_cwd: home(),
+}
+
+export let config: config = read_config()
+
+export function read_config() {
+  let loaded = handle(() => deserialize(read(config_file)), {})
+  return { ...default_config, ...loaded }
+}
+
+export function update_config(patch: Partial<config>) {
+  config = { ...config, ...patch }
+  write(config_file, serialize(config))
+  return config
 }
