@@ -222,4 +222,6 @@ web search native tool calling payload. support tools on generate. make tool rol
 
 > 0.16.2
 
+polish tool calling and close the gaps w pi agent.
+
 

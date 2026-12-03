@@ -1,40 +1,46 @@
 import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, resolve, sep } from 'node:path'
 
-export async function read_file(path: string) {
-  let full_path = resolve_path(path)
-  await validate_real_path(full_path)
-  return readFile(full_path, 'utf8')
-}
-
-export async function write_file(path: string, content: string) {
-  let full_path = resolve_path(path)
-  await mkdir(dirname(full_path), { recursive: true })
-  await validate_real_path(dirname(full_path))
-  await validate_real_path(full_path, true)
-  await writeFile(full_path, content, 'utf8')
-  return full_path
-}
-
-function resolve_path(path: string) {
+// resolves a path inside the working directory and keeps symlinks contained.
+// with create, missing parents are made and a missing leaf is allowed.
+export async function resolve_file(path: string, create = false) {
   if (!path || isAbsolute(path) || path.includes('\0')) {
     throw err('path should be a non-empty relative path')
   }
-  let root = resolve(process.cwd())
+
+  let root = await realpath(process.cwd())
   let full_path = resolve(root, path)
   if (full_path != root && !full_path.startsWith(`${root}${sep}`)) {
     throw err('path should stay inside the working directory')
   }
-  return full_path
-}
 
-async function validate_real_path(path: string, allow_missing = false) {
-  let root = await realpath(process.cwd())
-  let actual_path = await realpath(path).catch((error) => {
-    if (allow_missing && error.code == 'ENOENT') return path
+  if (create) await mkdir(dirname(full_path), { recursive: true })
+
+  let actual_path = await realpath(full_path).catch((error) => {
+    if (create && error.code == 'ENOENT') return full_path
     throw error
   })
   if (actual_path != root && !actual_path.startsWith(`${root}${sep}`)) {
     throw err('path should stay inside the working directory')
   }
+
+  return full_path
+}
+
+export async function read_text(full_path: string) {
+  return readFile(full_path, 'utf8')
+}
+
+export async function write_text(full_path: string, content: string) {
+  await writeFile(full_path, content, 'utf8')
+}
+
+export async function read_file(path: string) {
+  return read_text(await resolve_file(path))
+}
+
+export async function write_file(path: string, content: string) {
+  let full_path = await resolve_file(path, true)
+  await write_text(full_path, content)
+  return full_path
 }

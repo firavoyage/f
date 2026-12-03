@@ -1,5 +1,9 @@
 # plan
 
+web(ux): polish tool calling display, merge tool calling request and actual stream
+
+---
+
 steer message.
 
 # todo
