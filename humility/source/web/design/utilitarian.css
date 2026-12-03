@@ -383,10 +383,20 @@
   .message_tool_calls {
     color: var(--color-on-surface-low);
 
+    .message_tool_call {
+      margin-block: var(--spacing-4);
+    }
+    .message_tool_call_name {
+      font-family: var(--typeface-mono);
+      color: var(--color-on-surface);
+    }
     pre {
       overflow: auto;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+    .message_tool_call_result {
+      color: var(--color-on-surface-lower);
     }
   }
 

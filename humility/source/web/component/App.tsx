@@ -20,8 +20,43 @@ import { Scroll } from 'web/component/Scroll'
 import { Textarea } from 'web/component/Textarea'
 import { convert_thread_index_to_files } from 'utility/search'
 import { bind, unbind } from 'lib/web/keyboard'
+import { stringify as to_yaml } from 'yaml'
 
 const max_title_length = 65 * 2
+
+function accumulate_tool_calls(
+  existing: native_tool_call[] = [],
+  partials: any[] = [],
+) {
+  let calls = existing.map((call) => ({
+    ...call,
+    function: { ...call.function },
+  }))
+
+  for (let partial of partials) {
+    let call = (calls[partial.index] ??= {
+      id: '',
+      type: 'function' as const,
+      function: { name: '', arguments: '' },
+    })
+    if (partial.id) call.id += partial.id
+    if (partial.function?.name) call.function.name += partial.function.name
+    if (partial.function?.arguments) {
+      call.function.arguments += partial.function.arguments
+    }
+  }
+
+  return calls
+}
+
+function format_tool_arguments(args: string) {
+  if (!args) return ''
+
+  let parsed = handle(() => JSON.parse(args))
+  if (is_error(parsed)) return args
+
+  return to_yaml(parsed).trimEnd()
+}
 
 init_localstorage_prefix('humility')
 
@@ -324,11 +359,18 @@ export function App({
       set_is_active(is_active)
     },
     append_message({ message_id, delta }) {
-      const { content = '', reasoning = '' } = delta
+      const { content = '', reasoning = '', tool_calls } = delta
 
       set_thread((thread) => {
-        thread.messages[message_id].content += content
-        thread.messages[message_id].reasoning += reasoning
+        let message = thread.messages[message_id]
+        message.content += content
+        message.reasoning += reasoning
+        if (tool_calls?.length) {
+          message.tool_calls = accumulate_tool_calls(
+            message.tool_calls,
+            tool_calls,
+          )
+        }
       })
     },
     finish_message({ message_id, message }) {
@@ -544,9 +586,18 @@ export function App({
 
   function render_messages(thread: thread) {
     let conversation = render_conversation(thread)
-    let last_index = conversation.length - 1
 
-    return map(conversation, (message: conversation_message, index) => {
+    let tool_results: Record<string, conversation_message> = {}
+    for (const message of conversation) {
+      if (message.role == 'tool' && message.tool_call_id) {
+        tool_results[message.tool_call_id] = message
+      }
+    }
+
+    let rendered = conversation.filter(({ role }) => role != 'tool')
+    let last_index = rendered.length - 1
+
+    return map(rendered, (message: conversation_message, index) => {
       const {
         role,
         content = '',
@@ -608,10 +659,26 @@ export function App({
               )}
               {tool_calls.length > 0 && (
                 <div className="message_tool_calls">
-                  <details>
-                    <summary>Tool calls</summary>
-                    <pre>{JSON.stringify(tool_calls, null, 2)}</pre>
-                  </details>
+                  {map(tool_calls, (tool_call, index) => (
+                    <div
+                      className="message_tool_call"
+                      key={tool_call.id || index}
+                    >
+                      <div className="message_tool_call_name">
+                        {tool_call.function.name}
+                      </div>
+                      <pre className="message_tool_call_arguments">
+                        <code>
+                          {format_tool_arguments(tool_call.function.arguments)}
+                        </code>
+                      </pre>
+                      {tool_results[tool_call.id] && (
+                        <pre className="message_tool_call_result">
+                          <code>{tool_results[tool_call.id].content}</code>
+                        </pre>
+                      )}
+                    </div>
+                  ))}
                 </div>
               )}
               <div className="message_prose">

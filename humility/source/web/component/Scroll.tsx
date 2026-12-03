@@ -19,12 +19,18 @@ export function Scroll({ noscrollbar, children, ref }: ScrollProps) {
     }
 
     function fit_height() {
+      // releasing the constraint removes the overflow for a measurement, which
+      // clamps scroll top to 0. keep it and restore once the height is back.
+      let scroll_top = content.scrollTop
+
       element.style.maxHeight = ''
       let overflow = parent.scrollHeight - parent.clientHeight
       if (overflow > 0) {
         let height = Math.max(0, element.clientHeight - overflow)
         element.style.maxHeight = `${height}px`
       }
+
+      content.scrollTop = scroll_top
     }
 
     let frame = 0
