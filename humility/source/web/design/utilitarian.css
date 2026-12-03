@@ -853,7 +853,6 @@
 .modal:has(.modal_settings) .modal_content {
   width: min(1100px, 96vw);
   max-height: 90dvh;
-  overflow: hidden;
 }
 
 .modal_settings {
@@ -907,7 +906,6 @@
 
 .model_list_row > * {
   min-width: 0;
-  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -951,7 +949,6 @@
   font-size: var(--text-base-font-size);
 }
 
-
 .tool_list {
   display: flex;
   flex-direction: column;
@@ -978,4 +975,3 @@
 .tool_list_name {
   color: var(--color-on-surface);
 }
-
