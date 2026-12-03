@@ -176,7 +176,7 @@ export function App({
         })
       }
 
-      await perform('send', {
+      await perform('append_message', {
         thread_id,
         message: {
           role: 'user',
@@ -249,7 +249,7 @@ export function App({
         thread,
       })
 
-      await perform('send', {
+      await perform('append_message', {
         thread_id,
         message: {
           role: 'user',
@@ -784,15 +784,13 @@ declare global {
     | 'subscribe'
     | 'unsubscribe'
     | 'init'
-    | 'send'
+    | 'append_message'
     | 'generate'
-    | 'call_tool'
     | 'list'
     | 'hide'
     | 'set_focus'
     | 'edit'
     | 'modify'
-    | 'branch'
 
   type event =
     | 'set_thread_index'

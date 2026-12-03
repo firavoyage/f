@@ -1,12 +1,12 @@
 # plan
 
-rename send to append_message on actions.
-
 maintain is_active state on web. when send or edit, before generate, set is active on current web client. on backend, broadcast set is active as well to all clients before generate. after finish, set to inactive.
 
 support abort command, bind to ctrl z. on backend, finish all ongoing generation or tool calls w current already streamed or empty content and set inactive.
 
-web search native tool calling schema. stream tool calls like reasoning. on web, display between reasoning and content. on backend, after generation, whenever tool calls exist, parse tool calls and call them (append tool message, stream into such message like generation) and generate again. set inactive when done. have read write bash tool. create utility/file, utility/subprocess, which looks like generate, async, takes options, append, and finish (and stream? like generate, but leave it unused for now). append when possible, like bash. no need to call append for read write. add generate_mock_tool on utility/generate, which makes a few non mutative tool calls for message count less than 10 for example before done.
+web search native tool calling. support tools on generate. make tool role first class rather than user msg on utility/thread build context, do not handle specifically. create source/extension/read, write, bash. tools have schema, such as optional default 60s timeout for bash.
+
+<!-- web search native tool calling schema. stream tool calls like reasoning. on web, display between reasoning and content. on backend, after generation, whenever tool calls exist, parse tool calls and call them (append tool message, stream into such message like generation) and generate again. set inactive when done. have read write bash tool. create utility/file, utility/subprocess, which looks like generate, async, takes options, append, and finish (and stream? like generate, but leave it unused for now). append when possible, like bash. no need to call append for read write. add generate_mock_tool on utility/generate, which makes a few non mutative tool calls for message count less than 10 for example before done. -->
 
 have backend/tools, an in memory tool reg. on web settings, show tools after models, a multiselect of current available tools, default empty.
 
@@ -129,7 +129,7 @@ implement tools like search, scrape as builtin extensions
 
 ---
 
-support more message actions
+support all message actions
 
 - edit
 - branch
@@ -501,9 +501,19 @@ handle ctrl enter on button links
 
 currently it doesnt even fire onclick handler
 
-# misc
+# use cases
 
-## use cases
+create cp guide
+
+---
+
+create uni advanced math guide and prac solutions
+
+---
+
+create maimai songs lyrics translation and interpretation (project float)
+
+---
 
 analyze uni advanced math ref ans issues
 
@@ -585,7 +595,7 @@ create funshiki films index.
 
 e.g. publish on project all, or as in have
 
----
+# misc
 
 ## archi, deps, integrations
 

@@ -176,10 +176,18 @@ yet another flag prop issue.
 
 > 0.15.3
 
+## 02
+
 web: support gfm and oai styled latex rendering
 
 use overflow clip instead of hidden. no more quirks!
 
 > 0.15.4
+
+## 03
+
+rename send to append_message on actions.
+
+remove call tool action.
 
 

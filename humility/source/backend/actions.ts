@@ -46,7 +46,7 @@ export const actions: Record<action, fn> = {
 
     update_thread(thread_id, thread)
   },
-  send({ thread_id, message }) {
+  append_message({ thread_id, message }) {
     let thread = update_thread(thread_id, (thread) => {
       append_message(thread, message)
     })
@@ -112,9 +112,6 @@ export const actions: Record<action, fn> = {
     return thread_index
   },
   hide,
-  call_tool() {
-    // todo
-  },
   set_focus({ thread_id, parent, focus }) {
     let thread = update_thread(thread_id, (thread) => {
       thread.tree[parent].focus = focus
