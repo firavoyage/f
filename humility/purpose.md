@@ -2190,4 +2190,10 @@ fundamentally, you may expose a way to generate. that's it. for workflows, most 
 
 simply put, you may have a backend tool to "automate" as if a web frontend is there. i.e. on change, auto gen, auto run.
 
----
+## 03
+
+> luna: i cant really make bash unrestricted
+
+interesting.
+
+

@@ -50,6 +50,10 @@ export const use_pinned_models = s<string[]>([], {
   localstorage: 'pinned_models',
 })
 
+export const use_enabled_tools = s<string[]>(['read', 'write', 'bash'], {
+  localstorage: 'enabled_tools',
+})
+
 export function App({
   should_use_vimium = true,
   should_show_reasoning = false,
@@ -81,6 +85,8 @@ export function App({
   let [model, set_model] = use_model()
   let [pinned_models, set_pinned_models] = use_pinned_models()
   let [modal_settings_open, set_modal_settings_open] = use_state(false)
+
+  let [enabled_tools, set_enabled_tools] = use_enabled_tools()
   const [modal_prompt_open, set_modal_prompt_open] = use_state(false)
   const [modal_prompt_initial_value, set_modal_prompt_initial_value] =
     use_state()
@@ -136,6 +142,9 @@ export function App({
     toggle_sidebar() {
       set_sidebar_open()
     },
+    abort() {
+      if (thread_id) perform('abort', { thread_id })
+    },
   }
 
   type shortcut = {
@@ -161,6 +170,11 @@ export function App({
       command: 'open_settings',
       key: 'ctrl+,',
     },
+    {
+      command: 'abort',
+      key: 'ctrl+z',
+      when: () => is_active,
+    },
   ]
 
   let controls = {
@@ -184,8 +198,12 @@ export function App({
         },
         options: {},
       })
-
-      await perform('generate', { thread_id, model: model || undefined })
+      set_is_active(true)
+      await perform('generate', {
+        thread_id,
+        model: model || undefined,
+        tools: enabled_tools,
+      }, 10 * 60 * 1000)
 
       set_prompt('')
     },
@@ -202,7 +220,8 @@ export function App({
         options: {},
       })
 
-      await perform('generate', { thread_id })
+      set_is_active(true)
+      await perform('generate', { thread_id, tools: enabled_tools }, 10 * 60 * 1000)
     },
     async set_focus(parent, focus) {
       set_thread((thread) => {
@@ -258,7 +277,12 @@ export function App({
         options: {},
       })
 
-      await perform('generate', { thread_id, model: model || undefined })
+      set_is_active(true)
+      await perform('generate', {
+        thread_id,
+        model: model || undefined,
+        tools: enabled_tools,
+      }, 10 * 60 * 1000)
     },
   }
 
@@ -268,7 +292,7 @@ export function App({
     },
     set_thread({ thread, is_active }) {
       set_thread(thread)
-      set_is_active(is_active)
+      if (is(is_active, 'boolean')) set_is_active(is_active)
     },
     set_tree({ tree }) {
       set_thread((thread) => {
@@ -316,6 +340,7 @@ export function App({
 
   // subscribe current thread
   use_effect(() => {
+    set_is_active(false)
     if (!thread_id) {
       set_thread(empty_thread())
       return
@@ -633,6 +658,9 @@ export function App({
           set_model={set_model}
           pinned={pinned_models}
           set_pinned={set_pinned_models}
+
+          enabled_tools={enabled_tools}
+          set_enabled_tools={set_enabled_tools}
         />
         <ModalSearch
           files={convert_thread_index_to_files(thread_index, set_thread_id)}
@@ -731,6 +759,9 @@ declare global {
     content?: string
     reasoning?: string
     tools?: tool[]
+    tool_calls?: native_tool_call[]
+    tool_call_id?: string
+    name?: string
     usage?: {
       prompt_tokens: number
       completion_tokens: number
@@ -762,11 +793,22 @@ declare global {
   type plain_message = {
     role: role
     content: string
+    tool_calls?: native_tool_call[]
+    tool_call_id?: string
+    name?: string
   }
+
+  type native_tool_call = {
+    id: string
+    type: 'function'
+    function: { name: string; arguments: string }
+  }
+
 
   type delta = {
     content: string
     reasoning: string
+    tool_calls?: any[]
   }
 
   type thread_index = Record<
@@ -792,6 +834,8 @@ declare global {
     | 'set_focus'
     | 'edit'
     | 'modify'
+    | 'abort'
+    | 'list_tools'
 
   type event =
     | 'set_thread_index'

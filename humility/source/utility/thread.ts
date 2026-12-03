@@ -1,5 +1,4 @@
 import { random_id } from 'lib/random'
-import { tool_instructions as tool_instruction_text } from './tools'
 
 export function empty_thread(): thread {
   return {
@@ -67,34 +66,23 @@ export function render_conversation(thread: thread, root = 0) {
 
 export function build_context(thread: thread) {
   const root_config = thread.roots[0] ?? {}
-  const tool_instruction_list = (root_config.tools ?? [])
-    .map((name) => tool_instruction_text[name])
-    .filter(Boolean)
-  const system_prompt = [root_config.system_prompt, ...tool_instruction_list]
-    .filter(Boolean)
-    .join('\n\n')
-
   const context: plain_message[] = []
 
-  if (system_prompt) {
-    context.push({ role: 'system', content: system_prompt })
+  if (root_config.system_prompt) {
+    context.push({ role: 'system', content: root_config.system_prompt })
   }
 
   for (const node of build_path(thread)) {
     const message = thread.messages[node]
     if (!message) continue
 
-    const role = message.role == 'tool' ? 'user' : message.role
-    const previous = context.at(-1)
-
-    if (previous?.role == role) {
-      previous.content += `\n\n${message.content ?? ''}`
-    } else {
-      context.push({
-        role,
-        content: message.content ?? '',
-      })
-    }
+    context.push({
+      role: message.role,
+      content: message.content ?? '',
+      ...(message.tool_calls ? { tool_calls: message.tool_calls } : {}),
+      ...(message.tool_call_id ? { tool_call_id: message.tool_call_id } : {}),
+      ...(message.name ? { name: message.name } : {}),
+    })
   }
 
   return context
