@@ -26,6 +26,8 @@ be straightforward and avoid typescriptism. define types. do not fix types. do n
 
 skip git, build, test, or typecheck by default, as long as it's syntactically correct and can technically run
 
+prefer config over env
+
 # Prelude
 
 `use({foo, bar})` makes `foo` and `bar` global.

@@ -2196,4 +2196,12 @@ simply put, you may have a backend tool to "automate" as if a web frontend is th
 
 interesting.
 
+---
+
+i would definitely use `home` from `lib/file`.
+
+nothing wrong w `homedir` from `node:os` though.
+
+---
+
 
