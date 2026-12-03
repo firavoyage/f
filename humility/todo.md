@@ -1,5 +1,23 @@
 # plan
 
+rename send to append_message on actions.
+
+maintain is_active state on web. when send or edit, before generate, set is active on current web client. on backend, broadcast set is active as well to all clients before generate. after finish, set to inactive.
+
+support abort command, bind to ctrl z. 
+
+web search native tool calling schema. on backend
+
+---
+
+web(ixd): support jump to message
+
+since there is no "line" here. you may just ctrl g (vscode jump to line) as to msg.
+
+wo a separate "jump to symbol".
+
+you can just show buttons on hover and you do not (yeah, you should not) solely rely on a linear tab seq for navigation for power users.
+
 # todo
 
 m: unusable. s: inefficient/incomplete. c: unpolished. w: not right now.
@@ -326,16 +344,6 @@ use case: analyze py intro pre issues
 <!-- isnt to be judged tbh. -->
 
 ## backlog
-
-web(ixd): support jump to message
-
-since there is no "line" here. you may just ctrl g (vscode jump to line) as to msg.
-
-wo a separate "jump to symbol".
-
-you can just show buttons on hover and you do not (yeah, you should not) solely rely on a linear tab seq for navigation for power users.
-
----
 
 utility/scroll: know what methods you need, centralize them
 
