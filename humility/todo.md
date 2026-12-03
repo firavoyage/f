@@ -1,5 +1,17 @@
 # plan
 
+web: fix scroll component
+
+currently it resets scrolltop on resize.
+
+could be expected. better to be customizable at least.
+
+(or do you resize, like ctrl shift i devtools, a lot?)
+
+<!-- upd: wait! it jumps on sidebar open. quite weird. -->
+
+---
+
 web(ux): polish tool calling display, merge tool calling request and actual stream
 
 ---
@@ -342,16 +354,6 @@ so you can chat w books such as literature, classics (e.g. sicp, man month), pdf
 utility/scroll: know what methods you need, centralize them
 
 like, scroll by, scroll into view, scroll to some element (e.g. make last user msg top of screen).
-
----
-
-web: fix scroll component
-
-currently it resets scrolltop on resize.
-
-could be expected. better to be customizable at least.
-
-(or do you resize, like ctrl shift i devtools, a lot?)
 
 ---
 

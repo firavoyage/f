@@ -143,7 +143,9 @@ export function App({
       set_sidebar_open()
     },
     abort() {
-      if (thread_id) perform('abort', { thread_id })
+      if (thread_id) {
+        perform('abort', { thread_id })
+      }
     },
   }
 
@@ -199,13 +201,13 @@ export function App({
         options: {},
       })
       set_is_active(true)
+      set_prompt('')
+
       await perform('generate', {
         thread_id,
-        model: model || undefined,
+        model: model,
         tools: enabled_tools,
-      }, 10 * 60 * 1000)
-
-      set_prompt('')
+      })
     },
     async edit(prompt = current_edit_prompt, parent = currnet_edit_parent) {
       set_current_edit_parent(nil)
@@ -221,7 +223,11 @@ export function App({
       })
 
       set_is_active(true)
-      await perform('generate', { thread_id, tools: enabled_tools }, 10 * 60 * 1000)
+      await perform(
+        'generate',
+        { thread_id, tools: enabled_tools },
+        10 * 60 * 1000,
+      )
     },
     async set_focus(parent, focus) {
       set_thread((thread) => {
@@ -278,11 +284,15 @@ export function App({
       })
 
       set_is_active(true)
-      await perform('generate', {
-        thread_id,
-        model: model || undefined,
-        tools: enabled_tools,
-      }, 10 * 60 * 1000)
+      await perform(
+        'generate',
+        {
+          thread_id,
+          model: model || undefined,
+          tools: enabled_tools,
+        },
+        10 * 60 * 1000,
+      )
     },
   }
 
@@ -667,13 +677,14 @@ export function App({
           set_model={set_model}
           pinned={pinned_models}
           set_pinned={set_pinned_models}
-
           enabled_tools={enabled_tools}
           set_enabled_tools={set_enabled_tools}
         />
         <ModalSearch
           files={convert_thread_index_to_files(thread_index, set_thread_id)}
-          messages={render_conversation(thread).filter(({ role }) => role == 'user')}
+          messages={render_conversation(thread).filter(
+            ({ role }) => role == 'user',
+          )}
           commands={commands}
           shortcuts={shortcuts}
         />
@@ -812,7 +823,6 @@ declare global {
     type: 'function'
     function: { name: string; arguments: string }
   }
-
 
   type delta = {
     content: string
