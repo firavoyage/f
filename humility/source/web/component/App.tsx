@@ -545,6 +545,7 @@ export function App({
         id,
         parent,
         siblings,
+      } = message
       let last = index == last_index
       if (role == 'user' && last) {
         last_user_message_id.current = id
@@ -603,7 +604,6 @@ export function App({
                   </details>
                 </div>
               )}
-
               <div className="message_prose">
                 <Markdown markdown={content} />
               </div>
