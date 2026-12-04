@@ -54,4 +54,15 @@ maybe you could auto reload for in app commands like this (wo file watcher).
 
 ---
 
+ui: render md
+
+pi tui can actually work very well.
+
+headings wo `#`, colored in orange.
+
+text styles rendered exactly.
+
+ul ol markers and code in purple.
+
+
 
