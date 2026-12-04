@@ -248,4 +248,16 @@ make ia human, rather a representation of the technical context.
 
 > 0.16.4
 
+## 04
+
+web: simplify scroll component (height hack), mindset?
+
+check scroll component. is the height hack still relevant for native scrollbar.
+
+what's the mindset when you include overflow clip to all elements on css reset or not. do not call tools.
+
+<!-- no need to overthink it. just remove. that's it. the cleanest modern way will work. -->
+
+> 0.16.5
+
 
