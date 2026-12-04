@@ -60,9 +60,24 @@ pi tui can actually work very well.
 
 headings wo `#`, colored in orange.
 
-text styles rendered exactly.
+text styles rendered as intended.
 
 ul ol markers and code in purple.
 
+and codeblocks just render literally w backticks in surface-low.
+
+---
+
+ixd: auto copy on select
+
+the most common next step. could be simplified, whether or not by default.
+
+---
+
+ui: thinking level as color
+
+low thinking makes it much faster it seems.
+
+and, pi applies purple "working..." for high and blue for low.
 
 
