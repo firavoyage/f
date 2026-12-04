@@ -2991,3 +2991,100 @@ May 15, 2026 — Sessions are managed as trees, allowing users to jump to earlie
 16:50
 
 Show all
+
+# how to config pi agent pi-web-access to allow all fetch addresses
+
+8:36 AM
+
+### how to config pi agent pi-web-access to allow all fetch addresses
+
+To allow `pi-web-access` to fetch from any address—including `localhost`, loopback, and private local network IPs that are blocked by default SSRF (Server-Side Request Forgery) protections—you need to configure CIDR ranges in your `web-search.json` file. [](https://github.com/nicobailon/pi-web-access/issues/280)
+
+#### 1\. Locate Your Configuration File
+
+Open or create your Pi web-search configuration file: [](https://pi.dev/packages/pi-web-core?page=91)
+
+* **Default path:** `~/.pi/agent/web-search.json` (or `~/.pi/web-search.json`, depending on your Pi version)
+* **Custom path:** If `PI_CODING_AGENT_DIR` is set, place `web-search.json` inside that directory. [](https://github.com/nicobailon/pi-web-access)
+
+#### 2\. Allow Local & Private IP Ranges (`ssrf.allowRanges`)
+
+By default, public websites are already allowed unless restricted by a `domainPolicy`, while loopback (`127.0.0.0/8`), private networks, link-local, and cloud metadata addresses are blocked. [](https://pi.dev/packages/pi-web-core?page=91)
+
+To allow **all IPv4 and IPv6 addresses**, add `"0.0.0.0/0"` and `"::/0"` to `ssrf.allowRanges` (and ensure no `fetchContent.domainPolicy.deny` rules are blocking anything): [](https://github.com/nicobailon/pi-web-access/issues/280)
+
+json
+
+```
+{
+  "ssrf": {
+    "allowRanges": [
+      "0.0.0.0/0",
+      "::/0"
+    ]
+  }
+}
+
+```
+
+
+
+_(Note: If you only want to allow local development servers and LAN devices without exposing cloud metadata endpoints like `169.254.169.254`, use specific private CIDR blocks like `["127.0.0.0/8", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]` instead.)_ [](https://github.com/nicobailon/pi-web-access/issues/280)
+
+#### 3\. Check Additional Restrictions (If Applicable)
+
+If requests are still blocked after updating `ssrf.allowRanges`, check these optional settings in the same JSON file:
+
+* **Domain Allowlist/Denylist:** Remove or clear `fetchContent.domainPolicy` if it restricts fetching to specific domains.
+* **Environment Proxies:** If you route traffic through a local proxy via `HTTP_PROXY` / `HTTPS_PROXY`, set `"trustEnvProxy": true` inside the `"ssrf"` object.
+* **Remote Hosted Fetchers:** If using hosted fetch providers (like Firecrawl or Jina) alongside local HTTP fetching, ensure `"fetchRouting": { "providers": ["http", ...] }` keeps `"http"` first so local addresses aren't sent to external scraping APIs. [](https://pi.dev/packages/pi-web-core?page=91)
+
+#### 4\. Apply Changes
+
+Restart your Pi agent session (or run `/reload` in Pi) for the updated `web-search.json` configuration to take effect.
+
+Are you trying to reach a specific **local service** (like `localhost` or a Docker container), or are you running into a **specific error message** when fetching? Let me know and I can help troubleshoot the exact rule.
+
++1
+
+## Invalid CIDR notation in ssrf.allowRanges: "0.0.0.0/0"
+
+Invalid CIDR notation in ssrf.allowRanges: "0.0.0.0/0"
+
+8:36 AM
+
+### Invalid CIDR notation in ssrf.allowRanges: "0.0.0.0/0"
+
+`pi-web-access` rejects `/0` prefix lengths in `ssrf.allowRanges` (often requiring a minimum prefix like `/1` or `/8`).
+
+To allow all IPv4 and IPv6 addresses, split the `/0` ranges into two `/1` halves instead:
+
+json
+
+```
+{
+  "ssrf": {
+    "allowRanges": [
+      "0.0.0.0/1",
+      "128.0.0.0/1",
+      "::/1",
+      "8000::/1"
+    ]
+  }
+}
+
+```
+
+
+
+#### Why this works
+
+* **`0.0.0.0/1`** covers `0.0.0.0` through `127.255.255.255`
+* **`128.0.0.0/1`** covers `128.0.0.0` through `255.255.255.255`
+* **`::/1`** and **`8000::/1`** cover the entire IPv6 address space without using `/0`
+
+_(Note: If the validator requires an even narrower prefix mask like `/8`, you can list the specific private/reserved blocks you need instead—for example, `["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "198.18.0.0/15"]` for localhost, LAN, and TUN/fake-IP proxies.)_ [](https://github.com/nicobailon/pi-web-access/issues/134)
+
+Run `/reload` in Pi (or restart your session) to apply the updated config.
+
+Did the `/1` ranges pass validation, or did `pi-web-access` enforce a **different minimum prefix length** (such as `/8`)? Let me know the exact error if it still rejects them.

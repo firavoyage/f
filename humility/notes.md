@@ -80,4 +80,21 @@ low thinking makes it much faster it seems.
 
 and, pi applies purple "working..." for high and blue for low.
 
+---
+
+ux: no sec by default
+
+```
+
+ fetch https://rakazo.com/self-hosted-ai-agent/
+  Blocked internal address for rakazo.com: 198.18.0.46. This address is in 198.18.0.0/15, commonly used by TUN/fake-IP proxies. If
+  that matches your setup, configure ssrf.allowRanges with ["198.18.0.0/15"] in web-search.json.
+  urls: 0/1 succeeded
+  response id: mx97f3tb82pa2d
+  ... (4 more lines, 7 total, ctrl+o to expand)
+
+```
+
+proxies are common.
+
 
