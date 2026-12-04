@@ -1,0 +1,20 @@
+new_thread: New Chat
+new_thread_on_new_tab: New Chat on New Tab
+set_folder: Set Folder...
+toggle_sidebar: Toggle Sidebar
+search_threads: Search threads by title (append @ to jump to user message or > to call commands)
+search_messages: Search messages in this thread
+message: Message
+
+search_models: Search models by name or id
+set_folder_new_thread: Folder for the New Chat
+set_folder_existing_thread: Folder to Move this Chat into
+copy: Copy
+edit: Edit
+
+open_settings: Open Settings
+
+settings: Settings
+model: Model
+
+tools: Tools

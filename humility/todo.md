@@ -1,36 +1,10 @@
 # plan
 
-support move thread on backend. broadcast set thread index.
-
-on localization/en.yaml, remove change_current_folder and folder. use the updated separate placeholders.
-
-on ux, change behavior to, on new thread, just set folder, on existing thread, call move thread on backend if changed. no current working dir. on existing thread, folder is of this thread. on new chat, folder is arbitrary.
-
-set folder is just a command.
-
-manage threads: move, ~~copy?~~, ~~rename~~, ~~archive/delete/trash~~
-
-no more op on sidebar for now.
-
-support move
-
-move command
-
-if thread id is present, set cwd.
-
----
-
 add web search tool.
 
 exa key.
 
----
-
-release the last version on 0. build.
-
-> a functional chat app w minimal tools and folders
-
-plan for a refactor, a more research based, intentional roadmap.
+web search is not any special than other features you would take for granted. refactor first. you dont have to rush. you can always do what you want.
 
 # todo
 
