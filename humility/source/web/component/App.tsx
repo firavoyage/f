@@ -128,9 +128,6 @@ export function App({
   const [modal_prompt_placeholder, set_modal_prompt_placeholder] = use_state()
 
   let is_new_thread = thread_id == nil
-  let current_folder = is_new_thread
-    ? folder
-    : thread_index?.[thread_id]?.folder ?? ''
 
   const content = use_ref()
   const prompt_field = use_ref()
@@ -169,15 +166,15 @@ export function App({
     },
     set_folder() {
       open_prompt_modal({
-        value: current_folder,
-        set_value(folder: string) {
-          folder = trim(trim(folder), '/')
+        value: folder,
+        set_value(new_folder: string) {
+          new_folder = trim(trim(new_folder), '/')
           if (is_new_thread) {
-            set_folder(folder)
+            set_folder(new_folder)
             return
           }
-          if (folder == current_folder) return
-          perform('move_thread', { thread_id, folder })
+          if (new_folder == folder) return
+          perform('move_thread', { thread_id, folder: new_folder })
         },
         placeholder: text(
           is_new_thread
@@ -420,18 +417,26 @@ export function App({
     set_current_edit_parent(nil)
   }, [thread_id])
 
+  // adopt the folder of the current thread
+  use_effect(() => {
+    if (!thread_id) return
+
+    let thread_folder = thread_index?.[thread_id]?.folder
+    if (thread_folder != nil) set_folder(thread_folder)
+  }, [thread_id, thread_index])
+
   // expand all folders on path to current folder
   use_effect(() => {
     let folders = set(expanded_folders)
 
-    let dirs = current_folder.split('/')
+    let dirs = folder.split('/')
 
     for (const i of each(1, dirs.length)) {
       folders.add(dirs.slice(0, i).join('/'))
     }
 
     set_expanded_folders(array(folders))
-  }, [current_folder])
+  }, [folder])
 
   // enter to send prompt
   use_keyboard('enter', controls.send_prompt, {
@@ -775,7 +780,7 @@ export function App({
 }
 
 function vimium() {
-  const content = document.querySelector('.page .scroll_content')
+  const content = document.querySelector('.page')
   const prompt_field = document.querySelector('.prompt_textarea .textarea')
 
   const jk_scroll_distance = 60

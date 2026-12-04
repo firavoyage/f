@@ -74,7 +74,7 @@ use `use_keyboard(key, handle, { when: bool | fn = true, prevent_default = true,
 
 always run `use_sync_theme('system' | 'light' | 'dark')` and `use_window_active()` on the top inside `App` component.
 
-all functions mentioned above are from `node_modules/lib/web`, exposed on global this.
+all functions mentioned above are from `lib/web`, exposed on global this.
 
 # Localization
 

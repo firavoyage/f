@@ -39,6 +39,20 @@
   "dependencies": {
     "@hono/node-server": "2.0.8",
     "hono": "4.12.27",
-    "yaml": "2.9.1"
+    "yaml": "2.9.1",
+    "@date-fns/tz": "1.5.0",
+    "@folder/xdg": "4.0.1",
+    "chalk": "6.0.1",
+    "clsx": "2.1.1",
+    "date-fns": "4.4.0",
+    "date-fns-tz": "3.2.0",
+    "fuzzysort": "4.0.2",
+    "lodash-es": "4.18.1",
+    "mousetrap": "1.6.5",
+    "mousetrap-global-bind": "1.1.0",
+    "react-use": "17.6.1",
+    "style-to-js": "2.0.2",
+    "tabbable": "6.5.0",
+    "the-new-css-reset": "1.11.3",
   }
 }
