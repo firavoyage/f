@@ -2235,3 +2235,21 @@ simpler, you may consider `$` prefix as env. rather than some `{env}` tricks.
 no key would contain dollar symbol.
 
 ---
+
+on web, jsx
+
+some obsessed humans would abstract like `flag(...)`.
+
+that's not how you do it.
+
+it's perfectly fine to target true false in css.
+
+also fine to use ternery or logical or. though it may feel a bit off.
+
+flag? awkward. you may miss it. and you might have to check its implementation if not documented. that is, you have to traverse docs and files, use rg, etc.
+
+have utility. not lib.
+
+---
+
+

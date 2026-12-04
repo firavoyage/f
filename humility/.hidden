@@ -18,7 +18,7 @@ tsconfig.json
 pyproject.toml
 
 # build
-# occasionally you may need to see builds
+# you may need it
 
 # aliases
-# AGENTS.md
+AGENTS.md

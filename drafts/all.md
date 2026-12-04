@@ -1320,6 +1320,7 @@ humility:
 - implement tool call
 - web simplify scroll component for native css
 - research market analyze ux
+- web stack misc
 
 legacy:
 
