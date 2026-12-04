@@ -24,7 +24,9 @@ tsconfig path starts from source
 
 be straightforward and avoid typescriptism. define types. do not fix types. do not create typing contract files.
 
-skip git, build, test, or typecheck by default, as long as it's syntactically correct and can technically run
+you may run build to check syntax and ensure it can technically run, for frontend, and run directly for backend.
+
+skip git, unit testing, linting, and typecheck.
 
 prefer config over env
 

@@ -1,5 +1,17 @@
 # plan
 
+web: simplify scroll component (height hack), mindset?
+
+check scroll component. is the height hack still relevant for native scrollbar.
+
+what's the mindset when you include overflow clip to all elements on css reset or not. do not call tools.
+
+---
+
+manage threads: move, copy?, rename, archive/delete/trash
+
+---
+
 steer message.
 
 # todo
@@ -59,10 +71,6 @@ t3.chat
 find use cases:
 
 https://themodernsoftware.dev/
-
----
-
-manage threads: move, copy?, rename, archive/delete/trash
 
 ---
 

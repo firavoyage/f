@@ -2210,5 +2210,23 @@ interesting. for some race cond lock purpose, idk,
 
 read/edit tool from pi better edit doesnt work well on the second concurrent agent.
 
+## 04
+
+clearly overflow clip on reset can cause unexpected hard to debug problems.
+
+<!-- esp w complex deps, such as katex -->
+
+while it's conceptually superior and should be the default.
+
+it's not the practical choice.
+
+---
+
+currently lib primarily serves humility project alone.
+
+you may put it here, symlink back if needed, and modify directly.
+
+it's drop in. tsconfig has priority over node modules.
+
 ---
 

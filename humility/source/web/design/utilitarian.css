@@ -193,7 +193,7 @@
 }
 
 * {
-  overflow: clip;
+  /* overflow: clip; */
   field-sizing: content;
 }
 
@@ -201,6 +201,7 @@
   display: flex;
   height: var(--spacing-screen-height);
   background-color: var(--color-surface);
+  overflow: clip;
 }
 
 .app,
@@ -246,6 +247,8 @@
 
   .threads_set_thread,
   .threads_toggle_folder {
+    overflow: clip;
+
     flex: 1;
     padding-inline: var(--spacing-2);
     white-space: nowrap;
@@ -519,6 +522,10 @@
 }
 
 .scroll {
+  *:has(> &) {
+    overflow: clip;
+  }
+
   position: relative;
   display: flex;
   flex: 1;
