@@ -258,6 +258,12 @@ what's the mindset when you include overflow clip to all elements on css reset o
 
 <!-- no need to overthink it. just remove. that's it. the cleanest modern way will work. -->
 
+<!-- force parent to have explicit height and flex. height full wont work. -->
+
+<!-- use relative inset 0 instead. -->
+
+you do not have to wrap at all. and it's tricky to make a child exact same size as its parent in sync.
+
 > 0.16.5
 
 

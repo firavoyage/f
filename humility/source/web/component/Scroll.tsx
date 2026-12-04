@@ -7,14 +7,15 @@ type ScrollProps = {
 }
 
 export function Scroll({ noscrollbar, children, ref }: ScrollProps) {
-  const scroll_element = use_ref()
-  const scroll_content = forward(use_ref(), ref)
+  const scroll_content = forward(use_ref())
 
   return (
-    <div className="scroll" ref={scroll_element} noscrollbar={flag(noscrollbar)}>
-      <div className="scroll_content" ref={scroll_content}>
-        {children}
-      </div>
+    <div
+      className="scroll"
+      ref={scroll_content}
+      noscrollbar={flag(noscrollbar)}
+    >
+      {children}
     </div>
   )
 }

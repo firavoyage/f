@@ -483,6 +483,11 @@
     flex-grow: 1;
   }
   .modal_search_result {
+    position: relative;
+    inset: 0;
+
+    overflow: clip;
+
     display: flex;
     width: 100%;
     height: var(--spacing-8);
@@ -524,26 +529,14 @@
 .scroll {
   *:has(> &) {
     overflow: clip;
-  }
-
-  height: 100%;
-
-  position: relative;
-  display: flex;
-
-  &[noscrollbar] .scroll_content {
-    scrollbar-width: none;
-  }
-
-  .scroll_content {
-    /* scrollbar-gutter: stable both-edges; */
-
-    flex: 1;
-    overflow: auto;
 
     > * {
       flex-shrink: 0;
     }
+
+    /* &[noscrollbar] {
+      scrollbar-width: none;
+    } */
 
     &::-webkit-scrollbar-button,
     &::-webkit-scrollbar-button:single-button,
@@ -570,7 +563,14 @@
     &::-webkit-scrollbar-thumb:active {
       background-color: var(--color-scrollbar-thumb-click);
     }
+    &::-webkit-scrollbar-corner {
+      background-color: transparent;
+    }
   }
+
+  /* scrollbar-gutter: stable both-edges; */
+
+  overflow: auto;
 }
 
 @supports not selector(::-webkit-scrollbar) {
