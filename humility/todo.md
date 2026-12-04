@@ -2,6 +2,12 @@
 
 manage threads: move, copy?, rename, archive/delete/trash
 
+support move
+
+move command
+
+if thread id is present, set cwd.
+
 ---
 
 steer message.
