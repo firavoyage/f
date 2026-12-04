@@ -62,6 +62,13 @@ export const actions: Record<action, fn> = {
 
     update_thread(thread_id, thread)
   },
+  move_thread({ thread_id, folder }) {
+    let thread_index = update_thread_index((thread_index) => {
+      thread_index[thread_id].folder = folder
+    })
+
+    broadcast('set_thread_index', { thread_index }, clients)
+  },
   append_message({ thread_id, message }) {
     let thread = update_thread(thread_id, (thread) => {
       append_message(thread, message)

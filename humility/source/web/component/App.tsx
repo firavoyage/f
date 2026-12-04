@@ -70,7 +70,6 @@ export const use_thread_id = s(nil as id | nil, {
 
 export const use_folder = s('', {
   localstorage: 'folder',
-  // localstorage: 'cwd',
 })
 
 export const use_prompt_drafts = s({} as Record<id | nil, string>, {
@@ -129,6 +128,9 @@ export function App({
   const [modal_prompt_placeholder, set_modal_prompt_placeholder] = use_state()
 
   let is_new_thread = thread_id == nil
+  let current_folder = is_new_thread
+    ? folder
+    : thread_index?.[thread_id]?.folder ?? ''
 
   const content = use_ref()
   const prompt_field = use_ref()
@@ -165,13 +167,23 @@ export function App({
     open_settings() {
       set_modal_settings_open(true)
     },
-    change_current_folder() {
+    set_folder() {
       open_prompt_modal({
-        value: folder,
+        value: current_folder,
         set_value(folder: string) {
-          set_folder(trim(trim(folder), '/'))
+          folder = trim(trim(folder), '/')
+          if (is_new_thread) {
+            set_folder(folder)
+            return
+          }
+          if (folder == current_folder) return
+          perform('move_thread', { thread_id, folder })
         },
-        placeholder: text('folder'),
+        placeholder: text(
+          is_new_thread
+            ? 'set_folder_new_thread'
+            : 'set_folder_existing_thread',
+        ),
       })
     },
     toggle_sidebar() {
@@ -408,18 +420,18 @@ export function App({
     set_current_edit_parent(nil)
   }, [thread_id])
 
-  // expand all folders on path to cwd
+  // expand all folders on path to current folder
   use_effect(() => {
     let folders = set(expanded_folders)
 
-    let dirs = folder.split('/')
+    let dirs = current_folder.split('/')
 
     for (const i of each(1, dirs.length)) {
       folders.add(dirs.slice(0, i).join('/'))
     }
 
     set_expanded_folders(array(folders))
-  }, [folder])
+  }, [current_folder])
 
   // enter to send prompt
   use_keyboard('enter', controls.send_prompt, {
@@ -923,6 +935,7 @@ declare global {
     | 'edit'
     | 'modify'
     | 'abort'
+    | 'move_thread'
     | 'list_tools'
 
   type event =

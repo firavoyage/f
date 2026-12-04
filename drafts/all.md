@@ -1318,6 +1318,7 @@ humility:
 - implement model list
 - implement render markdown latex fix overflow hidden quirk use overflow clip
 - implement tool call
+- web simplify scroll component for native css
 
 legacy:
 

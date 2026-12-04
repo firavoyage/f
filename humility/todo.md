@@ -1,12 +1,16 @@
 # plan
 
-support move thread on backend.
+support move thread on backend. broadcast set thread index.
 
-see localization/en.yaml. remove change_current_folder and 
+on localization/en.yaml, remove change_current_folder and folder. use the updated separate placeholders.
 
-on ux, 
+on ux, change behavior to, on new thread, just set folder, on existing thread, call move thread on backend if changed. no current working dir. on existing thread, folder is of this thread. on new chat, folder is arbitrary.
 
-manage threads: move, copy?, rename, archive/delete/trash
+set folder is just a command.
+
+manage threads: move, ~~copy?~~, ~~rename~~, ~~archive/delete/trash~~
+
+no more op on sidebar for now.
 
 support move
 

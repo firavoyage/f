@@ -2230,3 +2230,8 @@ it's drop in. tsconfig has priority over node modules.
 
 ---
 
+simpler, you may consider `$` prefix as env. rather than some `{env}` tricks.
+
+no key would contain dollar symbol.
+
+---
