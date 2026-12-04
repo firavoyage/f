@@ -1,5 +1,11 @@
 # plan
 
+support move thread on backend.
+
+see localization/en.yaml. remove change_current_folder and 
+
+on ux, 
+
 manage threads: move, copy?, rename, archive/delete/trash
 
 support move
@@ -10,7 +16,17 @@ if thread id is present, set cwd.
 
 ---
 
-steer message.
+add web search tool.
+
+exa key.
+
+---
+
+release the last version on 0. build.
+
+> a functional chat app w minimal tools and folders
+
+plan for a refactor, a more research based, intentional roadmap.
 
 # todo
 
@@ -334,6 +350,12 @@ use case: analyze py intro pre issues
 <!-- isnt to be judged tbh. -->
 
 ## backlog
+
+steer message.
+
+you may abort explicitly. it's same, practically.
+
+---
 
 have some abstractions to read and reference stuff
 
