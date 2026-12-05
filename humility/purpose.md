@@ -2292,3 +2292,20 @@ such level of duplicate doesnt matter for bots. and it would help i guess.
 
 ---
 
+on user reg (again).
+
+it implies pricing model. and you do not have one because you dont typically need to monetize from it, against the cost of doing business.
+
+you may argue it can be more cost effective in general on saas, like to exploit llm subscriptions or to reduce vps idle time... quite weird isnt it. perf/cost engineering isnt a heuristic job. there are almost always tradeoffs, even if benificial on surface.
+
+feature gate is even more irrelevant then.
+
+wo pricing model, any free usage is of exploitation.
+
+to share w frnds or coworkers... you can treat them knowing adults.
+
+privacy... admin can techinically inspect anyway. so it's about normal users each other.
+
+so maybe it does matter and it's clearly a more general solution in code. let's do it.
+
+---
