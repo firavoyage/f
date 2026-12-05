@@ -3148,3 +3148,75 @@ _(Note: If the validator requires an even narrower prefix mask like `/8`, you ca
 Run `/reload` in Pi (or restart your session) to apply the updated config.
 
 Did the `/1` ranges pass validation, or did `pi-web-access` enforce a **different minimum prefix length** (such as `/8`)? Let me know the exact error if it still rejects them.
+
+# how to jump through messages on pi agent tui
+
+6:59 PM
+
+### how to jump through messages on pi agent tui
+
+To jump through messages in the **Pi coding agent TUI**, you can  \[Highlight start\] use **keyboard shortcuts** to scroll between prompts or run the **`/tree` command** to navigate your session history \[Highlight end\] . The available controls depend on whether you want to scroll the viewport or rewind the conversation state. [](https://github.com/earendil-works/pi/issues/8465)
+
+#### 1\. Scroll Between Messages (Fullscreen / AltScreen Mode)
+
+Pi supports dedicated keybindings to jump between user prompts in its fullscreen TUI mode (`--tui-mode fullscreen` or `/settings` \-> `TUI mode`). [](https://docs.pi.dev/latest/keybindings)
+
+* **Jump to the previous message.** Press `Ctrl+Shift+Up` on macOS and Linux, or `Ctrl+Up` on Windows and WSL.
+* **Jump to the next message.** Press `Ctrl+Shift+Down` on macOS and Linux, or `Ctrl+Down` on Windows and WSL.
+* **Customize your shortcuts.** You can remap the `tui.altScreen.previousPrompt` and `tui.altScreen.nextPrompt` actions in your [Pi Keybindings Configuration](https://docs.pi.dev/latest/keybindings).
+
+#### 2\. Jump and Rewind Using `/tree`
+
+Because Pi stores every session as a branching tree, you can inspect and jump back to any earlier point in the conversation. [](https://www.youtube.com/watch?v=8Dt0HM8HIq4&vl=en)
+
+* **Open the conversation tree.** Type `/tree` in the prompt editor and press Enter to view your session history.
+* **Select an earlier message.** Navigate to any previous user prompt or assistant response to jump back to that exact point.
+* **Branch or edit from that point.** You can edit the message and resubmit it to create a new conversation branch without losing your original path. [](https://www.youtube.com/watch?v=XwpRGEkCeqA)
+
+#### 3\. Regular Mode vs. Fullscreen Mode Behavior
+
+* **Standard terminal scrollback.** In regular TUI mode, Pi relies on your native terminal scrollback buffer, which can jump unexpectedly when long tool outputs stream in. [](https://github.com/earendil-works/pi/issues/8465)
+* **OSC 133 prompt markers.** Recent updates added OSC 133 prompt marker support so compatible terminals (like Kitty, iTerm2, or WezTerm) can jump between user prompts in fullscreen mode using your terminal's built-in prompt-jumping shortcuts. [](https://github.com/earendil-works/pi/issues/1805)
+
+If you'd like help setting this up, let me know:
+
+* Which **operating system** and **terminal emulator** you are using
+* Whether you want to **scroll visually** or **rewind and branch** the conversation
+
+I can walk you through configuring fullscreen mode or custom keybindings.
+
++3
+
+## can you just scroll there wo branching/editing via tree
+
+can you just scroll there wo branching/editing via tree
+
+7:00 PM
+
+### can you just scroll there wo branching/editing via tree
+
+ \[Highlight start\] **No, selecting an entry in `/tree` always changes your active conversation branch (the session leaf) rather than just scrolling the viewport** \[Highlight end\] **.** In Pi, `/tree` is strictly a state-navigation tool: pressing `Enter` on an earlier message rewinds the active context to that node so your next prompt branches from there. [](https://stacktoheap.com/blog/2026/02/26/pi-tree-context-window-management/)
+
+To read or scroll through earlier messages without altering your conversation state, use one of these alternatives instead:
+
+#### 1\. Scroll the Viewport Directly (No State Change)
+
+* **Use fullscreen mode shortcuts.** In fullscreen TUI mode (`--tui-mode fullscreen`), press `Ctrl+Shift+Up` / `Ctrl+Shift+Down` (macOS/Linux) or `Ctrl+Up` / `Ctrl+Down` (Windows/WSL) to snap between user prompts without touching your active branch.
+* **Use your terminal's native scrollback.** In regular TUI mode, use your mouse wheel or terminal scroll keys (such as `Shift+PageUp` / `Shift+PageDown` on Linux or `Ctrl+Shift+Up` / `Ctrl+Shift+Down` in Windows Terminal). If you use `tmux`, press `Prefix + [` to enter copy mode and scroll freely. [](https://github.com/can1357/oh-my-pi/issues/3441)
+
+#### 2\. Inspect Messages in `/tree` Without Applying Changes
+
+* **Preview and exit with `Escape`.** You can open `/tree` (or press `Escape` twice) to browse the tree or copy an old message with `Ctrl+X`, then press `Escape` to cancel and return to your current leaf untouched.
+* **Export to HTML.** Run `/export` to render the entire session into a static HTML file you can scroll and search in your browser without affecting the live session. [](https://pi.dev/packages/pi-fast-tree?name=memory&page=3)
+
+#### 3\. Install a Read-Only Scroll Extension
+
+If you want dedicated keyboard scrolling inside Pi without losing your place when typing, check out the [pi-read-mode package](https://pi.dev/packages/pi-read-mode?page=52). It adds an `/read` command (`Alt+R`) that freezes the rendered chat into a scrollable viewport (`Up`/`Down`, `PageUp`/`PageDown`, `Home`/`End`) while keeping the prompt composer pinned at the bottom. [](https://pi.dev/packages/pi-read-mode?page=52)
+
+Would you like help:
+
+Installing and configuring **`pi-read-mode`**Setting up **fullscreen prompt-jumping shortcuts** for your terminal
+
+Let me know which approach fits your workflow best.
+
++4
