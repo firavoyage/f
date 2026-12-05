@@ -2262,5 +2262,12 @@ and wonder if it really helps to have sticker, reply, more (reply, mark as unrea
 
 ---
 
+for public user reg, on sec, there are infinite ways of exploits.
+
+compute, llm usage, secrets, and fundamental ones like ddos and kernel level docker escape.
+
+such effort might not pay off, esp when multi tenant isnt your primary purpose currently.
+
+---
 
 

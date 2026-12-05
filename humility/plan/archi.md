@@ -86,3 +86,9 @@ load
 # in memory
 ```
 
+auth
+
+```
+# only two kind of users, root and strangers
+
+```
