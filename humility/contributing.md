@@ -22,15 +22,17 @@ use modern tech such as es module
 
 tsconfig path starts from source
 
-be straightforward and avoid typescriptism. define types. do not fix types. do not create typing contract files.
+<!-- todo: typescriptism?! where are types allowed? when exactly not to fix? -->
 
-you may run build to check syntax and ensure it can technically run, for frontend, and run directly for backend.
+<!-- acceptance? build? typecheck? how to silence irrelevant errors? -->
 
-skip git, unit testing, linting, and typecheck.
+be straightforward and avoid corporate boilerplates. skip git, unit testing, linting, and typecheck.
 
-prefer config over env
+prefer text config over shell env for secrets.
 
 # Prelude
+
+<!-- todo: error handling pattern? like let x, try catch early return over implicit x = handle fallback -->
 
 `use({foo, bar})` makes `foo` and `bar` global.
 
@@ -47,6 +49,8 @@ you may see `log`, an alias of `console.log`.
 they are from `lib/global.ts`. they are generally self explanatory and you may guess their behavior. you can check their implementation when debugging.
 
 # Web
+
+<!-- todo: remove custom stuff? have state lib use_global. -->
 
 for component filenames specifically, name in pascal case.
 
