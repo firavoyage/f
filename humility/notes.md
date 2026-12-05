@@ -52,6 +52,8 @@ idk how it works though. seems it never prompted me for project humility. or may
 
 maybe you could auto reload for in app commands like this (wo file watcher).
 
+<!-- upd: quite weird, it reads agents md anyway even if i do not trust the folder... -->
+
 ---
 
 ui: render md
