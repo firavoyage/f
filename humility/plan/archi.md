@@ -101,14 +101,14 @@ auth: key -> 'root' | 'anonymous'
 
 # web
 
-use zustand for states.
+use zustand for states. only one global store.
 
-always use zustand global store instead of react use state. pass explicit id if multiple instances.
+always use zustand global store instead of react use state. pass explicit id (from data, not random component id) if multiple instances.
 
 never use react use state on `App`.
 
 to persist or bind url param, set state and subscribe directly below definition. do not use middleware.
 
-no use ref.
+no use ref. use global (export) let instead, the same way as zustand store.
 
-
+you may use dom selector for elements.
