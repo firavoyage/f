@@ -99,4 +99,16 @@ by default, key is not required (assume local), and all key evaluates to root
 auth: key -> 'root' | 'anonymous'
 ```
 
+# web
+
+use zustand for states.
+
+always use zustand global store instead of react use state. pass explicit id if multiple instances.
+
+never use react use state on `App`.
+
+to persist or bind url param, set state and subscribe directly below definition. do not use middleware.
+
+no use ref.
+
 

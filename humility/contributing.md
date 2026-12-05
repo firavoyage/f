@@ -2,21 +2,21 @@
 
 use typescript, bun, vite.
 
-use snake case, verb noun for actions, predicate for bools, plural for iterables and records
+use snake case, verb noun for actions, predicate for bools, plural for iterables and records.
 
-prefer functional programming, be modular and cohesive
+prefer functional programming, be modular and cohesive.
 
 prefer self explanatory code over commenting. use lowercase on comments.
 
-use function statement for named functions
+use function statement for named functions. in objects, write `{fn(){}}` and `{async fn(){}}` instead of `{fn: () => {}}`.
 
-use type, no interface
+use type, no interface.
 
-prefer let over const
+prefer let over const.
 
 prefer `==` and `!=` over `===`.
 
-use modern tech such as es module
+use modern tech such as es module.
 
 # Notes
 
@@ -57,11 +57,28 @@ use semantic classes and occassionally add util classes.
   .list.scroll # takes scroll style
 ```
 
-you can have many semantic components inside one giant app.
+you can have many components on semantic classes inside one giant `App.tsx`. only separate functions for reuse, not for cleanness. you should define components inside `App` closure if they have no hooks.
 
-never write role or aria attrs.
+```
+global states
 
-for flags, write `foo={foo ? '' : undefined}`.
+controls # user actions, not just state transitions
+
+App
+  take global states
+
+  compute derived states if any
+
+  use effects
+
+  reused jsx patterns of no hooks if any
+
+  return jsx
+```
+
+for custom attrs, write `foo` instead of `data-foo`. never write role or aria attrs.
+
+for boolean flags, write `foo={foo ? '' : undefined}`.
 
 # Localization
 
