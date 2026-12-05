@@ -26,8 +26,6 @@ source
   (cli)
 ```
 
-auth. can public key be sha256 of private?
-
 # action
 
 index
@@ -43,7 +41,6 @@ mutate thread...
 ```
 
 # utility
-
 
 generate
 
@@ -89,6 +86,17 @@ load
 auth
 
 ```
-# only two kind of users, root and strangers
+only two kind of users, root and possible strangers (if on open internet)
 
+no public reg or granular control.
+
+generate a private key (like uuid) if non existing
+
+keys can be aliased
+
+by default, key is not required (assume local), and all key evaluates to root
+
+auth: key -> 'root' | 'anonymous'
 ```
+
+

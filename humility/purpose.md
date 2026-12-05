@@ -2270,4 +2270,8 @@ such effort might not pay off, esp when multi tenant isnt your primary purpose c
 
 ---
 
+interesting, i have baseurl on tsconfig so typecheck wont provide anything useful anyway. great.
+
+---
+
 
