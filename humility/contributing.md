@@ -20,33 +20,17 @@ use modern tech such as es module
 
 # Notes
 
-tsconfig path starts from source
+tsconfig base url is source
 
-<!-- todo: typescriptism?! where are types allowed? when exactly not to fix? -->
+be straightforward and pragmatic. skip git, unit testing, linting, or typecheck. a successful run or build will suffice.
 
-<!-- acceptance? build? typecheck? how to silence irrelevant errors? -->
-
-be straightforward and avoid corporate boilerplates. skip git, unit testing, linting, and typecheck.
+define types just to be clear, not to be safe. never use ts assertions.
 
 prefer text config over shell env for secrets.
 
 # Prelude
 
 <!-- todo: error handling pattern? like let x, try catch early return over implicit x = handle fallback -->
-
-`use({foo, bar})` makes `foo` and `bar` global.
-
-you may see polymorphism via `is(value, "string" | "number" | "bigint" | "boolean" | "symbol" | "undefined" | "object" | "function" | Function (constructors like Map, Set) | "nil" | "absent" | "present" | "array" | "numeric" | "literal" | "iterable")`, `has(array | set, element)` `has(map | object, key)` `has(s, substring)`.
-
-you may see error handling like `result = handle(() => JSON.parse(value)); result = await handle(() => fetch(...)); if(is_error(result)){early return}; ...` `throw err('it should be valid input')`.
-
-you may see collections like `foo = dict(), bar = set(), numbers = array(...args), entries({})` (e.g. when you write `max(...args) { const numbers = array(...args) }`, it will be `number[]` as expected whether you call `max([1,2,3])` or `max(1,2,3)` or `max(1)`).
-
-you may see `log`, an alias of `console.log`.
-
-`sleep` from `lib/time` takes seconds.
-
-they are from `lib/global.ts`. they are generally self explanatory and you may guess their behavior. you can check their implementation when debugging.
 
 # Web
 

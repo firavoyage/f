@@ -2273,3 +2273,22 @@ such effort might not pay off, esp when multi tenant isnt your primary purpose c
 interesting, i have baseurl on tsconfig so typecheck wont provide anything useful anyway. great.
 
 ---
+
+as recommended, the time for agents are trivial, so you should leverage all deterministic ways, such as strict typecheck and even 10x unit testing code than source.
+
+i just want it to be straightforward. maybe it would work any way you go.
+
+for backend, they can fully handle. on web, browser console log might help, but generally not recommended imo (it should not happen at all, and maybe it's not to be solved by brute force). and ideally they should use vision... i just do not need to go this far. i can quickly do it.
+
+nothing wrong to define type like 
+
+```
+type params
+
+fn { = , =, = }: params
+```
+
+such level of duplicate doesnt matter for bots. and it would help i guess.
+
+---
+
