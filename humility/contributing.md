@@ -28,9 +28,16 @@ define types just to be clear, not to be safe. never use ts assertions.
 
 prefer text config over shell env for secrets.
 
-# Prelude
+# Error Handling Pattern
 
-<!-- todo: error handling pattern? like let x, try catch early return over implicit x = handle fallback -->
+```
+let foo
+
+try assign foo
+catch assign fallback or early return
+```
+
+never throw or conditionally rethrow in catch. better to simplify abstraction archi to make the final layer handle everything, or remove try and let it propagate.
 
 # Web
 
