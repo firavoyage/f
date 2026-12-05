@@ -97,4 +97,9 @@ ux: no sec by default
 
 proxies are common.
 
+---
+
+ux: you may not have to stream replies, which would actually make it more human (rakazo)
+
+---
 

@@ -2992,6 +2992,66 @@ May 15, 2026 — Sessions are managed as trees, allowing users to jump to earlie
 
 Show all
 
+# how to config pi agent to allow all fetch addresses
+
+The Pi coding agent has **no built-in fetch tool or URL allowlist by default**. Web fetching and URL restrictions come entirely from whichever extension or desktop app you use. [](https://agenticcontrolplane.com/blog/pi-permissions-reference)
+
+Use the setup below that matches your environment:
+
+### 1\. Pi Agent Desktop App
+
+If you are using the [Pi Agent Desktop App](https://pi-desktop.app/en/docs/), URL permissions are managed in the browser settings: [](https://pi-desktop.app/en/docs/)
+
+* **Global & Session Defaults.** Open **Settings → Browser** to manage global defaults and persistent policies for individual sessions.
+* **Private-Network Protection.** Strict mode blocks private or local network addresses by default. Disable strict private-network protection in those settings if you need the agent to reach `localhost` or local LAN addresses. [](https://pi-desktop.app/en/docs/)
+
+### 2\. Pi Permission Extensions (`pi-permission-system` / `pi-allowlist-plugin`)
+
+If you are prompting for URL approvals because of a permission extension, update its rule file with a wildcard (`*`): [](https://pi.dev/packages/pi-allowlist-plugin)
+
+* **Using `pi-permission-system`:** Open your policy file at `~/.pi/agent/pi-permissions.jsonc` (or `.pi/agent/pi-permissions.jsonc` in your project). Set your fetch tool (such as `web_fetch` or `fetch_url`) to `"allow"` under the `"tools"` block:  
+json  
+```  
+{  
+  "tools": {  
+    "web_fetch": "allow",  
+    "fetch_url": "allow"  
+  }  
+}  
+```  
+
+* **Using `@gotgenes/pi-permission-system`:** Edit `~/.pi/agent/extensions/pi-permission-system/config.json` and ensure the wildcard rule under `"permission"` is set to `"allow"`, or launch Pi with `pi --auto-approve` for a single session.
+* **Using `pi-allowlist-plugin`:** Run `/allowlist` inside your Pi session or add a wildcard rule (`web:*`) in your global or project allowlist config to permit all URLs. [](https://www.npmjs.com/package/@gotgenes/pi-permission-system)
+
+### 3\. Hardened Web Fetch Extensions (`pi-web-fetch` / `pi-web-engine`)
+
+* **Public Addresses.** Extensions like `pi-web-fetch` and [pi-web-engine](https://pi.dev/packages/pi-web-engine?page=36) allow all public HTTP/HTTPS addresses out of the box once added to `"extensions"` in `~/.pi/agent/settings.json`.
+* **Local / Private Addresses.** Both extensions hardcode protections that block private IP ranges (like `127.0.0.1` or `192.168.x.x`) to prevent SSRF attacks. If you need to fetch local addresses, use `curl` via Pi's built-in `bash` tool or edit the extension's source code directly in `~/.pi/agent/npm/node_modules/`. [](https://pi.dev/packages/@tylerho/pi-web-fetch)
+
+If you're still seeing blocks or prompts, let me know:
+
+* Which **fetch tool or extension** you have installed (e.g., `pi-web-fetch`, `pi-web-access`, or an MCP server)
+* Whether you are trying to reach **public websites** or **local network addresses** (`localhost`)
+
+I can give you the exact configuration snippet for your setup.
+
++7
+
+* [](https://pi-desktop.app/en/docs/)  
+pi-desktop.app  
+Pi Agent Desktop Setup Guide — Install and Configure Models  
+Open Settings → Browser to manage global defaults and persistent policies for individual sessions. Grants. On macOS, Linux, or Win...
+* [](https://pi.dev/packages/pi-permission-system)  
+Pi.dev  
+pi-permission-system · Packages  
+Jul 3, 2026 — permission.tools.mcp is the coarse entry/fallback permission for a registered mcp tool when one is available. Use only key: value ...
+* [](https://vdf.ai/blog/pi-coding-agent-local-llm/)  
+VDF.AI  
+Pi Coding Agent: Setup, Local Models and Comparison (2026)  
+Oct 14, 2026 — It enables four tools by default, read, bash, edit and write, asks for no approval before tool calls, and runs local models throug...
+
+Show all
+
 # how to config pi agent pi-web-access to allow all fetch addresses
 
 8:36 AM

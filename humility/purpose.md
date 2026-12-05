@@ -2250,6 +2250,17 @@ flag? awkward. you may miss it. and you might have to check its implementation i
 
 have utility. not lib.
 
+## 05
+
+grok bot is really big tech backed, user friendly, but...
+
+clearly it's used for practical tasks. maybe technical ones.
+
+and wonder if it really helps to have sticker, reply, more (reply, mark as unread, copy, pin), as the actions to a message.
+
+<!-- yeah, duplicate reply on more. -->
+
 ---
+
 
 
