@@ -6,6 +6,12 @@ though, you should reference archive/0.17 and copy exact impl iff unchanged.
 
 some changes. they might not be comprehensive.
 
+# general
+
+no reliance on lib and global this hacks.
+
+async file and subprocess.
+
 # actions
 
 actions stay in `action/`.
@@ -37,5 +43,3 @@ secure isolation among users is out of scope. all users are knowing adults and t
 for env,
 
 `$env` is favored. `{env: ...}` is deprecated.
-
-
