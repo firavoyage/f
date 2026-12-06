@@ -2333,3 +2333,12 @@ appearance.color_theme: system | light | dark # color theme refers to dark mode 
 if it's really mode, just call it mode, like chatgpt.
 
 ---
+
+customization should be reasonable.
+
+it makes no sense to scroll the last sent message to bottom.
+
+you get interrupted when reading. you can see your message, makes sense, but matters nothing. you can not see the reply anyway. if you always have to scroll, it should be streamlined.
+
+---
+

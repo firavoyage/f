@@ -180,21 +180,27 @@ appearance
   color_mode: system | light | dark
   density: comfortable | compact
   animation: system | fluid | reduced
+  # contrast: system | high | normal
+  # dynamic loading = off
 
-  font size
-  code font size
+  font size # base rem
 
   wrap long code = off
 
-  auto scroll: 
+  auto scroll on send: make newly sent message on top of screen | scroll to bottom on send | scroll to last paragraph | off
+  auto scroll to bottom on open thread = on
 
-chat.providers: name ->
-  base_url
-  key: 'raw key' or $env_var = $name
-chat.current_options: chat options
-chat.presets: name -> chat options
-web_search.providers: name ->
-  key: = $name
+chat
+  customization: chat options
+  # presets: name -> chat options
+
+providers: 
+  chat: provider name ->
+    base_url
+    key: 'raw key' or $env_var = $name
+  
+  web_search: provider name ->
+    key = $name
 ```
 
 chat options
@@ -204,6 +210,10 @@ model:
   provider
   model id
 reasoning_effort?
+
+instructions: instruction[]
+  type: raw | personal_info |  | ...
+  content: string | some structured objects
 ```
 
 # cache
