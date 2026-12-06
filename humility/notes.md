@@ -167,4 +167,16 @@ ux: streamline common ops (pi)
 
 copy on (non empty) select. simple, predictable. more straightforward (though a bit geeky) than "ask about".
 
+---
+
+ui: decouple semantics and value (pi)
+
+not sth special. it's the modern default.
+
+just wonder how text styling and (code) color themes, such as solarized in ghostty, are mapped.
+
+terminal is quite powerful. how do you use semantic colors here.
+
+---
+
 

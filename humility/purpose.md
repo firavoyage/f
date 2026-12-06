@@ -2326,3 +2326,10 @@ it doesnt matter and clearly llms would prefer the former. though you may feel l
 
 ---
 
+```
+appearance.color_theme: system | light | dark # color theme refers to dark mode here. design stylesheet is separate (if supported). in vscode color themes are really literally color themes, and light/dark are group labels, coupled. here it's a global attr your design system may take.
+```
+
+if it's really mode, just call it mode, like chatgpt.
+
+---

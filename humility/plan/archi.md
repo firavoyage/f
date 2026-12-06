@@ -171,15 +171,22 @@ user_settings: user id -> settings
 settings
 
 ```
-# generally flat
-# group settings on ux, not here
+# flatten in code
 # for example, have web_search.providers instead of web_search: {providers, ...}
 
-general.language: en | ...
-appearance.color_theme: system | light | dark # color theme refers to dark mode here. design stylesheet is separate (if supported). in vscode color themes are really literally color themes, and light/dark are group labels, coupled. here it's a global attr your design system may take.
-appearance.density: comfortable | compact # -> semantic spacing tokens
-appearance.animation: fluid | reduced # -> semantic transition duration tokens
-behavior
+appearance
+  language: en | ...
+
+  color_mode: system | light | dark
+  density: comfortable | compact
+  animation: system | fluid | reduced
+
+  font size
+  code font size
+
+  wrap long code = off
+
+  auto scroll: 
 
 chat.providers: name ->
   base_url
