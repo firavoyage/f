@@ -127,4 +127,16 @@ a few observations:
 - it has no jump to main content
 - it has no branching feature
 
+---
+
+text: use sentence case by default (chatgpt)
+
+really sentence case is preferred everywhere. you only see title case ~~on like thread titles~~ (well... no, actually) on like mobile settings (inconsistent actually) or ~~google~~ (no).
+
+maybe title case is only reserved for (marketing) feature names.
+
+well... you do see title case on vscode command palette. reasonable maybe.
+
+---
+
 
