@@ -105,3 +105,26 @@ ux: you may not have to stream replies, which would actually make it more human 
 
 ---
 
+ux: keyboard navigation blocks (claude)
+
+claude is quite sophisticated and widely praised as the most polished llm interface and design system.
+
+i may call it blocks for keyboard navigation. you tab across blocks. and you use arrow keys within one block.
+
+generally, select dropdown is a block. (whether it cycles or not, that's another question.)
+
+in claude, that idea is expanded much more.
+
+a message is a block. as you tab, you will focus the memorized focused action in the block (first/last if not), you may use arrow keys, and when you tab again, you focus the whole block.
+
+the page is a block. it's reasonable, you can scroll it.
+
+<!-- im not saying it's good or bad. -->
+
+a few observations:
+
+- when you type new msg, it jumps to top, doesnt auto scroll <!-- llms nowadays are fast! -->
+- it has no jump to main content
+- it has no branching feature
+
+
