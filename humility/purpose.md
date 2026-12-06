@@ -2375,3 +2375,11 @@ app
 no reason not to use zustand.
 
 ---
+
+prefer simplicity and convenience over security.
+
+`$env` expansion is supported, though in practice always write raw.
+
+if you alias like `$name`, it's one loc and you can now safely display and share config.
+
+---

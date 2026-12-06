@@ -26,9 +26,36 @@ source
   (cli)
 ```
 
+# storage
+
+```
+.humility (or via xdg desktop)
+  data
+    auth
+      usernames: username -> user id
+      passwords: user id -> password?
+      private_keys: user id -> private key
+    chat
+      user_index
+      thread_index
+      thread
+        (thread id)
+      # log
+  config
+    chat
+      config
+      user
+        (user id)
+          settings
+          env
+  cache
+    chat
+      model_index
+```
+
 # action
 
-all actions run on backend.
+all actions are sent by utility/web/perform and run on backend.
 
 ---
 
@@ -64,12 +91,28 @@ thread
 create thread
   thread id = random id
   thread = thread_template
+  title
+  folder
 -> thread id
+
+move thread
+  thread id
+  new folder
+
+hide thread
+  thread id
+
+
 
 append message
   thread id
   message id = random id
   message
+
+generate_reply
+  thread id
+  message id = random id
+  options: chat options
 
 
 
@@ -89,7 +132,6 @@ thread = {
 }
 
 node = root = number | message_id
-
 ```
 
 index
@@ -98,24 +140,32 @@ index
 export stringify as serialize, parse as deserialize from yaml
 deconstruct and export parse stringify from json
 
+auth file
+config file
+env file
+
+thread index file
+get user thread index file user id
+get user settings file user id
+
 get thread file thread id
 
 reexport all actions
 ```
 
-thread
-
-```
-mutate thread...
-```
-
 # backend
 
-load
+state (load)
 
 ```
 # in memory
 ```
+
+init
+
+respond
+
+sync
 
 auth
 
@@ -133,27 +183,7 @@ by default, key is not required (assume local), and all key evaluates to root
 auth: key -> 'root' | 'anonymous'
 ```
 
-# storage
-
-```
-.humility (or via xdg desktop)
-  data
-    chat
-      user_index
-      thread_index
-      thread
-        (thread id)
-      # log
-  config
-    chat
-      auth
-      env
-      config
-      user_settings
-  cache
-    chat
-      model_index
-```
+serve
 
 # data
 
@@ -162,7 +192,7 @@ user_index:
   user id ->
     thread_ids: thread_id[]
 thread_index:
-  thread_id -> 
+  thread_id ->
     title
     folder
     created_at
@@ -174,32 +204,21 @@ thread_index:
 
 # config
 
-auth
+config
+
+```
+# static server config
+
+no_password: true # for local setup (do not check if they are really local)
+```
+
+users
 
 ```
 root: id
 private_keys: id -> private_key
 usernames: string -> id
 passwords: private_key -> password
-```
-
-env
-
-```
-openrouter: sk...
-# kv mapping
-```
-
-config
-
-```
-no_password: true # for local setup (do not check if they are really local)
-```
-
-user_settings
-
-```
-user_settings: user id -> settings
 ```
 
 settings
@@ -231,7 +250,7 @@ chat
   providers: provider name ->
     base_url
     key: 'raw key' or $env_var = $name
-  
+
 web_search: provider name ->
   key = $name
 ```
@@ -279,7 +298,11 @@ you may use dom selector for elements.
 
 # utility
 
-prefer helpers in same file. only create utility for reuse.
+prefer helpers in same file.
+
+only create utility for reuse.
+
+you may separate completely static deps. you dont have to.
 
 ---
 
@@ -312,8 +335,6 @@ perform {action payload timeout}
 send {
   user
   key
-  
+
 }
 ```
-
-

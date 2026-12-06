@@ -12,6 +12,12 @@ no reliance on lib and global this hacks.
 
 async file and subprocess.
 
+---
+
+no logging for now
+
+logs are useless wo event sourcing.
+
 # actions
 
 actions stay in `action/`.
