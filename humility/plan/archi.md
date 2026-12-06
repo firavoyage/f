@@ -28,6 +28,10 @@ source
 
 # action
 
+all actions run on backend.
+
+---
+
 auth
 
 ```
@@ -38,81 +42,71 @@ auth
 if no password, resolve all user key to root and succeed
 otherwise,
 normalize user to user id
-  if username exist then take its user id
-  fallback to user id
+  if username = user exist, take its user id,
+  if user id = user exist, take,
+  otherwise take root user id
 
-normalize key to private key
+auth key
 
 -> { success: boolean }
 
 web will try auth on startup, and display login screen iff fail.
+
+normalize_user user -> user id
+
+auth_key user id key -> boolean
+  succeed if private key = key or private key = user[password = key] matches
 ```
 
+thread
 
+```
+create thread
+  thread id = random id
+  thread = thread_template
+-> thread id
+
+append message
+  thread id
+  message id = random id
+  message
+
+
+
+thread_template: thread = { ... }
+
+thread = {
+  tree: node ->
+    children: message id[]
+    focus?: message id
+  messages: message id -> message
+    role
+    content
+    reasoning? # for role assistant
+    tools? # for role assistant
+    ...
+  # last_message_customization
+}
+
+node = root = number | message_id
+
+```
 
 index
 
 ```
-thread file
+export stringify as serialize, parse as deserialize from yaml
+deconstruct and export parse stringify from json
+
+get thread file thread id
+
+reexport all actions
 ```
 
 thread
 
 ```
 mutate thread...
-```
-
-# utility
-
-generate
-
-```
-generate_openai_stream options listeners -> promise void | error
-
-options: any
-  maybe { base_url, key, model, messages, tools }
-
-listeners:
-  append?
-  finish
-  append_raw?
-  finish_raw?
-```
-
-web/perform_action
-
-```
-let user, key
-
-init_auth user key
-
-perform {action payload timeout}
-
--> promise of response | error
-
-send {
-  user
-  key
-  
-}
-```
-
-web/state
-
-<!-- alternative pattern? no. -->
-
-```
-let foo = 'bar'
-
-app
-  set_foo = use_global(foo)
-
-  set_foo(() => {
-    foo = 123
-  })
-
-  # set_foo = use_global(&foo)
-  set_foo(123) # impossible
 ```
 
 # backend
@@ -282,3 +276,44 @@ to persist or bind url param, set state and subscribe directly below definition.
 no use ref. use global (export) let instead, the same way as zustand store.
 
 you may use dom selector for elements.
+
+# utility
+
+prefer helpers in same file. only create utility for reuse.
+
+---
+
+generate
+
+```
+generate_openai_stream options listeners -> promise void | error
+
+options: any
+  maybe { base_url, key, model, messages, tools }
+
+listeners:
+  append?
+  finish
+  append_raw?
+  finish_raw?
+```
+
+web/perform_action
+
+```
+let user, key
+
+init_auth user key
+
+perform {action payload timeout}
+
+-> promise of response | error
+
+send {
+  user
+  key
+  
+}
+```
+
+

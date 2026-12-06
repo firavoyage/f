@@ -2351,3 +2351,27 @@ they say certain things are not hard but tedious.
 complicated?
 
 ---
+
+a deprecated prototype.
+
+web/state
+
+<!-- alternative pattern? no. -->
+
+```
+let foo = 'bar'
+
+app
+  set_foo = use_global(foo)
+
+  set_foo(() => {
+    foo = 123
+  })
+
+  # set_foo = use_global(&foo)
+  set_foo(123) # impossible
+```
+
+no reason not to use zustand.
+
+---
