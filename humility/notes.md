@@ -137,6 +137,18 @@ maybe title case is only reserved for (marketing) feature names.
 
 well... you do see title case on vscode command palette. reasonable maybe.
 
+<!-- kde hig, gnome hig... -->
+
+---
+
+ux: files integration (cursor)
+
+> an elegant human machine interface for a more civilized age
+
+clearly it should have such feature!
+
+"para".
+
 ---
 
 
