@@ -61,6 +61,10 @@ state
 ```
 # more convenient in memory representation of database
 # may be more up to date than db when you defer syncing for frequent updates before finish
+
+# on auth, load all their threads into thread index
+thread_owner: thread id -> user id
+thread index: thread id -> thread
 ```
 
 init
@@ -125,20 +129,59 @@ list threads
   user
 
 create thread
+  user
   thread id = random id
   thread = thread_template
   title
   folder
 -> thread id
 
+rename thread title
+  thread id
+  title
+
 move thread
   thread id
-  new folder
+  folder
 
-hide thread
+pin thread
   thread id
 
+archive thread
+  thread id
 
+delete thread
+  thread id
+
+focus message
+  thread id
+  parent
+  focus
+
+send message
+  thread id
+  message id = random id
+  message
+  options
+= append message, generate reply
+
+edit message
+  thread id
+  parent
+  focus
+= unset focus on parent, append message, generate reply
+
+modify message
+  thread id
+  message id
+  message
+
+retry
+  thread id
+  message id # user
+= unset focus on message id, generate reply
+
+# below might be sematically private (still exports and handles if called)
 
 append message
   thread id
@@ -150,8 +193,17 @@ generate_reply
   message id = random id
   options: chat options
 
+# update in memory state wo writing to disk
+# only call it when streaming
+mutate thread
+  thread id
+  mutation: new thread | thread -> new thread | thread -> undefined
 
-
+# update in memory state and write to disk
+update thread
+  thread id
+  mutation: new thread | thread -> new thread | thread -> undefined
+  
 thread_template: thread = { ... }
 
 thread = {
@@ -169,6 +221,8 @@ thread = {
 
 node = root = number | message_id
 ```
+
+
 
 index
 
@@ -201,7 +255,9 @@ thread_index:
     folder
     created_at
     updated_at
-    hidden?
+    pinned?
+    archived?
+    deleted?
 
 # log
 ```
