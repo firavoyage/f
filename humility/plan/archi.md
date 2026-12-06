@@ -175,7 +175,12 @@ settings
 # group settings on ux, not here
 # for example, have web_search.providers instead of web_search: {providers, ...}
 
-appearance.
+appearance.language: en | ...
+appearance.color_theme: system | light | dark # color theme refers to dark mode here. design stylesheet is separate (if supported). in vscode color themes are really literally color themes, and light/dark are group labels, coupled. here it's a global attr your design system may take.
+appearance.density: comfortable | compact # -> semantic spacing tokens
+appearance.animation: fluid | reduced # -> semantic transition duration tokens
+behavior
+
 chat.providers: name ->
   base_url
   key: 'raw key' or $env_var = $name

@@ -55567,6 +55567,8 @@ make syntax easier to memorize.
 
 > am i old?
 
+<!-- upd dec 6: solarized light feels great -->
+
 dec 2026
 
 01
