@@ -99,6 +99,50 @@ by default, key is not required (assume local), and all key evaluates to root
 auth: key -> 'root' | 'anonymous'
 ```
 
+# data
+
+```
+user_index:
+  user id ->
+    thread_ids: thread_id[]
+thread_index:
+  thread_id -> 
+    title
+    folder
+    created_at
+    updated_at
+
+# log
+```
+
+# config
+
+config
+
+```
+
+```
+
+auth
+
+```
+root: id
+private_keys: id -> private_key
+usernames: string -> id
+passwords: private_key -> password
+```
+
+env
+
+```
+openrouter: sk...
+# kv mapping
+```
+
+# cache
+
+model_index
+
 # web
 
 use zustand for states. only one global store.

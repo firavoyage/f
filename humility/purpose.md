@@ -2308,4 +2308,19 @@ privacy... admin can techinically inspect anyway. so it's about normal users eac
 
 so maybe it does matter and it's clearly a more general solution in code. let's do it.
 
+<!-- no. it would not simply be a "more general" approach. for single user setup, all threads are owned by root. for separate users (yeah, and occassionally you share), you may have permission files like user -> set of threads, or through fs (folders of uuid). -->
+
+it's trivial to add gating later for agents. fs might not work well. a permission file would suffice.
+
+well, why not.
+
+## 06
+
+created_at and creation_time (ctime) are the same.
+
+updated_at and mtime are the same.
+
+it doesnt matter and clearly llms would prefer the former. though you may feel like nouns personally.
+
 ---
+
