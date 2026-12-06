@@ -32,4 +32,10 @@ users and anonymous hackers are strictly separated via simple private_key lookup
 
 secure isolation among users is out of scope. all users are knowing adults and trusted by admin. they could run bash and do anything as root on server anyway and no need to like docker them. just, on ui layer, separate their threads.
 
+---
+
+for env,
+
+`$env` is favored. `{env: ...}` is deprecated.
+
 

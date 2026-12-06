@@ -113,8 +113,9 @@ auth: key -> 'root' | 'anonymous'
   config
     chat
       auth
-      
       env
+      config
+      user_settings
   cache
     chat
       model_index
@@ -139,16 +140,6 @@ thread_index:
 
 # config
 
-config
-
-```
-user_settings:
-  user -> settings
-
-settings:
-  
-```
-
 auth
 
 ```
@@ -165,9 +156,56 @@ openrouter: sk...
 # kv mapping
 ```
 
+config
+
+```
+no_password: true # for local setup (do not check if they are really local)
+```
+
+user_settings
+
+```
+user_settings: user id -> settings
+```
+
+settings
+
+```
+# generally flat
+# group settings on ux, not here
+# for example, have web_search.providers instead of web_search: {providers, ...}
+
+chat.providers: name ->
+  base_url
+  key: 'raw key' or $env_var = $name
+chat.current_options: chat options
+chat.presets: name -> chat options
+web_search.providers: name ->
+  key: = $name
+```
+
+chat options
+
+```
+model:
+  provider
+  model id
+reasoning_effort?
+```
+
 # cache
 
 model_index
+
+```
+updated_at
+models: model[]
+
+model:
+  id
+  name
+  (metadata such as popularity, price, speed, capabilities, benches)...
+```
 
 # web
 
