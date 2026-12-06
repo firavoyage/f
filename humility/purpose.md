@@ -2383,3 +2383,10 @@ prefer simplicity and convenience over security.
 if you alias like `$name`, it's one loc and you can now safely display and share config.
 
 ---
+
+be clear on db. 
+
+build simpler and more useful in memory representation.
+
+---
+

@@ -18,6 +18,14 @@ no logging for now
 
 logs are useless wo event sourcing.
 
+---
+
+prefer simplicity and convenience over security
+
+resolve `$env` in memory and pass it raw, resolved, everywhere.
+
+though, when writing, you may still wrap in `$name` and write into env.
+
 # actions
 
 actions stay in `action/`.

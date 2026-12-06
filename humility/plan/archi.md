@@ -36,8 +36,9 @@ source
       passwords: user id -> password?
       private_keys: user id -> private key
     chat
-      user_index
-      thread_index
+      user
+        (user id)
+          thread_index
       thread
         (thread id)
       # log
@@ -52,6 +53,39 @@ source
     chat
       model_index
 ```
+
+# backend
+
+state
+
+```
+# more convenient in memory representation of database
+# may be more up to date than db when you defer syncing for frequent updates before finish
+```
+
+init
+
+respond
+
+sync
+
+auth
+
+```
+only two kind of users, root and possible strangers (if on open internet)
+
+no public reg or granular control.
+
+generate a private key (like uuid) if non existing
+
+keys can be aliased
+
+by default, key is not required (assume local), and all key evaluates to root
+
+auth: key -> 'root' | 'anonymous'
+```
+
+serve
 
 # action
 
@@ -73,21 +107,23 @@ normalize user to user id
   if user id = user exist, take,
   otherwise take root user id
 
-auth key
+get private key of the user id
+
+succeed if private key = key or user, password = key -> private key
 
 -> { success: boolean }
 
 web will try auth on startup, and display login screen iff fail.
 
 normalize_user user -> user id
-
-auth_key user id key -> boolean
-  succeed if private key = key or private key = user[password = key] matches
 ```
 
 thread
 
 ```
+list threads
+  user
+
 create thread
   thread id = random id
   thread = thread_template
@@ -152,38 +188,6 @@ get thread file thread id
 
 reexport all actions
 ```
-
-# backend
-
-state (load)
-
-```
-# in memory
-```
-
-init
-
-respond
-
-sync
-
-auth
-
-```
-only two kind of users, root and possible strangers (if on open internet)
-
-no public reg or granular control.
-
-generate a private key (like uuid) if non existing
-
-keys can be aliased
-
-by default, key is not required (assume local), and all key evaluates to root
-
-auth: key -> 'root' | 'anonymous'
-```
-
-serve
 
 # data
 
