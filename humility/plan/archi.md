@@ -175,6 +175,7 @@ settings
 # group settings on ux, not here
 # for example, have web_search.providers instead of web_search: {providers, ...}
 
+appearance.
 chat.providers: name ->
   base_url
   key: 'raw key' or $env_var = $name
