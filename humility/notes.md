@@ -151,4 +151,20 @@ clearly it should have such feature!
 
 ---
 
+ux: multiple pathways (claude)
+
+you can retry below message or reply.
+
+you always switch generated versions below reply, and edits below message.
+
+> If you're writing about the tradeoffs, the academic debate is usually framed as flexibility vs. consistency and learnability. Multiple ways help expert and diverse users, but they can increase cognitive load, make the mental model harder to form, and cause confusion about which method is "correct." Designers often address this by offering one primary path and making alternatives available as shortcuts.
+
+<!-- retries look like edits of same prompt. maybe you could move retry belows into more. ... nil, version are below reply right? -->
+
+---
+
+ux: streamline common ops (pi)
+
+copy on (non empty) select. simple, predictable. more straightforward (though a bit geeky) than "ask about".
+
 
