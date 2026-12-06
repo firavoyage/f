@@ -183,24 +183,23 @@ appearance
   # contrast: system | high | normal
   # dynamic loading = off
 
-  font size # base rem
+  font size: xs sm md (base) lg xl # base rem
 
   wrap long code = off
 
-  auto scroll on send: make newly sent message on top of screen | scroll to bottom on send | scroll to last paragraph | off
-  auto scroll to bottom on open thread = on
+  auto scroll on send: put your message on top | put your message on bottom | scroll to last paragraph of reply | off
+  auto scroll to bottom on open thread = off
 
 chat
   customization: chat options
   # presets: name -> chat options
 
-providers: 
-  chat: provider name ->
+  providers: provider name ->
     base_url
     key: 'raw key' or $env_var = $name
   
-  web_search: provider name ->
-    key = $name
+web_search: provider name ->
+  key = $name
 ```
 
 chat options
