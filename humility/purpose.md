@@ -2322,5 +2322,7 @@ updated_at and mtime are the same.
 
 it doesnt matter and clearly llms would prefer the former. though you may feel like nouns personally.
 
+<!-- wow, rails. legacy! -->
+
 ---
 

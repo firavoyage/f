@@ -99,6 +99,27 @@ by default, key is not required (assume local), and all key evaluates to root
 auth: key -> 'root' | 'anonymous'
 ```
 
+# storage
+
+```
+.humility (or via xdg desktop)
+  data
+    chat
+      user_index
+      thread_index
+      thread
+        (thread id)
+      # log
+  config
+    chat
+      auth
+      
+      env
+  cache
+    chat
+      model_index
+```
+
 # data
 
 ```
@@ -111,6 +132,7 @@ thread_index:
     folder
     created_at
     updated_at
+    hidden?
 
 # log
 ```
@@ -120,7 +142,11 @@ thread_index:
 config
 
 ```
+user_settings:
+  user -> settings
 
+settings:
+  
 ```
 
 auth
