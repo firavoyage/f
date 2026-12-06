@@ -2344,3 +2344,10 @@ anyway, an option is trivial.
 
 ---
 
+idk what complexity means.
+
+they say certain things are not hard but tedious.
+
+complicated?
+
+---

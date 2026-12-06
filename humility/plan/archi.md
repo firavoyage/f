@@ -28,6 +28,28 @@ source
 
 # action
 
+auth
+
+```
+auth
+  user: user name or user id
+  key: password or private key
+
+if no password, resolve all user key to root and succeed
+otherwise,
+normalize user to user id
+  if username exist then take its user id
+  fallback to user id
+
+normalize key to private key
+
+-> { success: boolean }
+
+web will try auth on startup, and display login screen iff fail.
+```
+
+
+
 index
 
 ```
@@ -55,6 +77,24 @@ listeners:
   finish
   append_raw?
   finish_raw?
+```
+
+web/perform_action
+
+```
+let user, key
+
+init_auth user key
+
+perform {action payload timeout}
+
+-> promise of response | error
+
+send {
+  user
+  key
+  
+}
 ```
 
 web/state
