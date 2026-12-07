@@ -350,10 +350,52 @@ n, m in 1, e9
 
 fastpass?
 
+
+
+wa 30%
+
+
+
+5, 5 -> 1 2 3 4 5 -> 0
+
+5, 4 -> 1 2 3 5 4 -> 1
+3 * 1 + 1 * 2
+
+5, 3 -> 1 2 5 4 3 -> 1
+2 * 1 + 1 * 3
+
+-> 1 3 2 5 4
+or 1 * 1 + 2 * 2
+
+5, 2 -> 1 5 4 3 2 -> 2
+
+5, 1 -> 5 4 3 2 1 -> 2
+
+
+
+to make 1 2 3 4 5 a ring...
+
+wait, 5 4 3 2 1 isnt a ring at all.
+
+maybe 5 1 2 3 4.
+to make an element sit on its place, you have to spend a move.
+if they sit on each other, you can reduce one move.
+
+let's see another fastpass.
+
+
+
+wow... the very first intuition works.
+
 */
 
 void solve() {
   readint(a, b);
 
-  prn(ceil(truediv(a - b, 2)));
+  prn(a - b);
 }
+// void solve() {
+//   readint(a, b);
+
+//   prn(ceil(truediv(a - b, 2)));
+// }
