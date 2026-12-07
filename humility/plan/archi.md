@@ -67,6 +67,8 @@ state
 thread_owner: thread id -> user id
 thread index: thread id -> thread
 
+machines
+
 clients # socket, can send
 subscribers: thread id -> subscribers
 
@@ -81,6 +83,10 @@ tools
 
 init
 
+```
+init what should be present (e.g. random ids)
+```
+
 respond
 
 ```
@@ -92,14 +98,34 @@ when machine id is given, proxy the request wo doing anything specific
 sync
 
 ```
-(sync w remotes, send and listen, like state changes)
+# assume no conflict or race cond
+
+# on connection (startup/back online), sync w remotes
+sync
+  merge thread index
+  read new threads
+  read existing threads of different updated at,
+  if the latest one contains the last message of the old one, overwrite,
+  otherwise branch the current one and overwrite
+
+# laptop (behind cgnat maybe) connects to vps, not vice versa
+# techincally they can talk in two way via socket though
+# mobile connect to vps (via server settings if web app hosted elsewhere)
+when connected, they broadcast to each other like any clients
+using standard actions, though incl. some normal users would not trigger
 ```
 
 serve
 
+```
+# hono setup boilerplate
+```
+
 # action
 
 all actions are sent by utility/web/perform and run on backend.
+
+they mutate in memory state and broadcast properly.
 
 ---
 
@@ -188,8 +214,14 @@ send message
 edit message
   thread id
   parent
-  focus
+  message
 = unset focus on parent, append message, generate reply
+
+branch message
+  thread id
+  message id? # last msg, if given, empty its children and unset focus
+  new thread id = random id
+-> new thread id
 
 modify message
   thread id
@@ -226,6 +258,9 @@ abort thread
 # quick mutations are not synced across machines
 
 sync thread index
+
+read thread
+  thread id
 
 set thread
   thread id
@@ -332,19 +367,6 @@ get thread file thread id
 reexport all actions
 ```
 
-remote
-
-```
-# your local laptop may connect to vps, not vice versa
-# though technically they can talk two way via socket
-(manage remote, crud)
-
-# you can reach laptops behind cgnat
-# server: vps
-# remote: laptop
-proxy action
-```
-
 # data
 
 ```
@@ -373,6 +395,10 @@ config
 
 no_password: true # for local setup (do not check if they are really local)
 machine_id = random id # generate and write on init if non existing
+
+remote.url
+remote.username
+remote.password
 ```
 
 users
@@ -577,7 +603,15 @@ build_context thread
 -> messages object for oai compatible api
 ```
 
-web/perform_action
+# utility/web
+
+keyboard
+
+```
+# sth like mousetrap hotkeyjs or tinykeys
+```
+
+perform_action
 
 ```
 let user, key

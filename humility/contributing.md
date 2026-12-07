@@ -45,7 +45,7 @@ never throw or conditionally rethrow in catch. better to simplify abstractions t
 
 for component filenames specifically, use pascal case.
 
-use semantic classes and occassionally add util classes.
+use semantic classes and sometimes util classes.
 
 ```
 .app

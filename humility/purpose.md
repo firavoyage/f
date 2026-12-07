@@ -2413,3 +2413,12 @@ interesting, they still read anyway "for style" as i didnt explicitly ban.
 as usual, i do not export every google search (llm is of no difference than a quick search before) and pi agent reports.
 
 ---
+
+> Which of these do you want to dig into first — sync, auth data shape, or the action dispatch/override mechanism?
+
+yeah!
+
+they think syncing the most complex. lol.
+
+---
+

@@ -48,6 +48,14 @@ rename `.page` as `.prose`.
 
 it styles native html tags (typically rendered md).
 
+---
+
+no longer use base ui. it's still too opinionated despite "headless".
+
+you may use floating ui for popups.
+
+you may bind esc, (re)store focus, intercept tab on first/last element explicitly on modal.
+
 # actions
 
 actions stay in `action/`.
