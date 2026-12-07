@@ -271,7 +271,7 @@ void solve();
 
 // entry
 
-bool is_single_task = true;
+bool is_single_task = false;
 
 bool should_debug = true;
 
@@ -312,10 +312,177 @@ or inc one by 2 and dec another by 2, (parity unchanged).
 for even, you desire n/2. it must be same parity of initial state.
 111110 100110 101010
 
+1111111 1001111 1010111 1010100 ... 0101010
+1111111 0011111 0101111 0101001 0101010
 
+# there is only one solution for odd, and two for even.
+even: 010101 or 101010
+odd: 010101010 or 101010101
+
+actually for any given odd there is only one solution.
+the parity must match.
+simply put, if there is even 0 initially, 
+it must start w 0 eventually.
+
+for even, it doesnt matter and you may start...
+well, you may just try both. (wdym)
+
+0110 0101
+1111 1001 1010
+1111 0011 0101
+
+my intuition is to start from first wrong bit.
+
+
+
+wa 1/21
 
 */
 
 void solve() {
-  
+  readint(n);
+  seq(a, n);
+
+  each(i, 1, n){
+    readchar(c);
+
+    a[i] = c - '0';
+  }
+
+  int zero_count = 0, one_count = 0;
+  each(i, 1, n){
+    if(a[i] == 0){
+      zero_count += 1;
+    }
+    if(a[i] == 1){
+      one_count += 1;
+    }
+  }
+
+  if(n % 2 == 0 && zero_count % 2 != (n / 2) % 2){
+    prn(nil);
+    return;
+  }
+
+  int count = 0; // op
+
+  if(n % 2 == 1){
+    if(zero_count % 2 == 1){
+      // must start w 0
+      each(i, 1, n){
+        if(i % 2 == 1 && a[i] != 0){
+          // should be zero
+          a[i + 1] = !a[i + 1];
+          count += 1;
+        }
+        if(i % 2 == 0 && a[i] != 1){
+          a[i + 1] = !a[i + 1];
+          count += 1;
+        }
+      }
+    }
+    if(zero_count % 2 == 0){
+      // must start w 1
+      each(i, 1, n){
+        if(i % 2 == 1 && a[i] != 1){
+          a[i + 1] = !a[i + 1];
+          count += 1;
+        }
+        if(i % 2 == 0 && a[i] != 0){
+          a[i + 1] = !a[i + 1];
+          count += 1;
+        }
+      }
+    }
+  } 
+  if(n % 2 == 0){
+    each(i, 2, n){
+      if(a[i] == a[i - 1]){
+        a[i] = !a[i];
+        a[i + 1] = !a[i + 1];
+        count += 1;
+      }
+    }
+    // int count_a = 0;
+
+    // seq(c, n); // copy
+    // each(i, 1, n){
+    //   c[i] = a[i];
+    // }
+    // each(i, 2, n){
+    //   if(c[i] == c[i - 1]){
+    //     c[i] = !c[i];
+    //     count_a += 1;
+    //   }
+    // }
+  }
+
+  prn(count);
 }
+// void solve() {
+//   readint(n);
+//   seq(a, n);
+
+//   each(i, 1, n){
+//     readchar(c);
+
+//     a[i] = c - '0';
+//   }
+
+//   int zero_count = 0, one_count = 0;
+//   each(i, 1, n){
+//     if(a[i] == 0){
+//       zero_count += 1;
+//     }
+//     if(a[i] == 1){
+//       one_count += 1;
+//     }
+//   }
+
+//   if(n % 2 == 0 && zero_count % 2 != (n / 2) % 2){
+//     prn(nil);
+//     return;
+//   }
+
+//   int count = 0; // op
+
+//   if(n % 2 == 1){
+//     if(zero_count % 2 == 1){
+//       // must start w 0
+//       each(i, 1, n){
+//         if(i % 2 == 1 && a[i] != 0){
+//           // should be zero
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//         if(i % 2 == 0 && a[i] != 1){
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//       }
+//     }
+//     if(zero_count % 2 == 0){
+//       // must start w 1
+//       each(i, 1, n){
+//         if(i % 2 == 1 && a[i] != 1){
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//         if(i % 2 == 0 && a[i] != 0){
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//       }
+//     }
+//   } 
+//   if(n % 2 == 0){
+//     each(i, 2, n){
+//       if(a[i] == a[i - 1]){
+//         a[i] = !a[i];
+//         count += 1;
+//       }
+//     }
+//   }
+
+//   prn(count);
+// }
