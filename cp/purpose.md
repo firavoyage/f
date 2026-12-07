@@ -1,6 +1,6 @@
 purpose
 
-oct 2026
+# oct 2026
 
 23
 
@@ -461,7 +461,7 @@ finally.
 
 looks great.
 
-nov 2026
+# nov 2026
 
 02
 
@@ -481,19 +481,19 @@ i could not work it out.
 
 p b.
 
-# 21
+## 21
 
 disable ctrl enter for semicolon extension.
 
 consistency.
 
-# 28
+## 28
 
 maybe you would rather take `能力全面提升综合题单`.
 
 or usaco guide maybe.
 
-# 30
+## 30
 
 let's have large ide font size.
 
@@ -507,4 +507,43 @@ if you could not alias append to both `push` and `push_back`, rather not alias a
 
 same for `has`/`size`/`count`/`last = size - 1`.
 
+# dec 2026
 
+## 07
+
+i can view code of others in past contests.
+
+so damn interesting. Dgyrfbn8 uses sort rbegin rend instead of begin end...
+
+how does it work?
+
+yeah, expected, asc or desc. but...
+
+sorting shouldnt impact... i guess.
+
+just sort should take the elements as set...
+
+ok, it's the same, cpp puts the element on the "start", which you assign as "rbegin" (end). hacky!
+
+```cpp
+    for(int i=n-2;i>=0;i--){
+        v[i]+=v[i+1];
+        
+    }
+```
+
+so damn weird.
+
+```cpp
+  auto sum_delta = prefix_sum(delta, 1, n);
+```
+
+builtin binary search?
+
+```cpp
+auto it = lower_bound(v.begin(),v.end(),t,greater<int>())-v.begin();
+```
+
+is it really iterator or index?
+
+---

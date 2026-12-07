@@ -586,6 +586,7 @@ cp: <!-- algorithms -->
 - fft ntt
 - segtree block decomposition
 - player sister qingchu
+- cpp syntax sort rbegin rend
 
 pm:
 
