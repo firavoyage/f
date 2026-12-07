@@ -68,7 +68,7 @@ thread index: thread id -> thread
 
 subscribers: thread id -> subscribers
 
-
+is_active: thread id -> boolean
 ```
 
 init
@@ -423,6 +423,7 @@ login
 c/thread id
 s/thread id (shared readonly copy)
 file?path=...
+... (terminal, ...)
 
 (any page)?(param)=(value) # if the state takes
 ```
@@ -453,12 +454,37 @@ app
   modal
 
 chat
-  page.scroll
+  conversation.scroll
+    message role = user expanded? # :not expanded -> max height
+      textarea.message_prose
+      message controls
+    message role = assistant
+      message_prose.prose # prose styles html tags
+      message controls
+    message...
   prompt
+    prompt_field.scroll
+      textarea # global field-sizing: content;
 
 file
   folder | markdown | code | ... | text
   # will have
+```
+
+---
+
+settings
+
+```
+appearance
+chat # default tab
+providers
+  chat
+  web search
+server
+  server = current main url
+  username?
+  password?
 ```
 
 # utility

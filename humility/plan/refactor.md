@@ -36,6 +36,18 @@ better out of box support (e.g. ctrl click, shift click, ctrl enter). the only w
 
 a forced bottom hint is acceptable and maybe nice to have. have clear routing.
 
+---
+
+deprecate `<Scroll>` in favor of native css.
+
+just attach `.scroll` to the container.
+
+---
+
+rename `.page` as `.prose`.
+
+it styles native html tags (typically rendered md).
+
 # actions
 
 actions stay in `action/`.
