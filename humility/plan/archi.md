@@ -66,31 +66,30 @@ state
 thread_owner: thread id -> user id
 thread index: thread id -> thread
 
+clients # socket, can send
 subscribers: thread id -> subscribers
 
 is_active: thread id -> boolean
+
+# crud (actions can be overriden, i.e. decorated/hooked)
+actions
+
+# crud (await import extensions)
+tools
 ```
 
 init
 
 respond
 
+```
+call action and send back
+```
+
 sync
 
-auth
-
 ```
-only two kind of users, root and possible strangers (if on open internet)
-
-no public reg or granular control.
-
-generate a private key (like uuid) if non existing
-
-keys can be aliased
-
-by default, key is not required (assume local), and all key evaluates to root
-
-auth: key -> 'root' | 'anonymous'
+(sync w remotes, send and listen, like state changes)
 ```
 
 serve
@@ -101,7 +100,7 @@ all actions are sent by utility/web/perform and run on backend.
 
 ---
 
-auth once on respond. do not check permissions on any actions, prefer trust.
+auth once on respond. trust them, do not check permissions on any actions.
 
 ---
 
@@ -316,6 +315,19 @@ get thread file thread id
 reexport all actions
 ```
 
+remote
+
+```
+# your local laptop may connect to vps, not vice versa
+# though technically they can talk two way via socket
+(manage remote, crud)
+
+# you can reach laptops behind cgnat
+# server: vps
+# remote: laptop
+proxy action
+```
+
 # data
 
 ```
@@ -483,9 +495,17 @@ providers
   web search
 server
   server = current main url
+
+  remote?
   username?
   password?
 ```
+
+prefer switch over checkbox for boolean
+
+prefer (multi)select over radio for union
+
+have dedicated components for ux
 
 # utility
 
