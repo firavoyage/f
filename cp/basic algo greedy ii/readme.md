@@ -2,7 +2,9 @@ greedy ii
 
 # til
 
+p
 
+make it clear and mathematical. do not hack it.
 
 # wonderings
 
@@ -42,6 +44,8 @@ readint and read,
 readseq and read_vec
 
 footguns.
+
+well anyway maybe i have no simple way to do it in cp cpp.
 
 ---
 

@@ -6,7 +6,8 @@ using namespace std;
 
 // closed interval
 #define each(i, a, b) for (int i = a; i <= b; i += 1)
-#define reveach(i, b, a) for (int i = b; i >= a; i -= 1)
+#define reveach(i, b, a) \
+  for (int i = b; i >= a; i -= 1)
 
 #define int long long
 #define float double
@@ -14,9 +15,11 @@ using namespace std;
 
 using dict = unordered_map<int, int>;
 using max_queue = priority_queue<int>;
-using min_queue = priority_queue<int, vector<int>, greater<int>>;
+using min_queue =
+    priority_queue<int, vector<int>, greater<int>>;
 
-#define D(key_type, type, a) unordered_map<key_type, type> a;
+#define D(key_type, type, a) \
+  unordered_map<key_type, type> a;
 #define V(type, a, n) vector<type> a(n + 5);
 
 #define readint(...) \
@@ -158,18 +161,24 @@ auto copy_vec(auto a) {
 
 auto format_float(auto number, auto precision) {
   char buf[64];
-  snprintf(buf, sizeof(buf), "%.*f", (precision), (double)(number));
+  snprintf(buf, sizeof(buf), "%.*f", (precision),
+           (double)(number));
   return string(buf);
 }
 
 // math
 
-auto truediv = [](auto a, auto b) { return double(a) / b; };
+auto truediv = [](auto a, auto b) {
+  return double(a) / b;
+};
 
-auto floordiv = [](auto a, auto b) { return floor(double(a) / b); };
+auto floordiv = [](auto a, auto b) {
+  return floor(double(a) / b);
+};
 
 auto divmod = [](auto numerator, auto denominator) {
-  auto quotient = numerator / denominator, remainder = numerator % denominator;
+  auto quotient = numerator / denominator,
+       remainder = numerator % denominator;
   return make_pair(quotient, remainder);
 };
 
@@ -193,7 +202,9 @@ auto mod_inverse(int n, int mod = modulo) {
 
 auto ln = [](auto a) { return log(a); };
 
-auto logab = [](auto a, auto b) { return ln(a) / ln(b); };
+auto logab = [](auto a, auto b) {
+  return ln(a) / ln(b);
+};
 
 auto comb(int n, int r, int mod = modulo) {
   if (r < 0 || r > n) return 0;
@@ -205,7 +216,9 @@ auto comb(int n, int r, int mod = modulo) {
 
   auto result = 1;
   each(i, 1, r) {
-    result = (result * (n - r + i) * mod_inverse(i, mod)) % mod;
+    result =
+        (result * (n - r + i) * mod_inverse(i, mod)) %
+        mod;
   }
   return result;
 }
@@ -233,7 +246,8 @@ auto min_seq(auto&& a, auto l, auto r) {
 auto min_(auto... numbers) {
   auto minimum = inf;
 
-  ((minimum = (numbers < minimum) ? numbers : minimum), ...);
+  ((minimum = (numbers < minimum) ? numbers : minimum),
+   ...);
 
   return minimum;
 }
@@ -251,7 +265,8 @@ auto max_seq(auto&& a, auto l, auto r) {
 auto max_(auto... numbers) {
   auto maximum = -inf;
 
-  ((maximum = (numbers > maximum) ? numbers : maximum), ...);
+  ((maximum = (numbers > maximum) ? numbers : maximum),
+   ...);
 
   return maximum;
 }
@@ -313,60 +328,92 @@ easy.
 for each dmg, if it doesnt kill,
 you spend another turn, if rem mul >= 2
 
+
+
+wa 3/5
+
 */
 
 void solve() {
   readint(n, m, hp);
-  // n mul, m dmg
 
   seq(a, n);
   seq(b, m);
-  seq(c, m + n);
 
   read_vec(a, 1, n);
   read_vec(b, 1, m);
-  // readseq(a, 1, n);
-  // readseq(b, 1, m);
 
+  // mul
   sort(a, 1, n);
+  // dmg
   sort(b, 1, m);
 
-  int count = m;
-  each(i, 1, m){
-    c[i] = a[i];
-  }
+  int count = 0;
+  int j = n;
+  reveach(i, m, 1) {
+    int dmg = b[i];
+    if (hp > dmg && j >= 1 && a[j] >= 2) {
+      count += 2;
 
-  reveach(i, m, 1){
-    int j = n - (m - i);
+      int mul = a[j];
+      hp -= dmg * mul;
+      j -= 1;
+    } else {
+      count += 1;
 
-    if(j < 1){
-      break;
+      hp -= dmg;
     }
 
-    int mul = a[j];
-    mul -= 1;
-
-    count += 1;
-    c[count] = b[i] * mul;
-  }
-
-  sort(c, 1, count);
-
-  int tc = 0; // turn count
-
-  reveach(i, count, 1){
-    tc += 1;
-    hp -= c[i];
-    if(hp <= 0){
+    if (hp <= 0) {
       break;
     }
   }
-  if(hp > 0){
+
+  if (hp >= 1) {
     prn(nil);
   } else {
-    prn(tc);
+    prn(count);
   }
 }
+// void solve() {
+//   readint(n, m, hp);
+
+//   seq(a, n);
+//   seq(b, m);
+
+//   read_vec(a, 1, n);
+//   read_vec(b, 1, m);
+
+//   // mul
+//   sort(a, 1, n);
+//   // dmg
+//   sort(b, 1, m);
+
+//   int count = 0;
+//   int j = n;
+//   reveach(i, m, 1){
+//     count += 1;
+//     int dmg = b[i];
+//     hp -= dmg;
+//     if(hp >= 1){
+//       if(j >= 1){
+//         int mul = a[j];
+//         if(mul >= 2){
+//           count += 1;
+//           hp -= dmg * (mul - 1);
+//           j -= 1;
+//         }
+//       }
+//     } else {
+//       break;
+//     }
+//   }
+//   if(hp >= 1){
+//     prn(nil);
+//   } else {
+//     prn(count);
+//   }
+// }
 // void solve() {
 //   readint(n, m, hp);
 //   // n mul, m dmg
