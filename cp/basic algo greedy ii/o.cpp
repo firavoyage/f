@@ -6,7 +6,8 @@ using namespace std;
 
 // closed interval
 #define each(i, a, b) for (int i = a; i <= b; i += 1)
-#define reveach(i, b, a) for (int i = b; i >= a; i -= 1)
+#define reveach(i, b, a) \
+  for (int i = b; i >= a; i -= 1)
 
 #define int long long
 #define float double
@@ -14,9 +15,11 @@ using namespace std;
 
 using dict = unordered_map<int, int>;
 using max_queue = priority_queue<int>;
-using min_queue = priority_queue<int, vector<int>, greater<int>>;
+using min_queue =
+    priority_queue<int, vector<int>, greater<int>>;
 
-#define D(key_type, type, a) unordered_map<key_type, type> a;
+#define D(key_type, type, a) \
+  unordered_map<key_type, type> a;
 #define V(type, a, n) vector<type> a(n + 5);
 
 #define readint(...) \
@@ -158,18 +161,24 @@ auto copy_vec(auto a) {
 
 auto format_float(auto number, auto precision) {
   char buf[64];
-  snprintf(buf, sizeof(buf), "%.*f", (precision), (double)(number));
+  snprintf(buf, sizeof(buf), "%.*f", (precision),
+           (double)(number));
   return string(buf);
 }
 
 // math
 
-auto truediv = [](auto a, auto b) { return double(a) / b; };
+auto truediv = [](auto a, auto b) {
+  return double(a) / b;
+};
 
-auto floordiv = [](auto a, auto b) { return floor(double(a) / b); };
+auto floordiv = [](auto a, auto b) {
+  return floor(double(a) / b);
+};
 
 auto divmod = [](auto numerator, auto denominator) {
-  auto quotient = numerator / denominator, remainder = numerator % denominator;
+  auto quotient = numerator / denominator,
+       remainder = numerator % denominator;
   return make_pair(quotient, remainder);
 };
 
@@ -193,7 +202,9 @@ auto mod_inverse(int n, int mod = modulo) {
 
 auto ln = [](auto a) { return log(a); };
 
-auto logab = [](auto a, auto b) { return ln(a) / ln(b); };
+auto logab = [](auto a, auto b) {
+  return ln(a) / ln(b);
+};
 
 auto comb(int n, int r, int mod = modulo) {
   if (r < 0 || r > n) return 0;
@@ -205,7 +216,9 @@ auto comb(int n, int r, int mod = modulo) {
 
   auto result = 1;
   each(i, 1, r) {
-    result = (result * (n - r + i) * mod_inverse(i, mod)) % mod;
+    result =
+        (result * (n - r + i) * mod_inverse(i, mod)) %
+        mod;
   }
   return result;
 }
@@ -233,7 +246,8 @@ auto min_seq(auto&& a, auto l, auto r) {
 auto min_(auto... numbers) {
   auto minimum = inf;
 
-  ((minimum = (numbers < minimum) ? numbers : minimum), ...);
+  ((minimum = (numbers < minimum) ? numbers : minimum),
+   ...);
 
   return minimum;
 }
@@ -251,7 +265,8 @@ auto max_seq(auto&& a, auto l, auto r) {
 auto max_(auto... numbers) {
   auto maximum = -inf;
 
-  ((maximum = (numbers > maximum) ? numbers : maximum), ...);
+  ((maximum = (numbers > maximum) ? numbers : maximum),
+   ...);
 
   return maximum;
 }
@@ -299,10 +314,47 @@ signed main() {
 
 /*
 
-a i = c + 
+a i = c + k * (i - 1)
+
+for even k, it's the parity of c.
+
+for odd k, it depends only on l r (to calc the parity
+of most).
+
+if l r odd, odd is more
+if l r even, even is more
+if l r different, same
+
+is odd c k i
+  (c % 2 + (k % 2) * ((i - 1) % 2)) % 2 == 1
 
 */
 
+bool is_odd(int c, int k, int i) {
+  return (c % 2 + (k % 2) * ((i - 1) % 2)) % 2 == 1;
+}
+
 void solve() {
-  
+  readint(c, k, q);
+
+  each(i, 1, q) {
+    readint(l, r);
+
+    // odd more 1, even -1, same 0
+    if (k % 2 == 0) {
+      if (c % 2 == 1) {
+        prn(1);
+      } else {
+        prn(-1);
+      }
+    } else {
+      if (is_odd(c, k, l) && is_odd(c, k, r)) {
+        prn(1);
+      } else if (!is_odd(c, k, l) && !is_odd(c, k, r)) {
+        prn(-1);
+      } else {
+        prn(0);
+      }
+    }
+  }
 }

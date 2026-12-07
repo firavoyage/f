@@ -37,4 +37,11 @@ just resubmit
 
 ---
 
+readint and read,
+
+readseq and read_vec
+
+footguns.
+
+---
 
