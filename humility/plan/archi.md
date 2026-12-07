@@ -419,8 +419,11 @@ models: model[]
 ```
 login
 # signup out of scope
+
 c/thread id
 s/thread id (shared readonly copy)
+file?path=...
+
 (any page)?(param)=(value) # if the state takes
 ```
 
@@ -438,6 +441,26 @@ no use ref. use global (export) let instead, the same way as zustand store.
 
 you may use dom selector for elements.
 
+---
+
+structure
+
+```
+app
+  sidebar
+  main
+    chat | file | ...
+  modal
+
+chat
+  page.scroll
+  prompt
+
+file
+  folder | markdown | code | ... | text
+  # will have
+```
+
 # utility
 
 prefer helpers in same file.
@@ -451,7 +474,7 @@ you may separate completely static deps. you dont have to.
 generate
 
 ```
-generate_openai_stream options listeners -> promise void | error
+generate_openai_stream options listeners abort -> promise void | error
 
 options: any
   maybe { base_url, key, model, messages, tools }
@@ -461,6 +484,8 @@ listeners:
   finish
   append_raw?
   finish_raw?
+
+abort: {current: () => abort if possible}
 ```
 
 thread
