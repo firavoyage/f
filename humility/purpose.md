@@ -2398,4 +2398,18 @@ you can remote control your laptop if it's on. you may think vps as nothing but 
 
 dont quite feel you would do everything everywhere simultaneously, esp wo multi user feature.
 
+---
 
+maybe you will center the prompt like friendly chatbots on new thread, and make it new tab (instead of "intention").
+
+you already lack vimium omnibox anyway for years on intention and it works fine.
+
+for urls, you may choose to open? fine to just send to agents.
+
+---
+
+interesting, they still read anyway "for style" as i didnt explicitly ban.
+
+as usual, i do not export every google search (llm is of no difference than a quick search before) and pi agent reports.
+
+---

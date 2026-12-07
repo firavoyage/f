@@ -179,4 +179,10 @@ terminal is quite powerful. how do you use semantic colors here.
 
 ---
 
+ux: streamline common general follow ups (gemini)
+
+builtin "double check"
+
+---
+
 

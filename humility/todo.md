@@ -329,6 +329,10 @@ use case: analyze py intro pre issues
 
 ## backlog
 
+import pi agent threads
+
+---
+
 steer message.
 
 you may abort explicitly. it's same, practically.
