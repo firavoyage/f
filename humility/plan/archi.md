@@ -471,6 +471,21 @@ chat
       textarea.message_prose
       message controls
     message role = assistant
+      message_details
+        summary Worked for 10s
+        details
+          message_reasoning
+            summary Reasoning
+            details
+          message_tool
+            summary Write some file
+            details
+          message_reasoning
+            summary Reasoning
+            details
+          message_tool
+            summary Search for some query on the web
+            details
       message_prose.prose # prose styles html tags
       message controls
     message...
