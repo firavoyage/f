@@ -6,7 +6,8 @@ using namespace std;
 
 // closed interval
 #define each(i, a, b) for (int i = a; i <= b; i += 1)
-#define reveach(i, b, a) for (int i = b; i >= a; i -= 1)
+#define reveach(i, b, a) \
+  for (int i = b; i >= a; i -= 1)
 
 #define int long long
 #define float double
@@ -14,9 +15,11 @@ using namespace std;
 
 using dict = unordered_map<int, int>;
 using max_queue = priority_queue<int>;
-using min_queue = priority_queue<int, vector<int>, greater<int>>;
+using min_queue =
+    priority_queue<int, vector<int>, greater<int>>;
 
-#define D(key_type, type, a) unordered_map<key_type, type> a;
+#define D(key_type, type, a) \
+  unordered_map<key_type, type> a;
 #define V(type, a, n) vector<type> a(n + 5);
 
 #define readint(...) \
@@ -158,18 +161,24 @@ auto copy_vec(auto a) {
 
 auto format_float(auto number, auto precision) {
   char buf[64];
-  snprintf(buf, sizeof(buf), "%.*f", (precision), (double)(number));
+  snprintf(buf, sizeof(buf), "%.*f", (precision),
+           (double)(number));
   return string(buf);
 }
 
 // math
 
-auto truediv = [](auto a, auto b) { return double(a) / b; };
+auto truediv = [](auto a, auto b) {
+  return double(a) / b;
+};
 
-auto floordiv = [](auto a, auto b) { return floor(double(a) / b); };
+auto floordiv = [](auto a, auto b) {
+  return floor(double(a) / b);
+};
 
 auto divmod = [](auto numerator, auto denominator) {
-  auto quotient = numerator / denominator, remainder = numerator % denominator;
+  auto quotient = numerator / denominator,
+       remainder = numerator % denominator;
   return make_pair(quotient, remainder);
 };
 
@@ -193,7 +202,9 @@ auto mod_inverse(int n, int mod = modulo) {
 
 auto ln = [](auto a) { return log(a); };
 
-auto logab = [](auto a, auto b) { return ln(a) / ln(b); };
+auto logab = [](auto a, auto b) {
+  return ln(a) / ln(b);
+};
 
 auto comb(int n, int r, int mod = modulo) {
   if (r < 0 || r > n) return 0;
@@ -205,7 +216,9 @@ auto comb(int n, int r, int mod = modulo) {
 
   auto result = 1;
   each(i, 1, r) {
-    result = (result * (n - r + i) * mod_inverse(i, mod)) % mod;
+    result =
+        (result * (n - r + i) * mod_inverse(i, mod)) %
+        mod;
   }
   return result;
 }
@@ -233,7 +246,8 @@ auto min_seq(auto&& a, auto l, auto r) {
 auto min_(auto... numbers) {
   auto minimum = inf;
 
-  ((minimum = (numbers < minimum) ? numbers : minimum), ...);
+  ((minimum = (numbers < minimum) ? numbers : minimum),
+   ...);
 
   return minimum;
 }
@@ -251,7 +265,8 @@ auto max_seq(auto&& a, auto l, auto r) {
 auto max_(auto... numbers) {
   auto maximum = -inf;
 
-  ((maximum = (numbers > maximum) ? numbers : maximum), ...);
+  ((maximum = (numbers > maximum) ? numbers : maximum),
+   ...);
 
   return maximum;
 }
@@ -300,7 +315,8 @@ signed main() {
 /*
 
 for odd, it can always work.
-for even n, it fails iff it has odd 0 (or odd 1) at start.
+for even n, it fails iff it has odd 0 (or odd 1) at
+start.
 
 111 100 010
 111 001 010
@@ -313,10 +329,11 @@ for even n, it fails iff it has odd 0 (or odd 1) at start.
 111111 100111 101011 101101 110101...
 111111 100111 101011 101101 011101...
 you can either swap 01 (unchanged)
-or inc one by 2 and dec another by 2, (parity unchanged).
+or inc one by 2 and dec another by 2, (parity
+unchanged).
 
-for even, you desire n/2. it must be same parity of initial state.
-111110 100110 101010
+for even, you desire n/2. it must be same parity of
+initial state. 111110 100110 101010
 
 1111111 1001111 1010111 1010100 ... 0101010
 1111111 0011111 0101111 0101001 0101010
@@ -327,7 +344,7 @@ odd: 010101010 or 101010101
 
 actually for any given odd there is only one solution.
 the parity must match.
-simply put, if there is even 0 initially, 
+simply put, if there is even 0 initially,
 it must start w 0 eventually.
 
 for even, it doesnt matter and you may start...
@@ -349,91 +366,101 @@ still wa 3/21
 
 */
 
+void flip(auto&& a, int i) {
+  a[i] = !a[i];
+  a[i + 1] = !a[i + 1];
+}
+
+int count(int n, auto current, auto expected) {
+  int c = 0;
+  each(i, 1, n - 1) {
+    if (current[i] != expected[i]) {
+      c += 1;
+      flip(current, i);
+    }
+  }
+
+  return c;
+}
+
 void solve() {
   readint(n);
   seq(a, n);
+  seq(expected, n);
 
-  each(i, 1, n){
+  each(i, 1, n) {
     readchar(c);
 
     a[i] = c - '0';
   }
 
   int zero_count = 0, one_count = 0;
-  each(i, 1, n){
-    if(a[i] == 0){
+  each(i, 1, n) {
+    if (a[i] == 0) {
       zero_count += 1;
     }
-    if(a[i] == 1){
+    if (a[i] == 1) {
       one_count += 1;
     }
   }
 
-  if(n % 2 == 0 && zero_count % 2 != (n / 2) % 2){
-    prn(nil);
-    return;
+  int result;
+
+  if (n % 2 == 0) {
+    if (zero_count % 2 != (n / 2) % 2) {
+      // iff one count mismatches
+      prn(nil);
+      return;
+    }
+
+    // 1010
+    each(i, 1, n) {
+      expected[i] = i % 2;
+    }
+
+    int choice_a = count(n, a, expected);
+
+    // 0101
+    each(i, 1, n) {
+      expected[i] = !(i % 2);
+    }
+    int choice_b = count(n, a, expected);
+
+    result = min(choice_a, choice_b);
+  } else {
+    if (zero_count % 2 == (n / 2 + 1) % 2) {
+      // 01010
+      each(i, 1, n) {
+        expected[i] = !(i % 2);
+      }
+
+      result = count(n, a, expected);
+    } else {
+      // 10101
+      each(i, 1, n) {
+        expected[i] = i % 2;
+      }
+
+      result = count(n, a, expected);
+    }
+    // if (zero_count % 2 == 1) {
+    //   // 01010
+    //   each(i, 1, n) {
+    //     expected[i] = !(i % 2);
+    //   }
+
+    //   result = count(n, a, expected);
+    // } else {
+    //   // 10101
+    //   each(i, 1, n) {
+    //     expected[i] = i % 2;
+    //   }
+
+    //   result = count(n, a, expected);
+    // }
   }
 
-  int count = 0; // op
-
-  if(n % 2 == 1){
-    if(zero_count % 2 == 1){
-      // must start w 0
-      each(i, 1, n){
-        if(i % 2 == 1 && a[i] != 0){
-          // should be zero
-          a[i + 1] = !a[i + 1];
-          count += 1;
-        }
-        if(i % 2 == 0 && a[i] != 1){
-          a[i + 1] = !a[i + 1];
-          count += 1;
-        }
-      }
-    }
-    if(zero_count % 2 == 0){
-      // must start w 1
-      each(i, 1, n){
-        if(i % 2 == 1 && a[i] != 1){
-          a[i + 1] = !a[i + 1];
-          count += 1;
-        }
-        if(i % 2 == 0 && a[i] != 0){
-          a[i + 1] = !a[i + 1];
-          count += 1;
-        }
-      }
-    }
-  } 
-  if(n % 2 == 0){
-    int count_a = 0, count_b = 0;
-
-    auto tmp = copy(a);
-    each(i, 2, n){
-      if(tmp[i] == tmp[i - 1]){
-        tmp[i] = !tmp[i];
-        tmp[i + 1] = !tmp[i + 1];
-        count_a += 1;
-      }
-    }
-
-    tmp = copy(a);
-    tmp[1] = !tmp[1];
-    if(n >= 2){
-      tmp[2] = !tmp[2];
-    }
-    each(i, 2, n){
-      if(tmp[i] == tmp[i - 1]){
-        tmp[i] = !tmp[i];
-        tmp[i + 1] = !tmp[i + 1];
-        count_b += 1;
-      }
-    }
-
-    count = min(count_a, count_b);
-  }
-
-  prn(count);
+  prn(result);
 }
 // void solve() {
 //   readint(n);
@@ -490,7 +517,7 @@ void solve() {
 //         }
 //       }
 //     }
-//   } 
+//   }
 //   if(n % 2 == 0){
 //     int count_a = 0, count_b = 0;
 
@@ -576,7 +603,7 @@ void solve() {
 //         }
 //       }
 //     }
-//   } 
+//   }
 //   if(n % 2 == 0){
 //     each(i, 2, n){
 //       if(a[i] == a[i - 1]){
@@ -656,7 +683,7 @@ void solve() {
 //         }
 //       }
 //     }
-//   } 
+//   }
 //   if(n % 2 == 0){
 //     each(i, 2, n){
 //       if(a[i] == a[i - 1]){
