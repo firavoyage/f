@@ -30,4 +30,11 @@ how easy and comfortable is it to use vimium to navigate through links or to cli
 
 use only web tools. write /home/fira/Documents/f/humility/docs/chatbot user sentiment.md, like features and ux.
 
+---
+
+read plan/archi and plan/refactor, discuss w me, do not check current impl
+
+---
+
+
 

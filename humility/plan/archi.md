@@ -65,7 +65,7 @@ state
 
 # on auth, load all their threads into thread index
 thread_owner: thread id -> user id
-thread index: thread id -> thread
+threads: thread id -> thread
 
 machines
 
@@ -407,7 +407,7 @@ users
 root: id
 private_keys: id -> private_key
 usernames: string -> id
-passwords: private_key -> password
+passwords: user_id -> password
 ```
 
 settings
