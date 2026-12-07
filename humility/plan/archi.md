@@ -65,6 +65,10 @@ state
 # on auth, load all their threads into thread index
 thread_owner: thread id -> user id
 thread index: thread id -> thread
+
+subscribers: thread id -> subscribers
+
+
 ```
 
 init
@@ -140,6 +144,16 @@ create thread
   folder
 -> thread id
 
+subscribe thread
+  thread id
+
+  add to subscribers, broadcast set thread
+
+unsubscribe thread
+  thread id
+
+  remove from subs
+
 rename thread title
   thread id
   title
@@ -185,6 +199,27 @@ retry
   message id # user
 = unset focus on message id, generate reply
 
+steer message
+  thread id
+  message id = random id
+  message
+  options
+= send if already inactive
+= append to steered messages
+
+queue message
+  thread id
+  message id = random id
+  message
+  options
+= send if already inactive
+= append to queued messages
+
+abort thread
+  thread id
+
+  stop all active tool calls
+
 # below might be sematically private (still exports and handles if called)
 
 append message
@@ -197,6 +232,42 @@ generate_reply
   message id = random id
   options: chat options
 
+  append empty reply,
+  build context, 
+  generate openai stream,
+    append(delta of key -> string): mutate thread, on that message, map delta, init key as '' if non existing, concat string,
+    finish(message): update thread, set that message
+    # append raw, finish raw
+  parse tools
+  if steered msgs,
+    cancel all tools,
+    append all steered,
+    generate
+  otherwise if tools
+    call tools sequentially
+    when the last one finishes, generate
+  otherwise if queued msgs,
+    append all,
+    generate
+
+call_tool
+  thread id
+  message id = random id
+  id # tool id
+  name
+  arguments
+
+  append empty tool result,
+  get tool from registry, call it, 
+  handle append and finish like generate
+
+cancel_tool
+  thread id
+  message id = random id
+  id # tool id
+
+  append empty tool result
+
 # update in memory state wo writing to disk
 # only call it when streaming
 mutate thread
@@ -207,7 +278,7 @@ mutate thread
 update thread
   thread id
   mutation: new thread | thread -> new thread | thread -> undefined
-  
+
 thread_template: thread = { ... }
 
 thread = {
@@ -338,8 +409,6 @@ model_index
 ```
 updated_at
 models: model[]
-
-model:
   id
   name
   (metadata such as popularity, price, speed, capabilities, benches)...
@@ -349,6 +418,7 @@ model:
 
 ```
 login
+# signup out of scope
 c/thread id
 s/thread id (shared readonly copy)
 (any page)?(param)=(value) # if the state takes
@@ -398,6 +468,10 @@ thread
 ```
 build_focus_path thread root = 0
 -> message_id[]
+
+build_context thread
+  concat consecutive user messages or replies
+-> messages object for oai compatible api
 ```
 
 web/perform_action
@@ -408,12 +482,11 @@ let user, key
 init_auth user key
 
 perform {action payload timeout}
-
+  send {
+    user
+    key
+    action
+    payload
+  }
 -> promise of response | error
-
-send {
-  user
-  key
-
-}
 ```
