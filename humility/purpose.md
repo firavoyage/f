@@ -2388,5 +2388,14 @@ be clear on db.
 
 build simpler and more useful in memory representation.
 
----
+## 07
+
+you chat on laptop. it will work out of box.
+
+you chat on phone. web searches and bash can happen on server. you may preinstall "deps" that would take minutes (e.g. node, pnpm, bun, uv, go, rustc, g++, ...). you dont have a laptop that is on, and you can have automation. it will be simpler and actually more reliable, though maybe less intuitive. thread updates sync to your laptop, so you can view later. it will broadcast if connected. and it will force a sync on wakeup.
+
+you can remote control your laptop if it's on. you may think vps as nothing but a cgnat proxy. maybe it just exposes the perform api and your vps will act as the client.
+
+dont quite feel you would do everything everywhere simultaneously, esp wo multi user feature.
+
 
