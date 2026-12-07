@@ -42,6 +42,7 @@ source
       thread
         (thread id)
       # log
+    object # content addressed storage for images attachments artifacts
   config
     chat
       config

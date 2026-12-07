@@ -26,4 +26,9 @@ all vimium keyboard shortcuts
 
 how easy and comfortable is it to use vimium to navigate through links or to click links, what do ppl say
 
+---
+
+use only web tools. write /home/fira/Documents/f/humility/docs/personal agents market.md. research products like grok bot, how popular, what do different ppl choose, trends, and why.
+
+use only web tools. write /home/fira/Documents/f/humility/docs/chatbot market.md. research products like chatgpt, how popular, what do different ppl choose, trends, and why.
 
