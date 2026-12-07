@@ -148,6 +148,12 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 
 #define sort sort_vec
 
+auto copy_vec(auto a) {
+  return a;
+}
+
+#define copy copy_vec
+
 // string
 
 auto format_float(auto number, auto precision) {
@@ -337,6 +343,10 @@ my intuition is to start from first wrong bit.
 
 wa 1/21
 
+wa 3/21
+
+still wa 3/21
+
 */
 
 void solve() {
@@ -396,29 +406,201 @@ void solve() {
     }
   } 
   if(n % 2 == 0){
+    int count_a = 0, count_b = 0;
+
+    auto tmp = copy(a);
     each(i, 2, n){
-      if(a[i] == a[i - 1]){
-        a[i] = !a[i];
-        a[i + 1] = !a[i + 1];
-        count += 1;
+      if(tmp[i] == tmp[i - 1]){
+        tmp[i] = !tmp[i];
+        tmp[i + 1] = !tmp[i + 1];
+        count_a += 1;
       }
     }
-    // int count_a = 0;
 
-    // seq(c, n); // copy
-    // each(i, 1, n){
-    //   c[i] = a[i];
-    // }
-    // each(i, 2, n){
-    //   if(c[i] == c[i - 1]){
-    //     c[i] = !c[i];
-    //     count_a += 1;
-    //   }
-    // }
+    tmp = copy(a);
+    tmp[1] = !tmp[1];
+    if(n >= 2){
+      tmp[2] = !tmp[2];
+    }
+    each(i, 2, n){
+      if(tmp[i] == tmp[i - 1]){
+        tmp[i] = !tmp[i];
+        tmp[i + 1] = !tmp[i + 1];
+        count_b += 1;
+      }
+    }
+
+    count = min(count_a, count_b);
   }
 
   prn(count);
 }
+// void solve() {
+//   readint(n);
+//   seq(a, n);
+
+//   each(i, 1, n){
+//     readchar(c);
+
+//     a[i] = c - '0';
+//   }
+
+//   int zero_count = 0, one_count = 0;
+//   each(i, 1, n){
+//     if(a[i] == 0){
+//       zero_count += 1;
+//     }
+//     if(a[i] == 1){
+//       one_count += 1;
+//     }
+//   }
+
+//   if(n % 2 == 0 && zero_count % 2 != (n / 2) % 2){
+//     prn(nil);
+//     return;
+//   }
+
+//   int count = 0; // op
+
+//   if(n % 2 == 1){
+//     if(zero_count % 2 == 1){
+//       // must start w 0
+//       each(i, 1, n){
+//         if(i % 2 == 1 && a[i] != 0){
+//           // should be zero
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//         if(i % 2 == 0 && a[i] != 1){
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//       }
+//     }
+//     if(zero_count % 2 == 0){
+//       // must start w 1
+//       each(i, 1, n){
+//         if(i % 2 == 1 && a[i] != 1){
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//         if(i % 2 == 0 && a[i] != 0){
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//       }
+//     }
+//   } 
+//   if(n % 2 == 0){
+//     int count_a = 0, count_b = 0;
+
+//     auto tmp = copy(a);
+//     each(i, 2, n){
+//       if(tmp[i] == tmp[i - 1]){
+//         tmp[i] = !tmp[i];
+//         tmp[i + 1] = !tmp[i + 1];
+//         count_a += 1;
+//       }
+//     }
+
+//     tmp = copy(a);
+//     tmp[1] = !tmp[1];
+//     if(n >= 2){
+//       tmp[2] = !tmp[2];
+//     }
+//     each(i, 2, n){
+//       if(tmp[i] == tmp[i - 1]){
+//         tmp[i] = !tmp[i];
+//         tmp[i + 1] = !tmp[i + 1];
+//         count_b += 1;
+//       }
+//     }
+
+//     count = min(count_a, count_b);
+//   }
+
+//   prn(count);
+// }
+// void solve() {
+//   readint(n);
+//   seq(a, n);
+
+//   each(i, 1, n){
+//     readchar(c);
+
+//     a[i] = c - '0';
+//   }
+
+//   int zero_count = 0, one_count = 0;
+//   each(i, 1, n){
+//     if(a[i] == 0){
+//       zero_count += 1;
+//     }
+//     if(a[i] == 1){
+//       one_count += 1;
+//     }
+//   }
+
+//   if(n % 2 == 0 && zero_count % 2 != (n / 2) % 2){
+//     prn(nil);
+//     return;
+//   }
+
+//   int count = 0; // op
+
+//   if(n % 2 == 1){
+//     if(zero_count % 2 == 1){
+//       // must start w 0
+//       each(i, 1, n){
+//         if(i % 2 == 1 && a[i] != 0){
+//           // should be zero
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//         if(i % 2 == 0 && a[i] != 1){
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//       }
+//     }
+//     if(zero_count % 2 == 0){
+//       // must start w 1
+//       each(i, 1, n){
+//         if(i % 2 == 1 && a[i] != 1){
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//         if(i % 2 == 0 && a[i] != 0){
+//           a[i + 1] = !a[i + 1];
+//           count += 1;
+//         }
+//       }
+//     }
+//   } 
+//   if(n % 2 == 0){
+//     each(i, 2, n){
+//       if(a[i] == a[i - 1]){
+//         a[i] = !a[i];
+//         a[i + 1] = !a[i + 1];
+//         count += 1;
+//       }
+//     }
+//     // int count_a = 0;
+
+//     // seq(c, n); // copy
+//     // each(i, 1, n){
+//     //   c[i] = a[i];
+//     // }
+//     // each(i, 2, n){
+//     //   if(c[i] == c[i - 1]){
+//     //     c[i] = !c[i];
+//     //     count_a += 1;
+//     //   }
+//     // }
+//   }
+
+//   prn(count);
+// }
 // void solve() {
 //   readint(n);
 //   seq(a, n);

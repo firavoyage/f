@@ -6,7 +6,21 @@ greedy ii
 
 # wonderings
 
+m
+
+is dict 0 initially?
+
 # skipped
+
+l
+
+fastpass failed.
+
+rather rethink and rewrite from scratch.
+
+n
+
+solve easier ones first.
 
 # upsolved
 

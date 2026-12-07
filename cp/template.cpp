@@ -148,6 +148,12 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 
 #define sort sort_vec
 
+auto copy_vec(auto a) {
+  return a;
+}
+
+#define copy copy_vec
+
 // string
 
 auto format_float(auto number, auto precision) {
