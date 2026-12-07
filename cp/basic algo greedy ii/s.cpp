@@ -318,6 +318,8 @@ who is qingchu?
 
 
 
+wa 88.46%
+
 */
 
 void solve() {
@@ -333,12 +335,53 @@ void solve() {
   repeat(n) {
     readint(a, b);
 
-    if (overskill && b >= 2) {
-      skill = (skill * b) % modulo;
+    if (overskill) {
+      if (b >= 2) {
+        skill = (skill * b);
+        skill %= modulo;
+      } else {
+        skill = (skill + a);
+        skill %= modulo;
+      }
     } else {
       skill = max(skill + a, skill * b);
 
-      
+      if(skill >= max_addition){
+        skill %= modulo;
+        overskill = true;
+      }
     }
   }
+
+  prn(skill % modulo);
 }
+// void solve() {
+//   modulo = 19980829;
+
+//   int max_addition = 1e9;
+//   // int tmp_modulo = 1e9;
+//   int overskill = false;
+
+//   readint(n);
+
+//   int skill = 0;
+//   repeat(n) {
+//     readint(a, b);
+
+//     if (overskill) {
+//       if (b >= 2) {
+//         skill = (skill * b) % modulo;
+//       } else {
+//         skill = (skill + a) % modulo;
+//       }
+//     } else {
+//       skill = max(skill + a, skill * b);
+
+//       if(skill >= max_addition){
+//         overskill = true;
+//       }
+//     }
+//   }
+
+//   prn(skill % modulo);
+// }

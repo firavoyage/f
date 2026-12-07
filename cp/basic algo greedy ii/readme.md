@@ -6,6 +6,16 @@ p
 
 make it clear and mathematical. do not hack it.
 
+s
+
+rather mod more often
+
+t
+
+`a % b` doesnt mean a mod b = k where k in 0, b - 1.
+
+it results to neg for a < 0.
+
 # wonderings
 
 m
