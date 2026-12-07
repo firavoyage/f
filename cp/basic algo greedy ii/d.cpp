@@ -293,10 +293,24 @@ signed main() {
 
 /*
 
++ * > - /
 
+op = max + *
+
+two operands can be swapped
+
+assume a < b < c
+
+maybe max a op b op c, a op c op b, b op c op a
 
 */
 
+int op(int a, int b){
+  return max(a + b, a * b);
+}
+
 void solve() {
-  
+  readint(a, b, c);
+
+  prn(max(op(op(a, b), c), op(op(a, c), b), op(op(b, c), a)));
 }
