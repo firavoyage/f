@@ -405,8 +405,8 @@ users
 
 ```
 root: id
-private_keys: id -> private_key
-usernames: string -> id
+private_keys: user_id -> private_key
+usernames: string -> user_id
 passwords: user_id -> password
 ```
 
