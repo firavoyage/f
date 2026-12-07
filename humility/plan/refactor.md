@@ -26,6 +26,16 @@ resolve `$env` in memory and pass it raw, resolved, everywhere.
 
 though, when writing, you may still wrap in `$name` and write into env.
 
+---
+
+use native `<a>` whenever possible.
+
+you may wrap in `<Link>` if it's the way to intercept in app navigation.
+
+better out of box support (e.g. ctrl click, shift click, ctrl enter). the only way to
+
+a forced bottom hint is acceptable and maybe nice to have. have clear routing.
+
 # actions
 
 actions stay in `action/`.

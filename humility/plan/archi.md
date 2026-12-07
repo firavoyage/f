@@ -342,6 +342,14 @@ model:
   (metadata such as popularity, price, speed, capabilities, benches)...
 ```
 
+# routing
+
+```
+login
+c/thread id
+s/thread id (shared readonly copy)
+```
+
 # web
 
 use zustand for states. only one global store.
