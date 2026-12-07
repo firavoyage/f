@@ -271,7 +271,7 @@ void solve();
 
 // entry
 
-bool is_single_task = true;
+bool is_single_task = false;
 
 bool should_debug = true;
 
@@ -297,10 +297,41 @@ all must be sent.
 
 a[i] is static.
 
-b[i] 
+- b[i] * (t - 1)...
+
+sort -b[i], give the min value the least t.
 
 */
 
+auto sum_seq(auto&& a, int l, int r) {
+  int sum = 0;
+  each(i, l, r) {
+    sum += a[i];
+  }
+
+  return sum;
+}
+
 void solve() {
-  
+  readint(n);
+
+  seq(a, n);
+  seq(neg_b, n);
+
+  each(i, 1, n){
+    read(a[i], neg_b[i]);
+    // readint(a[i], neg_b[i]);
+
+    neg_b[i] = -neg_b[i];
+  }
+
+  sort(neg_b, 1, n);
+
+  int sum = sum_seq(a, 1, n);
+
+  each(i, 1, n){
+    sum += neg_b[i] * (i - 1);
+  }
+
+  prn(sum);
 }
