@@ -85,6 +85,8 @@ respond
 
 ```
 call action and send back
+
+when machine id is given, proxy the request wo doing anything specific
 ```
 
 sync
@@ -219,6 +221,20 @@ abort thread
   thread id
 
   stop all active tool calls
+
+# users would not do these, but connected machines can
+# quick mutations are not synced across machines
+
+sync thread index
+
+set thread
+  thread id
+  thread
+
+set message
+  thread id
+  message id
+  message
 
 # below might be sematically private (still exports and handles if called)
 
@@ -356,7 +372,7 @@ config
 # static server config
 
 no_password: true # for local setup (do not check if they are really local)
-machine_id = random id # generate and write if non existing
+machine_id = random id # generate and write on init if non existing
 ```
 
 users
@@ -568,10 +584,11 @@ let user, key
 
 init_auth user key
 
-perform {action payload timeout}
+perform {action payload timeout? machine_id?}
   send {
     user
     key
+    machine_id
     action
     payload
   }
