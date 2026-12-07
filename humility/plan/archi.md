@@ -97,6 +97,10 @@ all actions are sent by utility/web/perform and run on backend.
 
 ---
 
+auth once on respond. do not check permissions on any actions, prefer trust.
+
+---
+
 auth
 
 ```
@@ -222,8 +226,6 @@ thread = {
 node = root = number | message_id
 ```
 
-
-
 index
 
 ```
@@ -270,6 +272,7 @@ config
 # static server config
 
 no_password: true # for local setup (do not check if they are really local)
+machine_id = random id # generate and write if non existing
 ```
 
 users
@@ -348,6 +351,7 @@ model:
 login
 c/thread id
 s/thread id (shared readonly copy)
+(any page)?(param)=(value) # if the state takes
 ```
 
 # web
@@ -387,6 +391,13 @@ listeners:
   finish
   append_raw?
   finish_raw?
+```
+
+thread
+
+```
+build_focus_path thread root = 0
+-> message_id[]
 ```
 
 web/perform_action
