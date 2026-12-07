@@ -303,6 +303,16 @@ assume no non 90deg rotation.
 
 wa 65%
 
+
+
+ac?!
+
+interesting, by saying
+
+> 牛牛现在想随意 (lit. arbitrarily) 摆放这两个矩形
+
+they mean only translation allowed.
+
 */
 
 void solve() {

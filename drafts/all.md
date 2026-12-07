@@ -585,6 +585,7 @@ cp: <!-- algorithms -->
 - time complexity p vs np
 - fft ntt
 - segtree block decomposition
+- player sister qingchu
 
 pm:
 
