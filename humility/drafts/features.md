@@ -6,9 +6,11 @@ features and ux
 
 # action and broadcast
 
-clients usually do not request data when possible. they perform actions via controls. they subscribe what they need. and they receive broadcasts to update ui state.
+clients usually do not request data when possible. they perform actions via controls. they subscribe what they need (typically a specific thread). and they receive broadcasts to update ui state.
 
-for example, they may send a message. and they will receive update tree (a new assistant message) update message (an empty template )
+for example, they may send a message. and they will receive update tree (a new assistant message), update message (an empty message), some append message (message delta if streamed), and a last update message (finalized complete message incl. finished_at and stats).
+
+you may connect remotes, such as your laptop localhost and your vps. they will do a complete sync on connection (startup or back online) and receive broadcasts from each other.
 
 broadcasts and file writes are throttled.
 
@@ -24,6 +26,39 @@ update thread
 
 
 ```
+
+server state
+
+```
+remotes: machine_id -> client
+clients: Set<client> # all connected clients, e.g. for thread index updates
+subscribers: thread id -> Set<client> # client is stable across listener calls
+  send
+
+
+```
+
+# sync
+
+you connect your laptop to vps. maybe not vice versa if behind cgnat. they can talk in two way after connection.
+
+will cause no problems if you connect back. it changes nothing on the `remotes: machine_id -> ws client` mapping.
+
+reconnections every second for all websockets. no exponential backoff or random.
+
+---
+
+full sync
+
+on connection, you read thread index, import new threads, take the latest (by `updated_at`) for existing threads, and merge thread index.
+
+you will read remote threads iff it's non existing here, or if it has more recent update.
+
+take means overwrite. you assume rare conflicts and overwrite anyway.
+
+---
+
+when connected, you listen for broadcasts and simulate the crud locally.
 
 # data structure
 
@@ -96,6 +131,7 @@ updated_at
 # config
 
 ```
+machine_id = random id # fixed after init if non existing
 no password = true # prefer local convenience default over remote sec
 xdg = false # widely requested among tinkerers
 ```
