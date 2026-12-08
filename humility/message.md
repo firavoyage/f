@@ -36,5 +36,6 @@ read plan/archi and plan/refactor, discuss w me, do not check current impl
 
 ---
 
+how do you attach multimodal input on openai compatible api
 
 

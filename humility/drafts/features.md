@@ -4,15 +4,54 @@ features and ux
 
 
 
-# visual design
-
-later
-
 # action and broadcast
+
+```
+
+```
 
 # data structure
 
+thread
 
+```
+tree: message id ->
+  children: message id[]
+  focus: message id?
+messages: message id -> message
+```
+
+message
+
+```
+role: system | user | assistant | tool
+...
+```
+
+system/user message (prompt)
+
+```
+role
+content
+```
+
+assistant message (reply)
+
+```
+role
+content
+reasoning
+tool_calls: tool_call[]
+  id
+  type: 'function'
+  
+```
+
+thread index
+
+```
+
+```
 
 # source file structure
 
@@ -35,4 +74,21 @@ xdg = false # widely requested among tinkerers
 
 # utility/web
 
+
+
+# web
+
+later
+
+# visual design
+
+later
+
+# cli
+
+later
+
+# tui
+
+later
 
