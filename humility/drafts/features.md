@@ -2,7 +2,9 @@ features and ux
 
 # ux/ia/ixd
 
+# ixd
 
+you do not create arbitrary empty threads. you create after they send first message.
 
 # action and broadcast
 
@@ -52,6 +54,8 @@ send message
 server state
 
 ```
+# perf/gc out of scope
+
 remotes: machine_id -> client
 clients: Set<client> # all connected clients, e.g. for thread index updates
 subscribers: thread id -> Set<client> # client is stable across listener calls
@@ -60,6 +64,8 @@ subscribers: thread id -> Set<client> # client is stable across listener calls
 thread index
 
 threads: thread id -> thread
+
+is_active: thread id -> bool # if anything unfinished (typically llm or tool call)
 
 actions
 
@@ -150,13 +156,63 @@ updated_at
 
 # source file structure
 
-
+```
+action
+  (action)
+  index
+backend
+  serve # setup boilerplate
+  state
+  respond # websocket, handle actions, broadcast
+  sync # handle broadcasts from remotes
+  auth
+utility
+  (util)
+  web
+    (util using web api)
+  backend
+    (util using node api)
+localization
+  en
+  (lang)
+asset
+web
+extension
+(cli)
+```
 
 # storage file structure
 
-
+```
+data
+  chat
+    user
+      (user id)
+        thread_index
+    thread
+      (thread id)
+    # log
+  object # content addressed storage for images attachments artifacts
+config
+  auth
+  config
+  chat
+    settings
+    env
+cache
+  chat
+    model_index
+```
 
 # config
+
+auth
+
+```
+private key # e.g. sha256 of random id
+```
+
+config
 
 ```
 machine_id = random id # fixed after init if non existing
@@ -164,11 +220,74 @@ no password = true # prefer local convenience default over remote sec
 xdg = false # widely requested among tinkerers
 ```
 
+# backend
+
+
+
 # utility
+
+time
+
+```
+# in ms
+
+now -> timestamp
+
+format ...
+```
+
+# utility/backend
+
+file
+
+```
+# async file op
+
+let app_name, should_follow_xdg
+
+init desktop
+  app_name
+  should_follow_xdg
+
+data ... -> xdg data, or .app_name/data/...
+
+config
+
+cache
+
+---
+
+home, cwd
+
+---
+
+join, resolve
+
+---
+
+basename, stemname, dirname, extname
+
+---
+
+mkpath
+
+---
+
+read
+
+# mkpath dirname if non existing
+touch
+
+# mkpath dirname if non existing
+write
+
+# touch if non existing
+append
+```
 
 # utility/web
 
-
+later
 
 # web
 
@@ -185,4 +304,3 @@ later
 # tui
 
 later
-
