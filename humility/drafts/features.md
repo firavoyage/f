@@ -26,6 +26,10 @@ broadcasts and file writes are throttled.
 # for thread updates, you broadcast to subscribers
 
 create thread
+  thread id = random id
+  thread = thread template
+  thread info
+  -> thread id
 
 update thread
 
