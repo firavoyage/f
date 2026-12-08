@@ -4,7 +4,13 @@ features and ux
 
 # ixd
 
-you do not create arbitrary empty threads. you create after they send first message.
+you do not create arbitrary empty threads on new chat. you create after they send first message.
+
+---
+
+by default you scroll the new user message to top on send.
+
+on web, you may attach `last` attr to the last msg, have plenty (1dvh) margin bottom if last msg is user, or min height for `last & role=assistant`.
 
 # action and broadcast
 
@@ -37,16 +43,50 @@ update thread
 
 update thread info # replace thread info as a whole
 
+# a broadcast and maybe not an action you would call
+update tree
+
+create message: thread id, message id = random id, message -> message id
+  update message # already broadcasts update message itself
+  build path
+  add children to the last message id, and focus
+  broadcast update tree
+  
 append message: thread id, message id, delta: (string -> string) ->
   for all key on delta, init as empty string on message if non existing, concat string
 
 update message
 
-# only actions above broadcast and write to disk
+# only actions above broadcast or write to disk themselves
 
 read thread
 
-send message
+rename thread
+
+move thread
+
+pin/archive/delete thread
+
+generate reply
+  append message
+  build context
+  generate oai stream
+
+generate reply with tools
+  generate reply
+  parse tools and call each sequentially
+  loop until no more tools needed
+
+send message = append and generate reply with tools
+
+focus message
+
+edit message
+
+# modify message
+#   update message in place
+
+delete message
 
 
 ```
@@ -281,6 +321,14 @@ listeners:
   finish_raw? # maybe full stream text, out of scope
 
 abort: {current: () => abort if possible}
+```
+
+thread
+
+```
+build context thread -> "messages" for oai compatible api
+
+build path thread -> message id[]
 ```
 
 # utility/backend
