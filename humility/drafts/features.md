@@ -6,7 +6,22 @@ features and ux
 
 # action and broadcast
 
+clients usually do not request data when possible. they perform actions via controls. they subscribe what they need. and they receive broadcasts to update ui state.
+
+for example, they may send a message. and they will receive update tree (a new assistant message) update message (an empty template )
+
+broadcasts and file writes are throttled.
+
 ```
+# crud
+# all delete are soft delete
+
+create thread
+
+read thread
+
+update thread
+
 
 ```
 
@@ -15,7 +30,7 @@ features and ux
 thread
 
 ```
-tree: message id ->
+tree: root | message id -> # root: number = 0
   children: message id[]
   focus: message id?
 messages: message id -> message
@@ -24,33 +39,50 @@ messages: message id -> message
 message
 
 ```
+created_at
+finished_at?
 role: system | user | assistant | tool
 ...
 ```
 
-system/user message (prompt)
+system/user (prompt)
 
 ```
-role
 content
 ```
 
-assistant message (reply)
+assistant message (tool calls / reply)
 
 ```
-role
 content
 reasoning
 tool_calls: tool_call[]
   id
-  type: 'function'
-  
+  name: string
+  arguments: string
+usage?
+perf?
+model
+error?
+```
+
+tool message (result)
+
+```
+content
+error?
 ```
 
 thread index
 
 ```
-
+thread id ->
+title
+folder
+type?: 'chat' | 'automation' | ...
+status: '' # like html class, e.g. 'archived unread'
+created_at
+updated_at
 ```
 
 # source file structure
@@ -69,8 +101,6 @@ xdg = false # widely requested among tinkerers
 ```
 
 # utility
-
-
 
 # utility/web
 
