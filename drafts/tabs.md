@@ -4,9 +4,9 @@ message/paste · todo · tabs/things · scratch pad · weekly/projects · notes
 
 ---
 
-shortcuts
+https://usaco.guide/bronze
 
-tools ~~http://localhost:1234/~~ <!-- `b dev` -->
+https://codeforces.com/group/t0XHpzFt15/contests
 
 ---
 

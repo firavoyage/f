@@ -1,10 +1,6 @@
 features and ux
 
-# ia
-
-
-
-# ux/ixd
+# ux/ia/ixd
 
 
 
@@ -12,9 +8,31 @@ features and ux
 
 later
 
+# action and broadcast
+
+# data structure
+
+
+
+# source file structure
+
+
+
+# storage file structure
+
+
+
 # config
 
 ```
 no password = true # prefer local convenience default over remote sec
 xdg = false # widely requested among tinkerers
 ```
+
+# utility
+
+
+
+# utility/web
+
+
