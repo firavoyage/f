@@ -84,13 +84,97 @@ on the bottom, you see input field and dock
 
 prompt: +, "Message", voice icon
 
-dock: chat, feed, lightbulb icon, tasks, extensions
+dock: chat, feed, lightbulb icon, tasks, ~~extensions~~ library
 
 ---
 
 feed
 
-- icon, title, a twitter post like desc, an img, 
+- icon, title, a twitter post like desc, imgs
+- heart (only icon), discuss (chat icon and "Discuss"), info icon on the right
+
+there is only one simple feed instructions (toggle icon), applied to future feeds
+
+> i want finance news in the morning, golf updates ..., nonfi book reviews ...
+
+---
+
+ideas (uncategorized ideas maybe)
+
+- icon, title, desc
+- moon icon, correlate your sleep scores w round (golf) perf
+
+family, travel, health
+
+- todo icon, build a kindergarten prep for magic, she starts in sept...
+
+icons of various styles coexist. 3d cute icon (facing some direction), 2.5d icon (facing you), logo icon, outline icon, emojis.
+
+---
+
+goals
+
+- tracking
+  - the movie
+  - four shown, show 2 more
+- goals
+  - ship the app (expand icon)
+    - subtasks (unchecked box for leaves)
+  - tasks wo subtask (unchecked box)
+- create a goal, health, relationships +
+
+some specific goal
+
+- title, desc
+- artifacts 3 >
+- activity
+  - latest
+    - title desc time
+  - old
+
+---
+
+library
+
+artifacts / media
+
+artifacts are typical vibed sites (all caps, verbose text, tailwind like floating cards w soft gradient bg and faint borders or shadows). they cant do much on this.
+
+---
+
+user sentiment
+
+afraid on non human intelligence
+
+> Fantastic! I was worried about what I'd use my brain for... turns out I don't need to anymore. Thanks, Muse!
+>
+> Book a movie ticket? Oh its just an app away, that's too difficult to go through, OMG just let the agent do that for you. Who asked for such convenience in the first place -_-
+>
+> We are all going to be turned into paperclips
+>
+> Glad to serve my AI master!
+
+privacy worries (and nothing else)
+
+> If it's free you are the product
+>
+> Product team be like: Let's steal all their data and give them $10 after a lawsuit
+> 
+> “Your personal agent is always working for you” to then share ALL your data with the whole world.
+> 
+> If they were committed to privacy, this would be self-hostable
+>
+> Don't worry, I believe everything is private (property of Meta).
+>
+> Having recently read Careless People, it's hard to assume good intent with this.
+>
+> I wait for a private and local version.
+
+geoblocks (aggressive! incl. us data centers)
+
+> Interesting product, when can we try this in India?
+>
+> not available in your country. really?
 
 # desktop [2]
 
@@ -124,4 +208,14 @@ it can schedule reminder.
 >
 > done
 
+---
+
+settings
+
+- general
+- connectors
+- wallet
+- secure store
+- permissions
+- 
 
