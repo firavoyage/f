@@ -2420,5 +2420,10 @@ yeah!
 
 they think syncing the most complex. lol.
 
----
+## 08
+
+you listed the actions on "vision".
+
+it works. it's really an underestimate of its complexity.
+
 

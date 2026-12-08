@@ -210,12 +210,79 @@ it can schedule reminder.
 
 ---
 
+voice:
+
+- del, duration, flamegraph, stop, send (you cant, before a manual click on stop, which vtt)
+
+---
+
+approval above prompt in chat
+
+- icon, allow muse to use gmail?
+- summary: muse wants to ... proposing ...
+- widget
+  - from to subject content.scroll
+- allow, allow for its recipent (dedicated!), deny
+
+a dedicated (check icon), req approved toast on top
+
+---
+
 settings
 
 - general
+  - account center (link arrow)
+  - usage
+    - free plan, reset date, 1% used, progress bar, upgrade
+    - (gift icon) redeem
+    - lang <!-- a bit weird, lang is under usage on such ia. trivial details though. -->
+  - appearance
+    - mode
+    - accent
 - connectors
+  - search,
+  - avail/connected
+  - featured
+    - cards of icon, title, desc
+  - categories (productivity, see all>)
+    - list of icon, gmail, view/connect
+  - a dedicated popup w only one connect (or close) primary action!
+    - icon, gmail
+    - you can give readonly or rw access
+    - (icon), get more done, desc
+    - you choose what can do
+    - keep an eye
+    - their tos privacy
+    - connect
 - wallet
 - secure store
 - permissions
-- 
+- messaging channels
+- devices
+- data controls
+- help & support
+- legal info
+- ... log out
+
+---
+
+it can schedule easily.
+
+> check seattle air quality every morning, check wildfire smoke making aqi > 100
+
+---
+
+view schedule
+
+- scheduled
+- title
+- daily at time
+- run history expanded
+  - has not run yet
+- view permissions / del
+
+---
+
+drop attachments anywhere on the page, and it will make prompt "drop here to attach".
+
 
