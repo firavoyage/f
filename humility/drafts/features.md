@@ -55,17 +55,24 @@ server state
 
 ```
 # perf/gc out of scope
+# client is stable across ws listener calls
+# you have client.send
 
-remotes: machine_id -> client
+remotes: machine_id <-> client
 clients: Set<client> # all connected clients, e.g. for thread index updates
-subscribers: thread id -> Set<client> # client is stable across listener calls
-  send
+subscribers: thread id -> Set<client>
 
 thread index
 
 threads: thread id -> thread
 
 is_active: thread id -> bool # if anything unfinished (typically llm or tool call)
+
+# when broadcasting to remote, skip (broadcast back) when theyve sent the same broadcast just now
+# just be simple
+last_broadcast: machine id -> action -> time
+
+---
 
 actions
 
@@ -162,6 +169,7 @@ action
   index
 backend
   serve # setup boilerplate
+  init # e.g. generate random machine id
   state
   respond # websocket, handle actions, broadcast
   sync # handle broadcasts from remotes
@@ -186,13 +194,11 @@ extension
 ```
 data
   chat
-    user
-      (user id)
-        thread_index
+    thread_index
     thread
       (thread id)
-    # log
-  object # content addressed storage for images attachments artifacts
+    # log # later
+  # object # later, content addressed storage for images attachments artifacts
 config
   auth
   config
@@ -215,14 +221,39 @@ private key # e.g. sha256 of random id
 config
 
 ```
+# static server config
+
 machine_id = random id # fixed after init if non existing
 no password = true # prefer local convenience default over remote sec
 xdg = false # widely requested among tinkerers
 ```
 
+settings
+
+```
+# user settings
+# extensible
+# generally flat in code (e.g. appearance.mode instead of appearance: { mode: ... })
+
+```
+
+env
+
+```
+# referenced as $key in settings (assume no secrets starting w dollar symbol)
+
+key -> value
+```
+
 # backend
 
+auth
 
+```
+auth private key -> boolean
+  if no password, true
+  otherwise match
+```
 
 # utility
 
@@ -234,6 +265,22 @@ time
 now -> timestamp
 
 format ...
+```
+
+generate
+
+```
+generate_openai_stream options listeners abort -> promise void | error
+
+options: { base_url, key, model, messages, tools }
+
+listeners:
+  append? # append message
+  finish # update message
+  append_raw? # maybe raw delta object, out of scope
+  finish_raw? # maybe full stream text, out of scope
+
+abort: {current: () => abort if possible}
 ```
 
 # utility/backend
