@@ -16,9 +16,9 @@ source
     index
   backend
     serve # setup boilerplate
-    respond # websocket, actions (overrides) reg, tools (overrides) reg
+    respond # websocket, action and tool registries (overridable)
     sync # sync w peers
-    auth # auth for public internet
+    auth # auth for public internet, toggled by remote config; local skips via no_password
       gen key if non existing. full permission if they know my private key.
   (asset)
   web
@@ -32,9 +32,9 @@ source
 .humility (or via xdg desktop)
   data
     auth
-      usernames: username -> user id
-      passwords: user id -> password?
-      private_keys: user id -> private key
+      usernames: username -> user_id
+      passwords: user_id -> password
+      private_keys: user_id -> private_key
     chat
       user
         (user id)
@@ -63,8 +63,8 @@ state
 # more convenient in memory representation of database
 # may be more up to date than db when you defer syncing for frequent updates before finish
 
-# on auth, load all their threads into thread index
-thread_owner: thread id -> user id
+# on auth, load their threads
+thread_owner: thread id -> user_id # derived from user_index, memory only
 threads: thread id -> thread
 
 machines
@@ -72,27 +72,30 @@ machines
 clients # socket, can send
 subscribers: thread id -> subscribers
 
-is_active: thread id -> boolean
+is_active: thread id -> boolean # true while >= 1 stream is open
 
-# crud (actions can be overriden, i.e. decorated/hooked)
-actions
-
-# crud (await import extensions)
-tools
+# built on init from first party imports, overridable by reassignment
+actions: name -> action
+tools: name -> tool
 ```
 
 init
 
 ```
-init what should be present (e.g. random ids)
+init
+  ensure machine_id
+  ensure root user and its private key
+  load users and their thread indexes
+  build actions and tools from first party imports
 ```
 
 respond
 
 ```
-call action and send back
-
-when machine id is given, proxy the request wo doing anything specific
+respond request
+  auth once per connection, then trust
+  when machine_id is given, relay request to that machine and relay the response back
+  otherwise call actions[request.action] with request.payload and send back
 ```
 
 sync
@@ -102,9 +105,9 @@ sync
 
 # on connection (startup/back online), sync w remotes
 sync
-  merge thread index
-  read new threads
-  read existing threads of different updated at,
+  merge_thread_index
+  read_threads
+  for threads of different updated_at,
   if the latest one contains the last message of the old one, overwrite,
   otherwise branch the current one and overwrite
 
@@ -126,6 +129,7 @@ serve
 all actions are sent by utility/web/perform and run on backend.
 
 they mutate in memory state and broadcast properly.
+actions receive payload only; user_id is in payload for user actions, and derived from thread_owner for thread actions.
 
 ---
 
@@ -137,25 +141,20 @@ auth
 
 ```
 auth
-  user: user name or user id
-  key: password or private key
+  user: username or user_id
+  key: password or private_key
 
-if no password, resolve all user key to root and succeed
+if no_password, resolve all users to root and succeed
 otherwise,
-normalize user to user id
-  if username = user exist, take its user id,
-  if user id = user exist, take,
-  otherwise take root user id
+normalize_user user -> user_id
+  username = user -> its user_id, user_id = user -> itself, otherwise root user_id
 
-get private key of the user id
-
-succeed if private key = key or user, password = key -> private key
+succeed if private_key of user_id = key, or password of user_id = key
+# private_key alone is sufficient; username and password are just aliases
 
 -> { success: boolean }
 
 web will try auth on startup, and display login screen iff fail.
-
-normalize_user user -> user id
 ```
 
 thread
@@ -238,21 +237,19 @@ steer message
   message id = random id
   message
   options
-= send if already inactive
-= append to steered messages
+= if active, append to steered messages; otherwise send now
 
 queue message
   thread id
   message id = random id
   message
   options
-= send if already inactive
-= append to queued messages
+= if active, append to queued messages; otherwise send now
 
 abort thread
   thread id
 
-  stop all active tool calls
+  set inactive, stop all its streams
 
 # users would not do these, but connected machines can
 # quick mutations are not synced across machines
@@ -291,7 +288,6 @@ generate_reply
     # append raw, finish raw
   parse tools
   if steered msgs,
-    cancel all tools,
     append all steered,
     generate
   otherwise if tools
@@ -337,6 +333,7 @@ thread = {
     children: message id[]
     focus?: message id
   messages: message id -> message
+  # branch/delete are visibility only; messages are not pruned
     role
     content
     reasoning? # for role assistant
@@ -359,10 +356,10 @@ config file
 env file
 
 thread index file
-get user thread index file user id
-get user settings file user id
+get user thread index file user_id
+get user settings file user_id
 
-get thread file thread id
+get thread file thread_id
 
 reexport all actions
 ```
@@ -371,7 +368,7 @@ reexport all actions
 
 ```
 user_index:
-  user id ->
+  user_id ->
     thread_ids: thread_id[]
 thread_index:
   thread_id ->
