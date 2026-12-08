@@ -16,13 +16,31 @@ broadcasts and file writes are throttled.
 
 ```
 # crud
+
 # all delete are soft delete
+
+# all actions take one object param
+
+# you always broadcast to remotes
+# for thread index updates, you broadcast to all clients
+# for thread updates, you broadcast to subscribers
 
 create thread
 
+update thread
+
+update thread info # replace thread info as a whole
+
+append message: thread id, message id, delta: (string -> string) ->
+  for all key on delta, init as empty string on message if non existing, concat string
+
+update message
+
+# only actions above broadcast and write to disk
+
 read thread
 
-update thread
+send message
 
 
 ```
@@ -35,14 +53,20 @@ clients: Set<client> # all connected clients, e.g. for thread index updates
 subscribers: thread id -> Set<client> # client is stable across listener calls
   send
 
+thread index
 
+threads: thread id -> thread
+
+actions
+
+tools
 ```
 
 # sync
 
 you connect your laptop to vps. maybe not vice versa if behind cgnat. they can talk in two way after connection.
 
-will cause no problems if you connect back. it changes nothing on the `remotes: machine_id -> ws client` mapping.
+will cause no problems if you connect back. it changes nothing on the `remotes: machine_id -> client` mapping.
 
 reconnections every second for all websockets. no exponential backoff or random.
 
@@ -111,11 +135,11 @@ error?
 thread index
 
 ```
-thread id ->
+thread id -> thread info
 title
 folder
-type?: 'chat' | 'automation' | ...
-status: '' # like html class, e.g. 'archived unread'
+type: 'chat' | 'automation' | ... = 'chat'
+status: '' # like html class, e.g. 'archived unread pinned'
 created_at
 updated_at
 ```

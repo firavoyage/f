@@ -2438,3 +2438,12 @@ you dont have to set constraints on the order, like set empty message template b
 
 ---
 
+you can read explicitly. no race cond anyway.
+
+you read. it takes the in memory thread to you (sync). if not in memory, it's non streaming anyway.
+
+---
+
+do not separate disk writes and in memory mutation. throttle consistently.
+
+---
