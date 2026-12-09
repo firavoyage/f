@@ -546,4 +546,16 @@ auto it = lower_bound(v.begin(),v.end(),t,greater<int>())-v.begin();
 
 is it really iterator or index?
 
+## 09
+
+seems you can really have auto... in cpp11.
+
+idk if matters, but same syntax, more compatible, it's strictly better at the end of the day.
+
+and really you can have powerful lambdas in cpp11. `auto g = [&](int x) -> int { if (x) return 1; return 2; };`
+
+just an explicit type.
+
 ---
+
+
