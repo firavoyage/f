@@ -20,7 +20,7 @@ for example, they may send a message. and they will receive update tree (a new a
 
 you may connect remotes, such as your laptop localhost and your vps. they will do a complete sync on connection (startup or back online) and receive broadcasts from each other.
 
-broadcasts and file writes could be throttled, w delta concatted. not right now.
+in the future, broadcasts and file writes could be throttled, w delta concatted.
 
 ```
 # crud
@@ -57,6 +57,8 @@ append message: thread id, message id, delta: (string -> string) ->
 
 update message
 
+set thread is active
+
 # only actions above broadcast or write to disk themselves
 
 read thread
@@ -67,17 +69,38 @@ move thread
 
 pin/archive/delete thread
 
+branch thread
+  thread id
+  new thread id = random id
+  last message id
+
+  remove children and unset focus of last message on a copy
+  create thread
+
+  -> new thread id
+
 generate reply
-  append message
+  create message
   build context
   generate oai stream
 
+call tool
+  create message
+  get tool from server state, call it, stream into the message
+
 generate reply with tools
   generate reply
-  parse tools and call each sequentially
-  loop until no more tools needed
+  concat and send steered messages
+  while tools
+    parse tools
+    for each tool sequentially
+      call tool, await finish
+      concat and send steered messages
+    generate reply
+    concat and send steered messages
+  concat and send queued messages
 
-send message = append and generate reply with tools
+send message = append and, if not already active (in loop), generate reply with tools
 
 focus message
 
@@ -97,8 +120,15 @@ retry reply: thread id, parent message id # parent message id is user
 
 abort thread
 
-# steer message
-# queue message
+pending steered messages, pending queued messages = []
+
+steer message
+  send if inactive
+  append to pending steered messages
+
+queue message
+  send if inactive
+  append to pending queued messages
 ```
 
 server state
@@ -136,7 +166,9 @@ tools
 respond
 
 ```
+respond request
 
+proxy request
 ```
 
 # sync
@@ -246,7 +278,12 @@ request id
 payload
 ```
 
+broadcast payload
 
+```
+event
+payload
+```
 
 # source file structure
 
