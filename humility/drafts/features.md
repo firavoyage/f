@@ -381,6 +381,14 @@ auth private key -> boolean
 
 # utility
 
+text
+
+```
+text: string -> string
+  # in the future, take the localization text
+  make it title case, i.e. split by underscores, capitalize each part of length threshold, and concat w spaces
+```
+
 time
 
 ```
