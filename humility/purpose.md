@@ -2446,4 +2446,12 @@ you read. it takes the in memory thread to you (sync). if not in memory, it's no
 
 do not separate disk writes and in memory mutation. throttle consistently.
 
----
+## 09
+
+you may think like,
+
+how to fully replicate claude interface
+
+what are the use cases, what features would you need
+
+what can extensions do, 
