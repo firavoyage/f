@@ -1,20 +1,12 @@
 features and ux
 
-# ux
+# ux and ia
 
-(some user stories, or flows, or use cases, about what they wanna achieve, what they do, and what they see)
+you see sidebar and main. you navigate on sidebar. you see your work desk on main, can be chat, files, terminal, or some views in general. you may use command palette for efficiency. you have shortcuts.
 
-# ia
+on main, you may have a primary workspace and an aside, or right panel. you may display either or both. no big difference. generally, a workspace takes fullscreen, while a panel shows tabs on top.
 
-```
-sidebar
-  nav
-  items
-main: anything
-  chat
-  file
-  terminal
-```
+
 
 # ixd
 

@@ -2454,4 +2454,6 @@ how to fully replicate claude interface
 
 what are the use cases, what features would you need
 
-what can extensions do, 
+what can extensions do. what extensions you may have.
+
+
