@@ -4,9 +4,23 @@ features and ux
 
 you see sidebar and main. you navigate on sidebar. you see your work desk on main, can be chat, files, terminal, or some views in general. you may use command palette for efficiency. you have shortcuts.
 
-on main, you may have a primary workspace and an aside, or right panel. you may display either or both. no big difference. generally, a workspace takes fullscreen, while a panel shows tabs on top.
+for main, you may have a primary workspace and an aside, or right panel. you may display either or both. no big difference. generally, a workspace takes fullscreen, while a panel shows tabs on top.
 
+specifically,
 
+on sidebar, you see navigation of
+
+- new
+- search
+- projects
+- artifacts
+- (plugins)
+
+and a list of threads
+
+on chat,
+
+you 
 
 # ixd
 
