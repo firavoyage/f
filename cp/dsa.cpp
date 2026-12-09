@@ -272,6 +272,29 @@ void solve() {
   
 }
 
+// Debug
+
+void force_tle() {
+  while (true) {
+  }
+}
+
+void force_re() {
+  assert(false);
+}
+
+void force_mle() {
+  vector<vector<int>> leak;
+  while (true) {
+    leak.push_back(vector<int>(1000000, 42));
+  }
+}
+
+void force_wa() {
+  cout << "wrong answer";
+  exit(0);
+}
+
 // Data Structure Methods
 
 auto pop(auto&& container) {

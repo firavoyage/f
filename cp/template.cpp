@@ -1,16 +1,17 @@
 #include <bits/stdc++.h>
-
 using namespace std;
+#define int long long
+#define float double
+
+int modulo = 1e9 + 7;
+int nil = -1;
+int inf = LLONG_MAX;
 
 #define repeat(n) for (int _ = 0; _ < n; _ += 1)
-
-// closed interval
 #define each(i, a, b) for (int i = a; i <= b; i += 1)
 #define reveach(i, b, a) \
   for (int i = b; i >= a; i -= 1)
 
-#define int long long
-#define float double
 #define seq(a, n) vector<int> a(n + 5)
 
 using dict = unordered_map<int, int>;
@@ -22,76 +23,66 @@ using min_queue =
   unordered_map<key_type, type> a;
 #define V(type, a, n) vector<type> a(n + 5);
 
-#define readint(...) \
-  int __VA_ARGS__;   \
-  read(__VA_ARGS__);
-#define readfloat(...) \
-  float __VA_ARGS__;   \
-  read(__VA_ARGS__);
-#define readstr(...)  \
-  string __VA_ARGS__; \
-  read(__VA_ARGS__);
-#define readchar(...) \
-  char __VA_ARGS__;   \
-  read(__VA_ARGS__);
+#define F(type, name)   \
+  template <class... T> \
+  type name(T&&... v)
+#define VF(name) F(void, name)
 
-#define readseq(a, l, r) \
-  seq(a, r);             \
-  read_vec(a, l, r);
-#define readcharseq(a, l, r) \
-  char a[r + 5];             \
-  each(i, l, r) {            \
-    read(a[i]);              \
-  }
-#define readintseq(n, a) \
-  readint(n);            \
-  readseq(a, 1, n);
-
-int modulo = 1e9 + 7;
-int nil = -1;
-int inf = LLONG_MAX;
-
-int has_implemented = true;
-#define todo assert(has_implemented == false);
+#define U(op) int _U[] = {0, (op, 0)...};
 
 // utils
 
-#define F(name)         \
-  template <class... T> \
-  void name(T&&... v)
+#define ri(...)    \
+  int __VA_ARGS__; \
+  read(__VA_ARGS__);
+#define rf(...)      \
+  float __VA_ARGS__; \
+  read(__VA_ARGS__);
+#define rs(...)       \
+  string __VA_ARGS__; \
+  read(__VA_ARGS__);
+#define rc(...)     \
+  char __VA_ARGS__; \
+  read(__VA_ARGS__);
 
-#define TF(type, name)  \
-  template <class... T> \
-  type name(T&&... v)
+#define rseq(a, l, r) \
+  seq(a, r);          \
+  read_seq(a, l, r);
+#define rcseq(a, l, r) \
+  char a[r + 5];       \
+  each(i, l, r) {      \
+    read(a[i]);        \
+  }
+#define rlseq(n, a) \
+  readint(n);       \
+  readseq(a, 1, n);
 
-// unpack
-#define U(op) int _U[] = {0, (op, 0)...};
-
-F(read){U(cin >> v)}
-#define read_vec(a, l, r) \
+#define read_seq(a, l, r) \
   each(i, l, r) {         \
     read(a[i]);           \
   }
 
-F(readline) {
-  cin >> ws;  // ignore any trailing whitespace
+VF(read){U(cin >> v)}
+
+VF(readline) {
+  cin >> ws;
   U(getline(cin, v));
 }
 
-F(write) {
+VF(write) {
   U(cout << v);
 }
 
-F(pr) {
+VF(pr) {
   U(write(v, ' '));
 }
 
-F(prn) {
+VF(prn) {
   U(pr(v));
   write('\n');
 }
 
-#define prn_vec(a, l, r) \
+#define prn_seq(a, l, r) \
   each(i, l, r) {        \
     pr(a[i]);            \
   }                      \
@@ -101,31 +92,13 @@ F(prn) {
 
 // debug
 
+int has_implemented = true;
+#define todo assert(has_implemented == false);
+
 #define info(...)             \
   if (should_debug) {         \
     prn("info", __VA_ARGS__); \
   }
-
-void force_tle() {
-  while (true) {
-  }
-}
-
-void force_re() {
-  assert(false);
-}
-
-void force_mle() {
-  vector<vector<int>> leak;
-  while (true) {
-    leak.push_back(vector<int>(1000000, 42));
-  }
-}
-
-void force_wa() {
-  cout << "wrong answer";
-  exit(0);
-}
 
 // iterables
 
@@ -162,6 +135,7 @@ int pow_(int base, int exp, int mod = modulo) {
   }
   return res;
 }
+#define pow pow_
 
 int mod_inverse(int n, int mod = modulo) {
   return pow_(n, mod - 2, mod);
@@ -177,7 +151,7 @@ auto min_seq(auto&& a, int l, int r) {
   return _;
 }
 
-TF(int, min_) {
+F(int, min_) {
   int _ = inf;
   U(_ = (v < _) ? v : _);
   return _;
@@ -194,7 +168,7 @@ auto max_seq(auto&& a, int l, int r) {
   return _;
 }
 
-TF(int, max_) {
+F(int, max_) {
   int _ = -inf;
   U(_ = (v < _) ? v : _);
   return _;
@@ -206,7 +180,6 @@ TF(int, max_) {
 #define truediv(a, b) (float(a) / (b))
 #define floor(x) (int)floor(x)
 #define ceil(x) (int)ceil(x)
-#define pow pow_
 
 #define setprecision(p) write(fixed, setprecision(p));
 
@@ -240,4 +213,6 @@ signed main() {
 
 */
 
-void solve() {}
+void solve() {
+  
+}

@@ -577,3 +577,20 @@ would be much easier to define fmt float as a macro. yeah it's not ideal (it's r
 and cpp is already flawed and shouldnt be fixed.
 
 ---
+
+i dont feel ive ever "parse int".
+
+---
+
+maybe ive made no mistakes. idk.
+
+auto&& vec could not work anyway. if you wanna
+
+- polymorphism `sort(a, l, r)` `sort(a, l, r, cmp)`, which is too hacky via macro
+- no template type
+
+very likely you would define the exact specific macro you need in cp cpp11.
+
+and more commonly you can use cpp23.
+
+---
