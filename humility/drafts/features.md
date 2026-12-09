@@ -59,6 +59,8 @@ update message
 
 set thread is active
 
+# upload object
+
 # only actions above broadcast or write to disk themselves
 
 read thread index
