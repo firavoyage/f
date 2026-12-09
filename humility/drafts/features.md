@@ -61,6 +61,10 @@ set thread is active
 
 # only actions above broadcast or write to disk themselves
 
+read thread index
+  user id?
+  -> filtered thread index (or thread index when user id absent)
+
 read thread
 
 rename thread
@@ -129,47 +133,6 @@ steer message
 queue message
   send if inactive
   append to pending queued messages
-```
-
-server state
-
-```
-# perf/gc out of scope
-# client is stable across ws listener calls
-# you have client.send
-
-remotes: machine_id <-> client
-clients: Set<client> # all connected clients, e.g. for thread index updates
-subscribers: thread id -> Set<client>
-
-thread index
-
-threads: thread id -> thread
-
-is active: thread id -> bool # if anything unfinished, iff no aborter
-thread_aborter: thread id -> Set<abort>
-  abort if possible
-  update (finish) message w current content, plus an aborted status
-  # if it really appends delta after abort, just let it append
-
-# when broadcasting to remote, skip (broadcast back) when theyve sent the same broadcast just now
-# just be simple
-last_broadcast: machine id -> action -> time
-
----
-
-actions
-
-tools
-```
-
-respond
-
-```
-respond request
-  
-
-proxy request
 ```
 
 # sync
@@ -251,9 +214,10 @@ thread id -> thread info
 title
 folder
 type: 'chat' | 'automation' | ... = 'chat'
-status: '' # like html class, e.g. 'archived unread pinned'
+status: '' # like html class, e.g. 'archived unread pinned shared'
 created_at
 updated_at
+user id? # no sec or isolation, but your trusted friends may see just their own threads on frontend
 ```
 
 payload (perform action andj respond)
@@ -291,8 +255,8 @@ payload
 
 ```
 action
-  (action)
-  index
+  action # put all actions in one file for simplicity
+  index # export files (e.g. config file, get thread file) and reexport all actions
 backend
   serve # setup boilerplate
   init # e.g. generate random machine id
@@ -300,6 +264,14 @@ backend
   respond # websocket, handle actions, broadcast
   sync # handle broadcasts from remotes
   auth
+extension
+  read
+  write
+  edit
+  bash
+  web fetch
+  web search
+  ...
 utility
   (util)
   web
@@ -311,7 +283,6 @@ localization
   (lang)
 asset
 web
-extension
 (cli)
 ```
 
@@ -364,14 +335,18 @@ settings
 appearance
   mode: system | light | dark
 
+privacy
+  share by default = true # they can access when they know thread id
 ```
 
 env
 
 ```
 # referenced as $key in settings (assume no secrets starting w dollar symbol)
+# key -> value
 
-key -> value
+openrouter: ...
+exa: ...
 ```
 
 # backend
@@ -384,9 +359,95 @@ auth private key -> boolean
   otherwise match
 ```
 
+state
+
+```
+# perf/gc out of scope
+# client is stable across ws listener calls
+# you have client.send
+
+remotes: machine_id <-> client
+clients: Set<client> # all connected clients, e.g. for thread index updates
+subscribers: thread id -> Set<client>
+
+thread index
+
+threads: thread id -> thread
+
+is active: thread id -> bool # if anything unfinished, iff no aborter
+thread_aborter: thread id -> Set<abort>
+  abort if possible
+  update (finish) message w current content, plus an aborted status
+  # if it really appends delta after abort, just let it append
+
+# when broadcasting to remote, skip (broadcast back) when theyve sent the same broadcast just now
+# just be simple
+last_broadcast: machine id -> action -> time
+
+---
+
+actions
+
+tools
+
+---
+
+# extensions may define new actions and perform their specific ones
+load action
+  overwrite action
+
+# extensions may override builtins
+load tool
+  overwrite tool
+```
+
+init
+
+```
+# like await import
+
+for now, just load every builtin extension and all actions
+```
+
+respond
+
+```
+auth request
+  try auth (if no password or if they have key)
+  check whitelisted actions (e.g. read on shared thread)
+
+respond request
+  auth only once
+  call action
+
+proxy request
+```
+
 # extension
 
+```
+write
 
+read
+
+edit
+
+# no sec, full shell env
+# call an arbitrary string that can contain multiple commands or heredoc as if in terminal, rather than pointing to some binary and passing arg array
+bash
+
+web fetch = wrap web fetch jina like a tool
+
+# use a service
+web fetch jina
+
+# fetch, extract main content via mozilla readability, and convert to md
+# web fetch readability
+
+web search = wrap web search exa like a tool 
+
+web search exa
+```
 
 # utility
 
