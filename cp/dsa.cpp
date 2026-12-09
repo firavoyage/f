@@ -185,35 +185,6 @@ auto mod_inverse(int n, int mod = modulo) {
   return pow_(n, mod - 2, mod);
 }
 
-auto ln = [](auto a) { return log(a); };
-
-auto logab = [](auto a, auto b) { return ln(a) / ln(b); };
-
-auto comb(int n, int r, int mod = modulo) {
-  if (r < 0 || r > n) return 0;
-  if (r == 0 || r == n) return 1;
-
-  if (r > n - r) {
-    r = n - r;
-  }
-
-  auto result = 1;
-  each(i, 1, r) {
-    result = (result * (n - r + i) * mod_inverse(i, mod)) % mod;
-  }
-  return result;
-}
-
-auto perm(int n, int r, int mod = modulo) {
-  if (r < 0 || r > n) return 0;
-
-  auto result = 1;
-  each(i, n, n - r + 1) {
-    result = (result * i) % mod;
-  }
-  return result;
-}
-
 auto min_seq(auto&& a, auto l, auto r) {
   auto minimum = a[l];
   each(i, l, r) {
@@ -311,6 +282,12 @@ auto pop(auto&& container) {
   return value;
 }
 
+// Math
+
+auto ln = [](auto a) { return log(a); };
+
+auto logab = [](auto a, auto b) { return ln(a) / ln(b); };
+
 // Numeric / Number Theory
 
 auto top(int k, auto&&... v) {
@@ -378,6 +355,35 @@ auto prime_sieve(int n) {
 
     base += 1;
   }
+}
+
+// Combinatorics
+
+int comb(int n, int r, int mod = modulo) {
+  if (r < 0 || r > n) return 0;
+  if (r == 0 || r == n) return 1;
+
+  if (r > n - r) {
+    r = n - r;
+  }
+
+  int result = 1;
+  each(i, 1, r) {
+    result =
+        (result * (n - r + i) * mod_inverse(i, mod)) %
+        mod;
+  }
+  return result;
+}
+
+int perm(int n, int r, int mod = modulo) {
+  if (r < 0 || r > n) return 0;
+
+  int result = 1;
+  each(i, n, n - r + 1) {
+    result = (result * i) % mod;
+  }
+  return result;
 }
 
 // Iterables

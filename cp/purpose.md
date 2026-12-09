@@ -560,4 +560,20 @@ just an explicit type.
 
 those math functions you never use in solutions should be excluded from template.
 
+---
 
+i remember cpp has native copy.
+
+easy to copy manually.
+
+---
+
+that's it!
+
+---
+
+would be much easier to define fmt float as a macro. yeah it's not ideal (it's really fn: float -> string), but you would almost always fmt when output in cp.
+
+and cpp is already flawed and shouldnt be fixed.
+
+---

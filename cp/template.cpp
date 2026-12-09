@@ -60,15 +60,14 @@ int has_implemented = true;
   template <class... T> \
   void name(T&&... v)
 
-#define TF(type, name)         \
+#define TF(type, name)  \
   template <class... T> \
   type name(T&&... v)
 
 // unpack
-#define U(op) int _[] = {0, (op, 0)...};
+#define U(op) int _U[] = {0, (op, 0)...};
 
 F(read){U(cin >> v)}
-
 #define read_vec(a, l, r) \
   each(i, l, r) {         \
     read(a[i]);           \
@@ -92,7 +91,11 @@ F(prn) {
   write('\n');
 }
 
-#define prn_vec(a, l, r) each(i, l, r) { pr(a[i]); } write('\n');
+#define prn_vec(a, l, r) \
+  each(i, l, r) {        \
+    pr(a[i]);            \
+  }                      \
+  write('\n');
 
 #define print prn
 
@@ -124,11 +127,6 @@ void force_wa() {
   exit(0);
 }
 
-// std
-
-#define parse_int stoi
-#define parse_float stod
-
 // iterables
 
 auto sort_arr(auto&& a, auto l, auto r) {
@@ -149,24 +147,7 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 
 #define sort sort_vec
 
-auto copy_vec(auto a) {
-  return a;
-}
-
-#define copy copy_vec
-
-// string
-
-string format_float(int number, int precision) {
-  char buf[64];
-  snprintf(buf, sizeof(buf), "%.*f", (precision),
-           (double)(number));
-  return string(buf);
-}
-
 // math
-
-#define truediv(a, b) (float(a) / (b))
 
 int pow_(int base, int exp, int mod = modulo) {
   int res = 1;
@@ -186,65 +167,48 @@ int mod_inverse(int n, int mod = modulo) {
   return pow_(n, mod - 2, mod);
 }
 
-int comb(int n, int r, int mod = modulo) {
-  if (r < 0 || r > n) return 0;
-  if (r == 0 || r == n) return 1;
-
-  if (r > n - r) {
-    r = n - r;
-  }
-
-  int result = 1;
-  each(i, 1, r) {
-    result =
-        (result * (n - r + i) * mod_inverse(i, mod)) %
-        mod;
-  }
-  return result;
-}
-
-int perm(int n, int r, int mod = modulo) {
-  if (r < 0 || r > n) return 0;
-
-  int result = 1;
-  each(i, n, n - r + 1) {
-    result = (result * i) % mod;
-  }
-  return result;
-}
-
-auto min_seq(auto&& a, auto l, auto r) {
-  auto minimum = a[l];
+auto min_seq(auto&& a, int l, int r) {
+  auto _ = a[l];
   each(i, l, r) {
-    if (a[i] < minimum) {
-      minimum = a[i];
+    if (a[i] < _) {
+      _ = a[i];
     }
   }
-  return minimum;
+  return _;
 }
 
-TF(int, min_){
-  int minimum = inf;
-  U(minimum = (v < minimum) ? v : minimum);
-  return minimum
+TF(int, min_) {
+  int _ = inf;
+  U(_ = (v < _) ? v : _);
+  return _;
+}
+#define min min_
+
+auto max_seq(auto&& a, int l, int r) {
+  auto _ = a[l];
+  each(i, l, r) {
+    if (a[i] < _) {
+      _ = a[i];
+    }
+  }
+  return _;
 }
 
-#define max_seq(a, l, r) (auto _ = a[l], each(i, l, r) { if (a[i] > _) { _ = a[i]; }}, _)
-
-TF(int, max_){
-  int maximum = -inf;
-  U(maximum = (v < maximum) ? v : maximum);
-  return maximum
+TF(int, max_) {
+  int _ = -inf;
+  U(_ = (v < _) ? v : _);
+  return _;
 }
-
-#define floor(x) (int)floor(x)
-#define ceil(x) (int)ceil(x)
+#define max max_
 
 // fix
 
+#define truediv(a, b) (float(a) / (b))
+#define floor(x) (int)floor(x)
+#define ceil(x) (int)ceil(x)
 #define pow pow_
-#define min min_
-#define max max_
+
+#define setprecision(p) write(fixed, setprecision(p));
 
 void solve();
 
@@ -276,6 +240,4 @@ signed main() {
 
 */
 
-void solve() {
-  prn(1, 2, "foo");
-}
+void solve() {}
