@@ -7,7 +7,13 @@ features and ux
 # ia
 
 ```
-
+sidebar
+  nav
+  items
+main: anything
+  chat
+  file
+  terminal
 ```
 
 # ixd
@@ -224,6 +230,8 @@ status?
 tool message (result)
 
 ```
+name
+arguments
 content
 error?
 status?
@@ -511,9 +519,70 @@ abort: {current: () => abort if possible}
 thread
 
 ```
-build context thread -> "messages" for oai compatible api
+build path: thread -> message id[]
 
-build path thread -> message id[]
+build context: thread -> "messages" for oai compatible api
+
+# progressive disclosure for response details
+render messages: thread
+  # a proposed algorithm (you may do it anyway as long as it works)
+  maintain details
+
+  iterate messages,
+  for prompt, append to result
+  for assistant,
+  append its reasoning and tool call requests to details
+  for assistant w non empty content,
+  append and clear details, append assistant message
+  for tool result,
+  put its content on the matching tool call request
+
+  ->
+  type: prompt
+  content: user message
+  |
+  type: details
+  content[]: reasoning | tool
+    type: reasoning
+    content: reasoning text
+    |
+    type: tool
+    content: tool message
+  |
+  type: reply
+  content: assistant message
+```
+
+thread index
+
+```
+build thread index hierarchy -> item[]
+  type: folder
+  content: item[]
+  |
+  type: atom
+  content: thread info
+
+# a custom way to render wo indentation
+render thread index hierarchy
+  thread index hierarchy
+  is collapsed: folder name -> bool
+
+  iterate items,
+  for atom, append it,
+  for folder, append its content recursively and append whitespace after it
+  merge consecutive whitespace to one
+
+  ->
+  type: folder
+  id: folder name
+  label
+  |
+  type: atom
+  id: thread id
+  label
+  |
+  type: whitespace
 ```
 
 # utility/backend
