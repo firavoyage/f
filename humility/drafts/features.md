@@ -163,7 +163,7 @@ you connect your laptop to vps. maybe not vice versa if behind cgnat. they can t
 
 will cause no problems if you connect back. it changes nothing on the `remotes: machine_id -> client` mapping.
 
-reconnections every second for all websockets. no exponential backoff or random.
+for all websockets, reconnect every second. no exponential backoff or random.
 
 ---
 
@@ -567,7 +567,11 @@ append
 
 # utility/web
 
-later
+(later)
+
+keyboard
+
+perform action (connect websocket, perform)
 
 # web
 
