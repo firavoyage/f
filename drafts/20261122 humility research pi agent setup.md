@@ -3220,3 +3220,125 @@ Installing and configuring **`pi-read-mode`**Setting up **fullscreen prompt-jump
 Let me know which approach fits your workflow best.
 
 +4
+
+# why is pi-better-edit always updating
+
+**`pi-better-edit` is under very active development**, with its author ([Rianico](https://github.com/Rianico/pi-better-edit/)) frequently shipping new features, bug fixes, and performance improvements—reaching **v2.22.2** as of early December 2026. [](https://pi.dev/packages/pi-better-edit)
+
+Because `pi` automatically resolves unpinned npm packages when you run updates, frequent releases make it appear as though the extension is constantly updating. 
+
+### Why It Updates So Often
+
+* **Rapid Feature Iteration.** The extension handles complex edge cases like Multi-Version Concurrency Control (MVCC) session isolation, auto-rebasing around external formatters (like Prettier), and persistent undo states. Fixing edge cases across different LLM providers requires frequent patch releases. [](https://pi.dev/packages/pi-better-edit)
+* **Expanding Integrations.** Recent updates have continuously added new subcommands and bridges, such as interactive settings overlays, Bash View interception, and `pi-lens` integration. [](https://pi.dev/packages/pi-better-edit)
+* **Unpinned Package Installs.** When installed via the standard `pi install npm:pi-better-edit` command, Pi tracks the latest version. Running `pi update --extensions` or `pi update --all` pulls every minor and patch bump immediately. [](https://pi.dev/packages/pi-better-edit)
+
+### How to Stop Constant Updates
+
+If the frequent updates are disrupting your workflow or you want a stable setup, you can lock your current version:
+
+* **Pin a Specific Version.** Reinstall the package with an explicit version tag (for example, `pi install npm:pi-better-edit@2.22.2`) so Pi ignores newer patch releases.
+* **Inspect the Changelog.** You can check recent changes on the pi-better-edit GitHub repository or the [Pi Packages directory](https://pi.dev/packages/pi-better-edit) before deciding whether to manually upgrade. [](https://pi.dev/packages/pi-better-edit)
+
+Are you seeing `pi-better-edit` update automatically on startup, or is it showing up every time you run `pi update`? If you share how you installed it, I can give you the exact command to pin or manage its updates.
+
+* [](https://pi.dev/packages/pi-better-edit)  
+Pi.dev  
+pi-better-edit · Packages  
+December 7, 2026 — Interactive overlay inspecting active effective settings across env, project, and global rungs.
+* [](https://piagent.fyi/guides/installation-and-updates/)  
+piagent.fyi  
+Installing and Updating Pi — Guides - Piagent  
+Nov 3, 2026 — A newer release can hide behind a stale npm cache. Clear the cache ( npm cache clean --force ) and rerun, or force a reinstall wit...
+* [](https://github.com/Rianico/pi-better-edit/)  
+github.com  
+pi-better-edit - Rianico - GitHub  
+Oct 23, 2026 — A high-precision file editing extension for pi-coding-agent that replaces volatile line numbers and token-wasting code echoes with...
+
+# how to use bun to install pi npm: extensions
+
+To use Bun to install `npm:` extensions in the Pi coding agent, configure **`"npmCommand": ["bun"]`** in your Pi `settings.json` file. Because Pi runs standard npm CLI commands under the hood, you will also want a small wrapper script if `npm` is not installed on your system. [](https://github.com/earendil-works/pi/issues/5774)
+
+### Option 1: Direct Configuration (Native Support)
+
+In newer versions of Pi, you can tell Pi to invoke `bun` instead of `npm` directly inside your configuration file. [](https://github.com/earendil-works/pi/issues/5774)
+
+* **Locate your settings file.** Open `~/.pi/agent/settings.json` (or `.pi/settings.json` for a project-specific setup).
+* **Set the `npmCommand` property.** Add `"npmCommand": ["bun"]` to the JSON object:  
+json  
+```  
+{  
+  "npmCommand": ["bun"]  
+}  
+```  
+
+* **Install your extension.** Run the standard install command, and Pi will translate the request to `bun install`: [](https://github.com/earendil-works/pi/discussions/1453)  
+bash  
+```  
+pi install npm:<package-name>  
+```  
+
+
+### Option 2: Bun Shim Wrapper (If `npm` is Missing or Commands Fail)
+
+Pi occasionally passes npm-specific flags or subcommands (such as `npm install -g` or `npm root -g`) that Bun handles differently. As outlined in [Ameya Shenoy's Pi on Bun guide](https://www.codingcoffee.dev/blog/pi-on-bun) and [GitHub discussion #1453](https://github.com/earendil-works/pi/discussions/1453), creating a lightweight shim translates those commands seamlessly. [](https://github.com/earendil-works/pi/discussions/1453)
+
+* **Create the wrapper script.** Save the following script to `~/.local/bin/bun-as-npm` (ensure `~/.local/bin` is in your `PATH`):  
+bash  
+```  
+#!/usr/bin/env bash  
+case "$1" in  
+  root)  
+    if [[ "$2" == "-g" ]]; then  
+      echo "$HOME/.bun/install/global/node_modules"  
+    else  
+      echo "node_modules"  
+    fi  
+    ;;  
+  install|i)  
+    shift  
+    exec bun add "$@"  
+    ;;  
+  uninstall|remove|rm)  
+    shift  
+    exec bun remove "$@"  
+    ;;
+  *)  
+    exec bun "$@"  
+    ;;  
+esac  
+```  
+
+* **Make the script executable.** Run `chmod +x ~/.local/bin/bun-as-npm` in your terminal.
+* **Point Pi to your shim.** Update `~/.pi/agent/settings.json` to use the wrapper:  
+json  
+```  
+{  
+  "npmCommand": ["bun-as-npm"]  
+}  
+```  
+
+
+### Troubleshooting Note
+
+* **Check peer dependency behavior.** In some Pi releases, running `pi install` or `pi update` with `"npmCommand": ["bun"]` passes `--omit=peer` and `--cwd` flags, which can occasionally create duplicate local `package.json` entries inside `~/.pi/agent/npm`. If you notice duplicate entries after an update, check `~/.pi/agent/npm/package.json` and remove any self-referencing `pi-extensions` lines. [](https://github.com/earendil-works/pi/issues/5774)
+
+Are you running into a **specific error** when running `pi install npm:...` with Bun, or are you setting up a **fresh Bun-only environment**? Let me know so I can tailor the setup for your OS and Pi version.
+
++1
+
+* [](https://github.com/earendil-works/pi/issues/5774)  
+GitHub  
+pi install/update with npmCommand \["bun"\] can create ...  
+June 15, 2026 — The generated package.json contained pi package dependencies and a local dependency back to pi's managed npm install root:
+* [](https://github.com/earendil-works/pi/discussions/1453)  
+GitHub  
+No bun support for pi install npm #1453 - GitHub  
+July 1, 2026 — there are no support for bun to install pi packages. My current workaround is to make an npm bash bin that catch it and call bun, ...
+* [](https://www.codingcoffee.dev/blog/pi-on-bun)  
+codingcoffee.dev  
+Working with Pi in a Bun environment - Ameya Shenoy  
+Apr 27, 2026 — Create a shim for Bun and place it in $HOME/.local/bin/bun-as-npm. Make the script executable. Edit pi 's settings.json file to co...
+
+Show all
+

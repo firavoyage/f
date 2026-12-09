@@ -1,6 +1,14 @@
 features and ux
 
-# ux/ia/ixd
+# ux
+
+(some user stories, or flows, or use cases, about what they wanna achieve, what they do, and what they see)
+
+# ia
+
+```
+
+```
 
 # ixd
 
@@ -11,6 +19,18 @@ you do not create arbitrary empty threads on new chat. you create after they sen
 by default you scroll the new user message to top on send.
 
 on web, you may attach `last` attr to the last msg, have plenty (1dvh) margin bottom if last msg is user, or min height for `last & role=assistant`.
+
+---
+
+vim
+
+(later)
+
+---
+
+zen mode
+
+(later)
 
 # action and broadcast
 
@@ -333,6 +353,7 @@ settings
 # user settings
 # extensible
 # generally flat in code (e.g. appearance.mode instead of appearance: { mode: ... })
+# does not dictate exact taxonomy of settings ux
 
 appearance
   mode: system | light | dark
@@ -566,6 +587,10 @@ later
 
 # refactor note from version 0
 
+the last version of source is on `archive/0.17`.
+
+---
+
 deprecate the "node_modules/lib" in favor of specific utilities.
 
 lib relies on implicit imports via global this hack and sync methods (just to avoid await for dx).
@@ -578,4 +603,10 @@ on web, use only one zustand global store and use no use state on app.
 
 it makes state transition clear and centralized and benefits extensions (get and set state anywhere wo hacking closure).
 
-use no middlewares.
+use no middlewares. sync localstorage or url explicitly to avoid abstraction leaks, like in prev "lib/web/state" where routing, url push/replace, or initial (nil) state behavior could not be customized.
+
+---
+
+generally, you may take it for same logics. fine to ignore completely and just build from scratch.
+
+---
