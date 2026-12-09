@@ -20,7 +20,7 @@ and a list of threads
 
 on chat,
 
-you 
+you see conversation and prompt field. typically, user messages are rendered as textarea. replies as prose. controls hidden unless hover or focused on zen mode.
 
 # ixd
 
@@ -462,7 +462,24 @@ proxy request
 
 # extension
 
+extensions define/override instructions, tools, and actions/broadcasts, extend existing code via decorators, and render custom ui.
+
+extensions can inject instructions and set config. "grammar". "plan".
+
+extensions can hook on actions and tools. "git"
+
+extensions can mutate thread in non standard ways and trigger custom workflows or agentic loops. "fuse" "council"
+
+extensions can render. "gen ui" "ask"
+
+# extension/tool
+
+builtin tools
+
 ```
+# structure to match oai api
+# generally, the fn signature, or desc, on instructions, and the fn, maybe `call(params, listeners, abort)` (like generate_openai_stream)
+
 write
 
 read
