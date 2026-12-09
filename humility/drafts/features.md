@@ -563,3 +563,19 @@ later
 # tui
 
 later
+
+# refactor note from version 0
+
+deprecate the "node_modules/lib" in favor of specific utilities.
+
+lib relies on implicit imports via global this hack and sync methods (just to avoid await for dx).
+
+utilities are explicit and only serves this project.
+
+---
+
+on web, use only one zustand global store and use no use state on app.
+
+it makes state transition clear and centralized and benefits extensions (get and set state anywhere wo hacking closure).
+
+use no middlewares.
