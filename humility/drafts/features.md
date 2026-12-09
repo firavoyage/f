@@ -167,6 +167,7 @@ respond
 
 ```
 respond request
+  
 
 proxy request
 ```
@@ -268,6 +269,7 @@ request payload
 request id
 action
 payload
+private key?
 machine id? # when given, it proxies the request
 ```
 
@@ -359,6 +361,9 @@ settings
 # extensible
 # generally flat in code (e.g. appearance.mode instead of appearance: { mode: ... })
 
+appearance
+  mode: system | light | dark
+
 ```
 
 env
@@ -378,6 +383,10 @@ auth private key -> boolean
   if no password, true
   otherwise match
 ```
+
+# extension
+
+
 
 # utility
 
