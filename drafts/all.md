@@ -158,6 +158,7 @@ life:
 - game gta versions requirements piracy proton playtime stories
 - shanghai metro card batch scanning
 - pencil holding writer bump inward curved index finger
+- game lichess computer strength elo
 
 create something:
 
