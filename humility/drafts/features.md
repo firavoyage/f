@@ -20,7 +20,7 @@ for example, they may send a message. and they will receive update tree (a new a
 
 you may connect remotes, such as your laptop localhost and your vps. they will do a complete sync on connection (startup or back online) and receive broadcasts from each other.
 
-broadcasts and file writes are throttled.
+broadcasts and file writes could be throttled, w delta concatted. not right now.
 
 ```
 # crud
@@ -133,6 +133,12 @@ actions
 tools
 ```
 
+respond
+
+```
+
+```
+
 # sync
 
 you connect your laptop to vps. maybe not vice versa if behind cgnat. they can talk in two way after connection.
@@ -216,6 +222,31 @@ status: '' # like html class, e.g. 'archived unread pinned'
 created_at
 updated_at
 ```
+
+payload (perform action andj respond)
+
+```
+type: request | response | broadcast
+...
+```
+
+request payload
+
+```
+request id
+action
+payload
+machine id? # when given, it proxies the request
+```
+
+response payload
+
+```
+request id
+payload
+```
+
+
 
 # source file structure
 

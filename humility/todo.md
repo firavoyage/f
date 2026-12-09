@@ -485,6 +485,10 @@ currently it doesnt even fire onclick handler
 
 ## use cases
 
+export math paper, analyze, correct, and explain
+
+---
+
 create cp guide
 
 ---
