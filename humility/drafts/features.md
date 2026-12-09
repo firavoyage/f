@@ -81,14 +81,24 @@ send message = append and generate reply with tools
 
 focus message
 
-edit message
+delete message
+  remove such child, set focus to (prev) sibling (unset if needed)
+
+edit message: thread id, parent message id, message
+  update tree, unset parent focus
+  send message
+
+retry reply: thread id, parent message id # parent message id is user
+  update tree, unset parent focus
+  send same message
 
 # modify message
 #   update message in place
 
-delete message
+abort thread
 
-
+# steer message
+# queue message
 ```
 
 server state
@@ -106,7 +116,11 @@ thread index
 
 threads: thread id -> thread
 
-is_active: thread id -> bool # if anything unfinished (typically llm or tool call)
+is active: thread id -> bool # if anything unfinished, iff no aborter
+thread_aborter: thread id -> Set<abort>
+  abort if possible
+  update (finish) message w current content, plus an aborted status
+  # if it really appends delta after abort, just let it append
 
 # when broadcasting to remote, skip (broadcast back) when theyve sent the same broadcast just now
 # just be simple
@@ -180,6 +194,7 @@ usage?
 perf?
 model
 error?
+status?
 ```
 
 tool message (result)
@@ -187,6 +202,7 @@ tool message (result)
 ```
 content
 error?
+status?
 ```
 
 thread index
