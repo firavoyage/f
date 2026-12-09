@@ -60,22 +60,23 @@ int has_implemented = true;
   template <class... T> \
   void name(T&&... v)
 
+#define TF(type, name)         \
+  template <class... T> \
+  type name(T&&... v)
+
 // unpack
 #define U(op) int _[] = {0, (op, 0)...};
 
-F(read) {
-  U(cin >> v)
-}
+F(read){U(cin >> v)}
 
-auto read_vec(auto&& a, int l, int r) {
-  each(i, l, r) {
-    read(a[i]);
+#define read_vec(a, l, r) \
+  each(i, l, r) {         \
+    read(a[i]);           \
   }
-}
 
-auto readline(auto&&... s) {
+F(readline) {
   cin >> ws;  // ignore any trailing whitespace
-  ((getline(cin, s)), ...);
+  U(getline(cin, v));
 }
 
 F(write) {
@@ -91,12 +92,7 @@ F(prn) {
   write('\n');
 }
 
-auto prn_vec(auto&& a, int l, int r) {
-  each(i, l, r) {
-    pr(a[i]);
-  }
-  write('\n');
-}
+#define prn_vec(a, l, r) each(i, l, r) { pr(a[i]); } write('\n');
 
 #define print prn
 
@@ -107,23 +103,23 @@ auto prn_vec(auto&& a, int l, int r) {
     prn("info", __VA_ARGS__); \
   }
 
-auto force_tle() {
+void force_tle() {
   while (true) {
   }
 }
 
-auto force_re() {
+void force_re() {
   assert(false);
 }
 
-auto force_mle() {
+void force_mle() {
   vector<vector<int>> leak;
   while (true) {
     leak.push_back(vector<int>(1000000, 42));
   }
 }
 
-auto force_wa() {
+void force_wa() {
   cout << "wrong answer";
   exit(0);
 }
@@ -161,7 +157,7 @@ auto copy_vec(auto a) {
 
 // string
 
-auto format_float(auto number, auto precision) {
+string format_float(int number, int precision) {
   char buf[64];
   snprintf(buf, sizeof(buf), "%.*f", (precision),
            (double)(number));
@@ -170,21 +166,9 @@ auto format_float(auto number, auto precision) {
 
 // math
 
-auto truediv = [](auto a, auto b) {
-  return double(a) / b;
-};
+#define truediv(a, b) (float(a) / (b))
 
-auto floordiv = [](auto a, auto b) {
-  return floor(double(a) / b);
-};
-
-auto divmod = [](auto numerator, auto denominator) {
-  auto quotient = numerator / denominator,
-       remainder = numerator % denominator;
-  return make_pair(quotient, remainder);
-};
-
-auto pow_(int base, int exp, int mod = modulo) {
+int pow_(int base, int exp, int mod = modulo) {
   int res = 1;
   base %= mod;
 
@@ -198,17 +182,11 @@ auto pow_(int base, int exp, int mod = modulo) {
   return res;
 }
 
-auto mod_inverse(int n, int mod = modulo) {
+int mod_inverse(int n, int mod = modulo) {
   return pow_(n, mod - 2, mod);
 }
 
-auto ln = [](auto a) { return log(a); };
-
-auto logab = [](auto a, auto b) {
-  return ln(a) / ln(b);
-};
-
-auto comb(int n, int r, int mod = modulo) {
+int comb(int n, int r, int mod = modulo) {
   if (r < 0 || r > n) return 0;
   if (r == 0 || r == n) return 1;
 
@@ -216,7 +194,7 @@ auto comb(int n, int r, int mod = modulo) {
     r = n - r;
   }
 
-  auto result = 1;
+  int result = 1;
   each(i, 1, r) {
     result =
         (result * (n - r + i) * mod_inverse(i, mod)) %
@@ -225,10 +203,10 @@ auto comb(int n, int r, int mod = modulo) {
   return result;
 }
 
-auto perm(int n, int r, int mod = modulo) {
+int perm(int n, int r, int mod = modulo) {
   if (r < 0 || r > n) return 0;
 
-  auto result = 1;
+  int result = 1;
   each(i, n, n - r + 1) {
     result = (result * i) % mod;
   }
@@ -245,48 +223,26 @@ auto min_seq(auto&& a, auto l, auto r) {
   return minimum;
 }
 
-auto min_(auto... numbers) {
-  auto minimum = inf;
-
-  ((minimum = (numbers < minimum) ? numbers : minimum),
-   ...);
-
-  return minimum;
+TF(int, min_){
+  int minimum = inf;
+  U(minimum = (v < minimum) ? v : minimum);
+  return minimum
 }
 
-auto max_seq(auto&& a, auto l, auto r) {
-  auto maximum = a[l];
-  each(i, l, r) {
-    if (a[i] > maximum) {
-      maximum = a[i];
-    }
-  }
-  return maximum;
+#define max_seq(a, l, r) (auto _ = a[l], each(i, l, r) { if (a[i] > _) { _ = a[i]; }}, _)
+
+TF(int, max_){
+  int maximum = -inf;
+  U(maximum = (v < maximum) ? v : maximum);
+  return maximum
 }
 
-auto max_(auto... numbers) {
-  auto maximum = -inf;
-
-  ((maximum = (numbers > maximum) ? numbers : maximum),
-   ...);
-
-  return maximum;
-}
-
-auto floor_ = [](auto x) {
-  int result = floor(x);
-  return result;
-};
-auto ceil_ = [](auto x) {
-  int result = ceil(x);
-  return result;
-};
+#define floor(x) (int)floor(x)
+#define ceil(x) (int)ceil(x)
 
 // fix
 
 #define pow pow_
-#define floor floor_
-#define ceil ceil_
 #define min min_
 #define max max_
 

@@ -558,4 +558,6 @@ just an explicit type.
 
 ---
 
+those math functions you never use in solutions should be excluded from template.
+
 
