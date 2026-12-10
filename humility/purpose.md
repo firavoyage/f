@@ -2493,3 +2493,13 @@ and really should just display every button plainly.
 no advanved select dropdowns or modals or intermediate states for progressive disclosure.
 
 ---
+
+impl is cheap and disposable.
+
+you may have one and see.
+
+you have time. you may research more. yeah you should. but anyway.
+
+a better approach is that you could build some foundation first.
+
+---
