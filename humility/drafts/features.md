@@ -24,26 +24,59 @@ specifically,
 on sidebar, you see navigation of
 
 ```
-(sidebar toggle) Chats (dropdown chevon) (new) (search) (more)
-
-Chats # -> /chats
-
-(dropdown chevon)
-  chats
-  files
+(sidebar toggle) (search) (more)
 
 (more)
+  group by folder >
+    none # flat
+    project # only top level folder
+    folder # full folder hierarchy
+    date # later
+    unread # later
+    state # later
+    custom groups # later
+  sort by last activity >
+    name
+    date created # created at
+    last activity # updated at
+  ---
   preferences
   keyboard shortcuts # later
   help # later
   about humility # later
 
+# nav links
+New Chat
+Chats
+Files
 
+(threads)
+  thread (more)
+    pin
+    rename
+    move to folder
+  view all -> /chats # later
 ```
 
 on settings,
 
 (todo)
+
+on chat
+
+```
+(messages)
+  message prose
+  message controls
+    copy edit more (timeago) # edit shows on user msg
+    more
+      retry
+      branch 
+
+prompt field
+  attach Message 
+
+```
 
 # ixd
 

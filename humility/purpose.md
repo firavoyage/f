@@ -2484,4 +2484,12 @@ neither adwaita or chatgpt ui would i pick.
 
 hamburger icon is ambiguous. it's open sidebar on mobile, and "menu" on adwaita.
 
+---
 
+i dont really understand ux.
+
+and really should just display every button plainly.
+
+no advanved select dropdowns or modals or intermediate states for progressive disclosure.
+
+---
