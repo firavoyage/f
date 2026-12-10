@@ -54,6 +54,8 @@ you may connect remotes, such as your laptop localhost and your vps. they will d
 
 in the future, broadcasts and file writes could be throttled, w delta concatted.
 
+broadcasts may also write jsonl log.
+
 ```
 # crud
 
@@ -196,10 +198,14 @@ when connected, you listen for broadcasts and simulate the crud locally.
 thread
 
 ```
+# a thread should have only one root
+# better to create special threads of parent id
+
 tree: root | message id -> # root: number = 0
   children: message id[]
   focus: message id?
 messages: message id -> message
+options? # per thread settings, like model reasoning effort
 ```
 
 message
@@ -249,10 +255,11 @@ thread index
 thread id -> thread info
 title
 folder
-type: 'chat' | 'automation' | ... = 'chat'
+type: 'chat' | 'automation' | 'subagent' | ... = 'chat'
 status: '' # like html class, e.g. 'archived unread pinned shared'
 created_at
 updated_at
+parent id? # like automation id, or parent thread id for subagent
 user id? # no sec or isolation, but your trusted friends may see just their own threads on frontend
 ```
 
@@ -284,6 +291,15 @@ broadcast payload
 
 ```
 action
+payload
+```
+
+event (in log, for event sourcing)
+
+```
+# a line in jsonl
+action
+created_at
 payload
 ```
 
@@ -330,7 +346,8 @@ data
     thread_index
     thread
       (thread id)
-    # log # later
+    log
+      (thread id)
   # object # later, content addressed storage for images attachments artifacts
 config
   auth
@@ -471,6 +488,8 @@ extensions can hook on actions and tools. "git"
 extensions can mutate thread in non standard ways and trigger custom workflows or agentic loops. "fuse" "council"
 
 extensions can render. "gen ui" "ask"
+
+extensions can read its own thread, and all other threads. "search" "goal sidechat"
 
 # extension/tool
 
@@ -707,8 +726,8 @@ generally, you may take it for same logics. fine to ignore completely and just b
 
 ---
 
-there are request, response, and a separate broadcast.
+there are request, response, and broadcast.
 
-action in request and event in broadcast are merged.
+now you have action, instead of some separate "event" in broadcast. though technically it's a subset of actions. some other actions either call the fundamental ones or are non mutative.
 
-now you have action in broadcast. 
+---
