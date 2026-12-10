@@ -6,14 +6,28 @@ on app you have sidebar, main, and side panel. sidebar for navigation. main and 
 
 main and panel are similar. they display tabs. main shows one tab. panel shows one or a few and tab bar. you may show either or both on screen.
 
+---
+
+routing
+
+```
+/ # new chat
+/search
+/threads
+/files
+```
+
+---
+
 specifically,
 
 on sidebar, you see navigation of
 
-- new
-- search
-- (a list)
-- settings on bottom
+```
+(sidebar toggle)
+Chats (dropdown chevon) (new) (more)
+Chats (dropdown chevon) (new) (more)
+```
 
 on settings,
 
