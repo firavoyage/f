@@ -21,7 +21,7 @@ routing
 
 specifically,
 
-on sidebar, you see navigation of
+sidebar
 
 ```
 (sidebar toggle) (search) (more)
@@ -58,25 +58,44 @@ Files
   view all -> /chats # later
 ```
 
-on chat
+chat
 
 ```
+# user message prose is rendered as textarea, enter triggers edit/retry, ctrl enter triggers branch and send
+# edit button focuses user message for identical content (as you click, you have retry button otherwise)
+
+# retry and branch are shown on both prompt and reply but trigger the same action
+# versions on prompt are edits
+# versions on reply are retries
+
 (messages)
   message prose
   message controls
-    copy edit more (timeago) # edit shows on user msg
+    copy edit more (versions) (timeago) # edit shows on user msg
+    versions
+      1 2 3 4 5 # by default you can go directly wo nav back and forth on <1/5>
     more
       retry
-      branch 
+      branch
 
 prompt field
   Message
   attach ... options send
 ```
 
-on settings,
+settings
 
 (todo)
+
+global search
+
+(todo)
+
+command palette
+
+(todo)
+
+<!-- focus msg prose textarea... -->
 
 # ixd
 
@@ -94,21 +113,25 @@ vim
 
 ```
 esc to blur
-i to focus prompt
+i to focus prompt if document active element isnt of field tag
 
 settings
   # scroll height > 1 -> px, otherwise -> percentage of client height
   scroll height for jk
   scroll height for du
   scroll height for (shift) space
-  scroll behavior
+  scroll behavior: instant | smooth = instant
 ```
 
 ---
 
 zen mode
 
+```
+hide sidebar, message controls, and attach/options on prompt field, unless hover or focused
 
+hide scrollbar on chat
+```
 
 # action and broadcast
 
@@ -244,23 +267,29 @@ queue message
 storage
 
 ```
+# content addressed
+
 create object
 
-update object
+# update object info
 
 read object
 ```
 
 ---
 
-storage
+automation
+
+(todo)
 
 ```
-create object
+create automation
 
-update object
+update automation
 
-read object
+read automation
+
+list automation
 ```
 
 # sync
