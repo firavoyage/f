@@ -166,9 +166,60 @@ wow, t in e5, n in e9.
 
 
 
-for 2, 
+for 2, floor truediv is floordiv
 
-a = (b + c) / 2
+a = (b + c) / 2 = b/2 + c/2
+b = (a + c) / 2 = a/2 + c/2
+c = (a + b) / 2 = a/2 + b/2
+
+a = ((a + c) / 2 + (a + b) / 2) / 2
+  = a/2 + b/4 + c/4
+b = b/2 + a/4 + c/4
+c = c/2 + a/4 + b/4
+
+a = a/4 + b * 3/8 + c * 3/8
+b = b/4 + a * 3/8 + c * 3/8
+c = c/4 + a * 3/8 + b * 3/8
+
+a = a * 3/8 + b * 5/16 + c * 5/16
+
+a = a * 5/16 + b * 11/32 + c * 11/32
+
+fibonacci?
+
+a = a * 0/1 + b * 1/2 + c * 1/2
+a = a * 1/2 + b * 1/4 + c * 1/4
+a = a * 1/4 + b * 3/8 + c * 3/8
+a = a * 3/8 + b * 5/16
+a = a * 5/16 + b * 11/32
+a = a * 11/32 + b * 21/64
+a = a * 21/64 + b * 43/128
+
+maybe not the case.
+
+alternatively let's consider parity.
+
+a b c odd -> 
+
+let's take some samples
+
+5 5 5 -> stable forever
+
+10 20 30
+25 20 15
+17 20 22
+21 19 18
+18 19 20
+19 19 18
+18 18 19
+18 18 18
+
+it might not decrease fast enough.
+but it would soon become stable, ~~or semistable~~.
+
+
+
+fastpass?
 
 */
 
@@ -180,10 +231,17 @@ void solve() {
     int na = floor(truediv(b + c, 2));
     int nb = floor(truediv(a + c, 2));
     int nc = floor(truediv(a + b, 2));
+    // int na = floor(truediv(b + c, 2));
+    // int nb = floor(truediv(a + c, 2));
+    // int nc = floor(truediv(a + b, 2));
 
     a = na;
     b = nb;
     c = nc;
+
+    if(a == b && b == c){
+      break;
+    }
   }
 
   prn(a, b, c);

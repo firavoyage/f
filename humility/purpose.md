@@ -2474,3 +2474,9 @@ idk. you would build your own. easy.
 
 ---
 
+"wont have" isnt particularly useful.
+
+some are will have. some are irrelevant. and they can be derived.
+
+---
+

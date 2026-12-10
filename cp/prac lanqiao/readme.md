@@ -1,9 +1,15 @@
 random daily problems
 
-# dec 2026
+# til
 
-## 10
+10 dec 2026 b
+
+take samples and find properties (e.g. stability)
+
+# thoughts
+
+## 10 dec 2026
 
 sim
 
-
+easy ones

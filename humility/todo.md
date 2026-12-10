@@ -1,14 +1,10 @@
 # plan
 
-add web search tool.
 
-exa key.
-
-web search is not any special than other features you would take for granted. refactor first. you dont have to rush. you can always do what you want.
 
 # todo
 
-m: unusable. s: inefficient/incomplete. c: unpolished. w: not right now.
+m: unusable. s: inefficient/incomplete. c: unpolished. w: opinionated.
 
 ## m
 
