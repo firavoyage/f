@@ -283,7 +283,7 @@ payload
 broadcast payload
 
 ```
-event
+action
 payload
 ```
 
@@ -706,3 +706,9 @@ use no middlewares. sync localstorage or url explicitly to avoid abstraction lea
 generally, you may take it for same logics. fine to ignore completely and just build from scratch.
 
 ---
+
+there are request, response, and a separate broadcast.
+
+action in request and event in broadcast are merged.
+
+now you have action in broadcast. 
