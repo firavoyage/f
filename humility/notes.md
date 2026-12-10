@@ -185,4 +185,9 @@ builtin "double check"
 
 ---
 
+fe: copy (pi)
+
+the impl of copy on select on pi is flawed. it copies the rendered linebreak rather the original content.
+
+---
 

@@ -464,7 +464,7 @@ proxy request
 
 extensions define/override instructions, tools, and actions/broadcasts, extend existing code via decorators, and render custom ui.
 
-extensions can inject instructions and set config. "grammar". "plan".
+extensions can inject instructions and set config. "grammar". "plan". "skill". "memory/knowledge/context".
 
 extensions can hook on actions and tools. "git"
 

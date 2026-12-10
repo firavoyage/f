@@ -38,4 +38,12 @@ read plan/archi and plan/refactor, discuss w me, do not check current impl
 
 how do you attach multimodal input on openai compatible api
 
+---
+
+use web search. never read local files. write a comprehensive summary of openai codex gui app features. write /home/fira/Documents/f/humility/docs/codex gui features.md
+
+use web search. never read local files. write a comprehensive summary of claude code cli features. write /home/fira/Documents/f/humility/docs/claude code cli features.md
+
+use web search. never read local files. write a comprehensive summary of claude cowork features. write /home/fira/Documents/f/humility/docs/claude cowork features.md
+
 

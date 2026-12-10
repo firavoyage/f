@@ -2458,6 +2458,13 @@ what can extensions do. what extensions you may have.
 
 ---
 
-interact w reailty. read user sentiments. explore methodology when matters you feel.
+interact w reailty. read user sentiments. research what they are doing. explore methodology when matters you feel.
 
 ---
+
+"color theme".
+
+solarized, monaco, dracula, atom, ...
+
+---
+
