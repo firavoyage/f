@@ -92,13 +92,23 @@ on web, you may attach `last` attr to the last msg, have plenty (1dvh) margin bo
 
 vim
 
-(later)
+```
+esc to blur
+i to focus prompt
+
+settings
+  # scroll height > 1 -> px, otherwise -> percentage of client height
+  scroll height for jk
+  scroll height for du
+  scroll height for (shift) space
+  scroll behavior
+```
 
 ---
 
 zen mode
 
-(later)
+
 
 # action and broadcast
 
@@ -111,6 +121,10 @@ you may connect remotes, such as your laptop localhost and your vps. they will d
 in the future, broadcasts and file writes could be throttled, w delta concatted.
 
 broadcasts may also write jsonl log.
+
+---
+
+thread
 
 ```
 # crud
@@ -148,8 +162,6 @@ append message: thread id, message id, delta: (string -> string) ->
 update message
 
 set thread is active
-
-# upload object
 
 # only actions above broadcast or write to disk themselves
 
@@ -225,6 +237,30 @@ steer message
 queue message
   send if inactive
   append to pending queued messages
+```
+
+---
+
+storage
+
+```
+create object
+
+update object
+
+read object
+```
+
+---
+
+storage
+
+```
+create object
+
+update object
+
+read object
 ```
 
 # sync
@@ -365,6 +401,7 @@ payload
 ```
 action
   thread # thread and message
+  storage # attachments and artifacts
   automation
   index # define file location via utility/file and reexport all actions
 backend
@@ -545,17 +582,29 @@ plan mode can changes tool set and system prompt of current thread on (de)activa
 
 knowledge extension grabs the index, i.e. names and desc, into system prompt, and tells where to read the details.
 
-extensions can hook actions and render custom ui.
+extensions can decorate actions and render custom ui.
 
 a grammar learning extension decorates send. they create message of "grammar" type, send a direct "generate oai stream" extracting the last msg from thread, before calling the regular send. on web it may render a custom block. it would be rendered as normal assistant if they do not render.
 
-extensions can hook on actions and tools. "git"
+gen ui instructs custom formatting, and hooks render markdown. it may take certain code blocks or html tags, and render as mermaids, charts, or iframes. it may make follow ups clickable, which fires send message.
 
-extensions can mutate thread in non standard ways and trigger custom workflows or agentic loops. "fuse" "council"
+ask, when it finds such output, mounts a selection component, which sends message.
 
-extensions can render. "gen ui" "ask"
+extensions can hook tools.
 
-extensions can read its own thread, and all other threads. "search" "goal sidechat"
+a git extension captures state before mutative tools. it may hijack finish to inform the hash to revert.
+
+a permission extension takes the tool fn, does nothing until it broadcasts their own type, listens and shows on frontend, sends an approval or cancellation into the handler of its own action.
+
+extensions can mutate thread in non standard ways and trigger custom workflows or agentic loops.
+
+a fuse extension overrides send message and sends your request to a few models, overrides build context to only include prev reply from the same model (or first model if nonexistent), and decorates render message prose to prepend a model id on markdown content. it may also creates a summary.
+
+a bench extension overrides send message, does nothing, and create same sub threads ("subagents") of distinct models, hooks call tool to block web access and rewrite path to each folder (or docker).
+
+extensions can run code directly on web and mutate dom.
+
+a sidechat branches the current thread and shows on the same page.
 
 # extension/tool
 
