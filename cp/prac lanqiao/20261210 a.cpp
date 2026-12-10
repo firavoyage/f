@@ -220,5 +220,17 @@ void solve() {
 
   rseq(a, 1, n);
 
-  
+  int successful_count = 0;
+
+  each(i, 1, n){
+    int v = a[i];
+    int block = v / time_block;
+
+    if(count[block] < rate_limit){
+      successful_count += 1;
+      count[block] += 1;
+    }
+  }
+
+  prn(successful_count);
 }
