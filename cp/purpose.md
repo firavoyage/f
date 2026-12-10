@@ -593,4 +593,23 @@ very likely you would define the exact specific macro you need in cp cpp11.
 
 and more commonly you can use cpp23.
 
+## 10
+
+i dont quite remember.
+
+vec char has some quirks.
+
 ---
+
+a note on naming.
+
+seq implies: either vec or arr.
+
+but it only implies int, or numeric.
+
+while vec doesnt.
+
+but anyway.
+
+---
+
