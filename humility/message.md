@@ -46,4 +46,8 @@ use web search. never read local files. write a comprehensive summary of claude 
 
 use web search. never read local files. write a comprehensive summary of claude cowork features. write /home/fira/Documents/f/humility/docs/claude cowork features.md
 
+---
+
+use web search. never read local files. research how pi agent renders markdown on tui. write /home/fira/Documents/f/humility/docs/pi tui markdown.md
+
 
