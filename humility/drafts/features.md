@@ -2,9 +2,9 @@ features and ux
 
 # ux and ia
 
-you see sidebar and main. you navigate on sidebar. you see your work desk on main, can be chat, files, terminal, or some views in general. you may use command palette for efficiency. you have shortcuts.
+on app you have sidebar, main, and side panel. sidebar for navigation. main and panel as workspace desk, can be chat, files, terminal, or views in general. you may use global search or command palette for efficiency.
 
-for main, you may have a primary workspace and an aside, or right panel. you may display either or both. no big difference. generally, a workspace takes fullscreen, while a panel shows tabs on top.
+main and panel are similar. they display tabs. main shows one tab. panel shows one or a few and tab bar. you may show either or both on screen.
 
 specifically,
 
@@ -12,15 +12,12 @@ on sidebar, you see navigation of
 
 - new
 - search
-- projects
-- artifacts
-- (plugins)
+- (a list)
+- settings on bottom
 
-and a list of threads
+on settings,
 
-on chat,
-
-you see conversation and prompt field. typically, user messages are rendered as textarea. replies as prose. controls hidden unless hover or focused on zen mode.
+(todo)
 
 # ixd
 
@@ -307,8 +304,9 @@ payload
 
 ```
 action
-  action # put all actions in one file for simplicity
-  index # export files (e.g. config file, get thread file) and reexport all actions
+  thread # thread and message
+  automation
+  index # define file location via utility/file and reexport all actions
 backend
   serve # setup boilerplate
   init # e.g. generate random machine id
@@ -478,6 +476,10 @@ proxy request
 ```
 
 # extension
+
+extensions take all server state (actions, tools, etc.), and current thread, as mutative reference.
+
+todo
 
 extensions define/override instructions, tools, and actions/broadcasts, extend existing code via decorators, and render custom ui.
 
