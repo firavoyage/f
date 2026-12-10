@@ -24,7 +24,9 @@ tsconfig base url is source.
 
 skip git, linting, or typecheck by default.
 
-do not write tests yourself. you may run tests when given expected values. avoid test libs. 
+do not create test cases yourself. you may write and run tests only when given expected result. use `node:assert`. log actual result when it's not simple eq check (e.g. pass when string contains).
+
+you may run web build to catch syntax issues.
 
 define types to be clear, not to be safe.
 

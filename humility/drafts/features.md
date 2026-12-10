@@ -206,10 +206,13 @@ create thread
   thread info
   -> thread id
 
+# set full thread content (tree + messages + anything)
 update thread
 
+# set thread info (metadata) on thread index
 update thread info # replace thread info as a whole
 
+# set thread tree (e.g. after sending a message)
 # a broadcast and maybe not an action you would call
 update tree
 
@@ -218,7 +221,8 @@ create message: thread id, message id = random id, message -> message id
   build path
   add children to the last message id, and focus
   broadcast update tree
-  
+
+# arrow means mapping, whether dict or fn. delta is record<string, string> here.
 append message: thread id, message id, delta: (string -> string) ->
   for all key on delta, init as empty string on message if non existing, concat string
 
@@ -227,6 +231,10 @@ update message
 set thread is active
 
 # only actions above broadcast or write to disk themselves
+
+subscribe thread
+
+unsubscribe thread
 
 read thread index
   user id?
@@ -425,7 +433,7 @@ parent id? # like automation id, or parent thread id for subagent
 user id? # no sec or isolation, but your trusted friends may see just their own threads on frontend
 ```
 
-payload (perform action andj respond)
+payload (perform action and respond)
 
 ```
 type: request | response | broadcast
