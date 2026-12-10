@@ -2480,3 +2480,8 @@ some are will have. some are irrelevant. and they can be derived.
 
 ---
 
+neither adwaita or chatgpt ui would i pick.
+
+hamburger icon is ambiguous. it's open sidebar on mobile, and "menu" on adwaita.
+
+

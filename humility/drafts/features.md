@@ -12,8 +12,8 @@ routing
 
 ```
 / # new chat
-/search
-/threads
+/c/(thread_id)
+/chats
 /files
 ```
 
@@ -24,9 +24,21 @@ specifically,
 on sidebar, you see navigation of
 
 ```
-(sidebar toggle)
-Chats (dropdown chevon) (new) (more)
-Chats (dropdown chevon) (new) (more)
+(sidebar toggle) Chats (dropdown chevon) (new) (search) (more)
+
+Chats # -> /chats
+
+(dropdown chevon)
+  chats
+  files
+
+(more)
+  preferences
+  keyboard shortcuts # later
+  help # later
+  about humility # later
+
+
 ```
 
 on settings,
