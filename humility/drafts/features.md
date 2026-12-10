@@ -606,10 +606,6 @@ thread_aborter: thread id -> Set<abort>
   update (finish) message w current content, plus an aborted status
   # if it really appends delta after abort, just let it append
 
-# when broadcasting to remote, skip (broadcast back) when theyve sent the same broadcast just now
-# just be simple
-last_broadcast: machine id -> action -> time
-
 ---
 
 actions
