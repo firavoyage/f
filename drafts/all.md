@@ -1327,6 +1327,7 @@ humility:
 - web simplify scroll component for native css
 - research market analyze ux
 - web stack misc
+- vcs git manual folders
 
 legacy:
 
