@@ -131,11 +131,19 @@ global search
 
 (todo)
 
+```
+# vscode like
+# search everything (incl. commands, though not prioritized)
+```
+
 command palette
 
 (todo)
 
-<!-- focus msg prose textarea... -->
+```
+# technically same ModalSearch component as global search
+# prepend `>`
+```
 
 # ixd
 
@@ -199,6 +207,8 @@ thread
 # you always broadcast to remotes
 # for thread index updates, you broadcast to all clients
 # for thread updates, you broadcast to subscribers
+
+# for the actions that may broadcast, they take an additional machine id, which passes down to broadcast fn. when you receive a broadcast from remote, you do not broadcast back to that exact machine id. (assume no complex looping remote graph)
 
 create thread
   thread id = random id
@@ -433,6 +443,14 @@ parent id? # like automation id, or parent thread id for subagent
 user id? # no sec or isolation, but your trusted friends may see just their own threads on frontend
 ```
 
+project index
+
+```
+# later
+# bind cwd, custom instructions, etc. to folders
+# also helps index files
+```
+
 payload (perform action and respond)
 
 ```
@@ -520,7 +538,7 @@ data
       (thread id)
     log
       (thread id)
-  # object # later, content addressed storage for images attachments artifacts
+  object # later, content addressed storage for images attachments artifacts
 config
   auth
   config
@@ -682,6 +700,10 @@ a sidechat branches the current thread and shows on the same page.
 extensions can run code directly on backend and import all code like a builtin.
 
 an export extension may take thread index, read all threads, format filenames and markdown content in a custom way, and append into a folder.
+
+---
+
+two extensions might not be compatible regardless of loading order. it's not to be solved.
 
 # extension/tool
 
