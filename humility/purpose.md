@@ -2514,3 +2514,10 @@ you do not broadcast back to remotes.
 
 ---
 
+some "contributing" archives are lost.
+
+the symlinks are archived.
+
+could retrieve git history. doesnt have to. doesnt matter.
+
+---

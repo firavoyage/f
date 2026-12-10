@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+// #!/usr/bin/env node
 /**
  * Export every pi session into one flat folder.
  *
@@ -24,7 +24,7 @@ const { promisify } = require("node:util");
 // ---------------------------------------------------------------------------
 
 const SESSIONS_DIR = process.env.PI_SESSION_DIR || join(homedir(), ".pi/agent/sessions");
-const OUTPUT_DIR = "/home/fira/Documents/tmp";
+const OUTPUT_DIR = "/home/fira/Documents/nonexisting";
 
 const EXPORT_JSONL = true;
 const EXPORT_HTML = true;
@@ -34,7 +34,7 @@ const PI_BIN = process.env.PI_BIN || "pi";
 // Longest match wins. These are prefixes of the flattened absolute cwd.
 const FOLDER_STRIP_PATTERNS = [
 	"home fira Documents f",
-	"home fira Projects arkloop",
+	"home fira Projects",
 	"home fira",
 ];
 
