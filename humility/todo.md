@@ -4,7 +4,7 @@
 
 # todo
 
-m: unusable. s: inefficient/incomplete. c: unpolished. w: opinionated.
+m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 ## m
 
@@ -233,95 +233,6 @@ web: drag
 - move threads
 
 ## w
-
-lib/style: compile at build time to avoid full page reload
-
-config vite to run a script whenever certain file changes.
-
-<!-- deprecated in favor of tailwind css -->
-
----
-
-lib/style: support all css capability
-
-```
-[raw selector]: | # e.g. css animation
-  raw content (design tokens supported)
-[raw selector]:
-  prop: value
-component:
-  element: prop-[raw value] # resolution for raw value should be supported, wo guessing
-  element: p-16px # px is automatically recognized
-  element: [raw prop]-[raw value]
-  element: [raw prop: raw value]
-```
-
-<!-- deprecated in favor of tailwind css -->
-
----
-
-lib/style: support both css var and mixins.
-
-e.g. `h2: mt-12 mb-6 text-2xl bold, ... text.h2`
-
-you may consider it mixin if each (space separated) is valid util.
-
-<!-- deprecated in favor of tailwind css -->
-
----
-
-web/vimium: support mod key navigation
-
-e.g. ctrl jkhl
-
-dont quite know. maybe you should use alt jkhl instead. alt arrow keys have no effects (unlike ctrl or shift), and it's easier to press. same for vscode.
-
-could be a bit difficult to mirror an element and measure visual wrapping for jk. not suppported in terminals.
-
-typically, on vscode
-
-- arrowkeys (alt jkhl): move
-- ctrl alt hl: move by word <!-- currently alt hl works the same as ctrl alt. redundancy... -->
-- ctrl alt jk: move viewport
-- shift alt hjlk: select by char
-- ctrl shift alt hjlk: select by word
-
-wait... currently
-
-- alt jk moves current line (same as alt up down, while alt left right has no effect)
-- alt hl does the same as ctrl alt hl
-
----
-
-action/list: support range
-
----
-
-abstract websocket as lib
-
-~~impl websocket lib.~~
-
-every browser request should take response.
-
-server broadcast doesnt have to.
-
-it will work if you can display correct for a state, and update the state on event.
-
-<!-- file structure doesnt matter. -->
-
----
-
-abstract generate as lib ~~impl generation lib~~
-
-stream payload, receive
-
-<!-- file structure doesnt matter. -->
-
----
-
-use case: analyze py intro pre issues
-
-<!-- isnt to be judged tbh. -->
 
 ## backlog
 
