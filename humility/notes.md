@@ -191,3 +191,13 @@ the impl of copy on select on pi is flawed. it copies the rendered linebreak rat
 
 ---
 
+marketing: ai startup landing page (exa)
+
+https://exa.ai
+
+somewhat unconventional.
+
+not classic document you would prefer. no scroll tracking. solid and creative ixd.
+
+---
+

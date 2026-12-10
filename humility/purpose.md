@@ -2466,5 +2466,11 @@ interact w reailty. read user sentiments. research what they are doing. explore 
 
 solarized, monaco, dracula, atom, ...
 
+## 10
+
+$1.29 total spend on exa search?
+
+idk. you would build your own. easy.
+
 ---
 
