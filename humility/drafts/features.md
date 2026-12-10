@@ -524,9 +524,9 @@ data
 config
   auth
   config
+  env
   chat
     settings
-    env
 cache
   chat
     model_index
