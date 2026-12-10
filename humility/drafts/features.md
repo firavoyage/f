@@ -87,6 +87,42 @@ settings
 
 (todo)
 
+```
+chat
+  model
+  reasoning effort
+  # instructions
+
+  # memory
+
+  # use per thread options # later
+  # presets # later
+providers
+  chat
+  web search
+  # specific model by use case
+appearance # combine general, appearance, and behavior to reduce mental overhead
+  lang = en
+
+  color mode: system | light | dark = system
+  # theme
+  # accent
+  # density
+  # motion
+  # contrast
+  # dynamic loading = off
+
+  wrap long code = off
+  # auto scroll on send: put your message on top | put your message on bottom | scroll to last paragraph of reply | off
+  # auto scroll to bottom on open thread = off
+# keyboard shortcuts
+# devices # later
+# plugins # later
+  tools (general connectors or functions)
+  knowledge (general on demand instructions, name desc and details)
+  extensions (specific highly customizable and powerful scripts)
+```
+
 global search
 
 (todo)
