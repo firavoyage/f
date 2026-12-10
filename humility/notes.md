@@ -201,3 +201,13 @@ not classic document you would prefer. no scroll tracking. solid and creative ix
 
 ---
 
+ux: intent over tradition (pi, summary)
+
+academics often cite real names, references, and exact data.
+
+you do not need them. you never, or never have to, verify, actually.
+
+you dont need to know where they are from and the exact precise numbers.
+
+---
+

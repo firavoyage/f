@@ -20,9 +20,11 @@ use modern tech such as es module, and modern libs.
 
 # Notes
 
-tsconfig base url is source
+tsconfig base url is source.
 
-be straightforward and pragmatic. skip git, unit testing, linting, or typecheck. a successful run or build will suffice.
+skip git, linting, or typecheck by default.
+
+do not write tests yourself. you may run tests when given expected values. avoid test libs. 
 
 define types to be clear, not to be safe.
 

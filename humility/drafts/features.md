@@ -88,19 +88,6 @@ settings
 (todo)
 
 ```
-chat
-  model
-  reasoning effort
-  # instructions
-
-  # memory
-
-  # use per thread options # later
-  # presets # later
-providers
-  chat
-  web search
-  # specific model by use case
 appearance # combine general, appearance, and behavior to reduce mental overhead
   lang = en
 
@@ -117,10 +104,27 @@ appearance # combine general, appearance, and behavior to reduce mental overhead
   # auto scroll to bottom on open thread = off
 # keyboard shortcuts
 # devices # later
-# plugins # later
-  tools (general connectors or functions)
-  knowledge (general on demand instructions, name desc and details)
-  extensions (specific highly customizable and powerful scripts)
+customization
+  model
+  reasoning effort
+  # instructions
+
+  # memory
+
+  # use per thread options # later
+  # presets # later
+
+  capabilities # later, general tools (connectors or functions)
+    artifacts
+    charts and diagrams in chat
+    create and edit files
+  knowledge # later, general on demand instructions, name desc and details
+notifications # later
+providers
+  chat
+  web search
+  # specific model by use case
+plugins # later, specific highly powerful extensions
 ```
 
 global search
@@ -670,6 +674,10 @@ a bench extension overrides send message, does nothing, and create same sub thre
 extensions can run code directly on web and mutate dom.
 
 a sidechat branches the current thread and shows on the same page.
+
+extensions can run code directly on backend and import all code like a builtin.
+
+an export extension may take thread index, read all threads, format filenames and markdown content in a custom way, and append into a folder.
 
 # extension/tool
 
