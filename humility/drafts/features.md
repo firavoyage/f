@@ -58,10 +58,6 @@ Files
   view all -> /chats # later
 ```
 
-on settings,
-
-(todo)
-
 on chat
 
 ```
@@ -74,9 +70,13 @@ on chat
       branch 
 
 prompt field
-  attach Message 
-
+  Message
+  attach ... options send
 ```
+
+on settings,
+
+(todo)
 
 # ixd
 
@@ -267,6 +267,7 @@ options? # per thread settings, like model reasoning effort
 message
 
 ```
+type: message | ... (custom data)
 created_at
 finished_at?
 role: system | user | assistant | tool
@@ -536,13 +537,17 @@ proxy request
 
 # extension
 
-extensions take all server state (actions, tools, etc.), and current thread, as mutative reference.
+extensions take all server state (actions, tools, etc.) and current thread as mutative reference and inject any code, directly, or as functions on some registry.
 
-todo
+extensions can inject instructions and set config.
 
-extensions define/override instructions, tools, and actions/broadcasts, extend existing code via decorators, and render custom ui.
+plan mode can changes tool set and system prompt of current thread on (de)activate.
 
-extensions can inject instructions and set config. "grammar". "plan". "skill". "memory/knowledge/context".
+knowledge extension grabs the index, i.e. names and desc, into system prompt, and tells where to read the details.
+
+extensions can hook actions and render custom ui.
+
+a grammar learning extension decorates send. they create message of "grammar" type, send a direct "generate oai stream" extracting the last msg from thread, before calling the regular send. on web it may render a custom block. it would be rendered as normal assistant if they do not render.
 
 extensions can hook on actions and tools. "git"
 
