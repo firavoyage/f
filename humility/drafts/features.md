@@ -579,7 +579,8 @@ action
   thread # thread and message
   storage # attachments and artifacts
   automation
-  index # define file location via utility/file and reexport all actions
+  path # define file location via utility/file
+  index # reexport everything
 backend
   serve # setup boilerplate
   init # e.g. generate random machine id
@@ -612,6 +613,8 @@ web
 # storage file structure
 
 ```
+# .yaml generally
+
 data
   chat
     thread_index

@@ -1,6 +1,10 @@
 # plan
 
+code review simply
 
+---
+
+define web clearly and explicitly
 
 # todo
 
