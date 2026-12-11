@@ -498,6 +498,7 @@ desktop:
 - update pi agent
 - gnome crashing after sleep standby
 - ghostty system color theme
+- wifi portal login
 
 android:
 

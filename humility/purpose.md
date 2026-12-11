@@ -2563,3 +2563,10 @@ maybe it's too weak. or maybe "never".
 fine. it absolutely works. it's even human readable. how could i demand more?
 
 ---
+
+google now pushes ai mode on main search.
+
+it's ai by default.
+
+---
+
