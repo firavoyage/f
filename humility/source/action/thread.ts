@@ -364,6 +364,10 @@ export async function generate_reply(payload: {
   let aborters = (state.thread_aborter[payload.thread_id] ??= new Set())
   aborters.add(abort_fn)
 
+  let last_flush = 0
+  let pending_content = ''
+  let pending_reasoning = ''
+
   try {
     await generate_openai_stream(
       { base_url, key, model, messages, tools },
@@ -371,6 +375,27 @@ export async function generate_reply(payload: {
         append(delta) {
           partial.content = (partial.content ?? '') + (delta.content ?? '')
           partial.reasoning = (partial.reasoning ?? '') + (delta.reasoning ?? '')
+          pending_content += delta.content ?? ''
+          pending_reasoning += delta.reasoning ?? ''
+
+          let now = Date.now()
+          if (now - last_flush < 100) return
+          last_flush = now
+
+          let message_delta: Record<string, string> = {}
+          if (pending_content) message_delta.content = pending_content
+          if (pending_reasoning) message_delta.reasoning = pending_reasoning
+          pending_content = ''
+          pending_reasoning = ''
+
+          if (Object.keys(message_delta).length) {
+            append_message({
+              thread_id: payload.thread_id,
+              message_id,
+              delta: message_delta,
+              machine_id: payload.machine_id,
+            })
+          }
         },
         finish(message) {
           update_message({

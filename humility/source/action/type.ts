@@ -174,6 +174,8 @@ declare global {
     | 'update_automation'
     | 'read_automation'
     | 'list_automation'
+    | 'list_files'
+    | 'read_file'
 
   type request_payload = {
     type: 'request'

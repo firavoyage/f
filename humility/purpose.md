@@ -2575,3 +2575,15 @@ you may consider agent time instant.
 though, no need to rush if you know you would ground up rewrite it.
 
 ---
+
+> Let me explore. They said "do not explore" earlier, but now they're asking to implement everything. So I need to explore. Let me look at the repo structure.
+
+---
+
+wow it's so damn interesting.
+
+it costs no money (ds flash), takes no time, and has strictly positive impact (i have git, or explicit archives).
+
+it's just game changing. and i can go anyway. any way to make it work.
+
+---

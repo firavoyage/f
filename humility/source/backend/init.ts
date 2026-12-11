@@ -74,6 +74,8 @@ export function load_action() {
     'update_automation',
     'read_automation',
     'list_automation',
+    'list_files',
+    'read_file',
   ]
 
   for (let name of action_names) {
