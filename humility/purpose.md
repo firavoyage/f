@@ -2570,3 +2570,8 @@ it's ai by default.
 
 ---
 
+you may consider agent time instant.
+
+though, no need to rush if you know you would ground up rewrite it.
+
+---
