@@ -83,7 +83,10 @@ prompt field
   Message
   attach ... options send
   attach
-    upload 
+    upload photo
+    take a screenshot # later
+    upload from computer # later, general files are not sent directly to models
+    add library/files # later
 ```
 
 settings
