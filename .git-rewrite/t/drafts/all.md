@@ -51,6 +51,9 @@ fira:
 - mono no aware the red chamber
 - hacker ethics
 - philosophical ideology spectrum
+- information architecture
+- foss failure patterns
+- settings progressive disclosure over advanced kde hig vlc chromium firefox samsung one ui vscode
 
 life:
 
@@ -100,6 +103,8 @@ life:
 - streaming test youtube mobile prism streamerlabs twitch kick
 - game maimai dx kanadedx astrodx
 - game maimai dx note speed
+- sports fifa worldcup
+- game maimai dx telegram mai deluxe group player count
 
 create something:
 
@@ -170,7 +175,7 @@ archi:
 - orthogonal meaning
 - naming vscode seti theme material icons theme filenames folder names
 - naming broader or more specific first
-- naming plural singular
+- naming plural singular <!-- d? -->
 - version control legacy folder <!-- pm? life. -->
 - hydra infra domain hopping tor z library the pirate bay
 - naming university tlide profile
@@ -179,8 +184,11 @@ archi:
 - nested flattened objects
 - t3 stack
 - piracy hosting crypto vps maimai charts awmc astrodx
+- naming markdown multiple heading one no title
+- naming prefer singular <!-- action, actions --> 
+- react vs vue hypes decision fatigue <!-- grow? rhetoric? politics/philosophy? -->
 
-frontend: <!-- web -->
+frontend: <!-- web, ts/js -->
 
 - explicit implicit
 - js memory leak
@@ -217,6 +225,14 @@ frontend: <!-- web -->
 - keyboard lib
 - pnpm predictable lock down save exact frozen lockfile
 - pnpm init break parceljs bun remove main indexjs
+- tsconfig extend parent
+- tsconfig baseurl
+- react custom jsx compiler component override
+- css transition animation react loading state
+- routing history api auto correct typos link like hover info
+- css centering popup overlay grid flex
+- ts builtin types utility js browser nodejs
+- js truthy falsy
 
 backend:
 
@@ -228,6 +244,8 @@ backend:
 - ts node cli template
 - cli standard
 - security cryptography https ca domain registration
+- security script kiddies
+- nodejs childprocess spawn stateful stateless cli declarative imperative explicit implicit
 
 desktop:
 
@@ -263,6 +281,9 @@ desktop:
 - shell fdfind rg
 - install librechat
 - oom vscode markdown extensions ram
+- install nextcloud
+- shell chmod x command history
+- earlyoom
 
 android:
 
@@ -332,6 +353,8 @@ pm:
 - world solved unsolved
 - the unsolved in possible new personal softwares
 - typescript vscode incentive microsoft
+- foss failure patterns
+- over engineering hacker ethics aesthetics
 
 gamedev:
 
@@ -341,7 +364,7 @@ gamedev:
 - game design framework
 - indie game ideas
 
-ux: <!-- ui/ux design, ia, information architecture -->
+ux: <!-- ui/ux design, ia -->
 
 - design ui principles intuition attention
 - information architecture
@@ -368,6 +391,7 @@ ux: <!-- ui/ux design, ia, information architecture -->
 - ia context menu design
 - parceljs vite webpack error overlay design
 - cursor hand link button context menu
+- settings progressive disclosure over advanced kde hig vlc chromium firefox samsung one ui vscode
 
 typography:
 
@@ -470,6 +494,9 @@ float: <!-- music -->
 - interpret godish pinocchiop
 - interpret hai yorokonde kocchi no kento
 - interpret worldwide wander tokotoko
+- interpret cubism
+- research navidrome
+- interpret mesmerizer satsuki
 
 philosophy:
 
@@ -489,6 +516,8 @@ philosophy:
 - avoid success at all costs
 - mono no aware the red chamber
 - philosophical ideology spectrum
+- solutionism
+  - piracy
 
 entertainment:
 
@@ -498,6 +527,10 @@ entertainment:
 
 pure:
 
+- research writing style first person narrative internal thoughts author conversation textbook
+
+<!-- 
+
 - chinese
 - math
 - english
@@ -505,7 +538,9 @@ pure:
 - chemistry
 - history
 - geography
-- ...
+- ... 
+
+-->
 
 english:
 
@@ -522,11 +557,15 @@ math:
 physics:
 
 - mi power bank charging time
+- microwave mechanics radiowave sound light engineering
 
 biology:
 
 - house plant longevity
 - house plant asparagus setaceus preference
+- stool timeline peanuts
+- mental clarity factors
+- stay up late
 
 geography:
 
@@ -592,6 +631,7 @@ politics:
 - dictatorship criticism
 - google pixel for degoogled os irony
 - developed country standard
+- bill gates home address security celebrity harassment stochastic terrorism
 
 economics:
 
@@ -657,9 +697,13 @@ laws:
 - criticism web accessibility compliance
 - agpl opensource strictness illusion
 
-repo:
+repo: <!-- init, clone, save/checkpoint, sync, restore -->
 
 - research git criticism conservative lack features better cli ux piper scalar
+- research git monorepo sparse checkout <!-- partial checkout -->
+- research git commands checkpoint restore
+- research git symlink cross platform compatibility
+- research git two separate tracking folders init bare gitdir worktree <!-- for humility -->
 
 glaze:
 
@@ -682,17 +726,39 @@ egg:
 
 - twitter third party clients
 
+have: <!-- eat, grow -->
+
+- research activity pub
+- research gemini protocol lagrange
+- research zlibrary anna archive copyright
+
 humility:
 
 - research claude code leak insights
-- research google ai mode citing pro model ux
+- research google ai mode citing pro model ux <!-- improper citing by llms -->
 - research zed highly requested features
 - research opencode undo feature critical accidental code removal issue
 - research opencode <!-- structured output, yaml or json or xml -->
-- research google ai mode system prompt tools skills llms follow up criticism
+- research google ai mode system prompt tools skills llms follow up criticism <!-- interview mode -->
 - install librechat
 - research librechat
 - research dify
+- research manus
+- research google ai mode inline citations change <!-- limitations compared with wikipedia source references, fe glitches -->
+- research design animation frame by frame obs mpv vlc
+- research gnome hig adwaita toolkit
+- research openai api
+- research vllm alternatives <!-- menci: feed wandering cats -->
+- research linear <!-- or markdown for pm? -->
+- research codex gui
+- lib result pascalcase for types
+- research database or flat file system searching algorithms
+- research google ai mode frontend engineering chatgpt lag
+- research agent use cases
+- research design polish vibe coding <!-- d? -->
+- research zed agent
+- research llms free tier limit subscription model cost price margin self hosting
+- research git two separate tracking folders init bare gitdir worktree <!-- for humility -->
 
 legacy:
 

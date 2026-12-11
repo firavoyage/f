@@ -4,7 +4,7 @@
 
 (to gemini)
 
-test openrouter with api key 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
+test openrouter with api key sk-or-v1-REMOVED2c5a745a1eeba70d722cdeaade507d606aa09
 
 (free api key, credit limit 0. no need to be safe.)
 
@@ -71,7 +71,7 @@ import json
 
 def test_openrouter_completion():
     # Configuration
-    API_KEY = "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"
+    API_KEY = "sk-or-v1-REMOVED2c5a745a1eeba70d722cdeaade507d606aa09"
     BASE_URL = "https://openrouter.ai/api/v1/chat/completions"
     MODEL = "x-ai/grok-4.1-fast"
 
@@ -220,7 +220,7 @@ from typing import List, Dict, Optional, Any
 # ==========================================
 class Config:
     """Centralized configuration settings."""
-    API_KEY = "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"
+    API_KEY = "sk-or-v1-REMOVED2c5a745a1eeba70d722cdeaade507d606aa09"
     BASE_URL = "https://openrouter.ai/api/v1/chat/completions"
     DEFAULT_MODEL = "x-ai/grok-4.1-fast"
 

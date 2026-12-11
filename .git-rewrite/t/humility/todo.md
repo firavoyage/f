@@ -111,48 +111,29 @@ chat exit
 
 ---
 
-gnome apps
-
-flatpak
-
-screenshots
-
-how would
-
----
-
 stateful cli? stateless cli?
 
 git config?
 
 ---
 
-vanillajs. blank gnome builder app.
-
-feels much easier, right?
-
----
-
-install
-
-- obsidian
-- linear (?)
-
-check out
-
-- memoh
-- arkloop
-- lobe chat
-
-setup
-
-- librechat
-
----
+<!-- the foundation of all guis -->
 
 adwaita web ui template.
 
+<!-- gnome apps
+
+flatpak
+
+screenshots
+
+how would -->
+
+react animation?
+
 ---
+
+<!-- the foundation of all devs -->
 
 humility 
 
@@ -161,5 +142,28 @@ humility
 
 ---
 
+i guess i would research vscode settings.
 
+only toggle, pick or input (type)?
 
+no more cfg file?
+
+---
+
+setup and research librechat
+
+list actions. simple.
+
+i guess it would be an aha moment w shell access.
+
+yaml could fix inherent tool call sp token issue.
+
+---
+
+all keyboard navigation? <!-- away from baseui radixui -->
+
+what do design tokens not lock in
+
+linting. keyword detection. <!-- use cases? -->
+
+---

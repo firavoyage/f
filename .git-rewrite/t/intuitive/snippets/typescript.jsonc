@@ -4,6 +4,24 @@
 // - xabikos.javascriptsnippets
 // - akamud.vscode-javascript-snippet-pack
 {
+  "ignore": {
+    "prefix": [
+      "ig"
+    ],
+    "body": [
+      "// @ts-expect-error ",
+      // "/* eslint-disable-next-line */ // @ts-expect-error ",
+      // "/* eslint-disable-next-line */ // @ts-ignore",
+    ],
+  },
+  "ignore all": {
+    "prefix": [
+      "iga"
+    ],
+    "body": [
+      "// @ts-nocheck",
+    ],
+  },
   "function": {
     "prefix": ["f", "fn"],
     "body": [
@@ -68,13 +86,16 @@
   },
   // no dl or el
   "await": {
-    "prefix": "a",
+    "prefix": [
+      "a",
+      "aw",
+    ],
     "body": [
       "await "
     ],
   },
   "return": {
-    "prefix": "r",
+    "prefix": ["r", "re"],
     "body": [
       "return "
     ],
@@ -109,23 +130,25 @@
       "const { ${2:name} } = await import('${1:module}');$0"
     ],
   },
-  "declare global": {
-    "prefix": "dg",
-    "body": [
-      "type $1 = typeof $1",
-      "declare global {",
-      "  var $1: $1",
-      "  $0",
-      "}",
-    ],
-  },
   "declare global type": {
-    "prefix": "dgt",
+    "prefix": [
+      "dg",
+      "dgt"
+    ],
     "body": [
       "declare global {",
       "  type ${1:name} = $2",
       "  $0",
       "}",
+    ],
+  },
+  "declare global function": {
+    "prefix": "dgf",
+    "body": [
+      "type $1 = typeof $1",
+      "declare global {",
+      "  var $1: $1",
+      "}$0",
     ],
   },
   // you can shift enter to new line
@@ -200,6 +223,20 @@
       "}"
     ],
   },
+  "while": {
+    "prefix": [
+      "w",
+      "wh",
+      "whi",
+      "whil",
+      "while",
+    ],
+    "body": [
+      "while (${1:cond}) {",
+      "  $0",
+      "}"
+    ],
+  },
   "set interval": {
     "prefix": "si",
     "body": [
@@ -228,6 +265,59 @@
       "false",
     ],
   },
+  "Promise": {
+    "prefix": [
+      // "S",
+      "P",
+      "Pr",
+      "Pro",
+      "Prom",
+    ],
+    "body": [
+      "Promise<$1> $0",
+    ],
+  },
+  "Set": {
+    "prefix": [
+      // "S",
+      "Se",
+      "Set",
+    ],
+    "body": [
+      "Set<$1> $0",
+    ],
+  },
+  "Map": {
+    "prefix": [
+      "M",
+      "Ma",
+      "Map",
+    ],
+    "body": [
+      "Map<$1, $2> $0",
+    ],
+  },
+  "Record": {
+    "prefix": [
+      "Rec",
+      "Reco",
+      "Recor",
+      "Record",
+    ],
+    "body": [
+      "Record<$1, $2> $0",
+    ],
+  },
+  "Result": {
+    "prefix": [
+      // "R", // quirky for single letter, r matches both r and R while R only matches R
+      "Re",
+      "Res",
+    ],
+    "body": [
+      "Result<$1> $0",
+    ],
+  },
   // "result": {
   //   "prefix": [
   //     "resu",
@@ -248,6 +338,15 @@
   //     "option<$1> $0",
   //   ],
   // },
+  "err": {
+    "prefix": [
+      "er",
+      "err"
+    ],
+    "body": [
+      "throw err($1)$0",
+    ],
+  },
   // "err": {
   //   "prefix": [
   //     "er",
@@ -255,6 +354,68 @@
   //   ],
   //   "body": [
   //     "return err($1)$0",
+  //   ],
+  // },
+  "handle": {
+    "prefix": [
+      "h",
+      "ha",
+      "han",
+      "hand",
+    ],
+    "body": [
+      "handle(() => $0)",
+      // "handle(() => $1)",
+    ],
+  },  
+  "await handle": {
+    "prefix": [
+      "ah",
+      "aha",
+      "ahan",
+      "ahand",
+    ],
+    "body": [
+      "await handle(() => $0)", // no await in $0
+    ],
+  },
+  "is_error": {
+    "prefix": [
+      "is",
+      "ise",
+      "iser",
+      "iserr",
+    ],
+    "body": [
+      "if(is_error($1)){",
+      "  $0",
+      "  ",
+      "  throw $1",
+      "}"
+    ],
+  },
+  // "is_error propagate": {
+  //   "prefix": [
+  //     "is",
+  //     "ise",
+  //     "iser",
+  //     "iserr",
+  //   ],
+  //   "body": [
+  //     "if(is_error($1)){",
+  //     "  return $1",
+  //     "} $0"
+  //   ],
+  // },
+  // "is_error handle": {
+  //   "prefix": [
+  //     "iseh",
+  //   ],
+  //   "body": [
+  //     "if(is_error($1)){",
+  //     "  $2",
+  //     "  return ",
+  //     "} $0"
   //   ],
   // },
   // "rescue": {
@@ -271,12 +432,4 @@
   //     "} $0"
   //   ],
   // },
-  "ignore": {
-    "prefix": [
-      "ig"
-    ],
-    "body": [
-      "// @ts-expect-error ",
-    ],
-  },
 }

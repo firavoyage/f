@@ -3,23 +3,29 @@ declare global {
   var handle: handle
 }
 
-export function handle<F extends (...args: any[]) => any>(fn: F): (...args: Parameters<F>) => result<ReturnType<F>> {
-  return (...args) => {
-    try {
-      const result = fn(...args);
+export function handle<F extends (...args: any[]) => Promise<any>>(
+  fn: F
+): Promise<Result<Awaited<ReturnType<F>>>>;
+export function handle<F extends (...args: any[]) => any>(
+  fn: F
+): Result<ReturnType<F>>;
 
-      if (result instanceof Promise || typeof result?.then == 'function') {
-        return (result as Promise<result<any>>)
-          // async ok
-          .then((data) => data)
-          // async err
-          .catch((e) => err(e));
-      }
+export function handle<F extends (...args: any[]) => any>(fn: F): any {
+  try {
+    const result = fn();
 
-      // sync ok
-      return result;
-    } catch (error) {
-      return err(error);
+    if (result instanceof Promise || typeof result?.then == 'function') {
+      return (result as Promise<any>)
+        // async ok
+        .then((data) => data)
+        // async err
+        .catch((e) => err(e));
     }
+
+    // sync ok
+    return result;
+  } catch (e) {
+    // sync err
+    return err(e as any);
   }
 }

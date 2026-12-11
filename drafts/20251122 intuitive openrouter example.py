@@ -3,7 +3,7 @@ import json
 
 def test_openrouter_completion():
     # Configuration
-    API_KEY = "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"
+    API_KEY = "sk-or-v1-REMOVED2c5a745a1eeba70d722cdeaade507d606aa09"
     BASE_URL = "https://openrouter.ai/api/v1/chat/completions"
     MODEL = "x-ai/grok-4.1-fast"
 

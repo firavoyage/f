@@ -1,36 +1,35 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, ReactNode, ReactComponentElement, Component } from "react"
+import { use_bind } from 'web/keyboard.use';
+import { sync_theme } from 'web/sync_theme';
 
-function Counter({ count, setCount }: { count: number; setCount: (c: number) => void }) {
-  return (
-    <div>
-      <input
-        type="number"
-        value={count}
-        onChange={e => setCount(Number(e.target.value))}
-      />
-    </div>
-  )
-}
+import 'web/adwaita.css'
+import 'web/app.css'
 
 export function App() {
-  const [count, setCount] = useState(0)
-  const [visible, setVisible] = useState(false)
+  useEffect(()=>{
+    console.log('app mounts')
+  })
+
+  use_bind('ctrl+p', (e) => {
+    e.preventDefault() // print
+    console.log(e)
+    console.log('search recent items')
+  })
+  use_bind('ctrl+shift+p', (e) => {
+    e.preventDefault() // browser console command panel?
+    console.log(e)
+    console.log('search commands')
+  })
+  use_bind('ctrl+?', (e) => {
+    console.log(e)
+    console.log('open shortcuts help')
+  })
+  use_bind('ctrl+,', (e) => {
+    console.log(e)
+    console.log('open settings')
+  })
 
   useEffect(() => {
-    if (!visible) return
-    const id = setInterval(() => setCount(c => c + 1), 1000)
-    return () => clearInterval(id)
-  }, [visible])
-
-  return (
-    <>
-      <button onClick={() => setVisible(!visible)}>
-        {visible ? "hide" : "show"} counter
-      </button>
-      <button onClick={() => setCount(c => c + 1)}>
-        increase count
-      </button>
-      {visible && <Counter count={count} setCount={setCount} />}
-    </>
-  )
+    sync_theme('system')
+  })
 }

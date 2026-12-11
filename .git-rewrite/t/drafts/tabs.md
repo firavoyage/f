@@ -4,6 +4,28 @@ message/paste · todo · tabs/things · scratch pad · weekly/projects · notes
 
 ---
 
+librechat http://localhost:3080/c/new
+
+gnome
+
+obsidian
+
+logseq
+
+https://github.com/qqqqqf-q/arkloop
+
+https://lody.ai/download
+
+https://github.com/lobehub/lobehub
+
+https://github.com/memohai/Memoh
+
+https://cloud.dify.ai/apps
+
+linear (?)
+
+---
+
 eat:
 
 twitter https://x.com/i/lists/2004814679450009818
@@ -172,6 +194,8 @@ https://adwave.qzz.io/example-page/input.html
 https://developer.gnome.org/hig/patterns/feedback.html
 
 https://www.figma.com/community/file/1467967362512102193
+
+https://developer.gnome.org/hig/guidelines/typography.html
 
 ---
 

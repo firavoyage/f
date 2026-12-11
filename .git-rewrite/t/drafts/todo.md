@@ -408,3 +408,29 @@ Literature analysis
 
 ---
 
+para.
+
+host: gnome hig, kde hig
+
+(humility: convert to md)
+
+---
+
+<!-- Activity pub spec scope -->
+
+<!-- Zhihu auto sync, global playwright -->
+
+<!-- Systemd failure Notifier -->
+
+<!-- Maimai web port?  -->
+
+---
+
+(have, humility)
+
+all: funshiki films index.
+
+---
+
+
+

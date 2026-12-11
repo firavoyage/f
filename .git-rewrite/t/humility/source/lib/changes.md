@@ -288,4 +288,82 @@ simplify (iff reduction).
 
 merge might break prototype. rather define directly.
 
+25
+
+18 20 remove file `init`.
+
+make it simpler. reduce unnecessary layers.
+
+20 40 refactor params on file and repo
+
+p
+
+```ts
+write({ path, content })
+```
+
+c
+
+```ts
+write(path, content)
+```
+
+i do not benefit from obj param tbh
+
+```ts
+export async function restore(cwd: string, hash: hash) {
+```
+
+for this case, i might benefit, (i would not swap cwd and hash anymore, though they are all required)
+
+rationale: you will not encounter issues like `fn(foo, null, bar)`, and it's clear you should always `cd` or set cwd first. (also, you have autocomplete hints)
+
+but i would refactor as well.
+
+<!-- e.g. dom replace node (first is new, second is old). i really get stuck wo an llm. -->
+
+20 40 refactor `home` in file
+
+p
+
+```ts
+// todo: make it home(..args) instead?
+// yes. you always path(home, ...), home first if home appears. why not just home(...). 
+// and you never just home().
+export const home = homedir()
+
+// todo: handle ~
+export function path(...args) {
+  return join(...args)
+}
+```
+
+c
+
+```ts
+export function home(...args) {
+  return join(homedir(), ...args)
+}
+
+export function path(...args) {
+  return join(...args)
+}
+```
+
+26
+
+15 40 add `each` util
+
+20 00 for `log` do not process non native object.
+
+<!-- clone to keep state? i guess i would. one day when i need. -->
+
+<!-- keep in mind, lodash clone effectively only support objects as well. -->
+
+30 
+
+16 40 refactor `file` to new error handling pattern standard. 17 20
+
+slop does not worth archival.
+
 

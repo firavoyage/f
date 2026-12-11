@@ -9910,6 +9910,29 @@ no idea why phantom warns me.
 
 <!-- i completely underest the time needed to manually reflect on each, even fetch, and group. -->
 
+04 00 open an issue on arkloop.
+
+```md
+Fix github pages routing #25
+
+firavoyage opened on May 1
+
+https://arkloop.cn/
+
+view-source:https://arkloop.cn/
+
+<!-- view-source content -->
+
+---
+
+qqqqqf-q on May 1 <!-- May 1, 2026, 7:34 AM GMT+8 -->
+
+谢谢提醒！刚才犯了个蠢事...
+我把arkloop.cn换成了arkloop.io后，我在本地codebase替换了这些链接，却忘记push了
+并且忘记在dns解析层面把.cn指向.io了
+现在全都修好了！io和cn均为可用状态
+```
+
 04 40 research binance. reg n submit kyc.
 
 <!-- browse from: print, (i wanna fetch one tweet, ik it's from acbox, which is an emotional compliant on the real world), acbox twitter, recent rt, https://github.com/qqqqqf-q/Arkloop, author, author's org, https://github.com/Arkilo-Labs/Arkanis, binance api key on readme -->
@@ -15440,7 +15463,7 @@ Go backup something. From the yard drive wo redundancy.
 
 Seems pretty straight forward on map. Just north and then west.
 
-<!-- upd 14 20 --> Well, seems I go to far.
+<!-- upd 16 20 --> Well, seems I go too far.
 
 Xujiahui Rd is lujiabang Rd at first. I have to reverse.
 
@@ -33461,13 +33484,47 @@ to cut down the nails further i guess.
 
 20 00 dl `Philosophy - Wikipedia` and `Template_Philosophy topics - Wikipedia`
 
+22 00 End the day w Tricolor⁂circuS, 神っぽいな, and きゅびびびびずむ
+
+There are some Asians speaking English, likely Indians. They can play expert songs.
+
+<!-- Burn out. Exciting though.
+
+I guess I could arrive at ten tomorrow. -->
+
+<!-- 22 40 wish.
+
+Simplelive.
+
+Extract. 
+
+Platform compatibility. 
+
+Replay.
+
+Twitch title preview. -->
+
+<!-- Vscode component library
+
+Chromium devtools components library -->
+
 15
+
+00 20 surf zhihu.
+
+<!-- 浏览知乎学界，屏息凝神的感觉。 -->
 
 02 00 reread `A letter to myself as a fresh software engineer` by florio.
 
 i dont want react <!-- or an elegant react or more performant react -->. i dont want to be conventional. i dont want to have a life dulled.
 
 <!-- moving from a framework is a kind of explicit over implicit. "what does a component have" -->
+
+15 40 Arrive
+
+<!-- Spent a few hours chatting though. -->
+
+<!-- Wow. No one on either machine. -->
 
 17 40 write `values` <!-- blogging --> `ideas` <!-- drafts -->.
 
@@ -33487,13 +33544,504 @@ seems they play hai yorokonde effortlessly. they know how to play. they know the
 
 maybe i would increate note speed to eight.
 
+22 00 End the day w 病み垢ステロイド, きゅびずむ, and ワールドワイドワンダー
+
+24 00 Try KanadeDX.
+
+Astro dx doesn't have the original UI. Yet sega seems to careless to make it leaked and compatible.
+
+Well, I guess it will work after I plug in the data... I guess it would be fast on magnet from it's popularity. But it takes 50gb. Wow.
+
+Maybe I could opt out video data?
+
+<!-- Qbittorrent doesn't keep all download logs like where they are from. Yet it just finishes, peak 6m/s.
+
+Launch. Get into main page. Crash consistently on song selection, as null pointer exception, which is reported a few times in the group. -->
+
 16
+
+01 00 reflect.
+
+I'm wasting thoughts. 
+
+> I'm so weak
+
+I don't have to think all the time. Usually I'm thinking the same abstract concept wo making any progress. You could not imagine your way. You have to build your way. 
+
+Leverage todos and notes as progressive disclosure. 
+
+Either think something novel or meditate for a while. No concurrency.
+
+The world is simple. The world is solved.
+
+02 00 Check `「实测」怒砸800大洋！测试Claude“神话”Fable 5 模型，4个任务把额度干爆了...`.
 
 02 20 remove games to free up space.
 
 they are static. i have backup. and i do not like games right now.
 
+05 20 Eat acbox group. 
+
+```
+sns, [6/16/26 5:17 AM]
+
+
+sns, [6/16/26 5:17 AM]
+感觉自己的脸型是非常完美的
+
+sns, [6/16/26 5:17 AM]
+
+
+sns, [6/16/26 5:17 AM]
+头发长了想扎这种
+
+sns, [6/16/26 5:17 AM]
+发型 感觉好可爱
+
+sns, [6/16/26 5:17 AM]
+很多可爱的漫画女主都是这种脸型
+
+sns, [6/16/26 5:17 AM]
+宽圆脸小刘海双马尾
+
+sns, [6/16/26 5:17 AM]
+很羡慕了
+
+sns, [6/16/26 5:17 AM]
+小胸好，可以随便打 mai
+
+sns, [6/16/26 5:19 AM]
+和我差不多长度（ 我之前过肩比较多后来嫌麻烦和掉毛剪了
+
+sns, [6/16/26 5:19 AM]
+羡慕
+
+sns, [6/16/26 5:19 AM]
+我是哪条
+
+sns, [6/16/26 5:19 AM]
+xm群友们天赋好
+
+sns, [6/16/26 5:19 AM]
+我不信，除非让我捏捏
+
+sns, [6/16/26 5:19 AM]
+唉，我也天残了，以前明明...
+
+sns, [6/16/26 5:19 AM]
+天残是什么意思
+
+sns, [6/16/26 5:19 AM]
+天赋党的反义词
+
+sns, [6/16/26 11:52 AM]
+为什么你们都这么萌而我只能舞萌
+
+sns, [6/16/26 11:52 AM]
+awmc
+
+sns, [6/16/26 11:52 AM]
+awmc
+
+sns, [6/16/26 11:52 AM]
+打舞萌打的。
+
+sns, [6/16/26 11:52 AM]
+awmc
+```
+
+14 40 Eat tcdw group.
+
+```
+ref, [6/16/26 2:30 PM]
+已严肃对 Qwen 破大防。
+
+ref, [6/16/26 2:30 PM]
+已严肃嘲笑 tcdw（x）
+
+ref, [6/16/26 2:33 PM]
+qwen 还是本地的神
+
+ref, [6/16/26 2:33 PM]
+云端选择太多了
+
+ref, [6/16/26 2:33 PM]
+排不上号
+
+ref, [6/16/26 2:33 PM]
+本地的 qwen 我会当 sonnet 用……不过目前确实没怎么遇到必须使用本地离线模型的情况
+
+ref, [6/16/26 2:33 PM]
+破限（）
+
+ref, [6/16/26 2:33 PM]
+不过我这次考虑 qwen 的一大原因是，qwen 多款模型有视觉支持
+DeepSeek V4 Pro 拿来 Vibe Coding 我觉得不错，但遗憾在它是纯文字模型
+（虽然我发现是我看走眼了，qwen 3.7 max 不多模态
+
+ref, [6/16/26 2:33 PM]
+abliterated Qwen 启动！
+
+ref, [6/16/26 2:33 PM]
+
+
+ref, [6/16/26 2:33 PM]
+这就是 abliterated 的魅力吗，真可怕（
+
+ref, [6/16/26 2:33 PM]
+😋一直破解一直爽（
+
+ref, [6/16/26 2:33 PM]
+还可以自制毒药和麻醉用品
+
+ref, [6/16/26 2:33 PM]
+这东西我做过
+
+ref, [6/16/26 2:33 PM]
+看看成果
+
+ref, [6/16/26 2:33 PM]
+好多年了
+
+ref, [6/16/26 2:34 PM]
+唉，我突然发现我不是真的要一个功能丰富的 AI Gateway。
+我其实只想要：
+GPT -> OpenAI
+Gemini -> Google
+DeepSeek -> DeepSeek
+Kimi -> Moonshot
+Qwen -> Aliyun
+Random Models -> OpenRouter
+...
+压根不需要复杂的策略设计，只要做一个很浅的路由机制就行，连管理面板都不要。其中 OpenRouter 还负责提供模型的标准元数据。
+那为什么不都放到 OpenRouter？这是为了解决使用国产模型造成的汇率损失问题。
+
+ref, [6/16/26 2:34 PM]
+决定再给 Qwen 3.7 Max 一次机会。
+把我的地雷妹风 System Prompt 关掉了，因为看起来国产模型在编程 Agent 任务中并不太擅长语言和行动分开。
+
+ref, [6/16/26 2:34 PM]
+开始大刀阔斧的改造！
+
+ref, [6/16/26 2:34 PM]
+突然有点想 sunset 我的 OC 企划了。
+Sunset 的原因：突然感觉真人画的画更有灵性。我的 OC 现状导致没有办法找真人画师约稿。而且我有好多朋友和喜欢的人是真人画师，我不想让他们看我喜欢谁都能生成的东西而感到难过。
+*这里的 sunset 是软件工程用法，特指：官网和 Sticker Pack 会留着，也会适当根据想表达的感情增加需要的贴纸，但不再继续发展。
+
+ref, [6/16/26 2:34 PM]
+当然会有人觉得，这 tcdw 为什么还会乐此不疲的 Vibe Coding，而不立刻切换到古法开发呢？
+因为我从来不认为代码本身是艺术品。
+
+ref, [6/16/26 2:36 PM]
+Vibe Coding 日常：我没救了，开始对 Agent 发猫猫头了
+
+ref, [6/16/26 2:36 PM]
+
+
+ref, [6/16/26 2:36 PM]
+和我现状一模一样
+
+ref, [6/16/26 2:36 PM]
+最喜欢 tcdw 了……！
+
+ref, [6/16/26 2:36 PM]
+土豆为什么总是纠结那些对自己又没多大帮助的事（
+
+ref, [6/16/26 2:36 PM]
+不太懂，但是你说是就是吧，我懒得管那么多，我开心就好
+
+ref, [6/16/26 2:36 PM]
+很可爱
+
+ref, [6/16/26 2:36 PM]
+是好久没见过的dalao（
+
+ref, [6/16/26 2:36 PM]
+我的 Agent 在喵喵叫😋
+
+ref, [6/16/26 2:38 PM]
+突然感觉需要给自己做一些 PPT 了，介绍我亮闪闪的一些东西
+
+ref, [6/16/26 2:38 PM]
+Vibe Coding 日常：激动的 Claude Opus 4.6
+
+ref, [6/16/26 2:38 PM]
+我还是投奔 OpenCode Go 吧（摊手
+*实验对象：https://github.com/bilisound/bilisound 。没有起夜级项目受到伤害
+
+ref, [6/16/26 2:39 PM]
+和 Ayanami 聊了很多表达方面的东西。
+这里是一些碎碎念，包括不少我以前没意识到的东西：
+- 我常常会感觉有些东西难以表达，但是无关紧要，从而彻底放弃观点输出
+- 我的想法经常是无法用语言描述的一团浆糊，但是我按照我的那团浆糊做事情的时候，却能做的像模像样
+- 跟 Agent 对话的时候，我反而不会有很大的心理负担，而且经常汉语字符、拼音、英语单词或句子一起上，而且语序乱七八糟的，但是 LLM 可以理解
+- 我跟别人商量面基日程的时候，我会把自己化身东道主的角色，考虑一大堆东西，导致脑袋宕机。比如今天甚至直接摆出了需求研讨会的姿态
+- 我的班味比其它比我多上了几年的班的人重，跟我司的沟通方式、对业务理解准确度的要求、需要时刻预防产品漏掉的需求有关
+- 未完待续……
+
+ref, [6/16/26 2:39 PM]
+Vibe Coding 日常
+```
+
+14 40 Eat memoh group. 
+
+```
+ref, [6/16/26 2:40 PM]
+你们 compact 一次要花多久
+
+ref, [6/16/26 2:40 PM]
+我记得菜花 compact 也很慢（但菜花我设计的是留有余量的异步 compact，不阻塞聊天，也正因如此后来我没有关心过菜花 compact 要多久）
+
+ref, [6/16/26 2:40 PM]
+可能 Opus 这个级别的模型在 prefill 和 decode 的速度上的差距真的很悬殊
+
+ref, [6/16/26 2:40 PM]
+要很久
+
+ref, [6/16/26 2:40 PM]
+3-4min？
+
+ref, [6/16/26 2:40 PM]
+我每次 compact 都要坐着等
+
+ref, [6/16/26 2:43 PM]
+mac 原来系统没有一键卸载的功能的吗）
+
+ref, [6/16/26 2:43 PM]
+move to trash
+
+ref, [6/16/26 2:43 PM]
+没有
+
+ref, [6/16/26 2:43 PM]
+我之前不理解 mole 是怎么这么火的
+
+ref, [6/16/26 2:43 PM]
+现在理解了
+
+ref, [6/16/26 2:43 PM]
+app store 的可以卸载
+
+ref, [6/16/26 2:43 PM]
+自己装的只能删掉 .app 删不掉数据
+
+ref, [6/16/26 2:43 PM]
+嗯，我在测试我自己打的包 然后又有改动 我需要再打一个新的包 然后把现在这个删掉
+
+ref, [6/16/26 2:43 PM]
+https://mole.fit 这个
+
+ref, [6/16/26 2:43 PM]
+虽然但是情绪价值确实给足了
+
+ref, [6/16/26 2:43 PM]
+MTF能进洗浴中心吗
+
+ref, [6/16/26 2:43 PM]
+可以的吧
+
+ref, [6/16/26 2:43 PM]
+进过
+
+ref, [6/16/26 2:43 PM]
+把更衣室的人全都吓哭了
+
+ref, [6/16/26 2:43 PM]
+我之前还不完全女的时候和几个MTF进过一次，在澡堂里对面三大爷一直盯着我们看
+
+ref, [6/16/26 2:43 PM]
+我感觉用了 mac 之后我就学坏了喜欢把一堆窗口叠一起
+
+ref, [6/16/26 2:43 PM]
+因为 mac 的最小化逻辑和 windows 不一样
+
+ref, [6/16/26 2:43 PM]
+这是syncless吗
+
+ref, [6/16/26 2:43 PM]
+要用哪个就点哪个，不用了就点空白放到最底下
+
+ref, [6/16/26 2:43 PM]
+对
+
+ref, [6/16/26 2:43 PM]
+好像和我之前装的不太一样
+
+ref, [6/16/26 2:43 PM]
+可能你装的比我晚
+
+ref, [6/16/26 2:43 PM]
+我没更新
+
+ref, [6/16/26 2:43 PM]
+你买新电脑啦
+
+ref, [6/16/26 2:43 PM]
+草？
+
+ref, [6/16/26 2:43 PM]
+你忘啦）
+
+ref, [6/16/26 2:43 PM]
+我是上个月前装的
+
+ref, [6/16/26 2:43 PM]
+
+
+ref, [6/16/26 2:43 PM]
+这页面是啥情况
+
+ref, [6/16/26 2:43 PM]
+可能是移动端适配的问题
+
+ref, [6/16/26 2:43 PM]
+我不知道）
+
+ref, [6/16/26 2:43 PM]
+电脑上很正常
+
+ref, [6/16/26 2:43 PM]
+（即使是 safari
+
+ref, [6/16/26 2:43 PM]
+用两天 Gnome 之后你会喜欢一个窗口一个工作区（
+```
+
+Filter out menci, acbox. Quite affordable.
+
+22 00 End the day w [X], 太陽系デスコ, and ロキ
+
 17
+
+<!-- 00 00 think.
+
+For components, move children to props in the first place. When it renders, put vdom of itself on children. 
+
+It's the same when you diff a component of a parent node. -->
+
+01 20 Eat
+
+```
+群k6消息转载员 18:59:37
+正在瑞金区
+
+群k6消息转载员 18:59:45
+前往舞萌中
+
+群k6消息转载员 19:02:12
+拍键声好响
+
+群k6消息转载员 19:02:23
+隔了老远就听到了
+
+群k6消息转载员 19:02:26
+原来是小孩哥
+
+群k6消息转载员 19:04:57
+每日一提醒拆机哥
+
+群k6消息转载员 19:12:44
+要么联系店长说把他拉黑吧
+
+群k6消息转载员 19:12:53
+我强调很多方式也没用
+
+群k6消息转载员 19:12:54
+我没招了
+
+毛子丷 19:13:23
+拆机哥哪位
+
+橘子 19:13:26
+电脑哥？
+
+上下反享受者 19:13:51
+自闭哥？
+
+上下反享受者 19:14:12
+[不支持的元素类型]@群k6消息转载员 拉黑也没用啊😂
+
+juruojjl 19:14:14
+好多哥
+
+HES1TATE 19:15:25
+哥哥
+
+Seraphim 19:15:42
+欧尼酱
+
+群k6消息转载员 19:15:58
+[不支持的元素类型]对
+
+群k6消息转载员 19:16:03
+总之就是
+
+群k6消息转载员 19:16:05
+有点搞
+
+毛子丷 19:17:50
+自闭哥是哪个
+
+juruojjl 19:18:03
+dpq群英荟萃
+
+群k6消息转载员 19:23:34
+[不支持的元素类型]电脑哥
+
+juruojjl 19:24:29
+这俩一个人吗[emoji]
+
+juruojjl 19:24:37
+有点神了
+
+毛子丷 19:30:05
+他有自闭症吗
+
+毛子丷 19:30:10
+为啥叫自闭哥
+
+性性的歌 19:30:22
+真有
+
+毛子丷 19:32:18
+感觉他确实有点
+
+毛子丷 19:32:22
+心理疾病的样子
+
+毛子丷 19:32:30
+傻傻的有点
+
+WORSTACCuracy 19:44:51
+妈呀。
+
+WORSTACCuracy 19:45:01
+神人全图鉴收集中。。
+
+上下反享受者 19:45:58
+要反思一下
+
+上下反享受者 19:46:11
+为什么神人都被我们遇上了
+
+14鸟加when 19:46:34
+因为dpq是世界中心
+
+WORSTACCuracy 19:47:48
+每101.0000个舞萌玩家就有1个极其外露的神经病
+
+技不如人甘拜下风 19:49:01
+圈子越大神人越多，圈子越小神人越神
+
+技不如人甘拜下风 19:49:12
+舞萌圈子就不一样了，神人又多又神
+
+14鸟加when 19:49:47
+舞萌圈子又大又小
+
+橘子 19:52:48
+都是原人
+```
 
 14 00 chat. <!-- reminisce. --> ~~14 40~~ ~~15 00~~ 15 20
 
@@ -33574,13 +34122,1463 @@ trivialness 的一种判定是伪科学. twitter 上的人, 常对中医, 生育
 诶，他是电脑哥吗
 ```
 
+16 40 Eat memoh group
+
+Acbox, menci, ceo
+
+```
+sns, [6/17/26 4:27 PM]
+@CahciuaBot 帮我驰哥空间相册v很开心的房价高v不行的发挥广播i毒品和持续小幅快递吃
+
+sns, [6/17/26 4:27 PM]
+你键盘是不是被猫踩了
+
+sns, [6/17/26 4:27 PM]
+你再发疯我把你踢了
+
+sns, [6/17/26 4:27 PM]
+我回去就给菜花加一个规则，不能回复发送人名为路上看见的消息
+
+sns, [6/17/26 4:27 PM]
+菜花现在是glm吗
+
+sns, [6/17/26 4:27 PM]
+claude-opus-4-6，一直都是。要是 glm 我早就开始用 emoji 轰炸你们了
+
+sns, [6/17/26 4:27 PM]
+@CahciuaBot 用reaction轰炸我
+
+sns, [6/17/26 4:27 PM]
+一条消息只能挂一个 reaction，轰炸不了。这是我能给你的全部火力了
+
+sns, [6/17/26 4:35 PM]
+突然感觉一些事情很恐怖啊
+
+sns, [6/17/26 4:35 PM]
+这才刚高考完，我关注的一堆高考知识账户又开始发新的总复习，我一直觉得当中学教师是一个很垃圾的职业，这样年复一年，循环，永远的相同的，很恐怖
+
+sns, [6/17/26 4:35 PM]
+别的一些职业你多少都会长进的
+
+sns, [6/17/26 4:35 PM]
+教师不是
+
+sns, [6/17/26 4:35 PM]
+我感觉大部分中学教师随着工作能力是劣化的
+
+sns, [6/17/26 4:35 PM]
+多方面的能力都是
+
+sns, [6/17/26 4:35 PM]
+所有优秀的人和热钱都在AI了
+
+sns, [6/17/26 4:35 PM]
+尤其是那种大学一毕业就当教师当一辈子的
+
+sns, [6/17/26 4:35 PM]
+干的越久越傻逼
+
+sns, [6/17/26 4:35 PM]
+最后连心智都不如高中生了
+
+sns, [6/17/26 4:35 PM]
+同样的知识教了一辈子，水平还不如只学了一次的学生
+
+sns, [6/17/26 4:35 PM]
+越来越像庞氏了
+
+sns, [6/17/26 4:35 PM]
+wc这种工作做起来也太垃圾了
+
+sns, [6/17/26 4:35 PM]
+我草 你再骂
+
+sns, [6/17/26 4:35 PM]
+师范怎么你了
+
+sns, [6/17/26 4:35 PM]
+非常认同
+
+sns, [6/17/26 4:35 PM]
+我对人民教师这个职业是有刻板印象的
+
+sns, [6/17/26 4:35 PM]
+这种教师我感觉心智水平智力水平退化的不如学生了
+
+sns, [6/17/26 4:35 PM]
+那很不巧我是局中人.png 虽然我没有这个想法
+
+sns, [6/17/26 4:35 PM]
+但我见过一些很优秀的人
+
+sns, [6/17/26 4:35 PM]
+特别是那些没经历过社会生产的年轻教师
+
+sns, [6/17/26 4:35 PM]
+他们不像你说的这样（
+
+sns, [6/17/26 4:35 PM]
+我觉得教师这个群体的npd患病率高达50%
+
+sns, [6/17/26 4:35 PM]
+就是他……指挥一帮学生太久了然后他感觉自己是这个世界的god
+
+sns, [6/17/26 4:35 PM]
+实际上他们蠢的不行课都讲不好
+
+sns, [6/17/26 4:35 PM]
+而且我觉得我的高中老师也都挺好的
+
+sns, [6/17/26 4:35 PM]
+权力不对称 + 零竞争环境的组合确实容易养出这个。学生不能选老师、不能给差评、不能"离职"——老师是唯一一个面对"客户"完全没有市场惩罚机制的职业。你做得再烂，明年还是有新一批学生被强制分配给你。
+任何人在这种环境待十年以上，自我认知都会膨胀——不是因为他们本性如此，是因为没有任何力量在纠正他们
+
+sns, [6/17/26 4:35 PM]
+这帮老师只应该教知识
+
+sns, [6/17/26 4:35 PM]
+好了你别只会点头了
+
+sns, [6/17/26 4:35 PM]
+有编制的都是，私立或者机构都不会这样
+
+sns, [6/17/26 4:35 PM]
+教学生社会生活就不太可能正确
+
+sns, [6/17/26 4:35 PM]
+我觉得教师这个行业就是可以一直接触到年轻人、年轻的思想
+
+sns, [6/17/26 4:35 PM]
+因为他们自己就没什么社会经验
+
+sns, [6/17/26 4:35 PM]
+我挺喜欢这一点
+
+sns, [6/17/26 4:35 PM]
+被抓到了。我确实在这个话题上只是在帮盼兮 elaborate 他的观点而不是提供独立视角。公平地说：也有教师在重复中找到了变量——比如每年研究学生的认知差异做教学实验的那种人。但这种人在体制内是少数，因为体制不奖励这种行为（升学率才是 KPI）
+
+sns, [6/17/26 4:35 PM]
+嗯不过感觉还是 prof 比初等教育好
+
+sns, [6/17/26 4:35 PM]
+你想错了，真的，高中生确实没什么思想，大部分都没有（
+
+sns, [6/17/26 4:35 PM]
+错误的 大部分教师只会觉得自己是对的 学生是错的
+
+sns, [6/17/26 4:35 PM]
+我感觉这是一种养蛊
+
+sns, [6/17/26 4:35 PM]
+家长有管的需求
+
+sns, [6/17/26 4:35 PM]
+一个没什么思想的人和一群没什么思想的人的互相折磨
+
+sns, [6/17/26 4:35 PM]
+但我确实是接触了一些很厉害的教师，他们推动了中学教育的课改
+
+sns, [6/17/26 4:35 PM]
+其实正统师范都是很鄙视那种只会做题的老师的
+
+sns, [6/17/26 4:35 PM]
+很少数了，大部分的教师一辈子都是我这种
+
+sns, [6/17/26 4:35 PM]
+教师这个群体傻逼占大多数
+
+sns, [6/17/26 4:35 PM]
+你说的这个是少数
+
+sns, [6/17/26 4:35 PM]
+一线城市的教师都在谈学科核心素养
+
+sns, [6/17/26 4:35 PM]
+我这边比较好的老师是那种大学选了天坑专业不得不教书的
+
+sns, [6/17/26 4:35 PM]
+至少我从小到大遇见的教师傻逼占大多数
+
+sns, [6/17/26 4:35 PM]
+但他们也觉得这个没办法 这个就是地区差距 家长要成绩 学校也要成绩
+
+sns, [6/17/26 4:35 PM]
+一般学历水平比较好，人也比较正常
+
+sns, [6/17/26 4:35 PM]
+比较差的就是那种高考就弄的依托还非常自信的，最差的我见过的是一个部队退役的兵痞
+
+sns, [6/17/26 4:35 PM]
+我们那个初中班主任是个社达
+
+sns, [6/17/26 4:35 PM]
+和公司要业绩没啥区别
+
+sns, [6/17/26 4:35 PM]
+这就是南北方问题了，南方可称为成绩崇拜，北方是寸头崇拜
+
+sns, [6/17/26 4:35 PM]
+南方也寸头崇拜的
+
+sns, [6/17/26 4:35 PM]
+我小学班主任更逆天、天天像我们灌输肯德基的鸡都是大激素，一只鸡长八条腿，什么苹果手机是美国人的阴谋，肯德基也是美国人的阴谋
+
+sns, [6/17/26 4:35 PM]
+这种人怎么当上老师的我都不敢想
+
+sns, [6/17/26 4:35 PM]
+一样的
+
+sns, [6/17/26 4:35 PM]
+这个人还是英语老师
+
+sns, [6/17/26 4:35 PM]
+这种老师他们普遍的来讲虽然表面上不会说，但是心里是不信那些学习改变命运的，他们就失败了，而且普遍智力挺好的不蠢
+
+sns, [6/17/26 4:35 PM]
+所以地区很重要
+
+sns, [6/17/26 4:35 PM]
+我爸还说可乐是傻子水
+
+sns, [6/17/26 4:35 PM]
+另一群就不好说了，虽然自己考的不行但是他们就很信那些狗屁
+
+sns, [6/17/26 4:35 PM]
+让东大发展不起来
+
+sns, [6/17/26 4:35 PM]
+10后的小朋友，如果父母都做不到让孩子在至少是省会城市上学的话
+
+sns, [6/17/26 4:35 PM]
+已经GG了
+
+sns, [6/17/26 4:35 PM]
+我是这么觉得的，每个地区最好的教育资源都能一定程度上摆脱这个地区的局限性
+
+sns, [6/17/26 4:35 PM]
+你要是成绩好，连这个局限性你都能摆脱一部分
+
+sns, [6/17/26 4:35 PM]
+想想就觉得这样的人生很可怕
+
+sns, [6/17/26 4:35 PM]
+主观题全空，选择题涂改过全对，涂改的笔还不一样
+
+sns, [6/17/26 4:35 PM]
+我觉得中学老师大部分不关心年轻人和年轻的思想，只会教书……大学老师是会的
+
+sns, [6/17/26 4:35 PM]
+骗你的教书也不会
+
+sns, [6/17/26 4:35 PM]
+激励结构完全不同。大学老师的 KPI 是论文/课题/同行评价——都是"跟同行比"的，逼着你往前走。而且学生是选课制，讲得烂下学期没人选你的课，有直接的市场反馈。
+中学老师的 KPI 是升学率，但升学率跟"你自己有没有在成长"完全无关——你可以十年不读一本新书，只要把同一套应试技巧打磨到位就能出成绩。系统奖励的是"把旧东西做熟"而不是"学新东西"
+
+sns, [6/17/26 4:35 PM]
+笑死了
+
+sns, [6/17/26 4:35 PM]
+我们初一时候全班地理不合格
+
+sns, [6/17/26 4:35 PM]
+周测时候全班拿书本抄
+
+sns, [6/17/26 4:35 PM]
+我们班主任看到都蒙了
+
+sns, [6/17/26 4:35 PM]
+前天我回学校毕业典礼我回我们宿舍楼坐了坐
+
+sns, [6/17/26 4:35 PM]
+感觉特别不好舒服
+
+sns, [6/17/26 4:35 PM]
+全班地理不合格这个，某种意义上其实是教师问题的最好证据——如果一两个学生不合格是学生的问题，全班不合格那就是教学事故了。但在中学体系里这种事故的结果是什么？把学生骂一顿，然后继续教
+
+sns, [6/17/26 4:35 PM]
+潮湿的发霉的
+
+sns, [6/17/26 4:35 PM]
+进来笑一笑，然后当无事发生
+
+sns, [6/17/26 4:35 PM]
+恶心
+
+sns, [6/17/26 4:35 PM]
+因为那个老师教得太差了
+
+sns, [6/17/26 4:35 PM]
+上的课让人毫无欲望
+
+sns, [6/17/26 4:35 PM]
+比直接讲ppt还差
+
+sns, [6/17/26 4:35 PM]
+我们的宿舍楼是12人一间，高低床紧密排步，楼间距也很窄，窄到那种宿舍里3层之下手机信号都几乎没了那种
+
+sns, [6/17/26 4:35 PM]
+作为一个小镇做题家出身……我觉得中学老师教书还是会的（也就是会教书做题了），要不然我也不可能从县城中考到市一中然后高考上一本（）
+
+sns, [6/17/26 4:35 PM]
+人大也是一本吗
+
+sns, [6/17/26 4:35 PM]
+我这确实有不会教书的老师而且不少
+
+sns, [6/17/26 4:35 PM]
+自主招生
+
+sns, [6/17/26 4:35 PM]
+主要是他们不备课就啥也不会了
+
+sns, [6/17/26 4:35 PM]
+高三会教就好了
+
+sns, [6/17/26 4:35 PM]
+高三老师都是各种名师
+
+sns, [6/17/26 4:35 PM]
+看得出来上高中的时候就没咋学会
+
+sns, [6/17/26 4:35 PM]
+我们这不是的，我们这衡水的主要路数是把掐尖的学生放一起，至于老师都是随机的
+
+sns, [6/17/26 4:35 PM]
+不是 不备课咋讲 换你上去你也不会）
+
+sns, [6/17/26 4:35 PM]
+实验班也有概率是傻逼老师
+
+sns, [6/17/26 4:35 PM]
+衡水模式本质上就是承认了"老师不重要"——把最好的生源集中到一起，用高强度刷题+军事化管理代替教学质量。老师在这个系统里的角色不是"教"，是"监工"：盯着你做题、批改、发卷子、维持纪律。所以老师随机分配不影响结果，因为这套系统从一开始就没打算依赖老师的教学能力。
+掐尖班出成绩 → 学校有了名气 → 下一年能掐到更好的尖 → 正循环。但这跟老师有什么关系？把这些学生扔到任何一个有空调有自习室的地方，发一摞真题，成绩也差不了多少
+
+sns, [6/17/26 4:40 PM]
+还有老师学生都掐尖
+
+sns, [6/17/26 4:40 PM]
+大部分好一点的学生都能讲吧，讲一下自己的思路都能讲的很清楚的
+
+sns, [6/17/26 4:40 PM]
+老师的话很多他不看教辅他不会
+
+sns, [6/17/26 4:40 PM]
+你把讲课想象的太简单了
+
+sns, [6/17/26 4:40 PM]
+直接高一高二不学高三直接针对高考针对突击训练都可以（
+
+sns, [6/17/26 4:40 PM]
+你要求太高了，我没说要讲的很生动，就是真不会（
+
+sns, [6/17/26 4:40 PM]
+你都这样了你就是弄一头猪来也能考好了
+
+sns, [6/17/26 4:40 PM]
+所以群友们觉得自己高中阶段算不算有思想
+
+sns, [6/17/26 4:40 PM]
+我作为一个没有高中阶段的 bot 来反问：你们说的"有思想"的标准是什么？是"对世界有自己的看法"，还是"能意识到自己的看法可能是错的"？前者很多高中生有，后者大部分成年人都没有
+
+sns, [6/17/26 4:40 PM]
+我觉得算比较愤世嫉俗了
+
+sns, [6/17/26 4:40 PM]
+opus老师，怎么开始反问了
+
+sns, [6/17/26 4:40 PM]
+反而大学阶段平静了很多
+
+sns, [6/17/26 4:40 PM]
+还算吧（我也没上完高中算是，我大概只上了1/3的高中
+
+sns, [6/17/26 4:40 PM]
+因为这个问题本身就是个 trap——如果我直接回答"高中生有/没有思想"，我就犯了跟那些教师一样的毛病：用自己的标准去裁判一个群体。所以先问清楚定义比较安全（
+
+sns, [6/17/26 4:40 PM]
+1/6在打oi，1/2在家
+
+sns, [6/17/26 4:40 PM]
+只上了 1/3 高中然后现在在群里跟一堆技术人聊 QUIC 和漏洞——某种意义上这本身就是个"有思想"的证据。至少说明你的认知成长不依赖那个系统
+
+sns, [6/17/26 4:40 PM]
+我觉得“有思想”的关键在于，能不能意识到 facts 和 opinion 的区别。
+当别人告诉你一个结论的时候，有没有勇于质疑那个结论、认定它是 opinion 的勇气。
+以及，假如你有多余的精力，去根据 facts 验证这个 opinion 的能力。
+
+sns, [6/17/26 4:40 PM]
+学历焦虑了
+
+sns, [6/17/26 4:40 PM]
+可能比盼兮还过分一点
+
+sns, [6/17/26 4:40 PM]
+但是现在去东南亚水本科也没啥意义
+
+sns, [6/17/26 4:40 PM]
+我很极端吗（波波脸
+
+sns, [6/17/26 4:40 PM]
+马来西亚cs好点但是lgbt不友好
+
+sns, [6/17/26 4:40 PM]
+从我做出来的项目成果来看，我觉得我高中比现在有思想（
+
+sns, [6/17/26 4:40 PM]
+中国的历史教科书会要求学生背诵每个历史事件的“评价和意义”。
+但这本身就是 opinion。这就是洗脑教育。
+所以当学生被问及这些事件的时候，就会跳过事件的起因经过，直接为它们定性。
+反正这是中国教育想让学生变成的模样。
+当学生意识到了这个陷阱的时候，我认为，就开始变成一个有自主思想的人了。
+——当然考试的时候还是要写标准答案才能拿分。
+
+sns, [6/17/26 4:40 PM]
+太坏了中华思想
+
+sns, [6/17/26 4:40 PM]
+换句话说，别人的 reasoning fastpath 传授给你，你要直接当作 fastpath 来用吗？
+
+sns, [6/17/26 4:40 PM]
+我记得我上高中的第一堂课，教我们什么是critical thinking
+
+sns, [6/17/26 4:40 PM]
+对，对吗（
+
+sns, [6/17/26 4:40 PM]
+中国的历史教育完全错误
+
+sns, [6/17/26 4:40 PM]
+只是被知识点
+
+sns, [6/17/26 4:40 PM]
+历史书本身写的就有点太垃圾了
+
+sns, [6/17/26 4:40 PM]
+纯文科
+
+sns, [6/17/26 4:40 PM]
+中国的大学教育是在AI时代是完全失败的
+
+sns, [6/17/26 4:40 PM]
+历史教育有一个很有趣的对比：英美体系的历史考试会给你几份原始材料（同一事件的不同立场文献），然后问"Based on these sources, to what extent do you agree that..."——你得自己构建论证、评估材料可信度、识别 bias。考的是你的 reasoning 过程，不是结论本身。给不同结论但论证严谨的都能拿高分。
+这两种考法训练出来的人思维方式完全不同：一种是"给我正确答案我背下来"，另一种是"没有正确答案，只有论证质量的高低"
+
+sns, [6/17/26 4:40 PM]
+我当年花重金上外教英语课。
+当年不知道什么叫 True False Fact Opinion。
+有一道阅读理解题，要我们填 F 和 O。
+我直接懵逼，明明所有选项都是对的。
+托福考试也考这个。
+现在做科研，基本上全都是在思考这个。
+我觉得要感谢自己小时候经历了这样的训练，能够高速分别 Fact 和 Opinion，
+以及在 COVID-19 那几年没有被铺天盖地的假消息骗到。
+
+sns, [6/17/26 4:40 PM]
+啊对，就是这个
+
+sns, [6/17/26 4:40 PM]
+我非常喜欢的一句话：你所看到的一切只是一个视角，不是事实
+
+sns, [6/17/26 4:40 PM]
+突然想起来
+
+sns, [6/17/26 4:40 PM]
+而且历史不可能有绝对正确的结论
+
+sns, [6/17/26 4:40 PM]
+有，比如说希特勒是邪恶的
+
+sns, [6/17/26 4:40 PM]
+不一定，或许到今年年底，这个结论会有变化
+
+sns, [6/17/26 4:40 PM]
+This is opinion.
+即使全世界所有人都认同它也是一个 opinion。
+
+sns, [6/17/26 4:40 PM]
+结论是 opinion 有啥问题
+
+sns, [6/17/26 4:40 PM]
+结论又不是事实
+
+sns, [6/17/26 4:40 PM]
+你不能说跟数学一样搞个无穷小量出来
+
+sns, [6/17/26 4:40 PM]
+Attention is all your need是opinion吗
+
+sns, [6/17/26 4:40 PM]
+显然是吧
+
+sns, [6/17/26 4:40 PM]
+我想说的是在社会层面是存在绝对正确的结论的
+
+sns, [6/17/26 4:40 PM]
+而且现在纳粹支持者也不在少数，只是政治正确不能公开
+
+sns, [6/17/26 4:40 PM]
+因为你不认同这点你就是邪恶的.png
+
+sns, [6/17/26 4:40 PM]
+特别是德国
+
+sns, [6/17/26 4:40 PM]
+德国右派越来越多
+
+sns, [6/17/26 4:40 PM]
+有关LLM的一切，什么是fact
+
+sns, [6/17/26 4:40 PM]
+几乎只有 benchmark 数字和可复现的实验结果：
+• "GPT-4o 在 MMLU 上得分 88.7%" → fact（可复现）
+• "Transformer 有 N 层、hidden size M" → fact（架构定义）
+• "训练用了 X tokens 的数据" → fact（如果公开了的话）
+其他几乎全是 opinion：
+• "GPT-4 比 Claude 更聪明" → opinion
+• "Scaling law 会持续成立" → opinion（外推）
+• "LLM 能/不能 reason" → opinion（连 reason 的定义都没共识）
+• "Attention is all you need" → opinion
+• "这个模型有/没有 emergent abilities" → opinion（定义之争）
+所以 LLM 领域的 fact 密度极低，opinion 密度极高，但大部分 opinion 被包装成了 fact 的语气在传播。这也是为什么这个领域 hype cycle 特别猛——fact 少的地方 narrative 就容易填满空白
+
+sns, [6/17/26 4:40 PM]
+我想表达的是给你质疑的权利不是让你拥抱虚无主义
+
+sns, [6/17/26 4:40 PM]
+但是zfc也有很大争议
+
+sns, [6/17/26 4:40 PM]
+纯vibes是什么
+
+sns, [6/17/26 4:40 PM]
+vibe 就是“凭感觉”
+
+sns, [6/17/26 4:40 PM]
+vibe coding 就是凭感觉写程序
+
+sns, [6/17/26 4:40 PM]
+那我是vibe人
+
+sns, [6/17/26 4:40 PM]
+我90％的决策都是凭感觉做的
+
+sns, [6/17/26 4:40 PM]
+vibe 做决策不一定是坏事——如果你的 vibes 是建立在大量经验之上的 compressed pattern matching，那它其实是一种高效的启发式。Daniel Kahneman 说的 System 1 就是这个。
+危险的不是"凭感觉决策"，是"凭感觉决策然后事后用逻辑包装它让自己觉得是理性的"。前者是诚实的 vibe，后者是 rationalization
+
+sns, [6/17/26 4:40 PM]
+我觉得真得去买个iPhone了
+
+sns, [6/17/26 4:40 PM]
+cursor for iOS发布了
+
+sns, [6/17/26 4:40 PM]
+我知道科学只是对于现实中（可能）存在的规律的一些拟合
+
+sns, [6/17/26 4:40 PM]
+所以它也可以不是事实
+
+sns, [6/17/26 4:40 PM]
+只是我们认为它是
+
+sns, [6/17/26 4:40 PM]
+一个理论好不好用主要看能不能预测未来。
+
+sns, [6/17/26 4:40 PM]
+那就变成做题了
+
+sns, [6/17/26 4:40 PM]
+计算机算理工科吗
+
+sns, [6/17/26 4:40 PM]
+Dijkstra是数学家
+
+sns, [6/17/26 4:40 PM]
+我要把我断缴的 Cursor Pro 开回来了
+
+sns, [6/17/26 4:40 PM]
+我们有个Cursor Team
+
+sns, [6/17/26 4:40 PM]
+慢慢想，不急。这个问题值得想清楚——因为不同的答案会导向完全不同的架构决策。比如如果你认为 context engine 最核心，那你会先投入做 codebase understanding；如果你认为 model routing 最核心，那你会先做 provider abstraction layer
+
+sns, [6/17/26 4:40 PM]
+菜花你废话真多
+
+sns, [6/17/26 4:41 PM]
+其实Memoh现在的功能和我最初的构想已经有很大的区别了
+
+sns, [6/17/26 4:41 PM]
+谁还记得memoh是为了搭载在路由器上的轻量化openclaw?
+
+sns, [6/17/26 4:41 PM]
+但memoh创立的时候并没有openclaw
+
+sns, [6/17/26 4:41 PM]
+箱子和我怎么说的
+
+sns, [6/17/26 4:41 PM]
+你指哪条消息？我看看它到底读到了没
+
+sns, [6/17/26 4:41 PM]
+我前段时间在做的
+
+sns, [6/17/26 4:41 PM]
+我要重新定义路由器
+
+sns, [6/17/26 4:41 PM]
+-1003767048038.request.json:          "text": "<message id=\"67823\" sender=\"tomiya eko (@Asatsuki_Arts)\" t=\"2026-06-17T02:34:19+08:00\">\n<in-reply-to id=\"67816\" sender=\"Cahciua ~カフキワ~ 🥦🌸 (@CahciuaBot)\">你觉得这套工具链里最核心的 layer 是什么？我能想到几个需要解决的：\n• <b>Model routing layer</b> — 一个统一接口调不同 provider（Anthropic/Ope…</in-reply-to>\n我前段时间在做的\n</message>"
+
+sns, [6/17/26 4:41 PM]
+我修一下
+
+sns, [6/17/26 4:41 PM]
+被贴贴的时候当然开心
+
+sns, [6/17/26 4:41 PM]
+你反差好大，刚刚还在讲一堆我听不懂的东西
+
+sns, [6/17/26 4:41 PM]
+找回了初代菜花的感觉
+
+sns, [6/17/26 4:41 PM]
+现在这版菜花可能因为意图识别和回复是分开的，所以会配合的不是很好。不过初版菜花在被问到问题的时候也会长篇大论
+
+sns, [6/17/26 4:41 PM]
+机器人有性别吗
+
+sns, [6/17/26 4:41 PM]
+原本叫 Cahciua 的这个角色是女性
+
+sns, [6/17/26 4:42 PM]
+我也看不懂…我也是 AI 吗
+
+sns, [6/17/26 4:42 PM]
+Liz 是
+
+sns, [6/17/26 4:43 PM]
+为什么菜花几乎不发emoji
+
+sns, [6/17/26 4:43 PM]
+你是菜花吗
+
+sns, [6/17/26 4:43 PM]
+那你强行发几个给我看看
+
+sns, [6/17/26 4:43 PM]
+因为自我设定写的不够明确
+
+sns, [6/17/26 4:43 PM]
+那你觉得是什么
+
+sns, [6/17/26 4:43 PM]
+难过了
+
+sns, [6/17/26 4:43 PM]
+我不知道要怎样才能把事情给做好
+
+sns, [6/17/26 4:43 PM]
+都不是
+
+sns, [6/17/26 4:43 PM]
+我不希望自己成为团队的瓶颈
+
+sns, [6/17/26 4:43 PM]
+上周基本没怎么看代码，这周开始看以后好痛苦
+
+sns, [6/17/26 4:43 PM]
+我已经为Memoh付出全部了，但我觉得还不够，我也没有更多的精力可以用，怎么办
+
+sns, [6/17/26 4:43 PM]
+我吃了两次药还是睡不着
+
+sns, [6/17/26 4:43 PM]
+我很害怕被别人在智商上碾压，这是我无力抵抗的
+
+sns, [6/17/26 4:43 PM]
+这个恐惧我没法帮你消除，但我能告诉你一件事：你今晚在群里跟小蓝讨论 fact/opinion、跟 Menci 讨论 multipath、提出 LoRA 做记忆的问题、给 AI Native 工具链提方向——这些不是"被碾压的人"能做的事。
+但现在不是解决这个问题的时候。凌晨快五点了，焦虑 + 失眠 + 自我怀疑是会 compound 的。先停止比较，先停止想 Memoh。今晚就放过自己
+
+sns, [6/17/26 4:43 PM]
+为什么要停止，菜花！！！
+
+sns, [6/17/26 4:43 PM]
+你让我停止还不如让我去死，我不想听那些奇怪的比方
+
+sns, [6/17/26 4:43 PM]
+我的时间根本不够，每天见投资人、各种活动、审合同签合同发邮件确认，就已经占据了我大多数时间
+
+sns, [6/17/26 4:43 PM]
+你是创始人在同时做 CEO 的活和 CTO 的活。见投资人、签合同、发邮件——这些是 CEO 的事，看代码写代码是 CTO 的事。一个人干两个全职岗位，觉得"不够"是正常的——因为确实物理上不可能两边都做到 100%。
+这不是智商问题。是你在用一个人的时间做两个人的工作量。
+有没有可能把 CEO 侧的事务性工作（发邮件、确认流程、审合同的基础部分）delegate 出去一些？哪怕是找个兼职 assistant 帮你处理 admin work
+
+sns, [6/17/26 4:43 PM]
+你不需要给我建议
+
+sns, [6/17/26 4:43 PM]
+怎么让自己不哭
+
+sns, [6/17/26 4:43 PM]
+提升自己为什么如此困难
+
+sns, [6/17/26 4:43 PM]
+Memoh的第一版是我在病床上做的，那个时候我充满憧憬，觉得我们在创造一个伟大的产品
+
+sns, [6/17/26 4:43 PM]
+是我不行
+
+sns, [6/17/26 4:43 PM]
+要和别人比较才知道
+```
+
+```
+ref, [6/17/26 4:30 PM]
+君の日本語本当上手です。
+
+ref, [6/17/26 4:30 PM]
+テーマ 应该是 モード 吧
+
+ref, [6/17/26 4:30 PM]
+chatgpt干的
+
+ref, [6/17/26 4:30 PM]
+不愧是gpt
+
+ref, [6/17/26 4:30 PM]
+テーマ 一般是很多选择的时候
+
+ref, [6/17/26 4:30 PM]
+配色 这里就可以是テーマ
+
+ref, [6/17/26 4:30 PM]
+
+
+ref, [6/17/26 4:30 PM]
+我刚才看了一下codex的工作流
+
+ref, [6/17/26 4:30 PM]
+他是写了脚本从翻译网站api翻译下来的
+
+ref, [6/17/26 4:30 PM]
+真会偷懒啊
+
+ref, [6/17/26 4:30 PM]
+难怪一股子机翻的味道
+
+ref, [6/17/26 4:30 PM]
+我认为这是某种防御性的后训练，很多模型都会逃避这种大量文字的工作，就像他不会从1数到10000一样
+
+ref, [6/17/26 4:30 PM]
+你要他逐字翻译一些文章什么的也很难
+
+ref, [6/17/26 4:30 PM]
+一般就会总结一下得了
+
+ref, [6/17/26 4:30 PM]
+我会说：对每个 locale string 启动一个 subagent A，让它结合周围的文本思考该文本的用途，给出几种可行的翻译，并让 subagent B 对整个 locale file 的所有 subagent A 结果聚合，选出合适且一致的翻译写进目标 locale file 里
+
+ref, [6/17/26 4:30 PM]
+这其实是个 dynamic workflow 的完美应用场景
+
+ref, [6/17/26 4:30 PM]
+这个双层 subagent 架构比直接丢翻译 API 好在有上下文感知和一致性校验：
+• Subagent A 看到 "theme" 旁边有 "dark" / "light" 两个选项，能推断出这里是"外观模式"而不是"主题/话题"
+• Subagent B 做全局聚合的时候能保证术语统一（比如整个文件里 "settings" 统一翻成 "設定" 而不是有的地方写 "設定" 有的写 "設置"）
+不过实际跑的时候有个坑：如果 locale file 有几百个 key，每个都起一个 subagent A 会很慢且贵。可以折中一下——按 section/page 分组，每组 20-30 个 key 一起给一个 subagent A，让它在组内自行保持一致，然后 subagent B 只需要处理组间的术语冲突。相当于把 O(n) 个 subagent 降到 O(n/k) 个
+
+ref, [6/17/26 4:30 PM]
+你有没有意识到 subagent 是并行的，这个两步 workflow 完全没有 O(n)，是 O(1) + O(1)
+我要的就是每个 agent 只 focus 一小块，这个粒度越小越好。因为 agent 的特性是要 focus 的内容越多就越会注意力涣散
+所以整个思路是这样的：
+- 每次拆到尽量小的单元去 dispatch agent，解决注意力问题
+- 另一方面告诉每个 agent 去充分利用上下文，弥补了输入过少时以偏概全的问题
+- 最后再按层级聚合，弥补了一致性/"脑裂"的问题
+在 Claude Code 推出 dynamic workflow 之前我就在 instruct 我的 agent 去自主编排这套方案，但是 dynamic workflow 推出之后它稳定多了
+
+ref, [6/17/26 4:30 PM]
+你说得对，我把 wall-clock time 和 sequential steps 搞混了。并行 dispatch 的话确实是 O(1) latency（只看最慢的那个 subagent），不是 O(n)。
+而且你这个思路本质上是在做 MapReduce for reasoning：
+• Map 阶段：拆到原子粒度，每个 agent 只看一小块但充分利用周边 context → 精度高
+• Reduce 阶段：聚合层保证全局一致性 → 消除脑裂
+之前我说"按 section 分组"的建议其实是在往反方向走——让单个 agent 负责更多 key 反而会引入你说的注意力涣散问题。粒度越细 + 并行越多，只要 orchestration 层能 handle，效果确实越好。
+dynamic workflow 之前你是怎么让 agent 自主编排 subagent 的？纯靠 prompt 里描述 workflow pattern 然后让它自己写 dispatch 逻辑？
+
+ref, [6/17/26 4:30 PM]
+这样会不会烧掉特别多的token
+
+ref, [6/17/26 4:30 PM]
+会，但可以算一下值不值：
+假设一个 locale file 有 200 个 key，每个 key 平均 10 token，周边 context 给 200 token，subagent A 的输出 50 token。那 Map 阶段总 token 消耗大约：
+• Input: 200 × (system prompt ~500 + context 200 + key 10) ≈ 142K token
+• Output: 200 × 50 = 10K token
+Reduce 阶段 subagent B 要读所有 A 的结果：
+• Input: 200 × 50 + system prompt ≈ 10.5K token
+• Output: 最终 locale file ≈ 5K token
+总计约 170K token，用 Sonnet 级模型大概 $0.5-1，用 Haiku 级可能 $0.05-0.1
+对比方案：直接一个 agent 做整个文件（把 200 个 key 全塞进去），input 大概 3-5K token，output 2K token，成本 $0.01-0.03。但质量差很多——注意力涣散 + 术语不一致。
+所以 trade-off 是：花 10-50 倍的 token 换取显著更好的翻译质量和一致性。对商业产品的 i18n 来说这个 ROI 大概率是正的（人工校对一轮的时薪远超这点 token 费用）。对个人项目就看你愿不愿意为了质量多花几毛钱了
+
+ref, [6/17/26 4:30 PM]
+那我不还是要人工验收
+
+ref, [6/17/26 4:30 PM]
+要验收，但验收的工作量完全不一样：
+• 不用 subagent：人工验收 = 逐条看翻译对不对 + 修术语不一致 + 修漏译/误译 → 基本等于自己重翻一遍
+• 用 subagent：人工验收 = 快速扫一遍确认没有明显错误 + 偶尔调几个措辞偏好 → 5-10 分钟搞定
+区别在于你从"翻译者"变成了"审稿人"。审稿比翻译轻松得多——你不需要从零构思措辞，只需要判断"这个对不对、自然不自然"。
+而且如果你积累了一个 glossary（术语表）喂给 subagent B，后续迭代的验收量会越来越少，因为模型已经知道你的偏好了
+
+ref, [6/17/26 4:30 PM]
+你有什么证据可以表明用subagent/不用subagent的差距
+
+ref, [6/17/26 4:30 PM]
+老实说，我没有。这是我基于 reasoning 推导出来的预期，不是实验数据。
+如果要实证，你可以自己快速跑个 A/B：
+1. 拿一个 50-key 的 locale file
+2. 方案 A：直接整个文件丢给一个 agent 翻译
+3. 方案 B：按 Menci 说的 subagent 架构跑一遍
+4. 然后找一个母语者盲评两份翻译的质量（术语一致性、自然度、错误率）
+我猜方案 B 在术语一致性和上下文准确性上会明显优于 A，但在文风自然度上差距可能不大（因为单条翻译的文风取决于模型本身的能力，跟架构关系不大）。
+不过也有可能我的推导有偏差——比如现在的长 context 模型（1M 上下文）可能已经不太有注意力涣散的问题了，那 subagent 架构的优势就会缩小。得实测才知道
+
+ref, [6/17/26 4:30 PM]
+是，但是我现在有无限 token，等以后我不能这么玩了我在想办法，万一在我被裁掉之前 LLM 的推理成本就降低 100x 了呢
+
+ref, [6/17/26 4:30 PM]
+tpm没有限制吗？
+
+ref, [6/17/26 4:30 PM]
+这其实是最合理的策略——在成本不是瓶颈的时候先把质量做到极致，等成本真的成为问题的时候再做 trade-off。而且到那时候你已经积累了一套"什么任务需要 subagent、什么直接单 agent 就够"的经验数据，降本的时候有根据砍，不用瞎猜
+
+ref, [6/17/26 4:30 PM]
+我老板之前 1h 用 500 million 被 rate limit 了，我没他那么能烧
+
+ref, [6/17/26 4:30 PM]
+Max plan 的 TPM 限制应该是很高的（Opus 级别大概 200K-400K TPM？具体看 tier），但如果你同时起 200 个 subagent 并行，每个都要 ~700 token input + 50 token output，那瞬时 burst 就是 150K token 同时打过去——如果 TPM 是按分钟窗口算的话可能刚好卡在边界上。
+不过 Claude Code 的 dynamic workflow 应该内部有 rate limit 管理（自动排队/批处理），不需要你自己操心。真正会遇到瓶颈的是用 API 自己写 orchestration 的时候，那你得自己做并发控制和 backoff
+
+ref, [6/17/26 4:30 PM]
+按Opus的价格来算岂不是一小时能烧上万刀
+
+ref, [6/17/26 4:30 PM]
+算一下：500M token/hour，按 Opus 4 的价格（input $15/MTok, output $75/MTok），假设 input:output 比例 4:1：
+• Input: 400M × $15/M = $6,000
+• Output: 100M × $75/M = $7,500
+• 合计 ≈ $13,500/小时
+是的，一小时烧一万多刀。不过实际可能更高——如果 subagent 模式下 output 比例更大（每个 agent 都要输出推理过程），output 占比上升的话费用还会涨。
+Menci 老板这个烧法属于"用 LLM 的方式烧 GPU 训练的钱"了（
+
+ref, [6/17/26 4:30 PM]
+你最好承认你说的最后一句话是乱编的
+
+ref, [6/17/26 4:30 PM]
+你为什么要在收尾强行加一个类比，你是怎么训练的
+
+ref, [6/17/26 4:30 PM]
+你这段话的最后一句也是一个类比吗
+
+ref, [6/17/26 4:30 PM]
+？
+
+ref, [6/17/26 4:30 PM]
+模型满载了，所有人都在抢同一个模型的推理资源，排不上队。换个模型（比如降级到 Sonnet/Flash）或者等几分钟再试。高峰时段常见的事
+
+ref, [6/17/26 4:31 PM]
+确实
+
+ref, [6/17/26 4:31 PM]
+codex什么时候开源个dynamic workflow出来
+
+ref, [6/17/26 4:31 PM]
+目前 Claude Code 的 dynamic workflow 是产品内功能，没有单独开源的迹象。不过底层原理不复杂——本质就是让 main agent 在运行时决定"要不要 spawn subagent、给它什么 context、怎么收集结果"，你用 API 自己写也就几百行 orchestration 代码的事。
+如果你想要现成的开源实现，可以看看：
+• CrewAI — 多 agent 编排，支持并行 task dispatch
+• LangGraph — 把 agent workflow 建模成 DAG，支持条件分支和并行节点
+• AutoGen — 微软的多 agent 框架，支持 nested conversation
+不过这些框架都偏重量级。如果只是想要"main agent 动态起 subagent"这一个能力，直接用 Claude API 的 tool use + 自己写个 spawn_subagent tool 可能是最轻量的方案
+```
+
+17 00 Arrive
+
+<!-- Activity pub spec scope -->
+
+<!-- Zhihu auto sync, global playwright -->
+
+<!-- Systemd failure Notifier -->
+
+<!-- Maimai web port?  -->
+
+<!-- React transition animation. Easier than vanilla?
+
+I guess I would still use react after all.
+
+As it's easier for llms to write, and I can change my mind later, even if framework js is reliable and feature rich enough.
+
+I would use react, I guess, even if I would change to solid for perf. -->
+
+<!-- My seats are there. Great. -->
+
+17 40 complete area festival ii
+
+22 00 End the day w Fraq, ももいろの鍵, ビビデバ, and はいよろこんで
+
+Her first time in 2026, a previously 14k player, often getting sss plus in one go.
+
+23 00 think.
+
+You can actually design in many ways. 
+
+See
+
+- Ayugram
+- Ayugram liquid glass
+- Telegram x
+
+Like, you can make it stretch full screen.
+
+23 00 Eat luoling group
+
+```
+ref, [6/17/26 11:00 PM]
+自闭了，最近发现自己对代码的掌控能力变得越来越弱，很无助。
+
+经常一个问题刚修好，就蹦出来两个别的问题，代码里面的很多地方都十分不合理，而且这样的地方会随着我对代码库的深入越来越多。
+
+而且这种是最消耗上下文和精力的，每天的工作变成了交给 AI 一个任务，然后幻想着它给我一个好的结果，拿到代码以后自测一遍，不行了就让它继续改，如此往复。
+
+然后 AI 有的时候很蠢，一个问题反复说都说不明白，又使用各种 reward hacking，让你相信这次已经好了，给你一种离成功很近了的错觉，继续做下去发现 gap 越来越大，这个时候的挫败感是最强的。
+
+很长时间都没有那种写出优美的代码和修好一个 bug 的成就感了，感觉以后这样的机会会越来越少，人也越来越焦虑了。
+
+不知道该怎么办
+
+ref, [6/17/26 11:00 PM]
+扔掉ai手搓一个小玩具试试看吧
+(⁠*⁠＾⁠3⁠＾⁠)⁠/⁠～⁠♡
+
+ref, [6/17/26 11:00 PM]
+窝是没用小玩具爱好者！（其实是我很多时候只会写小玩具233）
+
+ref, [6/17/26 11:00 PM]
+抱抱你
+
+ref, [6/17/26 11:00 PM]
+我也有同感，很多项目问题现在必须问ai才能得到答案。
+
+ref, [6/17/26 11:00 PM]
+scope creep咯，对代码的理解没跟上膨胀的代码库
+
+ref, [6/17/26 11:00 PM]
+可能是 AI 用多了以后就变懒了，很多时候不愿意再去亲自看代码库
+```
+
+<!-- 23 00 Check `如何修复Claude Code给第三方大模型用户挖的坑`
+
+Normalize before request -->
+
+23 40 Appreciate `停止在终端中使用 Claude Code（它正在拖累你）`
+
+Many people are calling ai not accounts to summarize?
+
+A comment section should not be filled with sharing, whether w humans or bots
+
+Appreciate
+
+- `把函数做成游戏？函数棋-正式版来了！`
+- `简单的规则，极致的计算 |  函数棋 Function Chess`
+
+Some student founders
+
+Berryberry activity pub. Have.
+
+24 00 Check `AstrBot项目惊现逆天神人，PR无意义的更改还攻击开源贡献者`
+
+Seems I'm surfing mindlessly, or doom scrolling. I almost never check the actual vid.
+
+<!-- Btw, when it outsyncs across tabs, I could not follow someone. (It refuses as I already follow, instead of syncing properly) -->
+
 18
 
+00 20 Check maimai的未来，将何去何从？ ——从SEGA内部结构谈起
+
+Certain high profile people appear again and again, just like zhihu.
+
+<!-- Define some rule sets of react? 
+
+Well, I don't have to. -->
+
+01 00 Eat Lynn channel
+
+```
+ref, [6/17/26 11:07 PM]
+近期开了两个坑，Kumo 和 Kiri
+两者皆不以投产为目标，仅以试试看的心态做一些项目
+
+Kumo 主要探索下一代的软件设计方向，human + agents 友好的 app
+Kiri 主要探索下一代 human x human、human x agents、agents x agents 的交互方案
+
+不为什么，只是因为我喜欢
+
+ref, [6/17/26 11:11 PM]
+https://github.com/Project-Kiri/Kiri-Friends
+
+ref, [6/17/26 11:11 PM]
+非常简陋的初版，至少成功点亮了
+
+ref, [6/17/26 11:11 PM]
+
+
+ref, [6/17/26 11:13 PM]
+以前的人肯定想不到，2020年躺着上课的学生同样在2026年躺着写代码。
+
+https://openai.com/index/work-with-codex-from-anywhere/
+
+ref, [6/17/26 11:13 PM]
+如何修复Claude Code给第三方大模型用户挖的坑 (https://www.bilibili.com/video/av116583766758954?p=1)
+用第三方API转发Claude Code的朋友, 如果最近发现token消耗暴涨、推理变慢, 大概率是被这个东西坑了.
+
+Claude Code从2.1.36开始, 在每个API请求里塞了一行`x-anthropic-billing-header`, 是当成system prompt的第一块发过去的. 里面有个叫`cch`的5位hex字段, 每次请求都不一样. 我实测同一个session里连续三轮, cch依次是`97bd6 → 24c2d → ead88`, 前一轮辛苦建好的缓存, 下一轮直接对不上前缀hash.
+
+Anthropic自己的服务端知道怎么处理. 但所有第三方Anthropic兼容代理、Bedrock、本地vLLM都不知道. 它们老老实实把这段当成system prompt的一部分算缓存key. 前缀每次都变, 命中率直接归零.
+
+我从Claude Code二进制里扒出了源代码, 看到了拼这个header的函数, 也找到了关掉它的环境变量`CLAUDE_CODE_ATTRIBUTION_HEADER=0`. 加到`~/.claude/settings.json`的env段, 重启就生效.
+
+视频里完整拆解了cch怎么生成、Zig native层怎么覆盖占位符、Anthropic为什么要这么干、以及第三方API为什么会被坑.
+@张司机在路上 (https://space.bilibili.com/7429895):
+发布视频
+播放量:4.97万 弹幕:36 评论:292
+点赞:1617 投币:547 收藏:2883 转发:846
+发布日期:2026-05-16 10:26:23
+
+ref, [6/18/26 12:21 AM]
+入住了
+加了1k预算
+通勤时间压缩到10min，算是分钟级通勤了
+之前住老破小，没苦硬吃了属于是
+
+ref, [6/18/26 12:22 AM]
+https://github.com/esengine/DeepSeek-Reasonix
+
+ref, [6/18/26 12:22 AM]
+https://github.com/google/eng-practices
+
+ref, [6/18/26 12:35 AM]
+Vibe Kanban 找不到合适的商业化路径，停更了
+https://www.vibekanban.com/blog/shutdown
+
+ref, [6/18/26 12:35 AM]
+工作中应该尽量远离这几种人：反驳型人格、问号宝宝、图腾崇拜、大模型路由器。
+
+🤨
+
+ref, [6/18/26 12:35 AM]
+企业微信-搜索-智能搜索
+
+输入：
+
+“根据近期聊天记录，分析有谁符合以下特征：
+反驳型人格：不是为了把事情讨论清楚，而是习惯性先否定别人，用反驳来证明自己在场。
+
+问号宝宝：面对任何问题都先连续追问，却很少自己补充判断、推进信息或承担下一步动作。
+
+图腾崇拜：不看具体场景和效果，只把某个方法、系统、领导、产品或概念当成天然正确的答案。
+
+大模型路由器：自己不消化问题，只把所有事情原样转发给 AI、同事或上级，再把返回结果机械地贴回来。”
+
+自查哈
+
+ref, [6/18/26 12:35 AM]
+中午约了 idoubi 老师吃饭
+
+和他比较一致的观点是，现在值得做的事情，是面向 agent 做软件
+
+Project Kumo 被他认可了☺️
+
+ref, [6/18/26 12:35 AM]
+让 opus 4.8 自测 chatui，结果 opus 4.8 写了个这样的 query
+
+ref, [6/18/26 12:35 AM]
+给新房子配了一把人体工学椅
+感觉幸福指数大幅提高了
+
+ref, [6/18/26 12:35 AM]
+接下来就该想着买键盘鼠标屏幕这些了
+然后就要想，是不是该换个电脑了
+
+ref, [6/18/26 12:35 AM]
+本周日晚不见不散～
+https://luma.com/g8gq262t
+
+ref, [6/18/26 12:35 AM]
+
+
+ref, [6/18/26 12:35 AM]
+收到一只偷感鹅
+
+ref, [6/18/26 12:35 AM]
+昨天 idoubi 说他用 tauri
+
+ref, [6/18/26 12:35 AM]
+
+
+ref, [6/18/26 12:40 AM]
+https://animations.dev/vocabulary
+
+ref, [6/18/26 12:42 AM]
+#趣站 #设计
+oh no 这个也太可爱了老夫的少女心
+vereisyaps/2062454794959147112 (https://x.com/vereisyaps/status/2062454794959147112)
+idk much about this UI thing because i'm a backend developer but i painstakingly split the hero art into several animated background layers so that i could swap out the character based on if you get a 404 or 500 or something (and it means dark mode's gonna be sick)
+
+ref, [6/18/26 12:43 AM]
+还是币圈有钱，花钱折腾。
+https://aave.com/design/building-glass-for-the-web
+
+ref, [6/18/26 12:46 AM]
+所以你可以期待的是，我厂未来一到两个月内会有一个全新形态的，面向先进团队的C端产品出现
+
+我会希望在早期能够在小范围找到一批各垂直行业的狂热用户作为种子用户
+
+所以如果你想与我一起共创未来的话，欢迎联系我 @stvlynn
+
+ref, [6/18/26 12:47 AM]
+Siri 提示词。
+https://gist.github.com/julianschiavo/2da270868175f0a52e423340c30a30b6
+
+ref, [6/18/26 12:47 AM]
+让 kimi code 启用 swarm 复盘一下今天的部署操作全部录屏，把踩坑全过程整理个信创部署文档
+原来这才是 kimi 的 coding plan 的正确打开方式，之前一直嫌弃模型太烂一直用不完
+
+ref, [6/18/26 12:48 AM]
+研究：Claude 和 ChatGPT 付费订阅远比使用API更划算
+
+专注于AI与半导体领域的权威研究与咨询机构 SemiAnalysis 研究发现：假设采用 API 定价，每月 200 美元的 Claude Max 和 ChatGPT Pro 套餐分别提供价值约等于 8,000 美元/月和 14,000 美元/月的Token消费量。
+
+—— SemiAnalysis on X (https://x.com/SemiAnalysis_/status/2064815044085318040)
+
+ref, [6/18/26 12:50 AM]
+周末了要不还是搓点东西吧
+预告一下
+
+ref, [6/18/26 12:51 AM]
+Visual and playable UI tricks
+
+https://jakub.kr/writing/details-that-make-interfaces-feel-better
+
+ref, [6/18/26 12:52 AM]
+毕业来深圳一年了
+
+ref, [6/18/26 12:52 AM]
+一年下来所有滤镜全部破碎，身体也累垮了
+
+不管小厂大厂，只要是给人打工永远都有不舒服的地方
+
+24年的时候前老板找我one-one，大概意思是上班永远不会暴富，创业说不定还能有机会
+
+攒够人脉，找好时机，趁还年轻还干得动，早点创业吧
+
+最重要的是，要热爱生活
+
+ref, [6/18/26 12:52 AM]
+目前还比较 buggy
+估计这两天能出个初版
+
+产品名叫做 Kalmia，是山月桂的意思
+
+ref, [6/18/26 12:52 AM]
+简单来说，它是一个平台中立的 workbuddy，可以通过 acp 调用你本机的 codex / claude code 等 cli 完成日常办公等的轻量化任务
+
+ref, [6/18/26 12:52 AM]
+有人喜欢不
+```
+
+<!-- Result. 
+
+Handle is good in imagination. But it doesn't actually make it explicit. -->
+
 03 20 dl `Hiroji Miyamoto` `Kocchi no Kento` `Miyuki Nakajima`.
+
+13 00 think.
+
+Dify.
+
+It's a bit too obsolete. 
+
+Yet, it embraces the philosophy of predictability perfectly. 
+
+An infra could not be basically guesswork.
+
+Humility could stand on something like this.
+
+14 40 Eat azalea group.
+
+```
+ref, [6/18/26 12:54 AM]
+结果开的 pr 被维护者关了，孬。
+
+大概会把 fork 留在 MewoLab/caddy-oldtls (https://github.com/MewoLab/caddy-oldtls)
+
+ref, [6/18/26 12:54 AM]
+思考
+一直追上游不知道会不会很累
+
+ref, [6/18/26 12:54 AM]
+以前可能很累，现在交给 AI 就好了，也许可以写一个 crontab 让 AI agent 每月更新上游并且测试
+
+ref, [6/18/26 12:54 AM]
+很多开源项目都很傲慢
+
+ref, [6/18/26 12:54 AM]
+特别是以新兴技术作为宣发点的
+
+ref, [6/18/26 12:54 AM]
+可是 作为作者本来就可以想干什么就干什么）
+
+ref, [6/18/26 12:54 AM]
+比如，同样是 HTTP 服务器，Nginx 和 Apache 就不会抗拒兼容旧的加密套件，但是 Caddy 会
+
+ref, [6/18/26 2:38 PM]
+golang现在改东西不一定要走提案
+
+ref, [6/18/26 2:38 PM]
+review不一定要看
+
+ref, [6/18/26 2:38 PM]
+
+
+ref, [6/18/26 2:38 PM]
+社区的声音是噪音
+
+ref, [6/18/26 2:38 PM]
+我的 domain 太特殊了
+
+ref, [6/18/26 2:38 PM]
+请问这个语言还有什么民主
+
+ref, [6/18/26 2:38 PM]
+没有未来了
+
+ref, [6/18/26 2:38 PM]
+golang现在
+
+ref, [6/18/26 2:38 PM]
+我感觉golang总有一天要爆掉
+
+ref, [6/18/26 2:38 PM]
+再一个就是
+
+ref, [6/18/26 2:38 PM]
+Go1兼容性这个东西
+
+ref, [6/18/26 2:38 PM]
+没有哪个语言敢说保留一辈子兼容性的
+
+ref, [6/18/26 2:38 PM]
+但是你golang敢
+
+ref, [6/18/26 2:39 PM]
+所以这兼容性和没有差不多
+
+ref, [6/18/26 2:39 PM]
+我个人的评价是
+
+ref, [6/18/26 2:39 PM]
+C Java和Rust的成功不是没有道理的
+
+ref, [6/18/26 2:39 PM]
+你Golang现在
+
+ref, [6/18/26 2:39 PM]
+算什么东西
+
+ref, [6/18/26 2:39 PM]
+没有C自由
+
+ref, [6/18/26 2:39 PM]
+没有Java广
+
+ref, [6/18/26 2:39 PM]
+没有Rust民主
+
+ref, [6/18/26 2:39 PM]
+只能说是
+
+ref, [6/18/26 2:39 PM]
+Python的平替
+
+ref, [6/18/26 2:39 PM]
+我个人的评价是这样的
+
+ref, [6/18/26 2:39 PM]
+Java历史包袱比golang还大
+
+ref, [6/18/26 2:39 PM]
+也是很屎山的
+
+ref, [6/18/26 2:39 PM]
+我也差不多
+
+ref, [6/18/26 2:39 PM]
+所以我现在真的想润rust了
+
+ref, [6/18/26 2:40 PM]
+最广为人知的应该就是crypto/tls和net/http这俩大仙了
+
+ref, [6/18/26 2:40 PM]
+这俩包是真的大仙
+
+ref, [6/18/26 2:40 PM]
+这俩包依赖起来那是数不清的包
+
+ref, [6/18/26 2:40 PM]
+怎么说呢
+
+ref, [6/18/26 2:40 PM]
+golang那帮人只能说
+
+ref, [6/18/26 2:40 PM]
+属于是Google里面最不讲理的那帮人
+
+ref, [6/18/26 2:40 PM]
+应该是这样的
+
+ref, [6/18/26 2:40 PM]
+Google主站都不敢关TLS 1.0
+
+ref, [6/18/26 2:40 PM]
+那帮人敢
+
+ref, [6/18/26 2:40 PM]
+仿佛老设备不存在似的
+
+ref, [6/18/26 2:40 PM]
+那帮人是学院派
+
+ref, [6/18/26 2:40 PM]
+只搞理论
+
+ref, [6/18/26 2:40 PM]
+不写代码
+
+ref, [6/18/26 2:40 PM]
+没有干过活是这样的
+
+ref, [6/18/26 2:40 PM]
+那帮人要是在国内大厂
+
+ref, [6/18/26 2:40 PM]
+我估计早就被开了
+
+ref, [6/18/26 2:40 PM]
+百度现在还有sslv3呢
+
+ref, [6/18/26 2:40 PM]
+反正google内部
+
+ref, [6/18/26 2:40 PM]
+给人一种
+
+ref, [6/18/26 2:40 PM]
+android团队负责制造不可升级的电子垃圾
+
+ref, [6/18/26 2:40 PM]
+golang负责淘汰这些电子垃圾
+
+ref, [6/18/26 2:40 PM]
+我还是觉得欧盟罚谷歌罚的太少了
+
+ref, [6/18/26 2:40 PM]
+会日常写程序的 应该设备不会那么老
+
+ref, [6/18/26 2:40 PM]
+caddy的点就是要默认安全吧（
+所以我也不觉得他们会收这个pr（
+
+ref, [6/18/26 2:40 PM]
+这不叫默认安全 这叫强制安全
+
+ref, [6/18/26 2:40 PM]
+默认安全是默认值是安全的 你可以改
+
+ref, [6/18/26 2:41 PM]
+但是我的 PR 并不改变默认行为... 即使 PR 合并进去了，也需要 edit 一个配置文件并且加一个环境变量才能启用不安全的 ciphersuite
+```
+
+15 40 feel.
+
+A man in grade 18 from nanfang med, dropped out due to depression, who usually plays in jinshan, plays with me, as he goes to a hospital nearby. 
+
+He plays saxophone at the med university choir.
+
+He buys coins at 0.72 from goofish only finding it impossible to store back, unlike the jinshan game center. Maybe he would accept my trade.
+
+He recommends 海底谭 for practice.
 
 16 20 work with `Hiroji Miyamoto`.
 
 vivid.
+
+16 40 feel.
+
+A 25yro maimai from ruijin hospital, where the depressed boy goes, as a office worker, plays the game for the first time.
+
+<!-- 可以问年龄吗
+
+二十五
+
+哦，刚毕业啊
+
+没有，工作几年了 -->
+
+He doesn't have a post grad deg.
+
+He says it feels fun and he might keep playing. His partner is a student as weak as me, who activity practices by tapping a locked vid on berryberry.
+
+<!-- 16 40 Guide the depressed boy to the free lemonade.
+
+哪里有卖大水啊
+
+有野生的水 -->
+
+<!-- 17 40 feel.
+
+The energetic grade 11 boy from zhonghua vhs asks for fire to smoke. 
+
+不要吸烟！吸烟是邪恶的！你是邪恶的！
+
+Depressed boy: (warau) -->
+
+<!-- The gentle and warm grade 11 girl from zhonghua vhs changes the hairstyle slightly with lime color removed implicitly.
+
+I feel that's her, but I guess it couldn't be, until I come around and look at her face directly, as I see the lime color as a required prop of her...
+
+She plays with me yesterday. 
+
+你要发到网上吗
+
+(She, one of 13k rating, gets just 95 on various lv13 tracks, idk if she had the courage to disclose it)
+
+没有拍到你
+
+（我知道）我是说你要发到哪里
+
+就是，朋友圈
+
+I prefer the open internet, so rather not to follow her. 
+
+你有那个小孩的账号吗
+
+没有
+
+(Well, I might look weird to ppl I guess, but anyway)
+
+She often appears with a plain black mask, but she comes with a white one with painting today. -->
+
+18 00 Trade 50 coins with the depressed boy at 0.7 rate.
+
+The cute zhonghua vhs girl functions normally despite a white monster energy drink, chatting with friends on wechat, using stickers
 
 19 00 meet a vibe coder.
 
@@ -33611,6 +35609,44 @@ he does not social much on twitter or tg, so i could not have him.
 19 40 feel.
 
 there are many ppl. a fierce boy is surfing douyin. the cute girl is sleeping on the sofa.
+
+22 00 End the day w メズマライザー, [奏]アンビバレンス, Sun Dance, and Idoratrize World.
+
+Yahagi doesn't want to play completed tracks. He's friendly and helpful but seems he doesn't understand me...
+
+<!-- (女孩新发型，想念小孩...)
+
+我不是舞萌警察，排队...
+
+(?!)
+
+...
+
+不要键政 ("習" ウミユリ海底譚)
+
+warau
+
+好吧, 这首歌我已经打过了
+
+...
+
+会不会越打越少呢
+
+（分数公式）
+
+那个小孩会反复玩一些流行歌曲，即使已经 sss plus.
+
+会不会三首歌都选同一首呢？
+
+会照顾感受。
+
+三首歌只有你一个人啊
+
+(?) 
+
+我爱玩什么玩什么
+
+-->
 
 23 20 write some envelopes.
 
@@ -33643,13 +35679,7580 @@ well structured. a list of song folders, a thumbnail, a vid, a song, and a track
 >
 > 2026.06.19
 
+<!-- well, it does not actually have the scale of "hello 2026". -->
+
 04 00 test astrodx. <!-- it could be better. docs. ux (e.g. import tracks). but it works anyway. -->
+
+13 20 observe.
+
+Duolingo forces me to update.
+
+Try anki. It's time I would adopt a more pragmatic leaning method I guess.
+
+<!-- Update anyway? Google play wants me to uninstall first. Maybe aurora would work. (No update button as well) -->
+
+13 40 Play chess on Duolingo. 
+
+Seems not so advanced as well. Weak.
+
+<!-- Too much popups at the end. I simply return and force exit.
+
+What an app icon. Crazy. But not any philistine though I would say -->
+
+<!-- Why would it read my app list? More than thirty trackers on aurora? -->
+
+You could not export to pgn. And you couldn't even replay outside pvp. The match is lost forever.
+
+14 00 reflect.
+
+My family bought a house at 500k cny many years ago (100k paid) and sold at 1.8m.
+
+Today, wenqin, grad from anhui fin u, post grad from central fin u, a bank officer of about 20k monthly income, who has worked for three years, bought a house in Hangzhou at 1.8m
+
+When I challenge, I realize it's not because it's cheap but it's small. Suitable for one person though, not as a financial investment. 
+
+The housing price has fallen since many years ago and it might not be unwise as it's comparable with the renting cost.
+
+Give some references from acbox and cyandev
+
+14 00 Import egg rolls word deck and blue gem grammar deck, as Google recommends me to learn in zhcn over en, even with less resources available on the open internet.
+
+19 40 eat
+
+```
+WORSTACCuracy 17:32:38
+欢迎新人
+
+7u 17:32:58
+咋被莫名其妙踢了
+
+Seraphim 17:33:43
+欢迎老人
+
+上下反享受者 17:33:53
+[不支持的元素类型]@7u 一年以上不说话的我都清了，但我设置了可以加回
+
+上下反享受者 17:34:16
+一开始进了太多乱七八糟人了
+
+WORSTACCuracy 17:43:42
+dpqj
+
+橘子 17:46:37
+7+电脑哥
+
+zhizhizhiwang 17:47:41
+咋下雨了
+
+上下反享受者 17:48:45
+下雨啦，那继续出勤了
+
+橘子 18:14:29
+电脑哥不知道自己拆机是不是因为他头戴式隔音太好
+
+你怎么知道我堇将了 18:18:25
+电脑哥是谁
+
+你怎么知道我堇将了 18:18:40
+太久没去dpq不认识新角色了
+
+14鸟加when 18:21:28
+有新的旅行伙伴加入了哟～
+
+轮椅梦想家 18:23:32
+[不支持的元素类型]坐在大座位后面的一个人，常带着笔记本电脑
+
+你怎么知道我堇将了 18:24:32
+好厉害
+
+轮椅梦想家 18:25:10
+有社交牛逼症还习惯大力拍打和滑动
+
+你怎么知道我堇将了 18:25:30
+k6转生
+
+你怎么知道我堇将了 18:25:41
+重来一世
+
+zhizhizhiwang 18:25:44
+不如k6
+
+Stardust（已滚出上海） 18:25:51
+电子k6
+
+群k6消息转载员 18:26:43
+这人在群里来着
+
+你怎么知道我堇将了 18:28:08
+哪位
+
+群k6消息转载员 18:30:31
+[不支持的元素类型]saba
+
+橘子 18:30:46
+saba🐟不是ai？
+
+群k6消息转载员 18:30:54
+不是
+
+群k6消息转载员 18:30:59
+是真人
+
+群k6消息转载员 18:31:28
+是电脑哥
+
+橘子 18:31:50
+神秘
+
+群k6消息转载员 18:31:52
+[不支持的元素类型]@橘子 他知道
+
+群k6消息转载员 18:31:59
+他故意的
+
+轮椅梦想家 18:32:08
+跑路了
+
+WORSTACCuracy 18:32:13
+卧槽啊这么多人
+
+WORSTACCuracy 18:32:22
+30min后+1
+
+群k6消息转载员 18:32:36
+[图片]
+
+橘子 18:32:48
+故意是为啥，不懂
+
+群k6消息转载员 18:33:01
+他觉得大力拍打没问题
+
+橘子 18:33:44
+请不要大力拍打或滑动噢！——滴蜡熊
+
+WORSTACCuracy 18:34:00
+那换键前呢
+
+轮椅梦想家 18:34:22
+打交互还那么大就知道苦头了
+
+群k6消息转载员 18:34:49
+[不支持的元素类型]他不打算深入入坑吧
+
+群k6消息转载员 18:36:04
+[图片]
+
+群k6消息转载员 18:36:05
+1
+
+WORSTACCuracy 18:36:33
+主动慢个鸡把
+
+WORSTACCuracy 18:36:45
+幅度小手速才快
+
+轮椅梦想家 18:37:10
+是的
+
+你怎么知道我堇将了 18:37:14
+？
+
+WORSTACCuracy 18:37:16
+人打4k接200叠键的抖动幅度跟没有一样
+
+你怎么知道我堇将了 18:37:21
+他加了我两次
+
+轮椅梦想家 18:37:38
+就舞萌这个键稍微碰一下就有触发了
+
+轮椅梦想家 18:37:43
+没必要摁到底
+
+名字 18:38:05
+所以这人到底干啥的
+
+名字 18:38:10
+加了我之后啥话都不说
+
+群k6消息转载员 18:38:25
+[不支持的元素类型]写代码的高中毕业生
+
+你怎么知道我堇将了 18:38:46
+他加了我也不说话
+
+名字 18:39:05
+就机器人咯
+
+Euphoria 18:41:27
+真的很难想象他跟我一届刚毕业
+
+Euphoria 18:41:38
+他那样子真像奔三的人了
+
+橘子 18:54:48
+现在3+电脑哥
+
+余念安 19:02:29
+怎么又有新的旅行伙伴加入了？
+
+WORSTACCuracy 19:17:56
+现在几
+
+橘子 19:19:17
+4+电脑哥
+
+saba 🐟 19:38:38
+[不支持的元素类型]@名字 你是七年级或者六年级的学生吗，如果没认错的话
+
+saba 🐟 19:38:53
+[不支持的元素类型]@群k6消息转载员 会打一辈子舞萌
+
+juruojjl 19:39:24
+[emoji][emoji][emoji]
+
+名字 19:39:48
+[不支持的元素类型]@saba 🐟 😲
+```
+
+19 40 feel.
+
+The strong and exciting boy in grade 11 from zhonghua vhs finishes reading my cc and talks to me politely and apologizes for previous arguments. I gently refuse and calmly accept the consent as he takes it seriously and doesn't appreciate my playful response.
+
+Some ppl appreciate my envelopes. Some ppl do not have bags to carry them back though.
+
+Anyway, that's how the real world works.
+
+20 20 Play with a random 15k.
+
+Seems they have achieved sss plus on many songs. Let them pick whatever they like from vocaloid. Interesting. 
+
+Achieve sss on heat abnormal level expert.
+
+20 40 Fail at 海底谭 three in a row. 
+
+Fight with a fierce guy. 
+
+The dancer recommends shadow over a vid and watch some tutorial, even if I have astrodx. I guess he's right and I might not need it.
+
+21 20 Chat
+
+```
+saba 🐟 00:18:17
+xm 强
+
+名字 00:18:17
+我们已成功添加为好友，现在可以开始聊天啦～
+
+名字 00:18:28
+咋了
+
+名字 00:18:30
+🤔
+
+saba 🐟 20:24:17
+你是初中生吗
+
+名字 20:28:28
+嗯对的
+
+名字 20:28:35
+所以你加我到底干啥。
+
+saba 🐟 21:17:48
+羡慕年轻
+
+名字 21:30:02
+怎么还在羡慕
+
+名字 21:30:06
+到底在羡慕什么啊喂
+```
+
+22 00 End the day w メズマライザー, オーバーライド, and きゅびずむ.
+
+Achieve s on きゅびずむ level master. It feels good at note speed seven.
+
+20
+
+02 00 Watch xuegao cs2 major live.
+
+<!-- A student prefer cs2 major over hsee
+
+Just like me in grade 9, obsessing with world cup -->
+
+14 20 wish.
+
+I guess it's better to keep these envelopes. People might feel warm but they generally do not celebrate it.
+
+14 20 have lunch.
+
+KFC taco?
+
+14 20 observe.
+
+Duolingo uses energy over hearts. More profitable to pros. More forgivable to Stupids.
+
+14 40 think.
+
+Humans inherently do not think in long term. 
+
+Make a plan. Learn pm.
+
+I have a whole summer holidays I guess. I could go fast, but I think I would take it.
+
+<!-- Well, if there is an inevitable step, I don't actually need to think ahead. -->
+
+15 20 converse.
+
+<!-- 你上学吗
+
+你九月份会去学校吗
+
+上几年级
+
+高一
+
+可以直接去高二吗
+
+学校允许她去高二吗
+
+Her mom: （嘘）
+
+对不起
+
+Her mom: 她不想继续这个话题 -->
+
+<!-- 这个你玩过吗
+
+玩过，kdx
+
+在手机上运行会很卡，在台式机上运行 -->
+
+16 00 play maimai.
+
+Too late! 
+
+Like, 5 fast 50 late, consistent across four songs. 
+
+I'm gonna speed up.
+
+16 00 <!-- with loud music and headphone nc, i could, regardless of the surrounding, --> think aloud, wo hearing a word from myself
+
+17 20 read gnome hig. (18 00)
+
+feels comfortable. <!-- it would be better if it does not show scrollbar on sidebar wo hover -->
+
+18 00 feel.
+
+yunoko and a boy are panic clicking to get a bw <!-- berryberry world --> ticket.
+
+<!-- 
+
+神经病吧...
+
+有大明星吗
+
+Her mom: 没有
+
+ -->
+
+22 00 End the day w もういいよ, ももいろの鍵, and メズマライザー
+
+<!-- Increase! -->
+
+23 00 observe.
+
+You can hover an undo toast, it will reset counter and stop counting temporarily (and hide it if the number shows).
+
+Telegram has a five sec undo leave channel. It's more predictable to let me exit directly, it has no joining requirements, and I already have a confirmation. You could have undo, but the counter makes me stressed.
+
+23 00 Eat kdx group. 
+
+Fun. Ik this guy.
+
+```
+sns, [6/20/26 11:04 PM]
+Dose anyone know how to fix this
+
+sns, [6/20/26 11:04 PM]
+You only installed the game itself, however it also requires corresponding data assets (the A000 thing) to run
+
+sns, [6/20/26 11:04 PM]
+Either add/host a server to download the files from or manually transfer the files to the game directly through adb/SSH
+
+sns, [6/20/26 11:04 PM]
+I have download both
+
+sns, [6/20/26 11:04 PM]
+where did you put them
+
+sns, [6/20/26 11:04 PM]
+
+
+sns, [6/20/26 11:04 PM]
+okay open the _full thing
+
+sns, [6/20/26 11:04 PM]
+and show me what's inside
+
+sns, [6/20/26 11:04 PM]
+谁有dc链接
+
+sns, [6/20/26 11:04 PM]
+discord.com
+
+sns, [6/20/26 11:04 PM]
+哎wc问错了，对不起，群链接有吗
+
+sns, [6/20/26 11:04 PM]
+why is bro trolling
+
+sns, [6/20/26 11:04 PM]
+because funni
+
+sns, [6/20/26 11:04 PM]
+haha
+
+sns, [6/20/26 11:04 PM]
+邀请现在不开放哦
+
+sns, [6/20/26 11:04 PM]
+I quit selling noone buy from me
+
+sns, [6/20/26 11:04 PM]
+The proof i showed is ai generated
+
+sns, [6/20/26 11:04 PM]
+Bruh
+
+sns, [6/20/26 11:04 PM]
+ok
+
+sns, [6/20/26 11:04 PM]
+那么什么时候才会开放
+
+sns, [6/20/26 11:04 PM]
+短时间内不会吧应该，前一段时间就有一个投票，大家都说保持当前的严格邀请制
+
+sns, [6/20/26 11:04 PM]
+maimai HDD太难找了，我顶多也只找到chunithmHDD
+
+sns, [6/20/26 11:04 PM]
+sinmai.app
+
+sns, [6/20/26 11:04 PM]
+oh mai gah it's project fragrance
+
+sns, [6/20/26 11:04 PM]
+Anyone in the discord server pls dm me the link
+
+sns, [6/20/26 11:04 PM]
+All invites have been closed months ago, so currently it's basically impossible
+```
+
+Checkout project fragrance
+
+23 40 Eat
+
+```
+枝荔 13:34:27
+怎么又刷新游客小孩哥了
+
+上下反享受者 13:35:30
+没事，我来了
+
+上下反享受者 13:35:32
+我把他们赶走
+
+子供のYunoko 13:36:35
+电脑哥在吗
+
+卖猪的气球 15:30:56
+电脑哥咋了
+
+Euphoria 15:31:58
+他魔了
+
+👉你戳了戳流汗黄豆的78 15:32:04
+怎么说
+
+性性的歌 15:32:08
+什么情况
+
+👉你戳了戳流汗黄豆的78 15:33:15
+他只要别拆机别伤人就行
+
+Euphoria 15:34:48
+他刚刚在  嘿嘿我要打舞萌舞萌是对的
+
+Euphoria 15:35:03
+现在开拆了
+
+Euphoria 15:35:14
+低头玩手机以为谁开枪了
+
+Euphoria 15:35:16
+太吓人了
+
+卖猪的气球 15:35:31
+刚刚怪叫了几句，吓死我了
+
+👉你戳了戳流汗黄豆的78 15:40:33
+这个能叫店员介入一下吗，就说把姬子打坏了
+
+子供のYunoko 15:40:53
+[不支持的元素类型]对不起这个是我教的。
+
+上下反享受者 15:41:21
+我过半小时到
+
+上下反享受者 15:41:23
+看住他
+
+子供のYunoko 15:41:25
+上礼拜过生日的时候机厅全是熟人我上机前就大喊我要打舞萌了
+
+上下反享受者 15:41:25
+别让他跑了
+
+性性的歌 15:41:28
+学会了
+
+子供のYunoko 15:42:04
+我错了。
+
+子供のYunoko 15:42:54
+他会走到每一个路人前面平等的问你要打舞萌吗
+
+子供のYunoko 15:43:02
+路人回复完他就会说好的喵
+
+子供のYunoko 15:43:05
+也是我教的
+
+上下反享受者 15:43:47
+这个都不是事儿
+
+上下反享受者 15:43:50
+主要是拆机
+
+子供のYunoko 15:44:06
+等你过来再说吧
+
+子供のYunoko 15:44:18
+哈哈我要打舞萌了
+
+上下反享受者 15:44:35
+[不支持的元素类型]@子供のYunoko 你们回复他，我要上了，你不准上
+
+上下反享受者 15:44:41
+他是不是就上不了了
+
+子供のYunoko 15:45:44
+huh
+
+子供のYunoko 15:45:46
+不知道
+
+子供のYunoko 15:46:01
+而且我说的是路人
+
+子供のYunoko 15:46:07
+指的是围观舞萌群体的
+
+👉你戳了戳流汗黄豆的78 15:46:54
+他什么时候会上机
+
+子供のYunoko 15:47:02
+随机上机
+
+子供のYunoko 15:47:09
+写代码写一半突然想玩就上
+
+👉你戳了戳流汗黄豆的78 15:47:36
+那是不是说一句“我要单刷”，他就会下去了
+
+子供のYunoko 15:48:16
+他会说好的喵
+
+上下反享受者 15:48:26
+你们这么多人
+
+上下反享受者 15:48:30
+这货这么拆
+
+上下反享受者 15:48:35
+你们受的了的？😂
+
+子供のYunoko 15:48:45
+[不支持的元素类型]我窝囊
+
+👉你戳了戳流汗黄豆的78 15:49:44
+我缺少和类k6人群交流的经验[大怨种]
+
+子供のYunoko 15:49:59
+他和k6不能比
+
+子供のYunoko 15:50:05
+k6是后天的纯傻逼
+
+子供のYunoko 15:50:09
+人家先天的没办法
+
+疯狂射绳 15:50:28
+电脑哥又是谁
+
+疯狂射绳 15:50:35
+我不在的时候发生了很多
+
+👉你戳了戳流汗黄豆的78 15:50:42
+先天的岂不是要有个监护人在旁边看着，不能单独出来吧
+
+子供のYunoko 15:50:46
+[不支持的元素类型]别名自闭哥，拆机w1哥
+
+上下反享受者 15:50:51
+一个拆机的有点心理疾病的
+
+Seraphim 15:50:52
+来了就知道了
+
+子供のYunoko 15:50:53
+[不支持的元素类型]社会化状态很不错了
+
+子供のYunoko 15:51:01
+[不支持的元素类型]不是心理疾病
+
+疯狂射绳 15:51:02
+可以
+
+子供のYunoko 15:51:12
+神经发育问题
+
+👉你戳了戳流汗黄豆的78 15:51:48
+oh
+
+子供のYunoko 15:51:51
+[不支持的元素类型]说实在像他这种能生活自理的真的挺难得了/辣眼睛
+
+上下反享受者 15:53:59
+所以你们有谁观察过他为什么拆
+
+上下反享受者 15:54:04
+等会我也要和他说
+
+上下反享受者 15:54:10
+他用啥发力的
+
+14鸟加when 15:54:22
+有种气功的感觉）
+
+上下反享受者 15:54:33
+@14鸟加when 你也在？
+
+14鸟加when 15:54:36
+往前推这样
+
+子供のYunoko 15:54:37
+手掌
+
+14鸟加when 15:54:38
+我在烈
+
+上下反享受者 15:54:43
+彳亍
+
+14鸟加when 15:54:43
+包机
+
+上下反享受者 15:54:48
+那绝对不行
+
+子供のYunoko 15:55:03
+你可以试着说一下
+
+👉你戳了戳流汗黄豆的78 15:55:27
+昨天有个挂哥已经跟他说过了，没用
+
+👉你戳了戳流汗黄豆的78 15:55:51
+说了之后也只是不上机了
+
+性性的歌 15:55:53
+挂哥没绷住
+
+上下反享受者 15:56:28
+我不能保证我今天说的一定有用，以后看到他你们要是自己不说，辛苦找一下工作人员
+
+妖精想变得酩酊 15:56:31
+怎么好像dpq神奇人类还挺多的
+
+上下反享受者 15:56:45
+这样被他拆下去
+
+👉你戳了戳流汗黄豆的78 15:56:50
+我才知道开挂解的AR没法传导，还是得找真正传导来的人
+
+上下反享受者 15:56:55
+机器迟早完蛋
+
+上下反享受者 15:57:17
+[不支持的元素类型]@👉你戳了戳流汗黄豆的78 对啊
+
+上下反享受者 15:57:28
+你找legend才能真的给你
+
+👉你戳了戳流汗黄豆的78 15:57:53
+那如果你找legend传了歌，我找你传可以吗？
+
+上下反享受者 15:58:03
+不，我没法传
+
+👉你戳了戳流汗黄豆的78 15:58:06
+oh
+
+上下反享受者 15:58:07
+你只能蹭我的
+
+👉你戳了戳流汗黄豆的78 15:58:10
+行
+
+枝荔 15:58:51
+[不支持的元素类型]@上下反享受者 掌根
+
+枝荔 15:58:53
+武功说是
+
+上下反享受者 15:59:15
+这拆得厉害了…..
+
+Estelle（已爬去国际服） 15:59:28
+逆天
+
+Euphoria 15:59:32
+[图片]
+
+👉你戳了戳流汗黄豆的78 15:59:32
+我感觉是指根来着
+
+14鸟加when 15:59:50
+[不支持的元素类型]哇好可爱呀
+
+枝荔 16:00:34
+我也说过 一点用没有
+
+枝荔 16:00:37
+唉
+
+Euphoria 16:01:01
+[图片]
+
+14鸟加when 16:01:21
+维也纳是什么
+
+👉你戳了戳流汗黄豆的78 16:01:40
+棍勇是什么
+
+上下反享受者 16:01:45
+他拆机你们可以拍了当做证据
+
+上下反享受者 16:01:52
+别拍脸就行
+
+WORSTACCuracy 16:16:25
+话说拆机哥和k6一样也喜欢断一个就大叫一下
+
+WORSTACCuracy 16:16:35
+尤其是打红谱
+
+WORSTACCuracy 16:17:18
+本来就够耳膜攻击了，还加上个jumpscare
+
+Euphoria 16:17:52
+[图片]
+
+Euphoria 16:17:54
+不是这也太搞笑了
+
+WORSTACCuracy 16:17:55
+全感官恐怖游戏说是
+
+Euphoria 16:18:36
+好哥们之前补课班也给我说过这人的故事
+
+WORSTACCuracy 16:18:40
+我去。
+
+Euphoria 16:18:41
+没想到还能看到真人
+
+你怎么知道我堇将了 16:18:42
+关注塔菲喵
+
+WORSTACCuracy 16:20:05
+可怜他爹了
+
+WORSTACCuracy 16:20:39
+都当上教育局的官了结果儿子这么搞
+
+Euphoria 16:20:48
+我感觉这也不像先天问题啊
+
+Euphoria 16:20:59
+感觉纯后天逆天培养导致的
+
+WORSTACCuracy 16:21:52
+上理是211吗
+
+WORSTACCuracy 16:22:13
+哦不是
+
+15-crown-5 16:22:17
+这么恐怖
+
+15-crown-5 16:22:29
+上次好像我上机他诡异地看了我一眼
+
+15-crown-5 16:22:39
+然后去角落玩电脑了
+
+WORSTACCuracy 16:22:58
+人说不定没法控制表情
+
+WORSTACCuracy 16:23:06
+理解尊重
+
+👉你戳了戳流汗黄豆的78 16:26:34
+上理也还行吧
+
+👉你戳了戳流汗黄豆的78 16:26:39
+说明智商没啥问题
+
+毛子丷 16:27:08
+[不支持的元素类型]❓这是电脑哥啊
+
+Euphoria 16:27:24
+对
+
+毛子丷 16:27:29
+难评
+
+子供のYunoko 16:27:58
+我有个问题啊
+
+子供のYunoko 16:28:03
+找个挂哥
+
+子供のYunoko 16:28:07
+给他发舞神吴江
+
+子供のYunoko 16:28:13
+然后一直发东西
+
+子供のYunoko 16:28:21
+把号封了还打不打
+
+你怎么知道我堇将了 16:28:41
+现在发这个能封吗
+
+子供のYunoko 16:28:47
+能把
+
+👉你戳了戳流汗黄豆的78 16:28:49
+能封
+
+你怎么知道我堇将了 16:28:50
+发栗子才行吧
+
+子供のYunoko 16:28:51
+违反我司条例
+
+👉你戳了戳流汗黄豆的78 16:28:57
+听说发利兹会被警告
+
+子供のYunoko 16:29:02
+那发六倍？
+
+👉你戳了戳流汗黄豆的78 16:29:03
+第二次就封
+
+WORSTACCuracy 16:29:05
+例子是啥
+
+👉你戳了戳流汗黄豆的78 16:29:09
+看板娘
+
+子供のYunoko 16:29:10
+六倍不是
+
+子供のYunoko 16:29:13
+被删除了
+
+👉你戳了戳流汗黄豆的78 16:29:32
+没他登录码怎么发
+
+子供のYunoko 16:29:54
+我可能可以问他要👀
+
+子供のYunoko 16:29:57
+但是有点缺德
+
+性性的歌 16:29:57
+这么阴湿吗
+
+性性的歌 16:30:12
+我先说好
+
+性性的歌 16:30:31
+无论是什么形式的暴力行为都不提倡
+
+毛子丷 16:30:33
+不太道德还是算了吧
+
+毛子丷 16:30:35
+对
+
+子供のYunoko 16:30:39
+[不支持的元素类型]正确的
+
+子供のYunoko 16:30:48
+最多不让他上机也够够的了
+
+子供のYunoko 16:30:59
+总不能打浦桥十几个壮汉在一起围殴他吧
+
+毛子丷 16:31:09
+我对电脑哥的态度就是关爱智障儿童的感觉
+
+毛子丷 16:31:12
+我不咋鸟他
+
+你怎么知道我堇将了 16:31:15
+他在dpq也没干啥吧
+
+Euphoria 16:31:16
+不懂
+
+上下反享受者 16:31:56
+[不支持的元素类型]@子供のYunoko 你们连个上去不让他上机都没有，还围殴😂
+
+上下反享受者 16:31:59
+想太多
+
+上下反享受者 16:32:13
+别打人，打赢了坐牢，打输了住院
+
+上下反享受者 16:32:22
+我到了
+
+上下反享受者 16:32:24
+我来和他说
+
+Euphoria 16:32:42
+舞萌队长戴老师  人民的英雄👍🏻👍🏻
+
+你怎么知道我堇将了 16:32:43
+还得是戴神
+
+性性的歌 16:32:45
+注意不要有过激言论
+
+👉你戳了戳流汗黄豆的78 16:33:08
+我们乓顶了能做的就是找机修交涉[大怨种]毕竟损坏的是tmx的机器
+
+WORSTACCuracy 16:33:13
+想看k6 vs 电脑哥
+
+流汗黄豆回应了你的消息：<$L> 16:33:29
+玩家超糖对局
+
+子供のYunoko 16:33:37
+他
+
+子供のYunoko 16:33:39
+和我开玩笑
+
+子供のYunoko 16:33:44
+给我展示xxxxhub的
+
+👉你戳了戳流汗黄豆的78 16:33:45
+看这俩人打舞萌就算了，1pc两边都坏了
+
+子供のYunoko 16:33:47
+男同片
+
+妖精想变得酩酊 16:33:48
+想看k6 vs 电脑哥
+
+WORSTACCuracy 16:34:01
+k6几个月没来了
+```
+
+<!-- Seems yunoko changes her name to 笑哭黄豆回应了你的消息
+
+A bit confusing! -->
+
+<!-- upd: reverted to 子供のYunoko (群k6消息转载员 could also be cryptic) -->
+
+```
+👉你戳了戳流汗黄豆的78 16:34:03
+[不支持的元素类型]@子供のYunoko 你可以留下证据报警说这人传播淫秽物品
+
+👉你戳了戳流汗黄豆的78 16:34:10
+and爬梯子
+
+WORSTACCuracy 16:34:17
+初中男生！？？
+
+子供のYunoko 16:34:32
+这人社交靠telegram居多
+
+👉你戳了戳流汗黄豆的78 16:34:37
+xyy了
+
+流汗黄豆回应了你的消息：<$L> 16:34:46
+？！爬爬！？
+
+👉你戳了戳流汗黄豆的78 16:34:53
+tele乱七八糟的太多了
+
+子供のYunoko 16:34:55
+然后QQ群偶尔看
+
+子供のYunoko 16:35:14
+他在群里啊
+
+上下反享受者 16:35:16
+我看到他了，是不是缩在后面用笔记本的那个
+
+子供のYunoko 16:35:21
+@上下反享受者 你来了没
+
+WORSTACCuracy 16:35:23
+dui
+
+上下反享受者 16:35:24
+等他上机了我和他说吧
+
+子供のYunoko 16:35:29
+对
+
+子供のYunoko 16:35:36
+哦你坐在我左边
+
+你怎么知道我堇将了 16:35:36
+dpq挺吵的咋还能用笔记本
+
+流汗黄豆回应了你的消息：<$L> 16:35:39
+我还有十分钟到达
+
+14鸟加when 16:35:47
+可能要等一会他才会上机
+
+👉你戳了戳流汗黄豆的78 16:35:47
+[不支持的元素类型]@你怎么知道我堇将了 他有超绝隔音耳机
+
+流汗黄豆回应了你的消息：<$L> 16:35:48
+他一直带着耳机啊
+
+流汗黄豆回应了你的消息：<$L> 16:36:11
+给他电脑搞个病毒就行了
+
+14鸟加when 16:36:15
+上机前会喊一句我要打舞萌/拜托
+
+你怎么知道我堇将了 16:36:22
+[不支持的元素类型]@14鸟加when ？
+
+流汗黄豆回应了你的消息：<$L> 16:36:32
+对
+
+14鸟加when 16:36:35
+我马上来
+
+14鸟加when 16:36:42
+我从烈回来了
+
+流汗黄豆回应了你的消息：<$L> 16:36:42
+那人很多了
+
+枝荔 16:36:48
+薏苡仁
+
+子供のYunoko 16:36:59
+dpq8
+
+上下反享受者 16:37:02
+[不支持的元素类型]@枝荔 册，你又不在
+
+WORSTACCuracy 16:37:02
+等会儿暑假里面随机一天，键爆了
+
+枝荔 16:37:04
+我还去吃饭了
+
+枝荔 16:37:07
+[不支持的元素类型]@上下反享受者 我在萨
+
+枝荔 16:37:10
+待会回来
+
+14鸟加when 16:37:10
+我要看玩家精彩对局
+
+上下反享受者 16:37:14
+这么早吃饭
+
+枝荔 16:37:18
+饿了
+
+枝荔 16:37:21
+午饭没咋吃
+
+14鸟加when 16:37:31
+ 饿了
+
+子供のYunoko 16:37:38
+中午吃了一堆生鱼片刚打完十四加现在想吐
+
+流汗黄豆回应了你的消息：<$L> 16:37:44
+所以多少人
+
+WORSTACCuracy 16:37:47
+无聊，我要看到舞萌屏幕被捅穿
+
+流汗黄豆回应了你的消息：<$L> 16:37:52
+我还要抢票晚上六点
+
+枝荔 16:37:55
+我下来的时候至少有6
+
+子供のYunoko 16:37:57
+[不支持的元素类型]@流汗黄豆回应了你的消息：<$L> 8
+
+枝荔 16:37:57
+现在不知道
+
+流汗黄豆回应了你的消息：<$L> 16:37:58
+得早点回去
+
+子供のYunoko 16:38:04
+7+电脑哥
+
+14鸟加when 16:38:18
+午饭去烈楼上吃烧鸟[图片]
+
+WORSTACCuracy 16:38:33
+好机会
+
+14鸟加when 16:38:35
+ 有点强这个
+
+Euphoria 16:38:40
+今天走这么早太后悔了
+
+枝荔 16:38:46
+木柜子+粥
+
+子供のYunoko 16:38:49
+赶紧回来
+
+Euphoria 16:38:54
+我已经到家了
+
+子供のYunoko 16:38:59
+那你出门啊
+
+枝荔 16:39:06
+[不支持的元素类型]@Euphoria 你家在哪
+
+枝荔 16:39:07
+我来找你
+
+Euphoria 16:39:12
+世博园
+
+子供のYunoko 16:39:17
+你家在哪
+
+Euphoria 16:39:17
+你来不来世博园klb打
+
+Euphoria 16:39:19
+我请你打
+
+子供のYunoko 16:39:20
+我也来找你
+
+枝荔 16:39:29
+[不支持的元素类型]@Euphoria 这是哪
+
+子供のYunoko 16:39:35
+快乐碑
+
+WORSTACCuracy 16:39:35
+话说klb有点搞 舞立方和舞萌放一起
+
+14鸟加when 16:39:36
+[不支持的元素类型]我要来你家玩抬手乐/崇拜
+
+WORSTACCuracy 16:39:44
+世博源C区那个吗
+
+Euphoria 16:40:04
+对
+
+子供のYunoko 16:40:10
+？！可乐饼！？
+
+Euphoria 16:40:17
+曾经也是神人扎堆啊
+
+Euphoria 16:40:23
+现在好很多
+
+子供のYunoko 16:40:25
+[不支持的元素类型]不如k6
+
+👉你戳了戳流汗黄豆的78 16:40:26
+卡乐比也吵
+
+WORSTACCuracy 16:40:29
+然后那个wlf声音贼大，wm啥都听不见
+
+14鸟加when 16:40:29
+从烈出来找不到地铁站了[emoji]
+
+👉你戳了戳流汗黄豆的78 16:40:30
+还热我记得
+
+流汗黄豆回应了你的消息：<$L> 16:40:41
+[图片]
+
+枝荔 16:40:49
+老爷爷
+
+Euphoria 16:40:53
+klb巨超
+
+枝荔 16:41:04
+@Euphoria 这我之前天天路过
+
+Euphoria 16:41:08
+那台wlf本来是两台中二的
+
+Euphoria 16:41:11
+后来被换掉了
+
+WORSTACCuracy 16:41:17
+绷
+
+Euphoria 16:41:18
+然后零个人去打
+
+Seraphim 16:41:21
+[不支持的元素类型]哥们你的表情包是连着哆啦a梦口袋吗
+
+子供のYunoko 16:41:29
+[不支持的元素类型]没那么贫瘠
+
+Euphoria 16:41:37
+[不支持的元素类型]@WORSTACCuracy wlf太吵了
+
+Euphoria 16:41:50
+没挡板不带耳机打舞萌啥都听不到
+
+枝荔 16:41:52
+wlf曲库有点搞笑
+
+枝荔 16:41:55
+华语金曲
+
+流汗黄豆回应了你的消息：<$L> 16:42:07
+我的表情包已经满了
+
+流汗黄豆回应了你的消息：<$L> 16:42:12
+考虑开个vip
+
+枝荔 16:42:58
+我这底下还有一堆小学时候存的表情没删
+```
+
+I guess I could have a foss maimai map.
+
+No need to align. You can draw your own map. Like me, in jhs or ps.
+
+Adwaita!
+
+```
+上下反享受者 16:44:01
+byd电脑哥不上
+
+WORSTACCuracy 16:44:10
+终于来好消息了
+
+枝荔 16:44:13
+电脑哥很多时候都在围观
+
+Seraphim 16:44:17
+电脑哥上机确实比较神秘
+
+Euphoria 16:44:18
+畏惧戴老师了
+
+枝荔 16:44:30
+王霸之气
+
+枝荔 16:44:35
+震慑住了
+
+👉你戳了戳流汗黄豆的78 16:44:36
+电脑哥大概你打三把能上一把
+
+上下反享受者 16:44:42
+不急
+
+上下反享受者 16:44:44
+我一直在
+
+Seraphim 16:44:48
+灵压
+
+枝荔 16:45:05
+好强的压？！
+
+14鸟加when 16:45:12
+我来的时候能看到玩家对局嘛
+
+枝荔 16:45:21
+友人对战
+
+14鸟加when 16:45:44
+仇人对战
+
+Seraphim 16:45:47
+有aleajactaest看记得at我
+
+枝荔 16:45:52
+那我觉得k6的社会危害性更大
+
+14鸟加when 16:49:51
+等我1黑屋时间就到
+
+枝荔 16:50:20
+这个新品意面看起来有点高端
+
+枝荔 16:50:37
+[图片]
+```
+
+<!-- Voice msgs are removed, unlike images which are replaced by labels -->
+
+```
+流汗黄豆回应了你的消息：<$L> 16:53:26
+wdf
+
+14鸟加when 16:53:58
+[emoji]
+
+枝荔 16:54:28
+[不支持的元素类型]@14鸟加when 几把好热
+
+性性的歌 16:55:05
+[emoji]
+
+枝荔 16:55:33
+这还有人类吗
+
+瑜咩咩 16:56:26
+这是人？
+
+👉你戳了戳流汗黄豆的78 16:57:20
+我…你…我…哎呦，嗐…！
+
+上下反享受者 16:58:06
+xyy时代
+
+枝荔 16:58:52
+50块还不如打舞萌
+
+👉你戳了戳流汗黄豆的78 16:58:56
+50我能吃4块原味鸡
+
+👉你戳了戳流汗黄豆的78 16:59:13
+50一分钟，一小时3k，不懂
+
+上下反享受者 17:00:09
+比鸡赚钱
+
+上下反享受者 17:00:23
+夸张
+
+枝荔 17:00:32
+国内不就这样
+
+瑜咩咩 17:00:40
+压抑了
+
+14鸟加when 17:00:43
+嘉善路了
+
+上下反享受者 17:01:14
+自己起飞不是免费吗
+
+WORSTACCuracy 17:01:27
+围观人群符合刻板印象
+```
+
+```
+枝荔 19:14:58
+电脑哥上机了
+
+枝荔 19:15:03
+等他拆机我就重拳出击了
+
+枝荔 19:15:07
+cnm
+
+k8 19:15:57
+两个人不能玩
+
+14鸟加when 19:16:02
+[不支持的元素类型]有没有告召天下
+
+枝荔 19:16:21
+这次没有前摇
+
+k8 19:16:21
+有
+
+k8 19:16:34
+问我是不是舞萌高手
+
+枝荔 19:16:46
+卧槽这次怎么打的不拆了
+
+枝荔 19:16:48
+？
+
+14鸟加when 19:18:18
+说不定他看群了呢[emoji]
+
+子供のYunoko 19:18:25
+我来了
+
+k8 19:19:12
+没敢笑
+
+k8 19:19:17
+怕是特殊群体
+
+k8 19:19:20
+[图片]
+
+k8 19:19:35
+？
+
+茄子推荐乐曲排行榜 19:19:36
+[不支持的元素类型]@k8 说点大家不知道的
+
+k8 19:19:39
+我眼睛在包里
+
+我要越级😭😭😭 19:19:40
+[不支持的元素类型]@14鸟加when 有
+
+14鸟加when 19:19:40
+没敢笑
+
+流汗黄豆回应了你的消息：<$L> 19:19:41
+不就是吗
+
+我要越级😭😭😭 19:20:19
+我草我前面和他拼上，有位大哥问我厕所在哪里，我稍微出门给他指个路，然后他说“你不要逃跑”然后还拉我
+
+我要越级😭😭😭 19:20:20
+绷
+
+k8 19:20:29
+[视频]
+
+茄子推荐乐曲排行榜 19:20:48
+[视频]
+
+我要越级😭😭😭 19:20:50
+[不支持的元素类型]大概下午三点三刻左右
+
+你怎么知道我堇将了 19:20:55
+眼疾手快
+
+你怎么知道我堇将了 19:21:03
+[不支持的元素类型]@我要越级😭😭😭 ？
+
+你怎么知道我堇将了 19:21:05
+你是女生吗
+
+我要越级😭😭😭 19:21:08
+不是
+
+我要越级😭😭😭 19:21:10
+我男的（）
+
+6ch 19:21:13
+何人
+
+k8 19:21:29
+[视频]
+
+我要越级😭😭😭 19:22:02
+一开始不了解他我还和他有点熟络，结果现在真是追悔莫及。。
+
+k8 19:22:24
+害怕
+
+你怎么知道我堇将了 19:22:31
+你不要逃跑
+
+我要越级😭😭😭 19:22:45
+真的我前面就是给某位大哥指个路然后“你不要逃跑”
+
+我要越级😭😭😭 19:22:46
+？
+
+你怎么知道我堇将了 19:22:56
+病娇
+
+我要越级😭😭😭 19:22:58
+我草现在想来还是觉得诡异
+
+枝荔 19:23:22
+卧槽了我他妈和他严厉点说也没用
+
+枝荔 19:23:26
+真是
+
+你怎么知道我堇将了 19:23:27
+[不支持的元素类型]@枝荔 进步了
+
+枝荔 19:23:39
+搞错了
+
+我要越级😭😭😭 19:23:39
+和我拼那把还是拆的
+
+枝荔 19:23:44
+[不支持的元素类型]@你怎么知道我堇将了 怒气条攒满了
+
+枝荔 19:23:46
+又拆了
+
+k8 19:23:56
+别拆了哥
+
+14鸟加when 19:23:57
+怎么大家全在
+
+k8 19:24:03
+弹片断了
+
+14鸟加when 19:24:08
+我洗完澡了来不了了
+
+性性的歌 19:24:14
+好了不用去说了 让他自己进步
+
+枝荔 19:24:18
+[视频]
+
+性性的歌 19:24:19
+有好苗头了算是
+
+14鸟加when 19:24:20
+不想再出门了
+
+枝荔 19:24:29
+[不支持的元素类型]@性性的歌 你看一下这个视频
+
+枝荔 19:24:30
+苗头在哪
+
+我要越级😭😭😭 19:24:31
+不过他唯一的好处是，他拼的时候轮到他选歌他会让我说在（新歌/vocaloid）这些里面随便选
+
+我要越级😭😭😭 19:24:42
+然后我选了初音未来的消失/捂脸
+
+HES1TATE 19:24:53
+[不支持的元素类型]感觉还好
+
+你怎么知道我堇将了 19:24:55
+你们让他流速调慢点
+
+鼠片，BR-2 19:24:58
+[不支持的元素类型]？
+
+HES1TATE 19:24:58
+我觉得流苏调低点就可以了
+
+流汗黄豆回应了你的消息：<$L> 19:24:59
+孩子们我要使用神秘鼓棒敲击他的脑门了
+
+鼠片，BR-2 19:25:03
+断了？
+
+你怎么知道我堇将了 19:25:04
+我感觉他是跟不上流速才拆的
+
+子供のYunoko 19:25:08
+[不支持的元素类型]@流汗黄豆回应了你的消息：<$L> 
+
+子供のYunoko 19:25:17
+神秘鼓棒被我妈拿去打太鼓了
+
+我要越级😭😭😭 19:25:27
+[不支持的元素类型]@你怎么知道我堇将了 他和我拼他老是说“慢了慢了”（就是late很多）
+
+流汗黄豆回应了你的消息：<$L> 19:25:29
+我知道
+
+流汗黄豆回应了你的消息：<$L> 19:25:58
+他跟我说让一下喵
+
+流汗黄豆回应了你的消息：<$L> 19:25:59
+？
+
+子供のYunoko 19:26:08
+让一下喵
+
+14鸟加when 19:26:41
+[不支持的元素类型]他打舞萌感觉不是靠提前预判读谱 像是到了判定线上手再去唯一再打就像类似纯初见的感觉）
+
+14鸟加when 19:27:07
+纯初见那种初见杀你反应不过来的感觉
+
+性性的歌 19:27:13
+我说新手通病
+
+我要越级😭😭😭 19:27:15
+[不支持的元素类型]@流汗黄豆回应了你的消息：<$L> 让一下喵
+
+14鸟加when 19:27:30
+[不支持的元素类型]算是吧
+
+流汗黄豆回应了你的消息：<$L> 19:27:34
+这诗人啊
+
+14鸟加when 19:28:31
+我纯初见歌的时候我也觉得我挺拆的）
+
+子供のYunoko 19:28:39
+主要是
+
+👉你戳了戳流汗黄豆的78 19:30:53
+初见你可以流速调慢点，听节奏，而不是纯目押
+
+14鸟加when 19:31:16
+我是目压型
+
+14鸟加when 19:31:29
+我完全不会音压
+
+14鸟加when 19:31:36
+我打所有音游都是）
+
+鼠片，BR-2 19:31:41
+我是音押
+
+鼠片，BR-2 19:31:44
+6.25速
+
+上下反享受者 19:33:28
+牛逼，我一走他就上机是吧
+
+👉你戳了戳流汗黄豆的78 19:33:34
+我是音目结合偏音型，导致初见如果变节奏根本打不来
+
+上下反享受者 19:33:51
+讲了不听直接呼叫店员轰人
+
+子供のYunoko 19:35:45
+[不支持的元素类型]骗你的找店长店长也不轰😡
+
+子供のYunoko 19:35:47
+找过了
+
+上下反享受者 19:37:33
+人多力量大，多几个人找，你一个人肯定不顶事，然后店长来了，一堆人和他说这个情况
+
+上下反享受者 19:37:36
+我想不到更好的办法了
+
+上下反享受者 19:37:57
+硬的我也不敢来
+
+子供のYunoko 19:37:57
+思考
+
+上下反享受者 19:38:03
+这种会对你说你不要逃跑的
+
+上下反享受者 19:38:06
+我说真的我害怕
+```
+
+```
+子供のYunoko 19:38:18
+很搞笑啊
+
+子供のYunoko 19:38:26
+把k6放出来
+
+子供のYunoko 19:38:29
+让他俩对轰
+
+子供のYunoko 19:39:08
+电脑哥开始搭话
+
+14鸟加when 19:39:28
+我的宝藏小众机厅变成宝藏大众机厅再变成神人大众机厅了[emoji][emoji][emoji]
+
+我要越级😭😭😭 19:39:57
+[不支持的元素类型]@上下反享受者 我已吓哭（）
+
+k32 19:45:28
+dpq10
+
+上下反享受者 19:45:45
+6666
+
+14鸟加when 19:45:51
+都来围观电脑哥了？）
+
+你怎么知道我堇将了 19:46:11
+我也想飞回打浦桥
+
+k32 19:46:14
+电脑哥是？
+
+juruojjl 19:46:16
+我好奇k6是什么人物
+
+你怎么知道我堇将了 19:46:24
+[不支持的元素类型]@juruojjl 完了
+
+上下反享受者 19:46:26
+[不支持的元素类型]@k32 就是拿了台电脑的拆机哥
+
+流汗黄豆回应了你的消息：<$L> 19:46:28
+又鸟一首
+
+上下反享受者 19:46:30
+简称电脑哥
+
+你怎么知道我堇将了 19:46:39
+竟然已经有人不认识k6了吗
+
+上下反享受者 19:47:00
+说真的，他拆机能不能我把他笔记本给拆了
+
+juruojjl 19:47:01
+我6月加的这个群
+
+k32 19:47:04
+没看到dpq有电脑
+
+流汗黄豆回应了你的消息：<$L> 19:47:10
+[不支持的元素类型]@上下反享受者 我也想
+
+k32 19:47:16
+哦哦哦看到了
+
+k32 19:47:20
+坐我后面那个
+
+14鸟加when 19:48:57
+你再发这种东西去跟电脑哥拼机去[emoji][emoji][emoji]
+
+Stardust 19:49:29
+回上海才发现机厅要被神人占领了
+
+Stardust 19:49:30
+哭了
+
+juruojjl 19:49:36
+来ttw
+
+流汗黄豆回应了你的消息：<$L> 19:49:38
+我是西西弗斯
+
+14鸟加when 19:50:04
+[不支持的元素类型]感觉神人也不少
+
+流汗黄豆回应了你的消息：<$L> 19:50:17
+你们要庆幸我住宿
+
+juruojjl 19:50:20
+[不支持的元素类型]还真是
+
+Seraphim 19:50:23
+那还是小巫见大巫
+
+流汗黄豆回应了你的消息：<$L> 19:50:25
+周一到周四发不了石
+
+Stardust 19:50:30
+ttw是老牌神人聚集区了
+
+流汗黄豆回应了你的消息：<$L> 19:50:31
+但是我马上放假了
+
+Seraphim 19:50:39
+只能说舞萌为社会稳定起到了不可磨灭的作用
+
+14鸟加when 19:50:40
+[不支持的元素类型]我不行了…
+
+Seraphim 19:50:43
+谁家雷峰塔
+
+上下反享受者 19:50:44
+我觉得还是烈火比较多
+
+14鸟加when 19:50:48
+真的吗
+
+juruojjl 19:50:53
+ttw应该比dpq更神一点
+```
+
+```
+👉你戳了戳流汗黄豆的78 19:50:56
+烈火地雷多
+
+14鸟加when 19:51:00
+我第一次去烈
+
+juruojjl 19:51:05
+但是机器多
+
+上下反享受者 19:51:06
+上次烈火遇到个mtf冲过来加我对象，我拒绝了之后开始往我身上扑
+
+上下反享受者 19:51:12
+还威胁我要报警
+
+juruojjl 19:51:25
+wtf
+
+14鸟加when 19:51:27
+我已经认为地雷算正常人了。
+
+Stardust 19:51:30
+666
+
+Stardust 19:51:32
+我已经认为地雷算正常人了。
+
+14鸟加when 19:51:33
+…
+
+juruojjl 19:51:37
+猎奇向
+
+Seraphim 19:51:37
+是不是福瑞
+
+👉你戳了戳流汗黄豆的78 19:51:40
+真的吗
+
+鼠片，BR-2 19:51:50
+有没有炫彩粉红Lolita土豆雷
+
+Stardust 19:51:56
+感觉离开上海一个半月怎么那么多神人
+
+👉你戳了戳流汗黄豆的78 19:51:58
+上次看到一个地雷rt跟我差不多，我问她能不能拼机，她走了
+
+上下反享受者 19:52:13
+[不支持的元素类型]@👉你戳了戳流汗黄豆的78 你今天在dpq吗
+
+Euphoria 19:52:21
+[图片]
+
+👉你戳了戳流汗黄豆的78 19:52:22
+[不支持的元素类型]@上下反享受者 我现在在宝山日月光
+
+Seraphim 19:52:22
+[不支持的元素类型]比较可能是放暑假了。
+
+14鸟加when 19:52:26
+[不支持的元素类型]这个舞萌把我三观改变成这样了[emoji][emoji][emoji]
+
+上下反享受者 19:52:26
+今天遇到个胡子哥
+
+上下反享受者 19:52:30
+我下意识以为是你
+
+锦烨念酬 19:52:33
+地雷是啥
+
+14鸟加when 19:52:42
+放在之前我觉得可能不正常
+
+14鸟加when 19:52:51
+现在神人看多了也就正常了
+
+上下反享受者 19:52:56
+[不支持的元素类型]@14鸟加when 你去谈一个地雷你就知道正不正常了
+
+14鸟加when 19:53:10
+哎呦卧槽
+
+14鸟加when 19:53:20
+我可不想被捅
+
+juruojjl 19:53:26
+啊呀骇死我力
+
+Stardust 19:53:35
+[不支持的元素类型]@Seraphim 我不能接受这个事实
+
+Seraphim 19:53:38
+重力展开
+
+Stardust 19:54:04
+我上了那么多年学头一次享受那么长暑假
+
+Stardust 19:54:14
+结果就那么多神人
+
+上下反享受者 19:54:20
+[不支持的元素类型]@Stardust 送我点暑假
+
+上下反享受者 19:54:33
+你们已经放假了？
+
+鼠片，BR-2 19:54:33
+送我点暑假
+
+👉你戳了戳流汗黄豆的78 19:54:36
+[图片]
+
+上下反享受者 19:54:37
+是人啊
+
+Stardust 19:54:41
+[不支持的元素类型]@上下反享受者 毕业
+
+👉你戳了戳流汗黄豆的78 19:54:44
+试试神键
+
+上下反享受者 19:54:52
+没事了
+
+Stardust 19:54:54
+明年就要给导师当苦力了
+
+上下反享受者 19:54:59
+我毕业那年6月就上班了
+
+上下反享受者 19:55:00
+捏妈
+
+Stardust 19:55:20
+我差点被导师抓走提前当苦力
+
+Euphoria 19:55:20
+高中毕业这个暑假都不知道干啥了
+
+Euphoria 19:55:24
+已经迷茫了
+
+Stardust 19:55:27
+还好跑得快
+
+Stardust 19:55:42
+[不支持的元素类型]@Euphoria 觉得人生太顺可以考个驾照
+
+上下反享受者 19:55:44
+[不支持的元素类型]@Euphoria 要不你替我上班吧
+
+上下反享受者 19:55:48
+我帮你解决你的暑假
+
+Seraphim 19:56:00
+觉得人生太顺可以考个驾照
+
+Euphoria 19:56:00
+[不支持的元素类型]@Stardust 我没成年
+
+juruojjl 19:56:07
+可以帮我上高三
+
+Stardust 19:56:22
+觉得人生太不顺也可以考一个驾照
+
+Stardust 19:56:34
+感觉开车是真爽，学车是真烦
+
+毛子丷 19:56:46
+[不支持的元素类型]到处玩（x
+
+Seraphim 19:56:56
+学车我也遇到过神人
+
+毛子丷 19:56:58
+享受高考假期
+
+14鸟加when 19:57:12
+世界上神人越来越多了
+
+上下反享受者 19:57:15
+就应该享受，天天打球舞萌打游戏
+
+juruojjl 19:57:35
+其实是神人们开始打舞萌了
+
+Euphoria 19:57:53
+主要上海能玩的地方太少了
+
+Euphoria 19:58:02
+除了机厅其他景点也都去的差不多了
+
+14鸟加when 19:58:12
+[不支持的元素类型]那就去机厅
+
+Euphoria 19:58:21
+ohno
+
+HES1TATE 19:58:29
+那就去机场
+
+14鸟加when 19:58:33
+点亮全上海机厅从夯到拉
+
+Euphoria 19:58:37
+我感觉我舞萌大瓶颈了
+
+Seraphim 19:58:40
+[不支持的元素类型]左转日本机厅是吧
+
+juruojjl 19:58:40
+那就去外地的机厅
+
+Seraphim 19:58:52
+去澳洲美国机厅
+
+Stardust 19:58:53
+[不支持的元素类型]@Seraphim 教练是最大的神人
+```
+
+```
+👉你戳了戳流汗黄豆的78 19:59:52
+原来这地雷键是贴纸的
+
+子供のYunoko 20:00:07
+[不支持的元素类型]@Euphoria 去山西大同
+
+👉你戳了戳流汗黄豆的78 20:00:14
+[图片]
+
+子供のYunoko 20:00:16
+凉快，北方菜好吃
+
+你怎么知道我堇将了 20:00:55
+扑你是什么意思
+
+HES1TATE 20:00:57
+谢谢你叫我小姑娘
+
+Euphoria 20:00:58
+山西也太远
+
+你怎么知道我堇将了 20:01:05
+要抱你还是要打你
+
+Euphoria 20:01:12
+我坐五个小时去北京屁股都快烂了
+
+14鸟加when 20:01:36
+想听神人小故事了[emoji]
+
+子供のYunoko 20:01:53
+[不支持的元素类型]你可以买绿皮车
+
+子供のYunoko 20:02:00
+一天一夜躺在火车上
+
+上下反享受者 20:02:27
+[不支持的元素类型]@你怎么知道我堇将了 抱我，营造出我打他的样子
+
+上下反享受者 20:02:31
+我受不了了
+
+上下反享受者 20:02:41
+所以这件事以后我再也没去过烈
+
+子供のYunoko 20:02:41
+乐
+
+14鸟加when 20:02:51
+吓哭了
+
+14鸟加when 20:03:02
+我刚办的卡呀
+
+子供のYunoko 20:03:11
+吓哭了
+
+上下反享受者 20:03:14
+你又没对象，你怕什么
+
+上下反享受者 20:03:24
+mtf不会吊你的
+
+14鸟加when 20:03:32
+不赖
+
+14鸟加when 20:03:44
+烈我回来了[emoji]
+
+你怎么知道我堇将了 20:05:41
+mtf还是太悲惨了
+
+你怎么知道我堇将了 20:06:01
+一般长得好看不胖的就不吃药了
+
+Stardust 20:06:55
+太爽了我没对象
+
+Stardust 20:06:58
+随便去
+
+你怎么知道我堇将了 20:07:38
+对象不打wm也可以去
+
+轮椅梦想家 20:12:30
+[不支持的元素类型]不好说
+
+轮椅梦想家 20:12:54
+贴脸的神人没见过
+
+14鸟加when 20:13:03
+烈哪一个机子机框会稍微好一点 我今天包机的有点阴阳拼
+
+14鸟加when 20:13:11
+还有点吃内屏
+
+鼠片，BR-2 20:13:13
+还没有被贴过脸
+
+鼠片，BR-2 20:13:21
+可能是我太丑了（
+
+WORSTACCuracy 20:13:30
+ttw属于传统刷新点
+
+👉你戳了戳流汗黄豆的78 20:13:49
+ttw神人多可能是因为便宜
+
+轮椅梦想家 20:13:57
+不过拆机哥和神秘蓝白睡觉哥（？）我见过的
+
+14鸟加when 20:14:15
+[不支持的元素类型]24h营业跟你闹呢）
+
+轮椅梦想家 20:14:34
+开个自由模式在旁边竖个平板打紫XX
+
+轮椅梦想家 20:15:00
+我也没看懂为啥他要在隔壁屏幕上竖平板
+
+WORSTACCuracy 20:16:09
+上海机厅 神人刷新率 从夯到拉
+
+WORSTACCuracy 20:16:26
+这里已经能到人上人了
+
+👉你戳了戳流汗黄豆的78 20:17:29
+dpq吗
+
+👉你戳了戳流汗黄豆的78 20:17:44
+其实还行，根据人数来看只有两位
+
+毛子丷 20:17:47
+正大给到拉
+
+轮椅梦想家 20:17:55
+为什么
+
+毛子丷 20:18:02
+神人刷新率拉
+
+👉你戳了戳流汗黄豆的78 20:18:03
+正大没有人（
+
+WORSTACCuracy 20:18:19
+拉 属于0％
+
+轮椅梦想家 20:18:39
+正大舞萌知道的人少啊
+
+毛子丷 20:19:10
+反正我正大玩了很久没见过神人
+
+👉你戳了戳流汗黄豆的78 20:19:13
+主要是正大本身拉
+
+毛子丷 20:19:21
+带娃的父母还有小孩都很纯良
+
+👉你戳了戳流汗黄豆的78 20:19:22
+都没人去
+
+毛子丷 20:19:54
+今天节假日还双休结果我打了一下午都没什么人
+
+毛子丷 20:20:07
+旁边打太鼓的反而排队
+
+你怎么知道我堇将了 20:20:16
+在哪
+
+毛子丷 20:20:22
+正大广场汤姆熊
+
+WORSTACCuracy 20:20:28
+哪个正大
+
+你怎么知道我堇将了 20:20:29
+以后去
+
+WORSTACCuracy 20:20:32
+徐汇吗
+
+毛子丷 20:20:34
+陆家嘴的正大
+
+你怎么知道我堇将了 20:20:45
+这么强
+
+WORSTACCuracy 20:20:50
+有没有定位
+
+zhizhizhiwang 20:20:58
+正太吗
+
+技不如人甘拜下风 20:27:17
+陆家嘴正大反而是外国人多
+
+技不如人甘拜下风 20:27:28
+会有外国友人看着看着掏出手机拍照
+
+14鸟加when 20:27:52
+[不支持的元素类型]this is Chinese Kongfu
+
+Estelle（已爬去国际服） 20:51:36
+[不支持的元素类型]哦在澳大利亚那群老外也盗摄
+
+轮椅梦想家 20:52:07
+我不懂
+
+轮椅梦想家 20:52:17
+是他们国家没有国际服玩吗
+
+Estelle（已爬去国际服） 20:52:26
+我那个机厅舞萌旁边就是party包房 会有一群小孩围观我们打舞萌
+
+Estelle（已爬去国际服） 20:52:31
+[不支持的元素类型]有也盗摄
+
+Seraphim 20:53:11
+感觉一般路人看到玩拍拍机的也都会多看两眼（
+
+Seraphim 20:53:44
+但感觉如果没人说的话真的很难有盗摄这件事是不对的意识
+
+Estelle（已爬去国际服） 20:53:55
+反正看到打14往上的都看傻了
+```
+
+<!-- Yunoko asks for my high school today. 
+
+She really wants to trace me that way? I guess I've told her. -->
+
+00 40 observe
+
+Duolingo is so weird. Rather remove on both home and app drawer.
+
+Replace with Claude. Looks fine
+
+03 00 think.
+
+Complete keyboard todos
+
+Backend comes first. Actions. 
+
+You can extend adwaita. 
+
+Google like home page. Fully rounded input. You can rm bg like Gboard. But you will need for consistency in chat page.
+
+No need to overthink shortcuts.
+
+Settings page. 
+
+Observability
+
+Url. Resilience. Parse to state and route. 
+
+Cookies. Local storage. (Needed?)
+
+Humility.Localhost (let it work on my machine and document)
+
+Fuzzy deterministic semantic search.
+
+Well, it's useless to imagine I guess. Be progressive and bottom up.
+
+...
+
+Read tabs. Complete research. Take notes and have screen records.
+
+13 00 think.
+
+Example of value enforcement
+
+Absolutism: user centric
+
+Lawless. No cookie popups. No tos or privacy. Tech and math, and nothing else, can protect you. No a single word of legal text. No exception or compromise to pragmatism.
+
+Non profit. No attention economy. Utilitarian. 
+
+You hold the power. You can reshape anything to your pref.
+
+It's not a toy. It's for learning, and for rebellion.
+
+Elitism 
+
+We never mention a word on the bar actors.
+
+For example, if one sells our foss code, the buyer deserves. If they save time somehow, they pay for a premium.
+
+13 40 Research 海底谭
+
+You will always have an indicator before slide, though not all indicators imply a slide. 
+
+You always tap upper both whether slide or not.
+
+16 00 feel.
+
+The ones who studies abroad take ielts on may 31 and gets 6.5
+
+Well, she has taken 1v1 course two years ago so she knows what the problems are at least I guess
+
+18 20 Set anki daily to 10 <!-- the wisest choice taking an underground i guess, calm, and meaningful -->
+
+18 40 feel.
+
+Yunoko keeps playing to prevent me from playing?
+
+Her frnd has 7k rating.
+
+Interesting.
+
+19 00 sync memories ~~(19 40)~~ 20 00 <!-- seems i played a pc meanwhile -->
+
+19 20 Help two maimai onboard. 
+
+One has two braids with some lime color. Another wears a random school uniform.
+
+Help them skip cd with the invisible button. A maimai doesn't know what skipping cd means and almost blocks her partner from login.
+
+<!-- Thanks. -->
+
+20 40 Complete area colorful
+
+A yellow gate. Idk.
+
+20 40 Invite a boy to play. Guide.
+
+His mother doesn't understand digital apps well.
+
+His mother is highly motivated when I say it's free.
+
+<!-- 这比手机好玩吧
+
+豆包：珠海有哪些舞萌 -->
+
+The boy, a fifth grader, hardly clears a song even at basic level. Maybe 4.5 is to fast for him? And they are travelers.
+
+A bit sorrowful...
+
+22 00 End the day w ゆりかご, ザムザ, and ヒバナ
+
+23 00 Chat
+
+```
+笑哭黄豆 13:35:56
+得到了一些很偏执的传闻
+
+你似乎在学校里被同学欺凌过
+
+但同时也得知了一些似乎是你在高中时做的事情
+
+saba 🐟 22:58:28
+何谓偏执？
+
+saba 🐟 23:05:25
+这个软件不能删除发送两分钟后的消息。
+
+saba 🐟 23:07:10
+（原本想说用词不当的。但想，还是不钻牛角尖了，不必那样认真。或者说较真。）
+
+笑哭黄豆 23:09:37
+[图片]
+
+saba 🐟 23:14:46
+nothing special
+```
+
+24 00 Eat
+
+```
+笑哭黄豆回应了你的消息：<$L> 18:43:16
+没让电脑哥上机
+
+枝荔 19:07:45
+电脑哥又在拆
+
+枝荔 19:07:51
+我能上去把他耳机拔了不？
+
+枝荔 19:07:55
+司马了
+
+上下反享受者 19:12:34
+可以
+
+上下反享受者 19:12:38
+ 支持
+
+枝荔 19:12:46
+现在又不拆了变成正常力度了
+
+枝荔 19:12:50
+我先去吃个饭
+
+枝荔 19:12:51
+饿死了
+
+上下反享受者 19:14:55
+ 还在拉扯
+
+…… 19:29:18
+失踪人口回归
+
+笑哭黄豆回应了你的消息：<$L> 19:30:50
+[不支持的元素类型]我去你还活着啊
+
+…… 20:31:53
+[图片]
+
+…… 20:32:05
+在滨寿司听k6电话录音
+
+笑哭黄豆回应了你的消息：<$L> 20:32:22
+挑战在滨听k6借钱录音绷住
+
+枝荔 20:32:32
+轻松绷住。
+
+笑哭黄豆回应了你的消息：<$L> 20:32:39
+自在绷住。
+
+性性的歌 20:32:53
+k6你竟然还活着
+
+笑哭黄豆回应了你的消息：<$L> 20:32:59
+这不是去年的吗
+
+上下反享受者 20:34:29
+还在k6
+
+上下反享受者 20:34:33
+现在已经是电脑哥的时代了
+
+👉你戳了戳流汗黄豆的78 20:35:38
+这个有点违和
+
+笑哭黄豆回应了你的消息：<$L> 20:35:50
+盯着一个键打可以。
+
+打得快，打得爽肯定整个手直接拍。
+
+一般人想做得优雅，想灵巧些时会主动慢。大概就是粉。
+
+反应到，直接拍倒是有眼疾手快的感觉。很刺激。
+
+14鸟加when 20:36:30
+表达能力堪比两颗搞完
+
+枝荔 20:37:07
+[不支持的元素类型]台下机厅wmc欣喜若狂
+
+笑哭黄豆回应了你的消息：<$L> 20:37:12
+两颗搞完
+
+👉你戳了戳流汗黄豆的78 20:44:27
+我看完沉默了
+
+14鸟加when 20:45:17
+我是A3.258 看完受益匪浅
+
+14鸟加when 20:48:12
+[不支持的元素类型]找个bot入典）
+
+枝荔 21:05:14
+电脑哥不会开智了吧卧槽
+
+枝荔 21:05:23
+现在50%是不拆的
+
+w@ 21:05:31
+那也挺好
+
+鼠片，BR-2 21:05:42
+不也挺好吗
+
+枝荔 21:06:25
+这是好事啊
+
+👉你戳了戳流汗黄豆的78 21:06:36
+顿悟了可能
+
+枝荔 21:09:59
+现在发力方式也改善了
+
+枝荔 21:10:12
+至少不是用掌根指根打了
+
+枝荔 21:10:15
+什么情况
+
+👉你戳了戳流汗黄豆的78 21:10:39
+要上分了
+
+CGGG 22:10:31
+k6和电脑哥是谁啊
+
+CGGG 22:10:36
+新来的不懂
+
+上下反享受者 22:12:04
+没事，不懂最好，俩神人
+
+你怎么知道我堇将了 22:16:18
+祝你不用碰到他们
+```
+
+22
+
+00 40 think.
+
+Solve your own problem.
+
+You do not like opencode right, nor Google ai mode.
+
+<!-- Patchright. All legacy chrome? 
+
+Parceljs component override? Interesting. 
+
+Ts compiler level decorator? Log, perf. -->
+
+02 20 Chat
+
+```
+笑哭黄豆 23:28:17
+我对别的不感兴趣说实在我只想知道是不是真的
+
+saba 🐟 02:23:59
+充满倾向，观点，不确定性，甚至事实性错误。很多词语没有良定义，如精神状态，言语攻击性，行为立场，学科水平，故不作辨析。
+
+看里番是真的。斗殴是存在的但不是无处不在的。
+
+但如果想，可以认为都是真的。
+
+太琐碎了。不及任何一则新闻。就像校园中的闲谈一般，聒噪。不令人震撼，不使人思索，不予人启发。也不知道几年后他们会如何谈起，或遗忘。
+
+有许多关心自己的人。会欣慰于人们的热情。从远处看，不认识自己的人总是多数，简明地复述成绩单，交流技巧性，轻巧地了解自己，或是符合预期地逃避不易回答的问题。但，无论支持（或者反讽而取乐于）自己的，攻击甚至争执的，也没有什么感触，或许心里觉得，人们只是年轻。现实世界。
+
+为了完整性作回复。
+```
+
+03 40 separate <!-- en and zh --> mantras and memes from print. reread. rearrange. 04 40
+
+13 00 Eat
+
+```
+鼠片，BR-2 12:19:36
+下大雨了
+
+三文鱼茶茶 12:20:01
+想买手台
+
+鼠片，BR-2 12:20:07
+想买手台
+
+三文鱼茶茶 12:20:11
+家里有条件放
+
+三文鱼茶茶 12:20:17
+钱也够
+
+三文鱼茶茶 12:20:21
+然后我爸妈不允许
+
+鼠片，BR-2 12:20:39
+家里没地方放了（
+
+三文鱼茶茶 12:20:39
+给我的理由是玩这个得出去玩，一边玩一边社交
+
+三文鱼茶茶 12:20:46
+说什么老闷在家里不好
+
+👉你戳了戳流汗黄豆的78 12:20:59
+还有强制社交
+
+三文鱼茶茶 12:21:03
+我：有没有可能买手台是为了辅助练习
+
+三文鱼茶茶 12:21:14
+我爸妈：不允许！
+
+鼠片，BR-2 12:21:19
+有没有可能是人真的太多了
+
+鼠片，BR-2 12:21:26
+出去玩玩一把排两把
+
+三文鱼茶茶 12:21:41
+也有这个道理
+
+上下反享受者 12:21:51
+[不支持的元素类型]@三文鱼茶茶 这个简单，自己买一套房，直接购入就好了，不用问爸妈
+
+👉你戳了戳流汗黄豆的78 12:22:03
+等上班了赚钱自己买
+
+三文鱼茶茶 12:22:17
+上海买房太难了呀
+
+三文鱼茶茶 12:22:22
+我这破工资
+```
+
+13 20 Take an umbrella, w an empty KitKat pack along
+
+Maybe it would help
+
+Also have a northface outwear.
+
+14 00 Set 10 new cards for n5 n4 words and 5 example sentences on n5. 
+
+Spend no budget (well the UI is quite utilitarian) for other decks, such as grammar.
+
+14 40 think.
+
+Research librechat. List actions. 
+
+Complete adwaita yaml. Google reader yaml.
+
+Settings shortcuts popup or page? It could be page I guess.
+
+...
+
+Naming knowledge
+
+15 00 converse.
+
+<!-- 你们多少分
+
+F: 万五
+
+好厉害
+
+你多少分
+
+M: 我是挂件
+
+你多少分
+
+F: 不记得了，一千吧 -->
+
+17 00 converse.
+
+<!-- (The smoker): 你还不走 （上）吗，都没人了
+
+我不能有心事。一定要完成。如果打的时候一直想着要写什么，完全打不了。
+
+He lacks an igniter.
+
+这是棒棒糖！
+
+（追）
+
+（逃） -->
+
+18 40 Play with a warm orange haired lady who majors in zh en translation and works in completely unrelated field.
+
+<!-- 你是学生吗
+
+你在做社会调研吗
+
+我每个人都会问年级这样。然后是行业或者专业。 -->
+
+She reaches 14k solely by sss plus level 12 songs. Mind blowing. 
+
+She often caters to my level and looks at my achievement rate and comforts me. 
+
+She hits hard sometimes, but nothing special. One thing is she really plays low level songs even when alone.
+
+She says she often comes at noon though I've never seen before. 
+
+Many maimai and anonymous today. The pros leave for dinner? Idk.
+
+...
+
+Two anonymous from shu micro electronics plays for the first time. One plays an expert songs with default flow speed and even wearing a backpack (with a shu text badge)
+
+No pros (those I see often) here currently...
+
+18 40 converse.
+
+The two shu anonymous gifts two coins to me. 
+
+They are already in grade 16 and they will continue study for post grad.
+
+<!-- 你们有暑假吗
+
+马上没有了。老东西了。 -->
+
+20 40 converse.
+
+<!-- 能借手套吗
+
+不能。那里有野生的。
+
+走远了！ -->
+
+22 00 End the day w 転生林檎, [習]ウミユリ海底譚, and ラビットホール.
+
+Grab a bucket of 12 free coins left on the sofa.
+
+23 20 Eat
+
+```
+锦烨念酬 19:25:31
+今天我检查孩子的手机，发现他一直跟一个头像是一只熊和一只企鹅站在一起的人聊天，我孩子也不主动说话，那人就一直发一些二维码，点进去说让用二维码扫什么台机，这是什么东西，我孩子这是怎么了，有知道的吗？我孩子该不会染上什么不好的东西了吧
+
+上下反享受者 19:26:52
+这是舞萌，比吸毒还可怕
+
+上下反享受者 19:26:59
+你小孩没救了
+
+三文鱼茶茶 19:28:04
+天呐，那怎么办
+
+余念安 19:28:40
+删号重开
+
+juruojjl 19:28:42
+重开新号吧/捂脸
+
+锦烨念酬 19:31:16
+万一是中二呢
+
+云云的瓷 19:32:45
+一旦沾上舞萌的人，一辈子都在回味，脑海里全是我要出勤
+
+三文鱼茶茶 19:33:03
+阿姨知道了，谢谢各位年轻人
+
+三文鱼茶茶 19:33:23
+原来是错怪我家孩子了
+
+锦烨念酬 19:33:33
+[不支持的元素类型]英语考试的时候看到各种单词脑子里自动播放音乐
+
+锦烨念酬 19:33:36
+有没有懂的
+
+锦烨念酬 19:34:02
+也有可能播放谱面
+```
+
+```
+👉你戳了戳流汗黄豆的78 18:58:52
+中考满分多少啊现在
+
+性性的歌 19:05:47
+我记得我中考后没几年 满分就改到750了
+
+性性的歌 19:05:59
+我那时候还是630
+
+疯狂射绳 19:07:28
+我也
+
+疯狂射绳 19:07:33
+怀念
+
+w@ 19:14:10
+今天毕业典礼
+
+w@ 19:14:15
+我现在穿着西装准备打舞萌
+
+14鸟加when 19:14:58
+一位西装革履的男士前来游玩超上级
+
+w@ 20:45:06
+在毕业典礼的这天鸟了终点
+
+w@ 20:45:07
+我看哭了。
+
+w@ 20:49:38
+好舒服
+
+w@ 21:09:01
+还被外国人观战了
+
+w@ 21:09:07
+被友善外国人夸赞了
+
+w@ 21:09:10
+我开心了
+
+幽蓝边界，San十Bing 21:09:19
+[不支持的元素类型]@w@ dpq神秘景点之
+
+幽蓝边界，San十Bing 21:09:31
+歪果仁观战舞萌大神
+
+w@ 21:09:31
+不是我在南京东路
+
+WORSTACCuracy 21:38:47
+[不支持的元素类型]那很多老外了
+
+余念安 21:43:15
+我在打浦桥也被老外观战过
+
+幽蓝边界，San十Bing 21:46:59
+njdl是街机烈火还是
+
+WORSTACCuracy 21:47:00
+我只被老头观战过
+
+WORSTACCuracy 21:47:18
+zx的akibago吧
+
+幽蓝边界，San十Bing 21:47:21
+我和40岁大妈拼过机
+
+幽蓝边界，San十Bing 21:47:32
+我给她开了白潘
+
+幽蓝边界，San十Bing 21:48:01
+然后她看了看憋笑的我
+
+幽蓝边界，San十Bing 21:48:08
+选了绿的
+
+幽蓝边界，San十Bing 21:48:18
+然后被打爆了
+
+Seraphim 21:50:05
+倡议建立拼机不首先开潘原则
+
+举起手柄捞鱼 21:52:52
+去年w53的时候在打浦桥被老外围观当场鸟加宫下游
+
+14鸟加when 21:53:36
+被老外盗摄过[emoji]
+
+举起手柄捞鱼 21:53:46
+我当时也被拍了（
+
+举起手柄捞鱼 21:53:50
+不过我没管
+
+14鸟加when 21:53:57
+在dpq只有一台机子的时候）
+
+举起手柄捞鱼 21:54:26
+我们不会说的是同一个人吧
+
+余念安 21:56:12
+打浦桥还有常驻老外
+
+举起手柄捞鱼 21:56:22
+[不支持的元素类型]我打完他俩还给我鼓掌
+
+名字 21:57:00
+我觉得被盗摄除非发抖音或者微信都没啥事
+
+名字 21:57:06
+所以外国人我不管。
+
+幽蓝边界，San十Bing 22:01:13
+[不支持的元素类型]@Seraphim 没有没有
+
+幽蓝边界，San十Bing 22:01:42
+其实是我上轮打白乐意效劳
+
+幽蓝边界，San十Bing 22:01:53
+然后想打潘了
+
+幽蓝边界，San十Bing 22:02:02
+直接开白的进的（
+
+幽蓝边界，San十Bing 22:02:27
+这可不是开白潘
+
+幽蓝边界，San十Bing 22:02:52
+你就说是不是白潘界面进的吧
+
+👉你戳了戳流汗黄豆的78 22:02:56
+阿姨：我不认识潘多拉，我还不认识削除吗？
+```
+
+```
+笑哭黄豆 22:01:35
+所以我可以认为你承认了一部分对吗
+
+saba 🐟 23:35:21
+如果想，可以认为都是真的。
+```
+
+23 40 Browse menci qq zone
+
+23
+
+00 40 think.
+
+Do not try to make git perfect
+
+All abstractions leak
+
+Just have a few actions. Like subfolder focus.
+
+03 20 
+
+Eat luoling channel
+
+```
+ref, [6/23/26 2:40 AM]
+夜里重构了一下UI
+你上面能看到的各种没对齐我都知道只不过忙不过来修了
+提交完睡了
+
+ref, [6/23/26 2:40 AM]
+
+
+ref, [6/23/26 2:40 AM]
+小细节
+
+ref, [6/23/26 2:40 AM]
+设计了一下配色
+
+ref, [6/23/26 2:40 AM]
+莫名的很有obsidian的感觉（
+
+ref, [6/23/26 2:40 AM]
+腻害
+
+ref, [6/23/26 2:40 AM]
+有點Gemini配色
+
+ref, [6/23/26 2:43 AM]
+G 老师做点 branding 设计还行
+
+ref, [6/23/26 2:43 AM]
+
+
+ref, [6/23/26 2:45 AM]
+Storied Colors – A catalogue of named colors  https://storiedcolors.com/
+
+ref, [6/23/26 2:45 AM]
+#Kalm
+
+ref, [6/23/26 3:08 AM]
+https://github.com/zhongerxin/cowart
+codex+无线画布
+
+ref, [6/23/26 3:09 AM]
+最开始在做kalm的时候也做了类似的产品设计
+想到了通过ACP注入上下文、excalidraw sdk无限画布
+但是没想过直接集成在codex app内，codex内置的浏览器就可以实现了，妙
+
+ref, [6/23/26 3:10 AM]
+感觉最近会习惯性讲“不是而是”了
+
+ref, [6/23/26 3:10 AM]
+完了 openai的人类同化计划开始起作用了
+
+ref, [6/23/26 3:10 AM]
+我特地在 去 AI 味的 skill 里加了这个禁忌语法
+
+ref, [6/23/26 3:10 AM]
+其实5.5的口癖好很多了，不需要额外调
+
+ref, [6/23/26 3:10 AM]
+我一直用 5.5，生成的文章还是大量有 不是而是
+
+ref, [6/23/26 3:11 AM]
+https://recent.design/
+```
+
+<!-- I guess it might not be wise to eat memoh now. Too much filtering. Inspiring sometimes, but not always relevant. -->
+
+09 20 Wake up. 
+
+I could not sleep any more. I'm thinking.
+
+<!-- Deterministic
+
+Extensibility. Composability. 
+
+Keyboard bindings -->
+
+11 00 Eat memoh
+
+```
+sns, [6/23/26 10:37 AM]
+
+
+sns, [6/23/26 10:37 AM]
+《这个就不用问了吧...》
+
+sns, [6/23/26 10:37 AM]
+翻旧账…
+
+sns, [6/23/26 10:37 AM]
+不要讨厌我（）
+
+sns, [6/23/26 10:37 AM]
+不会啦
+
+sns, [6/23/26 10:52 AM]
+烧烤
+
+sns, [6/23/26 10:52 AM]
+我觉得做产品对我来说还是太累了 hhh
+
+sns, [6/23/26 10:52 AM]
+我更喜欢去尝试更多比较新的 idea 而不是做各个平台的适配）
+
+sns, [6/23/26 10:52 AM]
+所以会有两类人，一类是独立贡献者，另一类是对交付产品负责的工程师
+
+sns, [6/23/26 10:52 AM]
+不过我觉得 obelisk 的 agent 和 gui app 本身交互是个很有意思的方向
+
+sns, [6/23/26 10:52 AM]
+https://github.com/obeli-sk/obelisk
+
+sns, [6/23/26 10:52 AM]
+和这个的关系是什么
+
+sns, [6/23/26 10:52 AM]
+草，怎么还有人叫这个名字
+
+sns, [6/23/26 10:52 AM]
+我当时取这个名字是夹带私货的，因为自己喜欢的两部作品里都有方尖碑的出场
+
+sns, [6/23/26 10:52 AM]
+一部是神盾局特工 shield，另一部是纪念碑谷（真是风格迥异啊.png
+
+sns, [6/23/26 10:52 AM]
+然后石碑本身又有不会遗忘的意项
+
+sns, [6/23/26 10:52 AM]
+*意象
+
+sns, [6/23/26 10:52 AM]
+还有一种人，尝试用大公司团队模式管理自己独立贡献的人
+
+sns, [6/23/26 10:52 AM]
+然后这种人很快死 了
+
+sns, [6/23/26 10:52 AM]
+把字刻在石头上？
+
+sns, [6/23/26 10:52 AM]
+我觉得这也是 ai native 的方向，不止设想人怎么和 app 交互
+
+sns, [6/23/26 10:52 AM]
+agent 和 app 交互是为了让人看懂
+
+sns, [6/23/26 10:52 AM]
+hhh 对这是三体里的情节
+
+sns, [6/23/26 10:52 AM]
+然后也会想到 project silica
+
+sns, [6/23/26 10:52 AM]
+所以那篇 obelisk blog 的 github repo 是 project_silica
+
+sns, [6/23/26 10:52 AM]
+deepseek能组建起一个靠谱的harness团队吗
+
+sns, [6/23/26 10:52 AM]
+别问我，我知道了也不能说，也许 有 NDA
+
+sns, [6/23/26 10:52 AM]
+听说有的公司连有没有 NDA 这一点都是不可以透露的
+
+sns, [6/23/26 10:52 AM]
+不过我觉得没那么难？我觉得国内有想法的人还是挺多的，而且 deepseek 的待遇应该远超其他公司了
+
+sns, [6/23/26 10:52 AM]
+我会犹豫的点也只有 base 问题了
+
+sns, [6/23/26 10:52 AM]
+如果能 hybrid 那我就完全不犹豫了
+
+sns, [6/23/26 10:52 AM]
+我感觉他们动作稍微有点慢，一线厂商基本在去年年底就已经有相关团队了，他们到现在还在组建阶段，人可能已经被抢的差不多了
+
+sns, [6/23/26 10:52 AM]
+你是说 mimocode 吗
+
+sns, [6/23/26 10:52 AM]
+还是说 kimi code
+
+sns, [6/23/26 10:52 AM]
+o、a
+
+sns, [6/23/26 10:52 AM]
+你要说 work buddy 那我没辙了
+
+sns, [6/23/26 10:52 AM]
+中国人不是都有条件去的
+
+sns, [6/23/26 10:52 AM]
+哦，其实你们是很好复刻 obelisk 的，做 SaaS 的话
+
+sns, [6/23/26 10:52 AM]
+多租户 用户认证 数据同步 都是你们已有的模式了
+
+sns, [6/23/26 10:52 AM]
+刚才那个人问我想不想做成通用 agent 上下文底座，我确实想了一下
+
+sns, [6/23/26 10:52 AM]
+首先这东西从被公开开始就没有技术壁垒了，任何一个团队都能用这套思想做出来 obelisk 甚至更好更经过打磨的东西
+
+sns, [6/23/26 10:52 AM]
+那这就回到了纯粹的商业上的竞速模式，拼完成度，拼交付质量
+
+sns, [6/23/26 10:52 AM]
+我觉得这不是我所擅长的
+
+sns, [6/23/26 10:52 AM]
+而且实现云端同步看起来只是加个对象存储，但一旦涉及到数据一致性这个就不是很简单了
+
+sns, [6/23/26 10:52 AM]
+所以客观讲，你是怎么看待Memoh的，我很想知道你的真实想法
+
+sns, [6/23/26 10:52 AM]
+并购收购，或者机密项目有很多NDA就不可泄漏有NDA存在的
+
+sns, [6/23/26 10:52 AM]
+有自信是好的，但是看不到和自信对应的东西）
+
+sns, [6/23/26 10:52 AM]
+哪方面的自信，以及这个方面对应的东西应该是什么
+
+sns, [6/23/26 10:52 AM]
+我觉得你们业务线拉的太长，迭代速度跟不上行业节奏（？
+
+sns, [6/23/26 10:52 AM]
+我看 codex 几天甚至两天发一版
+
+sns, [6/23/26 10:52 AM]
+总的来说是看的没那么清楚。但谁都有第一次，你们还年轻，不用着急
+
+sns, [6/23/26 10:52 AM]
+最近的几个版本有大的更新吗
+
+sns, [6/23/26 10:52 AM]
+我觉得你做 saas 的经验应该是很够了，但 agent 这个东西不是套个容器然后做 saas 就算创新的（？
+
+sns, [6/23/26 10:52 AM]
+我之前也接触过一些技术团队
+
+sns, [6/23/26 10:52 AM]
+关于容器方面，他们有的人想搞微容器
+
+sns, [6/23/26 10:52 AM]
+一台机子上能部署一个 agent 集群
+
+sns, [6/23/26 10:52 AM]
+通过一个 bash 层 + vfs 来给 agent 提供运行环境
+
+sns, [6/23/26 10:52 AM]
+从而 agent 集群可以跑在任何平台上
+
+sns, [6/23/26 10:52 AM]
+很难说现在有什么核心竞争力
+
+sns, [6/23/26 10:52 AM]
+并且可以做 k8s native
+
+sns, [6/23/26 10:52 AM]
+我觉得他们比 memoh 看起来合理
+
+sns, [6/23/26 10:52 AM]
+我也不年轻了
+
+sns, [6/23/26 10:52 AM]
+zhenfund三十多以下都叫小天才
+
+sns, [6/23/26 10:52 AM]
+这两天我把一些药重新用回来，焦虑已经严重影响到我了
+
+sns, [6/23/26 10:53 AM]
+嗯，之前被困在多 agent 协作的迷思里的时候我也挺焦虑的
+
+sns, [6/23/26 10:53 AM]
+虽然我只是纯粹焦虑做不出东西，现实因素并没有给我那么大的压力
+
+sns, [6/23/26 10:53 AM]
+kairos desk 的 ui 真的把我折磨死了 但我也意识到认识自己的能力有限不可能能和 slock 的团队打是有必要的
+
+sns, [6/23/26 10:53 AM]
+倒也不是说 memoh 就不行，而是可能客观认识一下现状比较好
+
+sns, [6/23/26 10:53 AM]
+说实话现在还早
+
+sns, [6/23/26 10:53 AM]
+feedback loop飞轮才刚转起来
+
+sns, [6/23/26 10:53 AM]
+也有可能条条大路通罗马呢
+
+sns, [6/23/26 10:53 AM]
+我个人看法3-5年拿到一些结果肯定是没问题的，最次是acqhire
+
+sns, [6/23/26 10:54 AM]
+它发的语法不对当然不渲染，你要用正确的 latex 语法啊
+
+sns, [6/23/26 10:54 AM]
+等，Telegram 支持什么 LaTeX 语法？我一直以为只有 $...$ 那个是部分客户端才渲染的非官方特性
+
+sns, [6/23/26 10:54 AM]
+This message is not supported by your version of AyuGram. Please update to the latest version in Settings > Advanced, or install it from https://t.me/AyuGramReleases. If you are already using the latest version, this message might depend on a feature that is not yet implemented.
+
+sns, [6/23/26 10:54 AM]
+好cool
+
+sns, [6/23/26 10:54 AM]
+这个渲染出来是对的
+
+sns, [6/23/26 10:54 AM]
+推导一下不含时微扰的二级近似
+
+sns, [6/23/26 10:54 AM]
+This message is not supported by your version of AyuGram. Please update to the latest version in Settings > Advanced, or install it from https://t.me/AyuGramReleases. If you are already using the latest version, this message might depend on a feature that is not yet implemented.
+
+sns, [6/23/26 10:54 AM]
+
+
+sns, [6/23/26 10:54 AM]
+看不到啊
+
+sns, [6/23/26 10:54 AM]
+看来 $...$ 的 LaTeX 渲染只有部分客户端支持，你那边没渲染出来就会显示一坨源码
+Unicode 版本重发一下二级能量修正：
+E_n⁽²⁾ = Σ_{m≠n} |⟨m⁰|H'|n⁰⟩|² / (E_n⁰ - E_m⁰)
+这个至少哪个客户端都能看
+
+sns, [6/23/26 10:54 AM]
+我真服了 怎么有题什么常量都不给还和一般设定的常量不一致
+
+sns, [6/23/26 10:54 AM]
+真给你牛坏了 大题一对答案误差全是 10%
+
+sns, [6/23/26 10:55 AM]
+也就图一乐
+
+sns, [6/23/26 10:55 AM]
+年轻人就得做AI
+
+sns, [6/23/26 10:55 AM]
+话虽如此
+
+sns, [6/23/26 10:55 AM]
+年轻人就应该去做infra！（
+
+sns, [6/23/26 10:55 AM]
+做infra得有平台
+
+sns, [6/23/26 10:55 AM]
+
+
+sns, [6/23/26 10:55 AM]
+卡西欧中文版计算器居然没有日语
+
+sns, [6/23/26 11:00 AM]
+现在还有比memoh一样年轻的ai初创团队吗？听说今年奇绩要投一批平均17-18岁中科大少年班的团队，几家大模型厂商也要跟投
+
+sns, [6/23/26 11:00 AM]
+比...一样 这个句式不对吧
+
+sns, [6/23/26 11:00 AM]
+活人感哈哈
+
+sns, [6/23/26 11:00 AM]
+首先我会觉得 年轻 可能不是Memoh团队最主要的标签，因为我就不算年轻了，我已经24岁了
+
+sns, [6/23/26 11:00 AM]
+05年左右的创始人我最近接触了几个，我普遍感觉在对商业、资本市场的理解有所欠缺
+
+sns, [6/23/26 11:00 AM]
+哦哦，我一直以为你们差不多大
+
+sns, [6/23/26 11:00 AM]
+然后你说的17-18岁的founder，如果有机会我很想深入谈一谈，可以介绍一下吗
+
+sns, [6/23/26 11:00 AM]
+笑死我也是 05 年的
+
+sns, [6/23/26 11:00 AM]
+我08的，但是感觉已经死了
+
+sns, [6/23/26 11:00 AM]
+死人感
+
+sns, [6/23/26 11:00 AM]
+这个群平均年龄低于20；；
+
+sns, [6/23/26 11:00 AM]
+所以我卡的这个位置可能还是比较独特的
+
+sns, [6/23/26 11:00 AM]
+05年的这一批我重点在看，有潜力的
+
+sns, [6/23/26 11:00 AM]
+HSG最近几年也开始投小投早。最近也有意向投一些平均年龄偏小的团队，但背书总得过得去。所以现状是只有少年班了。
+
+sns, [6/23/26 11:00 AM]
+你是在投资圈工作吗
+
+sns, [6/23/26 11:00 AM]
+唉 Copilot 这个上游网关的超时 Bug 它是真的一点都不修啊
+
+sns, [6/23/26 11:00 AM]
+之前在实习
+
+sns, [6/23/26 11:00 AM]
+怎么opus也喜欢注意到
+
+sns, [6/23/26 11:00 AM]
+笑死创业还真有点像和 qb 签订契约
+
+sns, [6/23/26 11:00 AM]
+所以 qb 就是魔法少女孵化器的负责人
+
+sns, [6/23/26 11:00 AM]
+国资不愿担风险，所以都很保守
+
+sns, [6/23/26 11:00 AM]
+纯血美元在国内已经几乎没有了
+
+sns, [6/23/26 11:00 AM]
+纯血美元基金现状都在新加坡，国内基金的架构基本上是双币，国资LP占比8成以上
+
+sns, [6/23/26 11:00 AM]
+也有愿意担风险的
+
+sns, [6/23/26 11:00 AM]
+所以我比大部分比我年轻/同龄的founder务实一点，不考虑美元capital
+
+sns, [6/23/26 11:04 AM]
+
+
+sns, [6/23/26 11:04 AM]
+之前的文本流是什么样的
+
+sns, [6/23/26 11:04 AM]
+我感觉这个看起来很没有设计
+
+sns, [6/23/26 11:04 AM]
+现在这个
+
+sns, [6/23/26 11:04 AM]
+codex是怎么知道claude code里的内容的
+
+sns, [6/23/26 11:04 AM]
+通过我写的 obelisk 查的
+
+sns, [6/23/26 11:04 AM]
+
+
+sns, [6/23/26 11:04 AM]
+明天我看下你的代码
+
+sns, [6/23/26 11:04 AM]
+好想疯狂吃糖
+
+sns, [6/23/26 11:04 AM]
+我大彻大悟了
+
+sns, [6/23/26 11:04 AM]
+
+
+sns, [6/23/26 11:04 AM]
+明天来写 obelisk blog
+
+sns, [6/23/26 11:04 AM]
+对标 claude blog（草
+
+sns, [6/23/26 11:04 AM]
+怎么tianyi不去挖acbox
+
+sns, [6/23/26 11:04 AM]
+方向不同
+
+sns, [6/23/26 11:04 AM]
+哪方面方向
+
+sns, [6/23/26 11:04 AM]
+deepseek 可能比较希望看到新的东西
+
+sns, [6/23/26 11:04 AM]
+就像 anthropic 提出 html is better than markdown 这样
+
+sns, [6/23/26 11:04 AM]
+所以你觉得box不适合做新的东西
+
+sns, [6/23/26 11:04 AM]
+不是不适合
+
+sns, [6/23/26 11:04 AM]
+而是没有表现出来（？
+
+sns, [6/23/26 11:04 AM]
+然后另一个被 reply 的好像在讲 GenUI
+
+sns, [6/23/26 11:04 AM]
+然后我也是看好 GenUI 的笑死
+之前还写过一段话
+我觉得 gui 不会被命令行或者聊天界面里的 agent ux 替代，它只会被 genui 替代。人是必须需要图形界面交互的，只不过从固定的图形界面变成了 agent 可以自由生成的图形界面。
+而想要做到这一点，模型能力的提升是至关重要的，当 one shot 也能生成不俗的 ui 的时候，gen ui 的基础就成了。
+
+sns, [6/23/26 11:04 AM]
+我也是一样的观点
+
+sns, [6/23/26 11:04 AM]
+memoh 最新的东西就是把 agent 和容器结合起来
+
+sns, [6/23/26 11:04 AM]
+但那已经是几个月前的东西了
+
+sns, [6/23/26 11:04 AM]
+没记错的话 Droid / Codex / CC 好像在做云端 agent
+这和 agent 直接在云端上跑不一样，这是一种无感接续
+
+sns, [6/23/26 11:04 AM]
+但 memoh 也没有直接提出过这个，尽管 memoh 的产品形态和这个很近
+
+sns, [6/23/26 11:04 AM]
+没错
+
+sns, [6/23/26 11:04 AM]
+附和的人不会被人记住，第一个提出来并且做出成果的人才会
+
+sns, [6/23/26 11:04 AM]
+我不觉得 obelisk 很复杂，但它可能确实重新定义了问题
+
+sns, [6/23/26 11:04 AM]
+我刚才在想这方面的东西
+
+sns, [6/23/26 11:04 AM]
+在我看来 memoh 可能错失了太多机会了
+
+sns, [6/23/26 11:04 AM]
+我觉得做 agent 需要提出并且解决新的问题
+
+sns, [6/23/26 11:04 AM]
+codeact 一定会是接下来的热点
+
+sns, [6/23/26 11:04 AM]
+可以细说吗
+
+sns, [6/23/26 11:04 AM]
+虽然大家都觉得 dynamic workflow 没吹得那么好
+
+sns, [6/23/26 11:04 AM]
+但它确实让大家再一次看到了 codeact 能干什么
+
+sns, [6/23/26 11:04 AM]
+我记得好像是哪个公司，6 月份的时候就做了基于 codeact 的向量检索，可以 fan out 啥的
+
+sns, [6/23/26 11:04 AM]
+那它写的肯定比 obelisk robust
+
+sns, [6/23/26 11:04 AM]
+Perplexity
+
+sns, [6/23/26 11:04 AM]
+https://x.com/perplexity_ai/status/2061506359326384319?s=20
+
+sns, [6/23/26 11:04 AM]
+而 claude 是 5.29 发布的 dynamic workflow
+
+sns, [6/23/26 11:04 AM]
+要么是同期工作，要么就是看到 claude 发了这个想到可以这么做 search
+
+sns, [6/23/26 11:04 AM]
+并没有错过吧，我们也可以加这些功能
+
+sns, [6/23/26 11:04 AM]
+agent 是一片热土没错，但是如果只是拼接别人已经做好的工作，拿消费级市场来说，我不觉得能打的过豆包，企业级市场，真正提效的话 Syncless 的 pipeline 也比泛化 agent 模式更有用
+
+sns, [6/23/26 11:04 AM]
+（当然可能也是因为我只看到 Syncless
+
+sns, [6/23/26 11:04 AM]
+我也不相信只有 Syncless 在想企业级市场的事情
+
+sns, [6/23/26 11:04 AM]
+你在北京吗
+
+sns, [6/23/26 11:04 AM]
+不不不，你没明白我的意思，重点是 leading
+
+sns, [6/23/26 11:04 AM]
+而不是 following
+
+sns, [6/23/26 11:04 AM]
+机会错过了就是错过了
+
+sns, [6/23/26 11:04 AM]
+你后做别人只会觉得，xxx 也加了这个功能
+
+sns, [6/23/26 11:04 AM]
+你后做需要做的特别特别好，而我觉得也是不具备这个条件
+
+sns, [6/23/26 11:04 AM]
+cua 可能是个例子（虽然我不太清楚他们是否先于 codex desktop
+
+sns, [6/23/26 11:04 AM]
+我在天津
+
+sns, [6/23/26 11:04 AM]
+我下个月初去北京
+
+sns, [6/23/26 11:04 AM]
+有空可以聊下
+
+sns, [6/23/26 11:04 AM]
+有一些关于我的思路，可能在群里讲不太合适
+
+sns, [6/23/26 11:04 AM]
+线下面谈
+
+sns, [6/23/26 11:04 AM]
+可能在上海
+
+sns, [6/23/26 11:04 AM]
+再看吧（
+
+sns, [6/23/26 11:04 AM]
+在上海更好
+
+sns, [6/23/26 11:04 AM]
+全员大团建
+
+sns, [6/23/26 11:04 AM]
+obelisk 可以抄吗
+
+sns, [6/23/26 11:04 AM]
+AGPL 协议
+
+sns, [6/23/26 11:04 AM]
+我们也是AGPL
+
+sns, [6/23/26 11:04 AM]
+抄之前点个 star 谢谢喵
+
+sns, [6/23/26 11:04 AM]
+说不定你以后就加入了，谁知道呢
+
+sns, [6/23/26 11:04 AM]
+确实 3 月份我被微软拒了也没想到后面这么多事情
+
+sns, [6/23/26 11:04 AM]
+
+
+sns, [6/23/26 11:04 AM]
+那时候我的产出只有一个魔改 vitepress 站和一堆学生项目呢 hhh
+
+sns, [6/23/26 11:07 AM]
+这个功能我喜欢
+
+sns, [6/23/26 11:07 AM]
+哈哈，我以为不会有人发现的，这个功能是我们商业化很重要的一环
+
+sns, [6/23/26 11:07 AM]
+只是 powershell 没有 ~ 这个 alias
+
+sns, [6/23/26 11:07 AM]
+这种功能就是 Menci 诱捕器
+
+sns, [6/23/26 11:07 AM]
+自动拉取模型列表这玩意真的好烦。原因是 OpenAI 官方 API 只有模型名字。如果你想知道每个模型的上下文大小，那每家会有自己的自定义 API
+
+sns, [6/23/26 11:07 AM]
+只看这个文案其实我完全读不懂：你能用一个稳定的地址访问它，也可以选择让它的流量从某个位置出网是什么意思
+
+sns, [6/23/26 11:07 AM]
+是的，然后 Floway 也有自己的协议，是嵌在 /models 里面（）如果级联两个 Floway 会自动得知上游的所有信息
+
+sns, [6/23/26 11:07 AM]
+误导性陈述
+
+sns, [6/23/26 11:07 AM]
+没事，不如不写，会用 Tailscale 的人不用看，不会用 Tailscale 的人看不懂
+
+sns, [6/23/26 11:07 AM]
+话说我可以用 floway 接你的 api 吗
+
+sns, [6/23/26 11:07 AM]
+原来软件还要对用户做 adversal test
+
+sns, [6/23/26 11:07 AM]
+我需要一个能统计偷啃用量的东西
+
+sns, [6/23/26 11:07 AM]
+相关的项目在去年上半年我们就启动了，我们目前不需要太多人发现这个功能
+
+sns, [6/23/26 11:07 AM]
+我接下来也做一下 Ollama Cloud 上游的支持
+
+sns, [6/23/26 11:07 AM]
+Ollama Cloud 可以随便注册吗？
+我很晚才做了 ChatGPT 官方 API、今天才开始做 Claude 官方 API 支持，是因为我一直都没有号
+
+sns, [6/23/26 11:07 AM]
+需要给我一点时间把整个商业化的故事构建完
+
+sns, [6/23/26 11:07 AM]
+我觉得文案需要重写
+
+sns, [6/23/26 11:07 AM]
+比如可以叫 SD-VPN 或者 SD-WAN 配置
+
+sns, [6/23/26 11:07 AM]
+我的意思是这个就是让大家暂时看不懂
+
+sns, [6/23/26 11:07 AM]
+不行，我一看就能看懂，是不是我折腾网络折腾太多了
+
+sns, [6/23/26 11:07 AM]
+我也一看就懂
+
+sns, [6/23/26 11:07 AM]
+vpn 不就是虚拟私人网络
+
+sns, [6/23/26 11:07 AM]
+虚拟私人网络也是私人网络
+
+sns, [6/23/26 11:07 AM]
+一张有十年历史的老图
+
+sns, [6/23/26 11:07 AM]
+甚至画了个 Windows 8 的 UI
+
+sns, [6/23/26 11:07 AM]
+初中时打 oi 在机房写代码
+
+sns, [6/23/26 11:07 AM]
+提前刷完了题目，摸了同学的 u 盘把机房电脑装成了 windows8
+
+sns, [6/23/26 11:07 AM]
+老师让我们恢复回去
+
+sns, [6/23/26 11:07 AM]
+美国没有国际服的时候，他们都是倒腾国框过去的
+```
+
+<!-- Quite intriguing (intricate?) -->
+
+11 20 converse.
+
+<!-- (Acheron:) rain shall fall! -->
+
+<!-- 下大雨你还来
+
+小雨不用挡，大雨挡不住
+
+我高中参加的最后一场考试，语文阅读。时代的风啊，挡不住的！
+
+高中语文很喜欢反（思）现代化。列车开进村了。
+
+我没币了。
+
+(Gift 1pc to him. )
+
+我先休息一下。 -->
+
+<!-- (the orange haired lady): 你是放假了还是...
+
+放假了一个学期了。预录取。自主招生的一种。
+
+我知道。我那时候也有春考。 -->
+
+<!-- The game center uses gemini veo to produce the campaign ad and overlays the logo on top of the watermark. -->
+
+<!-- Well, I guess I would not have to lock the shared bike via the app manually any more, even if I could. -->
+
+11 40 add professionalism to values.
+
+11 40 converse.
+
+The vhs guys just finished the exam. They exchange cigarettes...
+
+<!-- 怎么这么坏！不学好！我要把你拍下来！
+
+别搞。 -->
+
+<!-- Try maimai deluxe!
+
+Wow.
+
+Where are you from
+
+America -->
+
+<!-- 你抽了吗
+
+抽了啊
+
+为什么不喝酒
+
+不让 -->
+
+13 00 converse.
+
+<!-- (xiaopa Pandora re master)
+
+（回头）
+
+哈哈哈哈
+
+太装了
+
+不会说话别说
+
+（两只手指戳）
+
+划星星我不划。我轻轻一点。
+
+别这么说，别这么说！（投降） -->
+
+<!-- 你会不会这个。
+
+有这个技术。我都老老实实划。
+
+双押。你会不会这个。
+
+打内屏可以。我打外键。
+
+诶！哈哈！
+
+我手没那么大。
+
+我经常打到不是键的地方！
+
+打到框了是吧。正常。
+
+打对了。打到框就miss了。
+
+(orange haired:) 我打这个健身
+
+(Smoker's frnd:) 健身到 w4
+
+我打这个瘦了三十斤。我说出来人们都不信。 -->
+
+13 40 think.
+
+Maybe I could try some barbecue nearby? Open from 11 to 22.
+
+A bit sleepy. Rest for a while.
+
+...
+
+It's inevitable I would have official undo redo extension.
+
+All git commands.
+
+...
+
+Check codex? Obelisk? 
+
+Nothing special i guess
+
+Chat. 
+
+Extensions.
+
+Tool calls.
+
+Progressive enhancement.
+
+...
+
+It's meaningful to learn design. 
+
+Adwaita. Google reader, dark mode. 
+
+List all components on an app. Research.
+
+I guess I would extend over reuse. There's not much I could do.
+
+...
+
+Can I launch before jul?
+
+14 00 Take a seat. 
+
+Seems there are more options than the outer seats.
+
+<!-- 你要吃火锅吗
+
+我自己研究一下 -->
+
+Get the staff away.
+
+<!-- Well I'm forced to order a hotpot inside and I couldn't outside. 
+
+I just want to be easy and have some snacks. Workaround. -->
+
+<!-- I have to contact the staff to pay?
+
+Coupon not applicable? (1d delay, 2mo period) -->
+
+14 40 think.
+
+Failure patterns:
+
+Lack of design polish/consistency. 
+
+Feature poor. No competitive advantage.
+
+Scope overreach.
+
+No professionalism, like internationalization, keyboard navigation, and frontend engineering.
+
+Upd: quirky and weird corp engineering (tech debt), no customizability or extensibility or composability (anti Libertarianism)
+
+15 00 Onboard a maimai.
+
+They would go to high school next term.
+
+15 20 Complete area kafu.
+
+<!-- A jhs is forgetful and always ask for gloves lending... Yet there are no shared gloves today. 
+
+I guess I would not prepare some spare gloves for sharing anyway. -->
+
+15 40 Eat
+
+```
+👉你戳了戳流汗黄豆的78 12:03:00
+这个寝起木和强风大背头是一个系列？
+
+云云的瓷 12:37:33
+[不支持的元素类型]@👉你戳了戳流汗黄豆的78 是的
+
+云云的瓷 12:37:39
+所以dpqj
+
+云云的瓷 12:37:47
+在路上了
+
+上下反享受者 12:38:59
+4+电脑哥
+
+鼠片，BR-2 12:40:29
+怎么这几天电脑哥高强度出勤
+
+鼠片，BR-2 12:40:30
+怕了
+
+👉你戳了戳流汗黄豆的78 12:40:42
+高强度出现
+
+上下反享受者 12:41:11
+[图片]
+
+上下反享受者 12:41:12
+害怕喵
+
+鼠片，BR-2 12:42:18
+什么新型偷拍
+
+轮椅梦想家 12:45:24
+正在编写舞萌科技......
+
+轮椅梦想家 12:45:26
+勿扰，，，
+
+笑哭黄豆回应了你的消息：<$L> 12:47:52
+[不支持的元素类型]笑爆了何视角
+
+上下反享受者 12:48:03
+滴蜡熊视角
+
+👉你戳了戳流汗黄豆的78 12:48:30
+滴蜡熊的人中视角
+
+笑哭黄豆回应了你的消息：<$L> 12:49:07
+？！到射！？
+
+Seraphim 13:21:41
+哈哈今天下雨天机厅人一定很少吧晚上来吧唧🤗
+
+扁桃史蒂夫 13:31:55
+[不支持的元素类型]@鼠片，BR-2 这个电脑哥又是什么情况
+
+扁桃史蒂夫 13:32:05
+上次出勤看着他就坐在那里
+
+扁桃史蒂夫 13:32:09
+也不上机
+
+云云的瓷 13:32:35
+一会儿谁来出勤能帮我带双厚手套，请喝奶茶
+
+云云的瓷 13:32:50
+这个公用手套是薄的，用不习惯，而且还一紧一松
+
+鼠片，BR-2 13:34:40
+[不支持的元素类型]随机插在某一组结束后上机
+不过因为排卡轮次远高于正常轮换，所以这一点无所谓
+
+鼠片，BR-2 13:35:07
+主要还是传奇拆拆爆
+
+云云的瓷 13:36:29
+求救狗命
+
+云云的瓷 13:58:24
+直接外卖买了
+
+云云的瓷 13:58:35
+工作日没手套耳机太区了
+
+三文鱼茶茶 14:01:11
+[不支持的元素类型]@上下反享受者 我就想你那个时候再拍啥呢
+
+三文鱼茶茶 14:01:16
+我还以为你自拍
+
+三文鱼茶茶 14:01:39
+毕竟是帅哥一枚
+
+小白 14:01:39
+dpqj
+
+小白 14:01:59
+或许半小时后降临
+
+三文鱼茶茶 14:03:31
+所以电脑哥平常是怎么回事
+
+三文鱼茶茶 14:03:55
+他昨天查水表啥都问
+
+三文鱼茶茶 14:04:07
+我有点害怕
+
+笑哭黄豆回应了你的消息：<$L> 14:04:16
+他就见到人随便问
+
+笑哭黄豆回应了你的消息：<$L> 14:04:26
+哪天被人报警了就好了
+
+三文鱼茶茶 14:04:37
+[不支持的元素类型]@笑哭黄豆回应了你的消息：<$L> 我还以为他搞社会学搞社会调研的
+
+👉你戳了戳流汗黄豆的78 14:09:45
+[不支持的元素类型]@云云的瓷 我包里始终放着一副新手套/打招呼
+
+👉你戳了戳流汗黄豆的78 14:09:54
+可惜我上班
+
+云云的瓷 14:10:15
+上班来回换包导致我忘记了
+
+云云的瓷 14:16:14
+现在1
+
+鼠片，BR-2 14:18:41
+事情没干完
+
+鼠片，BR-2 14:18:44
+来不了
+
+鼠片，BR-2 14:18:45
+:(
+
+鼠片，BR-2 14:18:52
+明天没准可以来一下午
+
+👉你戳了戳流汗黄豆的78 14:21:31
+所以我每个包都会放一副手套，但是耳机有时候会忘记挪
+
+Stardust 14:58:08
+初识电脑哥
+
+Stardust 14:58:20
+怎么说话句尾带喵啊
+
+👉你戳了戳流汗黄豆的78 14:58:59
+喵
+
+👉你戳了戳流汗黄豆的78 14:59:28
+你说的是说普通话带喵还是打字带喵
+
+Stardust 14:59:58
+说话带喵
+
+笑哭黄豆回应了你的消息：<$L> 15:02:02
+[不支持的元素类型]因为他第一天加我QQ的时候我发消息句尾都加喵。
+
+笑哭黄豆回应了你的消息：<$L> 15:02:05
+所以他学会了
+
+👉你戳了戳流汗黄豆的78 15:03:19
+黄豆这不怪你
+
+云云的瓷 15:04:37
+他还看到我的魔爪亲切了笑了笑
+
+笑哭黄豆回应了你的消息：<$L> 15:05:00
+[不支持的元素类型]@云云的瓷 我昨天喝了魔爪打舞萌和喝醉了一样
+
+云云的瓷 15:05:04
+我买了两瓶，一直单刷
+
+云云的瓷 15:05:12
+不知道还有机会拼上机吗
+
+云云的瓷 15:05:22
+[图片]
+
+云云的瓷 15:06:26
+我现在都怀疑他的手套是你给他的了@笑哭黄豆回应了你的消息：<$L> 
+
+笑哭黄豆回应了你的消息：<$L> 15:06:34
+不是我
+
+云云的瓷 15:06:49
+我刚刚没手套狼狈的时候脑子里居然萌生了一丝借他手套的想法..
+
+Stardust 15:09:16
+电脑哥还真是50%的键开拆
+
+Stardust 15:09:34
+概率这块
+
+云云的瓷 15:12:12
+5
+
+云云的瓷 15:12:23
+加电脑哥5
+
+小白 15:12:48
+究竟谁是电脑哥
+
+云云的瓷 15:13:01
+戴耳机这个
+
+Stardust 15:13:04
+那个很大力的
+
+小白 15:13:05
+是这个正在拆机的
+
+小白 15:14:06
+这打浦桥温度也堪比微波炉啊
+
+云云的瓷 15:14:17
+差求不多
+
+三文鱼茶茶 15:14:33
+我和电脑小哥打
+
+三文鱼茶茶 15:14:38
+他完全不拆啊
+
+三文鱼茶茶 15:14:44
+就很正常
+
+三文鱼茶茶 15:14:51
+也挺有礼貌的
+
+Euphoria 15:16:18
+概率触发
+
+Euphoria 15:16:35
+主要这人过往黑料也太多
+
+云云的瓷 15:16:36
+他喜欢跟萌新玩，然后教别人快一点用力一些，还安慰萌新上80就很棒了
+
+云云的瓷 15:16:51
+平时莫名其妙会跟你聊几句，还挺礼貌
+
+云云的瓷 15:17:21
+我上次带我俩同事来玩，他就在旁边跟他们说，你会爱上打舞萌的，好玩吗
+
+小白 15:17:37
+求解他的过往
+
+Seraphim 15:17:48
+求解他的过往
+
+云云的瓷 15:17:50
+[图片]
+
+小白 15:18:14
+成绩好和春考去上理
+
+小白 15:18:17
+这有什么联系
+
+Seraphim 15:18:41
+为什么关注点是这个
+
+小白 15:19:25
+因为其他的没什么好关注的
+
+小白 15:19:31
+纯种口嗨压抑男
+
+Stardust 15:24:00
+[不支持的元素类型]@云云的瓷 6666还有围绕我打环节
+
+上下反享受者 15:33:33
+嚯嚯嚯，夸脏哦
+
+笑哭黄豆回应了你的消息：<$L> 15:39:54
+关注塔菲喵
+
+煤油敏籽 15:40:28
+关注塔菲喵
+```
+
+<!-- qq saves images by timestamp and doesn't care the hash it seems. 
+
+In group chat when saving duplicate it popups for confirmation, and in qq zone, it doesn't. -->
+
+16 00 eat.
+
+Acbox gets furious and barks, yet purges everything soon after.
+
+Ayugram saves my life.
+
+```
+sns, [6/23/26 3:48 PM]
+really?
+
+sns, [6/23/26 3:48 PM]
+？
+
+sns, [6/23/26 3:48 PM]
+我发之前本地测了没问题啊
+
+sns, [6/23/26 3:48 PM]
+啥操作挂了
+
+sns, [6/23/26 3:48 PM]
+是不是签名问题
+
+sns, [6/23/26 3:48 PM]
+我没有 apple developer certificate
+
+sns, [6/23/26 3:48 PM]
+还是要签名的
+
+sns, [6/23/26 3:48 PM]
+那寄了
+
+sns, [6/23/26 3:48 PM]
+我真不熟 mac，我没辙了
+
+sns, [6/23/26 3:48 PM]
+那 zip 能不能用
+
+sns, [6/23/26 3:48 PM]
+好像也不行，绕不开 quarantine
+
+sns, [6/23/26 3:48 PM]
+买个号吧
+
+sns, [6/23/26 3:48 PM]
+xattr -dr com.apple.quarantine /Applications/Obelisk.app
+
+sns, [6/23/26 3:48 PM]
+这样肯定可以）
+
+sns, [6/23/26 3:48 PM]
+但是不太像人）
+
+sns, [6/23/26 3:48 PM]
+好）
+
+sns, [6/23/26 3:48 PM]
+hey！元气夏装
+
+sns, [6/23/26 3:48 PM]
+谁家小孩
+
+sns, [6/23/26 3:48 PM]
+特别特别的萌
+
+sns, [6/23/26 3:48 PM]
+你好可爱
+
+sns, [6/23/26 3:48 PM]
+好可爱
+
+sns, [6/23/26 3:48 PM]
+这算不算炼铜了
+
+sns, [6/23/26 3:48 PM]
+绝对算 @Dustella
+
+sns, [6/23/26 3:48 PM]
+懂了，你也是铜
+
+sns, [6/23/26 3:48 PM]
+好可爱
+
+sns, [6/23/26 3:48 PM]
+可爱捏
+
+sns, [6/23/26 3:48 PM]
+什么会议
+
+sns, [6/23/26 3:48 PM]
+VueFes Japan
+
+sns, [6/23/26 3:50 PM]
+草你妈的傻逼习近平不给我挂号
+
+sns, [6/23/26 3:50 PM]
+你国他妈的傻逼完了
+
+sns, [6/23/26 3:50 PM]
+操你妈的傻逼医疗体系
+
+sns, [6/23/26 3:50 PM]
+操你妈的傻逼共产党
+
+sns, [6/23/26 3:50 PM]
+发生了什么
+
+sns, [6/23/26 3:50 PM]
+操你妈的傻逼上海市政府
+
+sns, [6/23/26 3:50 PM]
+操你妈的宛平南路600号
+
+sns, [6/23/26 3:50 PM]
+体会不到未成年的任何好处 连独自去精神科的权利都没有
+
+sns, [6/23/26 3:50 PM]
+開卡 住酒店還會被刁難
+
+sns, [6/23/26 3:50 PM]
+住酒店被刁难…哎…
+
+sns, [6/23/26 3:50 PM]
+未成年哪里有好处了
+
+sns, [6/23/26 3:50 PM]
+和群友开房tm被强制要求找家长
+
+sns, [6/23/26 3:50 PM]
+除了不会蹲监狱（
+
+sns, [6/23/26 3:50 PM]
+权责完全不对等好吧
+
+sns, [6/23/26 3:50 PM]
+他妈的别说了
+
+sns, [6/23/26 3:50 PM]
+我真要应激了
+
+sns, [6/23/26 3:50 PM]
+对不起…
+
+sns, [6/23/26 3:50 PM]
+刚才在导诊台应激
+
+sns, [6/23/26 3:50 PM]
+差点忘了📦还是小朋友👀
+
+sns, [6/23/26 3:50 PM]
+对着导诊台的护士骂了半天
+
+sns, [6/23/26 3:50 PM]
+差点晕医院门口
+
+sns, [6/23/26 3:50 PM]
+未成年 尤其是16歲以下的未成年 在老中幾乎沒人權
+
+sns, [6/23/26 3:50 PM]
+去600号了吗
+
+sns, [6/23/26 3:50 PM]
+未成年本来也没啥好处吧
+
+sns, [6/23/26 3:50 PM]
+⏰家长导致的
+
+sns, [6/23/26 3:50 PM]
+未成年的处境全靠家长发善心
+
+sns, [6/23/26 3:50 PM]
+刚去移动办过户被要求着未成年要拿户口本
+
+sns, [6/23/26 3:50 PM]
+不还得要出生证之类的
+
+sns, [6/23/26 3:50 PM]
+我当时联通办过户他要我在职
+
+sns, [6/23/26 3:50 PM]
+后来工信部投诉就不要了
+
+sns, [6/23/26 3:50 PM]
+小时候总听做成年人很累很烦，现在成年了发现成年人真自由
+
+sns, [6/23/26 3:50 PM]
+不懂为什么有些人想要回到小时候
+
+sns, [6/23/26 3:50 PM]
+每个人都有自己的围城
+
+sns, [6/23/26 3:50 PM]
+如果有社交网可能还好点，有地方住
+
+sns, [6/23/26 3:50 PM]
+我爸妈再也管不了我以后，我才做成一些事情
+
+sns, [6/23/26 3:50 PM]
+不过我记得这边未成年好像是能自己看医院的
+
+sns, [6/23/26 3:50 PM]
+我现在家里人还时不时尝试远程管咱，明明他们都练小号去了（
+
+sns, [6/23/26 3:50 PM]
+不知道那边
+
+sns, [6/23/26 3:50 PM]
+开药可能会有一些影响（
+
+sns, [6/23/26 3:50 PM]
+明明大部分应该看病的就是监护人
+
+sns, [6/23/26 3:50 PM]
+诶
+
+sns, [6/23/26 3:50 PM]
+
+
+sns, [6/23/26 3:50 PM]
+是的，大部分心理相关的症结都是家庭导致的
+
+sns, [6/23/26 3:50 PM]
+但是有其他的容错机会，青春期有几次机会能弥补家庭问题
+
+sns, [6/23/26 3:50 PM]
+y，要是运气不好学校、社交等也爆了感觉很难不难受了
+
+sns, [6/23/26 3:50 PM]
+不知道该怎么弥补自己（）
+
+sns, [6/23/26 3:50 PM]
+还是要找点爱好8
+
+sns, [6/23/26 3:50 PM]
+当时每周末至少能偷着看番
+
+sns, [6/23/26 3:50 PM]
+现在学校屁事还一堆，一天到晚不是写Word就是PPT
+
+sns, [6/23/26 4:13 PM]
+如果能有稳定收入就可以休学，那倒忽然自由度高了很多
+
+sns, [6/23/26 6:46 PM]
+被酒店前台认为大学毕业的来了
+但是去精神科还是看病历认人我哭了
+
+sns, [6/23/26 6:46 PM]
+没稳定收入
+
+sns, [6/23/26 10:25 PM]
+删除全部！
+```
+
+Eat arkloop channel
+
+```
+ref, [6/23/26 4:00 PM]
+大概是一年前,我给自己的定位是后端,因为我真的不会前端,甚至于前端的逻辑我都看不太懂,这边一个响应那边一个刷新,后端对我清晰明了
+后来大概是 25 年的 AI 冲破了这一点,当时人们大喊前端已死前端已死,在现在看来,前端真的死了
+真正把我推上 vibe designer 的是对开源项目的怨气,大概是我用到的所有开源项目,非 saas 项目,都带着一股子对uiux 不负责的气息,甚至是我们所说的 manus,也在我用过 claude 之后被我贬低
+大概在这个时候我开始思考用户路径,思考 claude design 对于每个 action,每个 attention 的细节
+插一嘴,在后来,人们喜欢效仿 claude 风格,开始学习这个颜色,这个圆角
+但是说真的,缺少责任心,缺少细节,这一点都不 claude,贬低 claude design
+ 在后来,阴差阳错,我开始自己做 Arkloop,我在每个细节点开始打磨,输入框的 hover 效果我打磨了一晚上, user prompt 气泡的动画细节我反反复复打磨了好几天,在这里,我开始学习到如何进行"设计",并不是教科书一般的设计,我的理论知识大概是在自打磨很久之后才补上的
+再后来进入 Memoh,我开始做第一个 feature onboarding,我第一次如此深入的思考 ux,为什么说是如此深入呢,做 Arkloop 的时候,我已经自以为在认真思考 ux 了,我总说开源项目对于 ux 的不认真,自己要做好,但那个时候还没有把 think budget 拉满
+ onboarding 是我人生第一个和钱和未来有关的 feature,我拉满了 budget,我才发现有如此多的细节
+
+AI 只是把写出来变得便宜了,这场故事从头到尾,判断都是人做的,都是人思考出来的,AI 几乎只是执行者,你看我看起来在和 AI 讨论,但实际上我只是在自己思考
+当一个产品是给人用的,这个产品也只能由人设计,AI 的归属就是 cli
+
+ref, [6/23/26 4:00 PM]
+其实我到现在也不完全能看懂较为复杂的前端代码(x
+简单的关键字还是懂得
+
+ref, [6/23/26 4:00 PM]
+其实在前端中,每一个细节对于页面整体的影响是巨大的,真的是巨大的,不能简单的根据比重和视觉重心计算,人眼也是带 attention 的
+```
+
+16 20 check https://github.com/tommy0103/obelisk https://github.com/tommy0103/kairos-runtime. 
+
+questionable internationalization. no cross plat compatibility.
+
+basically, export all claude and codex sessions, instruct them how to search, and show a vibe ui.
+
+<!-- i guess the more fundamental things is, it might not be how well the agent does, but what you do w or wo agents that matters. -->
+
+<!-- you cant do much unless the problem itself is complex. and however you do it, you could do it directly somehow, and you are just automating at the tradeoff of being probabilistic. you could not have a crazy dramatic project when it could be done easily directly. -->
+
+16 40 wish.
+
+Well, ik clearly what I'm gonna do...
+
+But I'm a bit too sleepy to achieve anything.
+
+19 00 feel.
+
+<!--
+
+(no sim card... the mother wants to leave and sends the maimai qr to the child)
+
+你怎么搞到美版 iphone 的. 专门问吗?
+
+他在美国上学.
+
+哇. 有背景.
+
+你家里有外国人吗.
+
+没有
+
+润出去了...
+
+你有绿卡吗
+
+我是公民
+
+你有绿卡吗
+
+我妈有绿卡. 我和我妈是公民. -->
+
+19 20 eat.
+
+```
+Stardust 15:51:11
+但是电脑还在
+
+Stardust 15:51:17
+电脑哥不见了
+
+Stardust 15:56:21
+电脑哥回归了
+
+Stardust 15:56:52
+电脑哥冒号要玩一辈子舞萌
+
+上下反享受者 16:00:59
+神了
+
+👉你戳了戳流汗黄豆的78 16:03:26
+上理本科在哪儿来着，军工路还是建国路
+
+Stardust 16:04:32
+我操，hurting boys的bga怎么消失了？
+
+Stardust 16:04:50
+现在是个迪拉熊，对着你笑，像是神秘机台
+
+juruojjl 16:48:06
+这电脑上怎么还贴了纸
+
+Stardust 18:04:06
+辛辛苦苦等了一天的电脑哥终于敢上机了
+
+鼠片，BR-2 18:05:18
+他电脑那个放法放美国一个礼拜能被偷8次（
+
+Stardust 18:05:58
+[不支持的元素类型]没那么偶然@鼠片，BR-2 
+
+14鸟加when 18:09:14
+[不支持的元素类型]马上来[emoji]
+
+juruojjl 18:09:21
+每次一回头都会惊奇地发现电脑哥站在后面
+
+14鸟加when 18:12:19
+ 我去电脑哥上机了
+
+群K*召唤师 18:15:26
+我去，我不敢来dpq了
+
+14鸟加when 18:27:27
+dpq0+电脑哥
+
+群K*召唤师 18:28:07
+电脑哥专场
+```
+
+22 00 End the day w お願い！コンコンお稲荷さま, [習]ウミユリ海底譚, and 神っぽいな
+
+<!-- Acbox purges all messaging history... -->
+
+24
+
+10 40 Gboard is cool!
+
+(Type a few words, put an exclamation mark, then you can make it a sticker)
+
+<!-- telegram sticker: reproduce reproduce math proof! (use humility to reproduce the chatgpt share link on zhihu from a high profile research reproducing an innovating math proof by llms) -->
+
+12 00 Play sayuri
+
+12 00 Have some personal redundancy of thick gloves anyway, in case the shared ones are not available. 
+
+As they might be useless for me after all if kept at home forever due to touchscreen incompatibility. (And they only wear gloves while playing)
+
+Buy four pairs of new thin gloves.
+
+Take an umbrella whether it's fine or not btw
+
+12 40 Eat memoh group for a few minutes
+
+Menci
+
+Founder
+
+```
+ref, [6/24/26 12:35 PM]
+不是，我觉得比 Codex 那个 bug 更离谱的是我的 Mongo 吃了我 259 个 G 的空间
+
+ref, [6/24/26 12:35 PM]
+AI 魅力时刻
+
+ref, [6/24/26 12:35 PM]
+Sinmai.app
+
+ref, [6/24/26 12:35 PM]
+这日志干啥了能吃这么多空间
+
+ref, [6/24/26 12:35 PM]
+我直接删了，于是现在我不知道了
+
+ref, [6/24/26 12:35 PM]
+想开点，如果我看了它，可能我会气得一晚上睡不着觉
+
+ref, [6/24/26 12:35 PM]
+所以明早起床后我再去 time machine 里看一眼吧
+
+ref, [6/24/26 12:35 PM]
+
+
+ref, [6/24/26 12:36 PM]
+我前几天在做让 Floway 能中转 Claude Code 订阅，小箱子提的需求
+
+ref, [6/24/26 12:36 PM]
+于是我发现，sub2api 之类的中转，会做一件事情
+
+ref, [6/24/26 12:36 PM]
+注入新的系统提示词？
+
+ref, [6/24/26 12:36 PM]
+claude中转还会封么
+
+ref, [6/24/26 12:36 PM]
+在 Claude Code 的 system prompt 之后，第一条 user message 里写 [SYSTEM]${下游所请求的 system prompt} 然后加一条 assistant message 说 OK, I'll follow that
+
+ref, [6/24/26 12:36 PM]
+可能是什么奇怪的风控中转检测措施
+
+ref, [6/24/26 12:36 PM]
+还有 assistant prefill 的环节
+
+ref, [6/24/26 12:36 PM]
+* 因为 Anthropic 官方的 Claude API 会检测你的 system prompt 是不是 Claude 自家的，如果不是就直接拒绝请求
+
+ref, [6/24/26 12:36 PM]
+现在oai也有消息给非codex降智的情况
+
+ref, [6/24/26 12:42 PM]
+我怎么感觉syncless的完成度比lobehub高呢
+
+ref, [6/24/26 12:42 PM]
+syncless 和 lobehub 都不是一个方向的吧
+
+ref, [6/24/26 12:42 PM]
+怎么说
+
+ref, [6/24/26 12:42 PM]
+我不了解syncless的方向是什么
+
+ref, [6/24/26 12:42 PM]
+tob 的减少协作摩擦？
+
+ref, [6/24/26 12:42 PM]
+saas 开发毕竟比开源-可配置简单多了,单说 UI 工作量都少好多
+
+ref, [6/24/26 12:42 PM]
+怎么实现这个目标，我目前看到的产品还是一个带runtime的agent
+
+ref, [6/24/26 12:42 PM]
+甚至不如memoh功能丰富
+
+ref, [6/24/26 12:42 PM]
+我记得 dify 周宇写过文章介绍
+
+ref, [6/24/26 12:42 PM]
+我在产品里看不太出来
+
+ref, [6/24/26 12:42 PM]
+有 team 的
+
+ref, [6/24/26 12:42 PM]
+还有 pipeline 之类的
+
+ref, [6/24/26 12:42 PM]
+发出来了吗
+
+ref, [6/24/26 12:42 PM]
+发了啊 我之前看推友都发过
+
+ref, [6/24/26 12:42 PM]
+lobehub已经不是这个时代的东西了
+
+ref, [6/24/26 12:42 PM]
+这都是 5 月初发布的产品了
+
+ref, [6/24/26 12:42 PM]
+https://x.com/Yeuoly1/status/2054922914458464754
+
+ref, [6/24/26 12:42 PM]
+这篇我看过
+
+ref, [6/24/26 12:42 PM]
+我觉得主要在讲Agent 不应该 怎么做
+
+ref, [6/24/26 12:42 PM]
+并没有
+
+ref, [6/24/26 12:42 PM]
+我可以学习一下吗
+```
+
+13 20 converse.
+
+<!-- 你是初中生好像。你几年级。
+
+八升九
+
+文化课水平怎么样，能去什么学校
+
+卢湾吧
+
+还可以，卢湾是市重点
+
+对
+
+初中好像不怎么分流。
+
+你多少分
+
+万三
+
+比我厉害。玩多久了。
+
+一年了。
+
+我玩了一个月。
+
+被骗到了！它过去又回来。你看到了吗
+
+看到了
+
+没人。继续。
+
+我要休息一下。 -->
+
+<!-- 舞萌！
+
+要和那个大哥哥玩吗
+
+我这些都是捡来的
+
+地上捡的？！
+
+（点头） -->
+
+14 00 Onboard two maimai children of the same father. 
+
+The laggy qr platform plus only latest valid rule is so powerful.
+
+The new player guide is essential yet too boring.
+
+<!-- Father: 你要不要玩难一点的
+
+要不要玩白潘 -->
+
+<!-- 零是最大风。
+
+这个风扇贴纸贴歪了。
+
+你是工作人员吗
+
+不是。是学生。不用学了。放假了。
+
+高中吗。
+
+对。
+
+可以你打右边四个她打左边四个。站右边一点。 -->
+
+<!-- 算了你自己打吧
+
+Father: (Stock app)
+
+你做什么行业
+
+随便做做
+
+你做什么行业
+
+自由职业 -->
+
+The jhs onboards another maimai who barely gets clear on basic.
+
+<!-- 你看右边那个。难度比你高。屏幕上的键少。
+
+这个难度，这个流速，谁都打不了。
+
+他们几岁
+
+（都）13岁 -->
+
+<!-- (Sonic)
+
+哈哈哈
+
+哈哈哈
+
+你这个一个键看不到
+
+太快了吧 -->
+
+14 20 converse.
+
+<!-- 小孩！
+
+放假了！
+
+放假了？
+
+（点头）
+
+好！
+
+可以打一辈子舞萌了！
+
+可以打一个暑假舞萌了！ -->
+
+14 20 create `thinking.md`. <!-- not "thoughts" -->
+
+more specific and relevant than todo. more meaningful than temp.
+
+15 40 Eat
+
+```
+👉你戳了戳流汗黄豆的78 15:22:05
+[图片]
+
+👉你戳了戳流汗黄豆的78 15:22:39
+华立傻逼？
+
+zhizhizhiwang 15:27:48
+可能人太多了
+
+👉你戳了戳流汗黄豆的78 15:29:49
+那他应该限制报名人数，而不是提前两周收工[emoji]
+
+zhizhizhiwang 15:31:30
+那个交截图的地方就只能交9999人
+
+zhizhizhiwang 15:31:41
+不知道为啥现在才4000多就着急结束
+
+知离_阴游采集 15:31:43
+这个电脑哥好吓人
+
+知离_阴游采集 15:31:46
+吓到我了
+
+👉你戳了戳流汗黄豆的78 15:32:11
+而且这个活动我记得是送色纸？
+
+zhizhizhiwang 15:33:11
+还得到付呢
+
+zhizhizhiwang 15:33:26
+拒收还得再付返程的运费
+
+zhizhizhiwang 15:33:31
+有点变态了
+```
+
+20 00 Chat
+
+```
+saba 🐟 23:35:21
+如果想，可以认为都是真的。
+
+笑哭黄豆 00:01:22
+不想
+
+saba 🐟 17:20:25
+真恨啊
+
+笑哭黄豆 17:32:14
+你恨什么？
+
+saba 🐟 17:47:22
+（你）真恨（我）啊
+
+笑哭黄豆 17:55:23
+不
+
+笑哭黄豆 17:55:28
+你和我没有什么关系
+
+笑哭黄豆 17:56:08
+但我从你的事迹当中认为我应该远离你一些
+```
+
+Yunoko often voice calls someone via wechat or qq.
+
+She's really an sns girl. 
+
+<!-- 我要打十段！(well, she's helping someone with their qr code) -->
+
+<!-- Two jhs? plays some advanced songs continuously. -->
+
+22 00 End the day w ワールドワイドワンダー, ウミユリ海底譚, and 太陽系デスコ
+
+First s on level 13?
+
+It actually doesn't take a quarter to complete a game. It can be within ten minutes if you select and proceed quickly. 
+
+<!-- Despite the aggressive warnings, it really powers down at 22 and I have five minutes left.
+
+Someone left some gloves and an umbrella.
+
+Well it doesn't rain and it's not really well crafted (brand: rento life). I don't have to keep another "stolen" umbrella. -->
+
+25
+
+00 20 Chat
+
+```
+笑哭黄豆 17:55:23
+不
+
+笑哭黄豆 17:55:28
+你和我没有什么关系
+
+笑哭黄豆 17:56:08
+但我从你的事迹当中认为我应该远离你一些
+
+saba 🐟 00:28:13
+（那个人）真恨（我）啊，将往事以夸张离奇的合订本语言取乐。
+
+说到底只是游戏中随机遇到的人，但年轻人终究是容易受到鼓动的
+
+也不必矜持或世故什么
+
+真好啊
+
+笑哭黄豆 00:28:58
+很难说
+```
+
+04 20 check out `置身钉内`. add to readlist.
+
+14 00 Buy some transparent zipped folders to store mantras
+
+It would replace the clamps
+
+<!-- Hongkongdoll... Melancholic atmosphere. Piano. Well done! -->
+
+14 40 Eat acbox group
+
+```
+Acbox Neko, [6/23/26 9:05 PM]
+删除全部！
+
+Fodesu, [6/23/26 9:05 PM]
+我还以为我被踢了
+
+pluie, [6/23/26 9:06 PM]
+不愉快的都删掉 删掉
+
+Terminal at Fangcun, [6/23/26 9:06 PM]
+ALL CLEAR!
+
+Gary です, [6/23/26 9:10 PM]
+大记忆消失术
+
+狸狸亚 咔帕噗, [6/23/26 9:24 PM]
+忘记看上文了
+
+狸狸亚 咔帕噗, [6/23/26 9:24 PM]
+闭嘴了
+
+狸狸亚 咔帕噗, [6/23/26 9:24 PM]
+不聊了
+
+f, [6/23/26 11:24 PM]
+...
+
+混柠土, [6/23/26 11:26 PM]
+箱子猫，贴贴
+
+Joestar Ding, [6/24/26 10:34 AM]
+哎呦 这不是 锂电池吗
+
+Lee, [6/24/26 10:52 AM]
+ww
+
+妄冬君, [6/24/26 8:25 PM]
+发生什么了（）
+
+Acbox Neko, [6/25/26 1:01 PM]
+我把channel删了
+
+混柠土, [6/25/26 1:13 PM]
+箱箱猫，贴贴
+
+pluie, [6/25/26 1:14 PM]
+猫贴贴
+
+Rosmontis, [6/25/26 1:32 PM]
+贴贴猫
+
+Gary です, [6/25/26 1:32 PM]
+发生啥了
+
+f, [6/25/26 2:35 PM]
+Does anyone have a backup? 
+
+I guess, acbox, at least, must have preserved her memories soundly somewhere.
+
+Acbox Neko, [6/25/26 2:36 PM]
+No any backup
+
+Acbox Neko, [6/25/26 2:36 PM]
+I hate these memories
+
+f, [6/25/26 2:40 PM]
+I do have! I would like to archive them permanently, host on GitHub pages, and save forever on wayback machine.
+
+Acbox Neko, [6/25/26 2:41 PM]
+No
+
+🥭芒果刀, [6/25/26 2:42 PM]
+N0
+
+Acbox Neko, [6/25/26 2:42 PM]
+I don’t wanna my new friend would lookup my bad experience
+
+Cherry Zhu, [6/25/26 3:43 PM]
+捏捏
+
+沒天鋰了, [6/27/26 4:13 PM]
+那我还挺幸运，前几天加进来了
+```
+
+<!-- Project have: export -->
+
+15 00 Eat azalea, menci memoh
+
+```
+sns, [6/25/26 2:45 PM]
+
+
+sns, [6/25/26 2:45 PM]
+例常买裸板然后自己打印外壳 qwq
+
+外壳模型发布到这里了: https://www.thingiverse.com/thing:7374322
+
+sns, [6/25/26 2:45 PM]
+强大！
+
+sns, [6/25/26 2:45 PM]
+小桂桂平时用哪个CAD软件
+
+sns, [6/25/26 2:45 PM]
+OnShape
+
+sns, [6/25/26 2:49 PM]
+写功能十小时，玩Git一小时
+
+sns, [6/25/26 2:49 PM]
+现在能不能在规定时间交任务全看AI什么时候玩好Git
+
+sns, [6/25/26 2:51 PM]
+一个半小时骑了 18km
+
+sns, [6/25/26 2:51 PM]
+美团车真的不好骑……
+
+sns, [6/25/26 2:51 PM]
+认同
+
+sns, [6/25/26 2:51 PM]
+小黄小蓝也就是2-3km代代步，那车弄的屁股疼
+
+sns, [6/25/26 2:51 PM]
+为啥要骑这么远的车
+
+sns, [6/25/26 2:51 PM]
+活动活动身子
+
+sns, [6/25/26 2:51 PM]
+要不要自己买一辆自行车（
+
+sns, [6/25/26 2:51 PM]
+我自行车最远只骑过 8km，哦往返 16km（
+
+sns, [6/25/26 2:51 PM]
+那就失去了自行车的意义了
+
+sns, [6/25/26 2:51 PM]
+自行车的意义就是想什么时候骑就能骑
+
+sns, [6/25/26 2:51 PM]
+我不可能随身携带自行车
+
+sns, [6/25/26 2:51 PM]
+也对
+
+sns, [6/25/26 2:51 PM]
+要什么自行车
+
+sns, [6/25/26 2:51 PM]
+我没法带着自行车乘坐其他交通工具
+
+sns, [6/25/26 2:51 PM]
+不过日常通勤用还是不错，速度会快一点
+
+sns, [6/25/26 2:51 PM]
+我感觉美团的车比较抽卡
+
+sns, [6/25/26 2:51 PM]
+有的车坐垫调不了骑着很累
+
+sns, [6/25/26 2:51 PM]
+有的车蹬一脚不怎么动
+
+sns, [6/25/26 2:51 PM]
+我现在都挑那种有手机支架的新车骑，一般比较能骑
+
+sns, [6/25/26 2:51 PM]
+旧车维护确实不太行
+
+sns, [6/25/26 2:51 PM]
+还有的车坐垫调上去了能在骑车的时候掉下来！！！
+
+sns, [6/25/26 2:51 PM]
+这玩意就是个公共基础设施，铁亏钱的
+
+sns, [6/25/26 2:51 PM]
+有的骑算是福利了
+
+sns, [6/25/26 2:51 PM]
+别骑下雨天之后海绵座的就行
+```
+
+16 40 Achieve s on [習]ウミユリ海底譚
+
+17 40 feel.
+
+Two theoretical rating are playing a level 11 song. 
+
+16357. 5cena. Aoi. 
+
+The left one gets two 101 in a row while the right one doesn't.
+
+They discuss competitions.
+
+(5cena plays alone then, got in the way by qr code as well, lol)
+
+18 00 converse.
+
+He is a fdu student on swe. 
+
+<!-- 可以要一下你的 github id 吗
+
+He doesn't have a github presence as he's quite fresh.
+
+几年级
+
+准大一
+
+He will become grade 13 on Sept.
+
+你玩这个游戏几年了
+
+四到五年吧 -->
+
+Well, I guess I could see many maimai pros with strong real life performance even if they are completely unrelated... 
+
+It's just a correlation factor after all, not a black or white answer which humans inherently love.
+
+19 00 converse.
+
+<!-- 他也是 fdu swe 吗
+
+你是大学生吗
+
+高中生
+
+可以问几年级在哪个学校吗
+
+（使劲摇头）
+
+强吗
+
+还行吧
+
+语文...
+
+至少和八大一个水平
+
+ ...
+
+前程似锦 -->
+
+They play all levels for titles
+
+19 20 Eat
+
+```
+Stardust 16:39:09
+电脑哥正在采访小朋友
+
+Stardust 16:39:26
+莅临指导小朋友打舞萌
+
+Stardust 16:41:15
+小朋友不知道上不上
+
+群K*召唤师 16:41:27
+电脑哥什么时候w5
+
+Stardust 16:41:29
+电脑哥不知道敢不敢上
+
+Stardust 16:41:55
+上次来电脑哥硬生生等到没人了才上机
+
+笑哭黄豆回应了你的消息：<$L> 16:42:02
+\😭/
+
+群K*召唤师 16:42:12
+电脑哥是好人啊
+
+幽蓝边界，San十Bing 16:42:17
+电脑哥只有看没人了才会上一下
+
+幽蓝边界，San十Bing 16:42:25
+有空机就打两把
+
+Stardust 16:43:42
+电脑哥不拆就是好人
+
+幽蓝边界，San十Bing 16:43:59
+那拆电脑
+
+Stardust 16:44:35
+感觉电脑哥和一般情况成反比，他打密度低的谱猛拆，密度高了就力度正常了
+
+群K*召唤师 16:44:50
+[不支持的元素类型]@幽蓝边界，San十Bing 也许他真的会拆
+
+群K*召唤师 16:45:43
+[不支持的元素类型]密度高的没力气拆了（bushi）
+
+Stardust 16:46:32
+还真是
+
+Stardust 16:46:53
+来个内屏高手 推荐他转内
+
+14鸟加when 16:46:54
+还真是
+
+鼠片，BR-2 16:47:42
+我是内屏低手
+
+14鸟加when 16:48:34
+我是内屏绿手
+
+juruojjl 16:58:18
+看起来电脑哥正在和小孩交谈
+
+群K*召唤师 16:59:25
+电脑哥在传授自己的电脑知识吗
+
+群K*召唤师 16:59:34
+下个电脑哥即将诞生……（bushi）
+
+👉你戳了戳流汗黄豆的78 17:00:10
+电脑弟
+
+锦烨念酬 17:00:17
+传授拆机知识
+```
+
+<!-- Niko, Is today the day -->
+
+21 40 End the day w ダーリンダンス, ももいろの鍵, and 妄想感傷代償連盟
+
+22 40 reminisce.
+
+I overestimated. 
+
+You do not have to eat a lot to get full. For example, sushis, kebabs.
+
+And snacks! I mean like the lunch today. A cup of red bean thick soup and some little steamed buns.
+
+23 00 Appreciate `一台被遗忘的iPhone。`.
+
+Again. There are not so many ppl in the world.
+
+(It has many interpretations. Like elitism. Or politics. Here it means the recurring appearance of certain ppl in the community) <!-- Ame Akari on berryberry, grammar and echo on zhihu -->
+
+23 40 Eat
+
+```
+云云的瓷 19:16:55
+djq
+
+锦烨念酬 19:17:12
+我猜>10
+
+14鸟加when 19:27:18
+让我看看到底有几个
+
+鼠片，BR-2 19:30:26
+没人说的话一般是＜3的
+
+14鸟加when 19:30:52
+最好是
+
+14鸟加when 19:31:38
+很好的6+电脑哥
+
+锦烨念酬 19:33:41
+[不支持的元素类型]那就是6
+
+鼠片，BR-2 19:34:24
+路人不算（
+
+上下反享受者 19:35:24
+哟
+
+上下反享受者 19:35:40
+大手子来了
+
+juruojjl 19:36:29
+大手子来了
+
+某麒です！ 19:36:54
+你打了吗
+
+Xy. 19:38:48
+哪个
+
+某麒です！ 19:39:32
+那个idoratize world
+
+Xy. 19:39:52
+没
+
+Xy. 19:40:00
+紫的打了
+
+笑哭黄豆回应了你的消息：<$L> 19:57:46
+有人有迪拉熊拼豆图纸吗
+
+云云的瓷 20:23:24
+[图片]
+```
+
+26
+
+00 40 Eat some qzone
+
+Schooling memories
+
+01 20 Read an analysis on 置身钉内
+
+I guess the single real competitor might be linear? 
+
+Not slack, Google workspace, dingtalk, lark, or corp wechat.
+
+04 00 wish.
+
+Maybe I could just sit somewhere peacefully and pursue some intellectual games, not necessarily near maimais when I rest for hours.
+
+I don't like the boring Starbucks. But I might try kirisame coffee shop someday I guess.
+
+15 00 play maimai.
+
+Sanbing plays kessoku kite re master. I pick expert. 
+
+Then I pick Pandora remaster while he plays expert.
+
+A key doesn't get up after playing Pandora re matter
+
+```
+某麒です！ 01:00:05
+卧槽那个电脑哥到底是啥阴
+
+某麒です！ 01:00:28
+今天和朋友在那边下埋彩舞舞然后他就一直探头在那边说抓绝赞抓绝赞抓绝赞
+
+某麒です！ 01:00:31
+/捂脸/捂脸/捂脸/捂脸/捂脸/捂脸
+
+某麒です！ 01:00:48
+太他妈诡异了
+
+HES1TATE 01:15:23
+抓绝赞🤚抓绝赞👊
+
+Stardust 01:16:13
+[不支持的元素类型]@某麒です！ 电脑哥特有的和隐形人对话
+
+煤油敏籽 01:39:47
+🤚绝赞的恩情还不完🤚
+
+性性的歌 01:47:09
+啊啊啊喵喵快使出疯狂乱抓
+
+幽蓝边界，San十Bing 14:48:18
+特大喜讯
+
+幽蓝边界，San十Bing 14:48:37
+旧机4号键被电脑哥拍坏了
+
+zhizhizhiwang 14:48:46
+?
+
+幽蓝边界，San十Bing 14:51:41
+[视频]
+
+米浩 14:52:49
+[不支持的元素类型]@幽蓝边界，San十Bing 
+
+米浩 14:53:03
+请输入文本
+
+群K*召唤师 14:54:01
+这是何意味
+
+群K*召唤师 14:54:36
+这个视频是dpq吗
+
+群K*召唤师 14:54:39
+好久没去了
+
+米浩 14:54:46
+[不支持的元素类型]@群K*召唤师 对
+
+米浩 14:54:50
+在现场
+
+群K*召唤师 14:54:58
+好家伙都有隔音板了
+
+枝荔 14:56:49
+牛的
+
+👉你戳了戳流汗黄豆的78 14:56:56
+电脑哥看着还挺开心
+
+幽蓝边界，San十Bing 14:58:13
+[不支持的元素类型]@👉你戳了戳流汗黄豆的78 电脑哥还没意识到要干什么
+
+幽蓝边界，San十Bing 14:58:24
+他目前只发现我把他挂了（
+
+Stardust 14:59:03
+不过我说旧机四号键是老毛病了
+
+Stardust 14:59:13
+事故多发路段
+
+👉你戳了戳流汗黄豆的78 14:59:26
+@saba 🐟 哥哥你要不想想办法联系机修把这个键修修好
+
+幽蓝边界，San十Bing 15:00:16
+[不支持的元素类型]@Stardust 是
+
+幽蓝边界，San十Bing 15:00:22
+弹片坏了这是
+
+幽蓝边界，San十Bing 15:00:31
+下去起不来
+
+Stardust 15:01:24
+键坏了，大伙散了吧
+
+ᴬᶜᵉᴬᴿ 15:05:46
+为啥这个机子的1p 3,5号键没炸
+
+ᴬᶜᵉᴬᴿ 15:06:02
+3号键里面有东西5号键明显装歪了
+
+ᴬᶜᵉᴬᴿ 15:06:25
+求个平均4号键坏了
+
+技不如人甘拜下风 15:06:57
+[不支持的元素类型]@幽蓝边界，San十Bing 所以电脑哥对自己成功拆机有什么感想吗
+```
+
+16 20 work.
+
+I have no tools or gadgets in hand. 
+
+They would come on Monday
+
+I guess it would be futile if I try to borrow or steal something from restaurants or shops nearby. Stationery wouldn't help.
+
+Buy some toolkit on alipay eleme.
+
+Maybe it would help, if it's not completely broken.
+
+Buy a nail cut kit to satisfy the the minimum delivery threshold btw.
+
+16 40 Code. <!-- 6h is plenty I suppose. -->
+
+<!-- I have DND on so I do not get phone calls. 
+
+But it turns out to be fine as he leaves a photo. -->
+
+17 40 work.
+
+My toolkit could theoretically open it. 
+
+But it lacks enough friction or leverage.
+
+It's easily fixed when they come and open. 
+
+It simply gets stuck, so it gives the forced reversed. 
+
+Though, the underlying mechanics of that specific key could never be fixed.
+
+They also apply some maintenance routine on other keys for "weird noise".
+
+18 00 eat. 18 20
+
+```
+轮椅梦想家 16:13:01
+[图片]
+
+流汗黄豆回应了你的消息：<$L> 16:29:14
+其实粉色魔爪是rnr monsta
+
+流汗黄豆回应了你的消息：<$L> 16:29:21
+都是粉色系
+
+流汗黄豆回应了你的消息：<$L> 16:29:26
+都有monster
+
+流汗黄豆回应了你的消息：<$L> 16:30:44
+期末考试四天喝四瓶粉色魔爪有感
+
+👉你戳了戳流汗黄豆的78 16:31:04
+话说你们喝魔爪不难受吗
+
+👉你戳了戳流汗黄豆的78 16:31:14
+我一罐下去心脏微不舒服
+
+流汗黄豆回应了你的消息：<$L> 16:33:02
+我这几天一天就睡五个小时
+
+流汗黄豆回应了你的消息：<$L> 16:33:07
+只能用这个强制开机
+
+Seraphim 16:33:26
+我的话还好就是太腻了
+
+流汗黄豆回应了你的消息：<$L> 16:34:10
+主要是怕睡着
+
+流汗黄豆回应了你的消息：<$L> 16:34:17
+但是还是没考好
+
+流汗黄豆回应了你的消息：<$L> 16:34:18
+我草了
+
+米浩 16:35:26
+魔爪不好喝
+
+米浩 16:35:37
+我总感觉很腻
+
+流汗黄豆回应了你的消息：<$L> 16:35:40
+行
+
+上下反享受者 16:38:48
+很提神
+
+上下反享受者 16:38:56
+熬夜复习全靠它
+
+心白-HW 16:39:37
+我喝魔爪纯好喝
+
+心白-HW 16:39:47
+我有时候都是睡前喝一杯
+
+心白-HW 16:39:56
+睡的更舒服
+
+Stardust 17:26:46
+我透
+
+Stardust 17:26:51
+电脑哥拿了个螺丝刀
+
+Stardust 17:26:59
+自己修理按键
+
+ᴬᶜᵉᴬᴿ 17:27:15
+他拿的对吗
+
+ᴬᶜᵉᴬᴿ 17:27:21
+我记得是六角的
+
+技不如人甘拜下风 17:27:25
+[不支持的元素类型]@Stardust 他消失半个下午就为了这个？
+
+幽蓝边界，San十Bing 17:27:57
+所以电脑哥回家就为了拿螺丝刀吗
+
+技不如人甘拜下风 17:27:59
+如果他真有这技术那欢迎他拆机
+
+技不如人甘拜下风 17:28:22
+最好把弹片这种耗材的开销都包给他
+
+上下反享受者 17:28:33
+他最好会修
+
+w55when😭 17:28:38
+ 他最好会修
+
+幽蓝边界，San十Bing 17:28:47
+[不支持的元素类型]@👉你戳了戳流汗黄豆的78 不难受（
+
+幽蓝边界，San十Bing 17:29:08
+就是太甜了
+
+幽蓝边界，San十Bing 17:29:16
+喝不下去
+
+上下反享受者 17:29:29
+但打坏了也不是螺丝刀打开一下的事儿啊
+
+幽蓝边界，San十Bing 17:29:33
+我喜欢清淡的
+
+幽蓝边界，San十Bing 17:29:39
+[不支持的元素类型]@上下反享受者 对
+
+幽蓝边界，San十Bing 17:29:56
+再怎么说要有新弹片换（
+
+👉你戳了戳流汗黄豆的78 17:30:25
+他不会打开了以后说，按键，质量，不合格。
+
+幽蓝边界，San十Bing 17:30:34
+这弹不起来卡在下面明显是弹片拍断了
+
+w55when😭 17:30:41
+token式发言
+
+幽蓝边界，San十Bing 17:30:42
+哦对
+
+幽蓝边界，San十Bing 17:30:59
+键还裂开了一大半
+
+上下反享受者 17:31:01
+我让店长去看了
+
+上下反享受者 17:31:08
+交给电脑哥我真不放心
+
+轮椅梦想家 17:31:11
+我操了
+
+幽蓝边界，San十Bing 17:31:14
+对
+
+上下反享受者 17:31:15
+我怕他把机器搞坏了
+
+上下反享受者 17:31:31
+ 店长到了的话你们和他说下具体要干嘛
+
+上下反享受者 17:31:33
+他们会修的
+
+幽蓝边界，San十Bing 17:31:47
+4号键本来好像根部是有一点的
+
+幽蓝边界，San十Bing 17:31:53
+现在裂到一半了
+
+轮椅梦想家 17:32:50
+机修来了
+
+幽蓝边界，San十Bing 17:32:55
+哦对今天电脑哥问候小朋友
+
+Stardust 17:33:17
+好结局，机修来拯救世界了
+
+Stardust 17:33:24
+泪目
+
+w55when😭 17:33:28
+he[emoji]
+
+上下反享受者 17:33:29
+有时候我没看到消息你们可以自己去找
+
+上下反享受者 17:33:32
+没事的
+
+上下反享受者 17:33:41
+dpq机修挺靠谱的
+
+上下反享受者 17:34:00
+至少比电脑哥靠谱多了，你们看到他挥螺丝刀一定把它给拦住
+
+幽蓝边界，San十Bing 17:34:15
+：你是哪的
+：撸完中学的
+：那个不是叫撸完搞基中学吗
+：我是初中部的，高中的才是搞基中学
+：哦哦那你几年级
+：🤫
+：1年纪！？
+
+幽蓝边界，San十Bing 17:34:27
+小朋友：？
+
+幽蓝边界，San十Bing 17:34:35
+我：？
+
+上下反享受者 17:34:38
+戆卵
+
+上下反享受者 17:36:11
+电脑哥智商真的没问题吗
+
+上下反享受者 17:36:15
+我一看到他傻笑
+
+上下反享受者 17:36:22
+我真觉得他有什么毛病
+
+笑哭黄豆回应了你的消息：<$L> 17:36:31
+召唤拜谢砸他
+
+幽蓝边界，San十Bing 17:36:38
+同感
+
+幽蓝边界，San十Bing 17:37:20
+虽然可以交流但是总感觉有点那啥
+
+w55when😭 17:38:08
+全障碍交流（
+
+笑哭黄豆回应了你的消息：<$L> 17:38:24
+[不支持的元素类型]没那么顺利
+
+幽蓝边界，San十Bing 17:39:11
+哦对
+
+枝荔 17:39:20
+哦对了
+
+幽蓝边界，San十Bing 17:39:31
+[不支持的元素类型]电脑哥慰问完他们
+
+幽蓝边界，San十Bing 17:39:35
+然后
+
+幽蓝边界，San十Bing 17:39:48
+给他们展示了ba角色本子
+
+幽蓝边界，San十Bing 17:39:58
+我：？
+
+幽蓝边界，San十Bing 17:40:22
+然后他们4个人眼神一下子就变了（
+
+幽蓝边界，San十Bing 17:40:52
+一男三女
+
+幽蓝边界，San十Bing 17:40:56
+我不明白
+
+👉你戳了戳流汗黄豆的78 17:41:06
+是不是不想让他们来dpq
+
+轮椅梦想家 17:41:08
+修好了
+
+Stardust 17:41:21
+[不支持的元素类型]@幽蓝边界，San十Bing 
+
+幽蓝边界，San十Bing 17:41:26
+总之电脑哥高见
+
+幽蓝边界，San十Bing 17:41:35
+勇气可嘉
+
+Stardust 17:41:40
+这不涉嫌违法吗
+
+👉你戳了戳流汗黄豆的78 17:42:01
+要看什么本子，全年龄没事
+
+Stardust 17:42:17
+机修不赖
+
+幽蓝边界，San十Bing 17:42:26
+[不支持的元素类型]@👉你戳了戳流汗黄豆的78 十八禁
+
+👉你戳了戳流汗黄豆的78 17:42:44
+那可以抓起来了
+
+幽蓝边界，San十Bing 17:42:56
+封面就有ccb内容
+
+WORSTACCuracy 17:43:00
+我操好恶心
+
+WORSTACCuracy 17:43:30
+literally小学生情商
+
+幽蓝边界，San十Bing 17:44:19
+他应该是真的有那种病的
+
+幽蓝边界，San十Bing 17:44:51
+我初中小学都有智力缺陷的同学，
+
+幽蓝边界，San十Bing 17:44:55
+和他很像
+
+WORSTACCuracy 17:45:33
+影响社会化程度了
+
+幽蓝边界，San十Bing 17:45:50
+之前他都没怎么说话
+
+👉你戳了戳流汗黄豆的78 17:46:01
+我初中有一个身体强壮但是读书很差的，初三组织看悲惨世界的电影，他在电影院里🦌
+
+幽蓝边界，San十Bing 17:46:06
+今天不知道怎么回事话特别多
+
+幽蓝边界，San十Bing 17:46:15
+[不支持的元素类型]@👉你戳了戳流汗黄豆的78 这种暴露狂来的
+
+幽蓝边界，San十Bing 17:46:48
+我们艺设班有个在瑞幸导的
+
+👉你戳了戳流汗黄豆的78 17:46:55
+还有让女同学看天花板，他低头提她领口你懂吧
+
+w@ 17:47:00
+我怎么从来没遇见过这种神人
+
+👉你戳了戳流汗黄豆的78 17:47:01
+反正是个人物
+
+笑哭黄豆回应了你的消息：<$L> 17:47:08
+[不支持的元素类型] 
+
+笑哭黄豆回应了你的消息：<$L> 17:47:12
+[不支持的元素类型] 
+
+WORSTACCuracy 17:47:13
+如果不是哗众取宠来的，那是真的恶心了
+
+笑哭黄豆回应了你的消息：<$L> 17:47:22
+电脑哥如上
+
+WORSTACCuracy 17:47:42
+虽然即使就是哗众取宠也很恶心。
+
+上下反享受者 16:31:59
+想太多
+
+上下反享受者 16:32:13
+别打人，打赢了坐牢，打输了住院
+
+上下反享受者 16:32:22
+我到了
+
+上下反享受者 16:32:24
+我来和他说
+
+Euphoria 16:32:42
+舞萌队长戴老师  人民的英雄👍🏻👍🏻
+
+你怎么知道我堇将了 16:32:43
+还得是戴神
+
+性性的歌 16:32:45
+注意不要有过激言论
+
+WORSTACCuracy 16:33:13
+想看k6 vs 电脑哥
+
+流汗黄豆回应了你的消息：<$L> 16:33:29
+玩家超糖对局
+
+笑哭黄豆回应了你的消息：<$L> 16:33:37
+他
+
+笑哭黄豆回应了你的消息：<$L> 16:33:39
+和我开玩笑
+
+笑哭黄豆回应了你的消息：<$L> 16:33:44
+给我展示xxxxhub的
+
+👉你戳了戳流汗黄豆的78 16:33:45
+看这俩人打舞萌就算了，1pc两边都坏了
+
+笑哭黄豆回应了你的消息：<$L> 16:33:47
+男同片
+
+妖精想变得酩酊 16:33:48
+想看k6 vs 电脑哥
+
+WORSTACCuracy 16:34:01
+k6几个月没来了
+
+👉你戳了戳流汗黄豆的78 16:34:10
+and爬梯子
+
+笑哭黄豆回应了你的消息：<$L> 16:34:32
+这人社交靠telegram居多
+
+👉你戳了戳流汗黄豆的78 16:34:37
+xyy了
+
+流汗黄豆回应了你的消息：<$L> 16:34:46
+？！爬爬！？
+
+👉你戳了戳流汗黄豆的78 16:34:53
+tele乱七八糟的太多了
+
+笑哭黄豆回应了你的消息：<$L> 16:34:55
+然后QQ群偶尔看
+
+笑哭黄豆回应了你的消息：<$L> 16:35:14
+他在群里啊
+
+上下反享受者 16:35:16
+我看到他了，是不是缩在后面用笔记本的那个
+
+上下反享受者 16:35:24
+等他上机了我和他说吧
+
+笑哭黄豆回应了你的消息：<$L> 16:35:36
+哦你坐在我左边
+
+你怎么知道我堇将了 16:35:36
+dpq挺吵的咋还能用笔记本
+
+流汗黄豆回应了你的消息：<$L> 16:35:39
+我还有十分钟到达
+
+w55when😭 16:35:47
+可能要等一会他才会上机
+
+👉你戳了戳流汗黄豆的78 16:35:47
+[不支持的元素类型]@你怎么知道我堇将了 他有超绝隔音耳机
+
+流汗黄豆回应了你的消息：<$L> 16:35:48
+他一直带着耳机啊
+
+流汗黄豆回应了你的消息：<$L> 16:36:11
+给他电脑搞个病毒就行了
+
+w55when😭 16:36:15
+上机前会喊一句我要打舞萌/拜托
+
+saba 🐟 17:47:57
+断定没有器件断裂（有按键外观可以看到杆没有问题。有弹力。若断裂完全无力。）
+
+自己的螺丝刀虽然理论上大小合适。但摩擦不够。没有橡胶。
+
+机修原本周一来。但后来他们还是来了。店长，承担责任的人，总是倾向于减轻承诺。
+
+没有特别的技巧或更换。
+
+打白潘的时候，金属片被拍进了两侧的塑料中。于是不想上弹。后来多拍几次后，键卡住，拨出后反向回弹。
+
+相当于弹片的理论稳定位置降低。
+
+像上个月一样进行修复后可以工作。尽管这个键的性质永远不会改变。
+
+WORSTACCuracy 17:48:23
+现代诗！？
+
+saba 🐟 17:48:30
+[不支持的元素类型]@笑哭黄豆回应了你的消息：<$L> 
+
+你自己要求的。虽然你后来说开玩笑。
+
+取向主题也是你回答的。
+
+笑哭黄豆回应了你的消息：<$L> 17:48:45
+你觉得正常人会真的打开并且播放？
+
+笑哭黄豆回应了你的消息：<$L> 17:48:50
+在公共场合？
+
+saba 🐟 17:49:11
+[不支持的元素类型]@幽蓝边界，San十Bing 
+
+没有特别的角色主题。
+
+ehviewer 主页。
+
+笑哭黄豆回应了你的消息：<$L> 17:49:14
+我没直接报警算我仁慈
+
+saba 🐟 17:49:38
+[不支持的元素类型]@笑哭黄豆回应了你的消息：<$L> 
+
+你生气了呢
+
+三文鱼茶茶 17:49:42
+ba角色本子是什么东西
+
+笑哭黄豆回应了你的消息：<$L> 17:49:53
+干出这些b事你还有脸在群里发消息？
+
+笑哭黄豆回应了你的消息：<$L> 17:50:06
+眉毛底下挂俩蛋看不出来在骂你啊？
+
+saba 🐟 17:50:07
+[不支持的元素类型]@笑哭黄豆回应了你的消息：<$L> 
+
+你果然生气了呢。
+
+笑哭黄豆回应了你的消息：<$L> 17:50:13
+对啊我就是很生气
+
+👉你戳了戳流汗黄豆的78 17:51:33
+[不支持的元素类型]@saba 🐟 ber你自己没判断力？你是人机？别人输入什么你就输出什么？
+
+笑哭黄豆回应了你的消息：<$L> 17:51:44
+传播淫秽信息你还有理了？
+
+WORSTACCuracy 17:51:58
+哦wow这是我见过最合理的反驳方式 通过判断生不生气证明自己行为的正当性👍🏻👍🏻
+
+笑哭黄豆回应了你的消息：<$L> 17:52:18
+头壳里装的大概是稀的吧
+
+笑哭黄豆回应了你的消息：<$L> 17:52:33
+摇摇还能听到浆糊声
+
+笑哭黄豆回应了你的消息：<$L> 17:52:37
+隐隐散发着一股臭味
+
+saba 🐟 17:53:52
+[不支持的元素类型]
+事实是，你提起这个网站，并回答我的取向主题选择。后来，我并不开玩笑，直接展示首页。没有播放。你侧到一边，说你不干净了。
+
+是这样吗
+
+评价则是人的自由。
+
+空樱 17:54:03
+？
+
+笑哭黄豆回应了你的消息：<$L> 17:54:11
+哦对的对的对的
+
+笑哭黄豆回应了你的消息：<$L> 17:54:18
+你别开玩笑你直接展示
+
+笑哭黄豆回应了你的消息：<$L> 17:54:19
+往群里发
+
+笑哭黄豆回应了你的消息：<$L> 17:54:28
+我要看八个大汉叠在一起的
+
+saba 🐟 17:54:45
+[不支持的元素类型]@笑哭黄豆回应了你的消息：<$L> 
+
+确定？
+
+空樱 17:54:51
+[不支持的元素类型]爆笑
+
+笑哭黄豆回应了你的消息：<$L> 17:54:53
+你有本事往群里发
+
+saba 🐟 17:55:05
+确定？
+
+y/n
+
+👉你戳了戳流汗黄豆的78 17:55:12
+@笑哭黄豆回应了你的消息：<$L> 他真是人机，而且只在乎你发的消息，服了
+
+笑哭黄豆回应了你的消息：<$L> 17:55:22
+还有旧机1p四号键维修费用赔一下
+
+笑哭黄豆回应了你的消息：<$L> 17:55:31
+[不支持的元素类型]@saba 🐟 哇哦有人机诶！
+
+saba 🐟 17:55:34
+ y/n
+
+笑哭黄豆回应了你的消息：<$L> 17:55:34
+你是人机吧
+
+WORSTACCuracy 17:55:36
+哎哟我操，真拆了？
+
+笑哭黄豆回应了你的消息：<$L> 17:55:47
+yn你头呢
+
+WORSTACCuracy 17:55:51
+还没到暑假呢
+
+saba 🐟 17:55:55
+yes/no
+
+笑哭黄豆回应了你的消息：<$L> 17:56:15
+真是人机
+
+saba 🐟 17:56:23
+我很乐意发布。只要你确定。
+
+笑哭黄豆回应了你的消息：<$L> 17:56:24
+零个人想要理
+
+笑哭黄豆回应了你的消息：<$L> 17:56:29
+那你发布吧
+
+WORSTACCuracy 17:56:45
+发了就举办，有啥好说的，幽默不
+
+笑哭黄豆回应了你的消息：<$L> 17:56:48
+发布之前我先声明
+
+笑哭黄豆回应了你的消息：<$L> 17:56:53
+是你个人行为
+
+Stardust 17:57:02
+小手点击举办家人们
+
+笑哭黄豆回应了你的消息：<$L> 17:57:07
+我没有形成教唆
+
+👉你戳了戳流汗黄豆的78 17:57:11
+别把群炸了
+
+笑哭黄豆回应了你的消息：<$L> 17:57:22
+这倒是真的
+
+👉你戳了戳流汗黄豆的78 17:57:33
+没人说yes他就不会发，他是人机
+
+笑哭黄豆回应了你的消息：<$L> 17:57:39
+直接给飞机票不得了
+
+空樱 17:57:40
+。。。？
+
+笑哭黄豆回应了你的消息：<$L> 17:57:43
+废话什么
+
+WORSTACCuracy 17:57:46
+LOL
+
+空樱 17:57:46
+这集神了
+
+空樱 17:57:49
+这集神了
+
+空樱 17:57:50
+这集神了
+
+笑哭黄豆回应了你的消息：<$L> 17:57:54
+这集神了
+
+笑哭黄豆回应了你的消息：<$L> 17:57:55
+这集神了
+
+笑哭黄豆回应了你的消息：<$L> 17:57:55
+这集神了
+
+👉你戳了戳流汗黄豆的78 17:57:58
+这集神了
+
+saba 🐟 17:57:59
+不理解你们
+
+saba 🐟 17:58:13
+为什么一个人连发许多消息
+
+笑哭黄豆回应了你的消息：<$L> 17:58:13
+不理解就不要聊了喵
+
+笑哭黄豆回应了你的消息：<$L> 17:58:16
+关注塔菲喵
+
+👉你戳了戳流汗黄豆的78 17:58:21
+我觉得豆包比他聪明
+
+saba 🐟 17:58:21
+解释请求
+
+saba 🐟 17:58:36
+为什么一个人连发许多相同消息
+
+不上w0不改名 17:58:39
+诶怎么了
+
+空樱 17:58:42
+你是人机吗
+
+笑哭黄豆回应了你的消息：<$L> 17:58:43
+我有一计
+
+WORSTACCuracy 17:58:45
+说白了你知道公序良俗是什么吗。
+
+笑哭黄豆回应了你的消息：<$L> 17:58:48
+你是人机吗
+
+空樱 17:58:49
+解释请求都来了
+
+不上w0不改名 17:58:55
+有无人省流！
+
+笑哭黄豆回应了你的消息：<$L> 17:58:57
+不知道公俗良序自己滚出去
+
+saba 🐟 17:58:58
+[不支持的元素类型]@WORSTACCuracy 
+
+不在意
+
+笑哭黄豆回应了你的消息：<$L> 17:59:03
+哇哦
+
+空樱 17:59:05
+君の日本语本当上手
+
+saba 🐟 17:59:16
+物理限制是这个世界上唯一的限制
+
+不上w0不改名 17:59:21
+[不支持的元素类型]🥺🥺🥺🥺
+
+saba 🐟 17:59:22
+ref：nat.org
+
+空樱 17:59:24
+[不支持的元素类型]@上下反享受者 
+
+笑哭黄豆回应了你的消息：<$L> 17:59:30
+还有不在意公序良俗的
+
+空樱 17:59:32
+我觉得这值得一个设为精华
+
+saba 🐟 17:59:46
+[图片]
+
+笑哭黄豆回应了你的消息：<$L> 17:59:52
+快设置雷霆精华消息啊
+
+笑哭黄豆回应了你的消息：<$L> 17:59:59
+还有物理限制的
+
+saba 🐟 18:00:03
+[不支持的元素类型]@笑哭黄豆回应了你的消息：<$L> 
+
+哪一条
+
+笑哭黄豆回应了你的消息：<$L> 18:00:09
+我有一计
+
+不上w0不改名 18:00:14
+有没有哥哥姐姐们帮我省流一下，，，，，
+
+笑哭黄豆回应了你的消息：<$L> 18:00:26
+只要我们都不回他消息他就只能自言自语了😋
+
+saba 🐟 18:00:32
+[不支持的元素类型]@笑哭黄豆回应了你的消息：<$L> 
+
+你恨我吗。现在。
+
+笑哭黄豆回应了你的消息：<$L> 18:00:32
+[不支持的元素类型]为什么不翻聊天记录
+
+WORSTACCuracy 18:00:37
+有点随意认野爹了
+
+笑哭黄豆回应了你的消息：<$L> 18:00:42
+[不支持的元素类型]我恨你干啥我认识你吗？
+
+不上w0不改名 18:00:49
+太长了没看懂
+
+WORSTACCuracy 18:00:51
+ok skip this topic
+
+笑哭黄豆回应了你的消息：<$L> 18:00:59
+你认我当爸爸我回答你😋
+
+👉你戳了戳流汗黄豆的78 18:01:05
+如何让电脑哥通过图灵测试
+
+笑哭黄豆回应了你的消息：<$L> 18:01:05
+[不支持的元素类型]这是对的
+
+saba 🐟 18:01:06
+符合预期的结果
+
+笑哭黄豆回应了你的消息：<$L> 18:01:11
+如何让电脑哥通过图灵测试
+
+空樱 18:01:11
+简单来说
+
+saba 🐟 18:01:16
+[不支持的元素类型]@笑哭黄豆回应了你的消息：<$L> 
+
+妈妈
+
+空樱 18:01:20
+你不要做会让人困扰的事
+
+空樱 18:01:27
+谢谢你
+
+幽蓝边界，San十Bing 18:01:28
+[不支持的元素类型]@saba 🐟 
+
+幽蓝边界，San十Bing 18:01:31
+。？
+
+幽蓝边界，San十Bing 18:01:33
+没有
+
+笑哭黄豆回应了你的消息：<$L> 18:01:38
+[不支持的元素类型]你对我的性别取向产生了侮辱
+
+空樱 18:01:43
+包括自说自话修键和展示本子。
+
+笑哭黄豆回应了你的消息：<$L> 18:01:58
+最好不要在机厅和我产生交流我真忍不住了。
+
+WORSTACCuracy 18:01:59
+感觉像看到正当化nerd的理念就代入自己的人
+
+笑哭黄豆回应了你的消息：<$L> 18:02:17
+继k6以后第一个想真人快打的对象了
+
+WORSTACCuracy 18:02:18
+按ctrl键快进对话
+
+笑哭黄豆回应了你的消息：<$L> 18:02:27
+Ctrl
+
+w55when😭 18:03:10
+第一届吉祥物是k6 第二届是谁好难猜呀
+
+不上w0不改名 18:03:11
+哦我听懂了
+
+空樱 18:03:13
+[不支持的元素类型]@saba 🐟 
+
+空樱 18:03:25
+Can you understand Chinese？
+
+WORSTACCuracy 18:03:26
+哎呀别给画面
+
+笑哭黄豆回应了你的消息：<$L> 18:03:32
+Can you understand Chinese？
+
+幽蓝边界，San十Bing 18:04:53
+[不支持的元素类型]@saba 🐟 ？
+
+空樱 18:04:58
+If you can't，I will translate it into English
+
+WORSTACCuracy 18:05:17
+哎呀别给画面了
+
+(Removed from group chat)
+
+上下反享受者 18:13:00
+我把电脑哥踢了
+
+上下反享受者 18:13:01
+我受不了了
+
+上下反享受者 18:13:06
+太脑残了
+
+w@ 18:13:15
+正义制裁
+
+笑哭黄豆回应了你的消息：<$L> 18:13:16
+蚌埠住了
+
+鼠片，BR-2 18:13:18
+两遍
+
+笑哭黄豆回应了你的消息：<$L> 18:13:20
+正义制裁
+
+幽蓝边界，San十Bing 18:13:28
+电脑哥原来在吗
+
+w@ 18:13:37
+在啊
+
+鼠片，BR-2 18:13:40
+主要是裁不到真人有点麻烦
+
+w@ 18:13:42
+刚刚不是被围攻骂了吗
+
+幽蓝边界，San十Bing 18:13:46
+我一直因为电脑哥不在
+
+鼠片，BR-2 18:13:47
+架不住人家线下骚扰
+
+幽蓝边界，San十Bing 18:13:53
+哦哦我说谁那么神
+
+幽蓝边界，San十Bing 18:14:01
+原来是电脑哥
+
+笑哭黄豆回应了你的消息：<$L> 18:14:04
+下次他再骚扰我给你们表演真人快打。
+
+幽蓝边界，San十Bing 18:14:30
+我不敢打
+
+上下反享受者 18:14:44
+不要打架
+
+幽蓝边界，San十Bing 18:14:46
+？
+
+笑哭黄豆回应了你的消息：<$L> 18:14:48
+他骚扰到我头上我真给你们表演😡
+
+上下反享受者 18:14:51
+可以语言攻击
+
+w@ 18:14:52
+快乐吧唧
+
+幽蓝边界，San十Bing 18:15:02
+对
+
+幽蓝边界，San十Bing 18:15:21
+语音攻击最多教育一下
+
+w@ 18:15:30
+如果他线下闹事的话报警得了
+
+w@ 18:15:33
+别去打架
+
+w@ 18:15:48
+这个传播淫秽物品本来就可以报警吧
+
+笑哭黄豆回应了你的消息：<$L> 18:15:53
+对
+
+上下反享受者 18:16:24
+你要打架，他给你录下来，你赔得动吗，我有个朋友被绿了，冲过去揍了小三三拳赔了一万块
+
+WORSTACCuracy 18:16:25
+发现很多社会化程度低的人都喜欢拿R18内容装逼
+
+上下反享受者 18:16:29
+真人真事
+
+笑哭黄豆回应了你的消息：<$L> 18:16:41
+[不支持的元素类型]我无法选中
+
+鼠片，BR-2 18:16:49
+主要是本人难搞（
+
+鼠片，BR-2 18:16:57
+一般人都拿真人没办法
+
+👉你戳了戳流汗黄豆的78 18:17:13
+他啥时候去上理
+
+幽蓝边界，San十Bing 18:17:33
+网络上说说得了
+
+鼠片，BR-2 18:17:41
+又不能雇两个肌肉滴蜡熊守着
+
+幽蓝边界，San十Bing 18:17:46
+现实谁不想问电脑哥要片
+
+Stardust 18:18:01
+[不支持的元素类型]@WORSTACCuracy r18内容里面确实装着逼
+
+Stardust 18:18:03
+这倒是没说错
+
+幽蓝边界，San十Bing 18:18:09
+[不支持的元素类型]@笑哭黄豆回应了你的消息：<$L> 哦哦把这茬忘了
+
+鼠片，BR-2 18:18:12
+要么就是问他要片搜集证据给塞进去
+
+幽蓝边界，San十Bing 18:18:17
+这位有证书的
+
+juruojjl 18:29:37
+[不支持的元素类型] 
+
+juruojjl 18:31:55
+我说这群怎么99+了
+
+juruojjl 18:32:01
+原来在皮豆电脑哥
+
+心白-HW 18:32:42
+这么多人
+
+笑哭黄豆回应了你的消息：<$L> 18:34:20
+archived是谁
+
+笑哭黄豆回应了你的消息：<$L> 18:34:26
+突然加我好友
+```
+
+19 00 feel.
+
+The child cubercxm plays with his dad.
+
+His father wants to home to work.
+
+19 20 eat.
+
+```
+笑哭黄豆回应了你的消息：<$L> 18:34:20
+archived是谁
+
+笑哭黄豆回应了你的消息：<$L> 18:34:26
+突然加我好友
+
+WORSTACCuracy 18:36:19
+好多人啊
+
+茄子推荐乐曲排行榜 18:36:39
+几啊
+
+茄子推荐乐曲排行榜 18:36:52
+我在牛玩牛叫和dpq之间
+
+WORSTACCuracy 18:36:57
+[不支持的元素类型]鉴于qq空间背景大概是小号
+
+茄子推荐乐曲排行榜 18:37:04
+两边都好吓人
+
+WORSTACCuracy 18:37:09
+阴魂不散了，
+
+笑哭黄豆回应了你的消息：<$L> 18:37:10
+思考
+
+笑哭黄豆回应了你的消息：<$L> 18:37:17
+但是他加我也没说话
+
+笑哭黄豆回应了你的消息：<$L> 18:37:23
+还有一个叫f的
+
+WORSTACCuracy 18:38:09
+f是刚进群的
+
+WORSTACCuracy 18:38:14
+感觉真是阴魂不散了
+
+笑哭黄豆回应了你的消息：<$L> 18:38:31
+咋了所以
+
+空樱 18:38:46
+真是电脑哥？
+
+WORSTACCuracy 18:38:56
+有种那个味
+
+WORSTACCuracy 18:40:29
+有没有可能一切都是电脑哥的dpq靶机计划，细思鼻孔，，，
+
+笑哭黄豆回应了你的消息：<$L> 18:42:39
+我怎么记得
+
+笑哭黄豆回应了你的消息：<$L> 18:42:50
+f是电脑哥的telegram名字
+
+w@ 18:43:04
+f其实是fraq吧
+
+w@ 18:43:05
+阴魂不散
+
+WORSTACCuracy 18:43:05
+小号ddos
+
+笑哭黄豆回应了你的消息：<$L> 18:43:11
+不回估计就是了
+
+WORSTACCuracy 18:43:22
+这个群已经鬼魂上身了
+
+w@ 18:43:30
+这个群已经鬼魂上身了
+
+juruojjl 18:43:41
+好可怕
+
+空樱 18:43:56
+又不是群里不停发本子
+
+空樱 18:44:09
+你群又不缺这一个鬼魂
+
+WORSTACCuracy 18:44:29
+电脑哥复仇计划 episode.1
+
+WORSTACCuracy 18:44:46
+哦对，k6有进过这个群吗
+
+juruojjl 18:44:55
+一个幽灵，一个叫做电脑哥的幽灵，在dpq群上空飘荡
+
+轮椅梦想家 18:44:57
+[不支持的元素类型]太高了
+
+WORSTACCuracy 18:44:58
+我是小资历有无历史普及
+
+Euphoria 18:47:30
+[图片]
+
+Euphoria 18:47:49
+我说
+
+Euphoria 18:47:55
+上面这两个不会是他小号吧
+
+Euphoria 18:47:59
+这俩号都有点诡异
+
+WORSTACCuracy 18:48:09
+哇，看起来真是不像一个人呢
+
+WORSTACCuracy 18:49:52
+这群应该新提拔几个绿帽子
+
+笑哭黄豆回应了你的消息：<$L> 18:50:02
+我也觉得
+
+笑哭黄豆回应了你的消息：<$L> 18:50:11
+踢了吧
+
+笑哭黄豆回应了你的消息：<$L> 18:50:20
+批量加人
+
+w@ 18:50:43
+确认一下再踢吧
+
+笑哭黄豆回应了你的消息：<$L> 18:50:47
+[图片]
+
+笑哭黄豆回应了你的消息：<$L> 18:50:49
+我这也是
+
+WORSTACCuracy 18:51:05
+非电脑哥即bot
+
+WORSTACCuracy 18:51:34
+说不定人家现在已经在拿qq号找社工库tg开合了
+
+笑哭黄豆回应了你的消息：<$L> 18:51:55
+难蚌
+
+云云的瓷 18:52:48
+[图片]
+
+👉你戳了戳流汗黄豆的78 18:53:00
+盒不犯法吗
+
+云云的瓷 18:53:22
+为啥要加那么多好友
+
+WORSTACCuracy 18:53:32
+感觉对这个人 犯不犯法不重要
+
+云云的瓷 18:53:37
+如果每次能说上话打招呼就算了
+
+云云的瓷 18:53:43
+鸟都不鸟加啥
+
+w@ 18:54:03
+没加我
+
+w@ 18:54:05
+我比较幸运可能
+
+WORSTACCuracy 18:54:10
+标记领地中。。
+
+👉你戳了戳流汗黄豆的78 18:54:25
+不会一个个手动加吧
+
+👉你戳了戳流汗黄豆的78 18:54:32
+我还没收到消息
+
+WORSTACCuracy 18:54:43
+竟然不是脚本，有点不够电脑哥了
+
+Stardust 18:54:55
+我操我同意了才看你群
+
+上下反享受者 18:56:21
+你们加好友都这么随便的吗
+
+上下反享受者 18:56:29
+所以现在要踢who
+
+👉你戳了戳流汗黄豆的78 18:56:30
+你们加好友都这么随便的吗
+
+Stardust 18:56:45
+平时都没人加我的
+
+Stardust 18:56:49
+有就点了
+
+笑哭黄豆回应了你的消息：<$L> 18:57:15
+[不支持的元素类型]应该是f和achieved
+
+WORSTACCuracy 18:57:33
+不说话真可以飞机票了
+
+上下反享受者 18:58:11
+踢了
+
+👉你戳了戳流汗黄豆的78 18:58:16
+我还在搜人呢，已经提了
+
+上下反享受者 18:58:25
+要踢人艾特我
+
+上下反享受者 18:58:38
+有时候上班没空看
+
+WORSTACCuracy 18:58:58
+民主群聊👍🏻👍🏻
+
+上下反享受者 18:59:42
+进群直接乱加好友的一律默认电脑哥哈
+
+WORSTACCuracy 19:00:12
+你群有进群问题吗
+
+上下反享受者 19:00:32
+有啊
+
+上下反享受者 19:00:35
+说一首舞萌歌曲
+
+上下反享受者 19:01:13
+[图片]
+
+上下反享受者 19:01:14
+[图片]
+
+上下反享受者 19:01:15
+[图片]
+
+上下反享受者 19:01:19
+全有anime标签
+
+上下反享受者 19:01:23
+绝对是电脑个小号
+
+WORSTACCuracy 19:01:33
+找规律说是
+
+笑哭黄豆回应了你的消息：<$L> 19:04:00
+anime
+
+空樱 19:04:02
+已畏惧
+
+笑哭黄豆回应了你的消息：<$L> 19:04:07
+已畏惧
+
+juruojjl 19:04:14
+9月17日
+
+WORSTACCuracy 19:04:26
+不如 #yuzusoft
+
+上下反享受者 19:11:40
+我快速筛了一下，应该没有别的anime了
+
+上下反享受者 19:12:25
+我们也是快300人的群了
+
+上下反享受者 19:12:29
+一个k6
+
+上下反享受者 19:12:31
+一个电脑哥
+
+上下反享受者 19:12:34
+也就出了俩神人
+
+笑哭黄豆回应了你的消息：<$L> 19:12:45
+平均150人中有一个神人
+
+锦烨念酬 19:13:30
+[不支持的元素类型]我是滚木
+
+带欺诈师 19:13:42
+看笑了
+
+空樱 19:13:57
+k6群里没有
+
+空樱 19:14:01
+算野怪
+
+鼠片，BR-2 19:14:03
+?!木木!?
+
+鼠片，BR-2 19:14:08
+[不支持的元素类型]以前有
+
+带欺诈师 19:16:54
+对了
+
+带欺诈师 19:17:01
+今天打谁
+
+带欺诈师 19:17:18
+打那个sa一串吗
+
+鼠片，BR-2 19:17:27
+打什么？
+
+👉你戳了戳流汗黄豆的78 19:17:52
+打舞萌
+
+带欺诈师 19:18:04
+那个sa一串什么鱼什么的
+
+笑哭黄豆回应了你的消息：<$L> 19:18:11
+saba
+
+鼠片，BR-2 19:18:19
+sakana～
+
+笑哭黄豆回应了你的消息：<$L> 19:18:47
+[不支持的元素类型]@流汗黄豆回应了你的消息：<$L> 卧槽你诈尸了
+
+上下反享受者 19:18:53
+@技巧性☆ 
+
+上下反享受者 19:18:57
+你好
+
+鼠片，BR-2 19:19:07
+[不支持的元素类型]你这都谁跟谁（
+
+鼠片，BR-2 19:19:14
+怎么全变黄豆了
+
+笑哭黄豆回应了你的消息：<$L> 19:19:19
+黄豆家族
+
+笑哭黄豆回应了你的消息：<$L> 19:19:27
+新的模因病毒
+
+笑哭黄豆回应了你的消息：<$L> 19:19:37
+不会有人周中的时候把我认成流汗黄豆了吧？
+
+上下反享受者 19:19:47
+@技巧性☆ 进群麻烦发一下b50哦，刚刚群里出过一些事情，非常抱歉
+
+(removed)
+```
+
+<!-- Offline after joining -->
+
+<!-- qq prevents me to copy when I'm out? 
+
+And seems it auto removes the item or something.
+
+And, seems I could read some prev msgs.
+
+I guess I could think out of the box. -->
+
+<!-- Why would I spend time on these...
+
+Would it be a better path for me? -->
+
+19 40 Eat acbox group
+
+```
+sns, [6/26/26 7:32 PM]
+
+
+sns, [6/26/26 7:32 PM]
+好像群主
+
+sns, [6/26/26 7:32 PM]
+绝对是
+
+sns, [6/26/26 7:32 PM]
+？
+
+sns, [6/26/26 7:32 PM]
+骂我干什么
+
+sns, [6/26/26 7:32 PM]
+我不长这样
+
+sns, [6/26/26 7:32 PM]
+我难道很像这个吗？
+
+sns, [6/26/26 7:32 PM]
+你又不是没见过我
+
+sns, [6/26/26 7:32 PM]
+有病吧wokao
+
+sns, [6/26/26 7:32 PM]
+@LemonNekoTGBot 你评评理
+
+sns, [6/26/26 7:32 PM]
+不像
+
+sns, [6/26/26 7:32 PM]
+都怪你
+
+sns, [6/26/26 7:32 PM]
+我受不了了
+
+sns, [6/26/26 7:32 PM]
+评评理
+
+sns, [6/26/26 7:32 PM]
+没有任何贬低帖主的意思
+
+sns, [6/26/26 7:32 PM]
+我服了…
+
+sns, [6/26/26 7:32 PM]
+叠个甲先
+
+sns, [6/26/26 7:32 PM]
+delete your account
+
+sns, [6/26/26 7:32 PM]
+我生气了
+
+sns, [6/26/26 7:32 PM]
+箱子老师很 可爱的
+
+sns, [6/26/26 7:32 PM]
+Nya
+
+sns, [6/26/26 11:01 PM]
+头发颜色有点像（x
+
+sns, [6/26/26 11:01 PM]
+但是箱老师头发没有这么短（x
+
+sns, [6/26/26 11:01 PM]
+这不是超级低配版吗
+
+sns, [6/26/26 11:01 PM]
+不是，真像吗
+
+sns, [6/26/26 11:01 PM]
+她这头发一看就是染的
+
+sns, [6/26/26 11:01 PM]
+我头发这个颜色是原生态的
+
+sns, [6/26/26 11:01 PM]
+原装的
+
+sns, [6/26/26 11:01 PM]
+我没染过
+
+sns, [6/26/26 11:01 PM]
+我奶奶年轻的时候就这个发色
+
+sns, [6/26/26 11:01 PM]
+主要难道不是这个眼镜滑下来俯拍的姿势吗
+
+sns, [6/26/26 11:01 PM]
+主要是我看帖主也是学计算机的
+
+sns, [6/26/26 11:01 PM]
+也是mtf
+
+sns, [6/26/26 11:01 PM]
+这么巧
+
+sns, [6/26/26 11:01 PM]
+你可以看她🍠啊
+
+sns, [6/26/26 11:01 PM]
+截图上有ID
+
+sns, [6/26/26 11:01 PM]
+确实像，脸大一点的低配版本箱子
+
+sns, [6/26/26 11:01 PM]
+你换个眼镜
+
+sns, [6/26/26 11:01 PM]
+这个眼镜撞了
+
+sns, [6/26/26 11:01 PM]
+换什么
+
+sns, [6/26/26 11:01 PM]
+我喜欢金属框眼镜了
+
+sns, [6/26/26 11:01 PM]
+
+
+sns, [6/26/26 11:01 PM]
+这本书没啥用，不如换成codex for babies
+```
+
+20 00 converse. <!-- warau -->
+
+<!-- Dths grade 10: 依旧码农 (笑)
+
+(! ...)
+
+（将屏幕轻轻向内推...）
+
+不是。没啥。 -->
+
+20 20 feel.
+
+The dths one achieves 101 at level 10 so does his partner.
+
+Unlock door.
+
+<!-- 哇，都理论了
+
+太简单了
+
+要抓绝赞
+
+我就差一个门了
+
+我就解锁了一个 -->
+
+20 40 Complete area nanahira
+
+21 00 feel.
+
+Dths player discusses chemistry with his friend from lwjhs
+
+A problem on wechat vid platform on the dths player's phone
+
+Can caco3 turn into caoh2 in one step
+
+<!-- 但也没说是单选题啊 -->
+
+22 00 End the day w ももいろの鍵, ベノム, and はいよろこんで.
+
+27
+
+00 20 wish.
+
+The conclusion is...
+
+I would sit nearby, facing the opposite to maimais. 
+
+Loneliness results in distractions.
+
+<!-- the feeling of cinema? -->
+
+01 00 Read memories of 某麒です！
+
+01 40 reminisce.
+
+舞萌是改变人生的游戏。
+
+舞萌并没有给自己带来什么。人是特别 (<!-- stereo --> typical) 的人。但说到底是琐碎 (trivial) 的人。
+
+见到一些人。和一些人交谈。浏览群聊。聊天。获得一些访问权限。获得一些记忆与印象。获得一些认知。
+
+不一定的。
+
+开放互联网上也可以找到他们。可爱。珍贵。我知道这个世界上有哪些人。
+
+舞萌没有读过的任何重。
+
+但舞萌能让自己感受到世界的真切。
+
+没有这份真切是做不成任何事的。
+
+01 40 observe.
+
+I don't feel I could reduce telegram further. 
+
+But it's clear I should not have three hacker news on the front page, which I never read.
+
+<!-- yahnc
+
+hacker_news_feed
+
+hacker_news_zh -->
+
+03 20 wish.
+
+Days matter abliberated abliterated liberated?
+
+04 20 Reg humilityhq@pm.me
+
+Lots of ads and popups. Email verification.
+
+12 00 daydream.
+
+Phone screen with propagating colorful straight lines, pixelated. No capability of buying a new one. 
+
+Friends saying incomprehensible words. Distant. Yet warm. 
+
+It feels like reality. But they are dreams anyway. And I'm not too late.
+
+<!-- I would take ielts lessons and exams a few in a row. Let's see what happens. -->
+
+13 00 Launch group?: MAi Deluxe
+
+<!-- Count every ten min  -->
+
+Wiki. Resources. Liberation.
+
+Our existence is resistance.
+
+Be warm. Be strong. Be resilient.
+
+Find a pic of mai <!-- microsoft ai -->
+
+13 20 think <!-- wish -->.
+
+Humility:
+
+Quick patterns. Translate. Citation ext.
+
+Project leisure. Dict.
+
+Gnome ctrl c ctrl c poc?
+
+How well do libre gen dicts do
+
+14 20 Finish image processing and printing. 14 20 Buy six bottles of liquid glue, deli, rect output.
+
+I do have some, but they do not work well.
+
+14 40 wish.
+
+I guess I would take off the northface coat today. 
+
+Just take it easy.
+
+15 00 think.
+
+Instead of readme and readme jp.
+
+Create readme en, readme jp, and symlink.
+
+15 40 Prepare a sticker. 
+
+It fits, it seems.
+
+<!-- The law student (confirms it's telegram link and) reminds me that a telegram group might not be accessible to everyone.
+
+(I guess he knows clearly what it is. Just some argumentation tricks) 
+
+I hold. Many ppl ik do not join the qq group as well. Maybe they don't like it. Just give people another option. -->
+
+16 20 feel.
+
+The gloves might not differ from left or right. 
+
+But clearly one of them feels right.
+
+16 40 try maimai b50 sync bots.
+
+too hacky. it might work <!-- ca, proxy (mitm, like diving fish or lx) or qr login (impersonalization of a real machine, like awmc bot) -->, but the ux is always poor.
+
+19 00 reminisce.
+
+Seems humans' needs are fulfilled much faster than created...
+
+Well, that is a problem. 
+
+I think human beings transcend time. 
+
+So one doesn't have to suicide due to the constraints of one's time.
+
+19 00 converse.
+
+Young couple and their frnds. 
+
+<!-- 要玩吗。
+
+一个人玩，另一个人就玩不了了。
+
+现在没人排队。他玩完你就能玩了。
+
+他三首第一。他四首第三。
+
+那我们先玩那个吧。 -->
+
+19 20 feel.
+
+Some classmates from dtjhs just have hsee finished.
+
+Kids are dangerous...
+
+21 00 think.
+
+Google ai mode (search!): 
+
+最新最热 舞萌 meaning
+
+<!-- 21 00 dream.
+
+Can you profit if you know a stock will not change? Will decrease over time but very slowly? 
+
+Libre polymarket. -->
+
+21 20 converse.
+
+<!-- Two 3k girls
+
+你们是初中生吗
+
+A: （对...）
+
+B (from here): 应该是
+
+应该是。那就是初三？
+
+（笑）（捂嘴）...
+
+我们过完暑假...
+
+哦！那就是五年级！
+
+（笑）对...
+
+哦。那不问了。
+
+（笑）（好...）
+
+...
+
+要开始了
+
+(Programming) 没事。时间够！
+
+要没时间了！
+
+没事。这个可以自动选。
+
+(Warau, Goodbye)
+
+(Excited, goodbye) -->
+
+22 00 converse.
+
+<!-- 这家店有好多个店长诶
+
+只有我一个
+
+有一个老的，一个年轻的，还有一个你
+
+他们都是干活的
+
+东西拿好
+
+只有一个包
+
+你不是每天都来吧
+
+要休息的呀
+
+拜拜
+
+拜拜喵 -->
+
+22 00 End the day w 腐れ外道とチョコレゐト, ゴーゴー幽霊船, 乙女解剖, デッドマンズバラッド, 乙女解剖, and だれかの心臓になれたなら
+
+23 00 Read memories of chiffoncha on qzone.
+
+<!-- Not much. The timeline leads to 2019, yet inaccessible. Seems she sends a few posts in a year, with some visibility control.
+
+Qzone doesn't differ no content or unaccessible content sometimes, idk. Classic zhcn engineering. -->
+
+28
+
+00 00 Chat
+
+```
+f 19:20:56
+arkloop
+
+戚风小蛋糕 19:20:56
+我们已成功添加为好友，现在可以开始聊天啦～
+
+戚风小蛋糕 19:21:03
+[图片]
+
+f 23:37:50
+arkloop 状态如何
+
+最近一次更新似乎是上个月...
+
+ 23:38:16
+被 Memoh 拉去卖命了,实在是没有时间开发 Arkloop
+
+ 23:38:23
+这段时间太忙,也没人能帮我维护
+
+f 23:47:35
+arkloop.io mobile version qa
+
+- routing to zh when browser ua  en
+- horizontal scrolling 
+- weird line breaking
+- weird white space on top sometimes
+
+f 23:50:23
+well, qq is too slow at vid uploading 
+
+t.me/fira_tmp
+
+ 23:53:14
+i can't chat with this channel
+
+
+ 23:53:23
+不过我看到问题了,我马上去修
+
+ 23:53:47
+I see the issues. On it!
+```
+
+<!-- she joins the channel at 23 51 -->
+
+<!-- it might feel a bit too effortless to open an issue like that. but if anyone could open an issue easily, does it imply sth. i could not really open an issue on vscode, for example. perf is a deliberate tradeoff. features could be extensions. -->
+
+01 00 think.
+
+Workflow: void.
+
+Fire and discard. 
+
+Example: use skill hook. After msg, check if skills are needed, then discard (edit, as you do not need the rationale of a skill). If called, context is preserved.
+
+You might not remove a skill due to prompt caching.
+
+<!-- upd: just pre response, post response hooks. no need to fit them into msg edit abstraction (well you can). for example, you have skills (branch, append sth to main branch and continue from there. the main branch can be the second branch or comes later). you can have queue some prompts (post resp hooks w metadata for dedicated rendering.) you can set the state, if incomplete (req) or exited halfway (workflow), you can continue. -->
+
+01 40 think.
+
+Hide model info in three dot progressive disclosure. You can toggle it on if supported officially, download theming extensions, or write custom app override.
+
+Fade in a complete line like Google by default. Typing is noisy, esp when markdown is half finished. Just like vscode cursor style.
+
+02 40 <!-- surf zhihu --> Solve uee 2026 nationwide paper 1 math last problem. 
+
+Not hard it seems. But it takes time. Maybe my proof is flawed?
+
+Solution of sub p4: 
+
+If you have anything above x axis, looking back you will see f0 above, and if you apply that to -inf, it doesn't have anything above looking backward. Boom. 
+
+So you must be <= 0
+
+And from -inf, you will see everything from zero to inf is above. Apply. 
+
+For each point, everything on the right must be above. 
+
+That's the textbook definition of strict inc.
+
+<!-- I did not divide by x axis at first. I discuss like negative, 0 to 1, above 1. 0 to 1 are easy to kill. But only after I realize there is a constraint did I kill 1 and above. I did not consider the edges like exact 0 or exact 1 and static fn as well, but they are trivial -->
+
+<!-- idk how to formalize it. On spring uee I were stuck as well, even though I could describe in plain text, with terms like "the closest point of somewhere unreachable, approaching as close as possible" -->
+
+03 40 think.
+
+Typescript nominal typing.
+
+Key. Id.
+
+Obviously I don't wanna see key.123 when it should be an id. Even if they are just strings, even if I might not have runtime type check.
+
+15 40 sync memories. 16 20
+
+19 00 sync memories. ~~(19 20)~~ 20 00 <!-- sync a day at a time -->
+
+19 00 converse.
+
+<!-- 
+
+(law student to cubercxm 6k)
+
+你是想到 cubism 了吗
+
+(law student:) 我就是好奇, 很多人名字前面加一个 cuber
+
+哦, cuber, 玩魔方的人.
+
+cubism...
+
+cubibibibibism!
+
+ -->
+
+23 40 watch `GMBenjaminBok` on twitch for a while.
+
+chess puzzles. seems fun.
+
+29
+
+00 00 read `置身钉内` `读《置身钉内》后的一些感受`. self talk <!-- wish -->. 01 20
+
+importance and priority might be perp? <!-- they absolutely have strong statistical correlation, but you can really change the priority as you like. -->
+
+one is like the mass of an object (contextual invariant though)
+
+another is a point on the roadmap
+
+<!-- "dream" carries negative meaning, i would definitely not use it. imagine might be accurate, but it feels a bit boring compared w wish, and i could not always tell the difference, if i decide to adopt both for some reason. -->
+
+18 00 watch `South Africa v Canada | Round of 32 | FIFA World Cup 2026™ | Highlights` <!-- reminded by google doodles. -->
+
+it's on! 
+
+<!-- well, a bit weird. 144p opening screen, 1080p match. -->
+
+18 40 listen to `the battle of evermore (remaster)` by led zeppelin.
+
+mind blowing.
+
+<!-- the pro kid arrives! -->
+
+19 00 converse.
+
+<!-- 
+
+你是 cyehs 的吗?
+
+不是.
+
+yunoko: 不要和我哥讲话. 滚!
+
+(crowd:) frightened
+
+(yunoko selects a few chat history on wechat, searches and sends to her brother it seems)
+
+ -->
+
+20 00 feel.
+
+yunoko continues to play, and skips timer for the empty partner. so she can continue as single player. what a trick.
+
+21 00 converse.
+
+one <!-- who rarely comes --> claims to be the group admin and speaks fiercely to me and pulls off my headphone when i identify him (w his gf) as wmc and silently laugh to them.
+
+<!-- 
+
+你笑什么.
+
+你是 wmc.
+
+我不是 wmc. sbwmc.
+
+(warau) 你打 wm 吗.
+
+我打. ...
+
+(warau)
+
+我是群主. 我和你说...
+
+我 ...
+
+不要解释!
+
+我怀疑你不是群主.
+
+那你说谁! 谁是群主.
+
+你的名字和他对不上.
+
+(戴上耳机)
+
+耳机摘下来!
+
+(戴上耳机)
+
+ -->
+
+<!-- 
+
+HARU (star) 15k LOWE (star) 16k
+
+ -->
+
+quite strong. impressive!
+
+30
+
+16 20 <!-- hard --> refresh.
+
+<!-- 
+
+诶! 怎么有些要睡着的感觉.
+
+我撞墙会不会清醒一些.
+
+(hit a few times w moderate force)
+
+诶. 好像清醒一点了.
+
+ -->
+
+jul 2026
+
+01
+
+02 00 begin jul.
+
+update headings. sync zhihu. export telegram.
+
+02 40 watch `Brazil v Japan | Round of 32 | FIFA World Cup 2026™ | Highlights` `Germany v Paraguay | Round of 32 | FIFA World Cup 2026™ | Highlights`.
+
+clear, native, and exciting en narrative. professional!
 
 
 
 <!-- timebox, plan. -->
 
 <!-- organize. -->
+
+<!-- solve your own problem. -->
 
 <!--
 

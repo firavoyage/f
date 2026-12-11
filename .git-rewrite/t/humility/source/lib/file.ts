@@ -1,26 +1,13 @@
-/**
- * xdg is in js. no types. and no need to have types.
- * 
- * config maxNodeModuleJsDepth in tsconfig to normalize it
- */
 import desktop from '@folder/xdg';
 import { homedir } from 'node:os';
-import { join, dirname as dir } from 'node:path';
-import { writeFile, readFile, appendFile, mkdir, unlink } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { rm, writeFile, readFile, appendFile, mkdir, unlink, access } from 'node:fs/promises';
+import trash_lib from 'trash';
 
-const make_dir = handle(mkdir)
-const write_file = handle(writeFile)
-const read_file = handle(readFile)
-const append_file = handle(appendFile)
-const delete_file = handle(unlink)
+import { app_name, xdg } from 'lib/env';
 
-/**
- * errors
- */
-export const already_initialized = "already_initialized"
-export const not_initialized = "not_initialized"
-
-export const not_string = "not_string"
+// Errors
+export const non_string_content = "non string content"
 
 export const not_found = "not_found"
 export const permission_denied = "permission_denied"
@@ -50,22 +37,22 @@ export const invalid_input = "invalid_input"
 export const stale_network_file_handle = "stale_network_file_handle"
 
 const map = {
-  // --- File & Directory Existence ---
+  // File & Directory Existence
   ENOENT: not_found,
   EEXIST: already_exists,
 
-  // --- Permissions & Ownership ---
+  // Permissions & Ownership
   EACCES: permission_denied,
   EPERM: permission_denied,
   EROFS: read_only_filesystem,
 
-  // --- Path & Filename Formats ---
+  // Path & Filename Formats
   ENOTDIR: not_a_directory,
   EISDIR: is_a_directory,
   ENAMETOOLONG: invalid_filename,
   EINVAL: invalid_filename,
 
-  // --- Resource Exhaustion & Limits ---
+  // Resource Exhaustion & Limits
   ENOSPC: storage_full,
   EDQUOT: quota_exceeded,
   EFBIG: file_too_large,
@@ -73,32 +60,32 @@ const map = {
   ENFILE: other,
   ENOMEM: out_of_memory,
 
-  // --- State, Locks, & Concurrent Blocks ---
+  // State, Locks, & Concurrent Blocks
   EBUSY: resource_busy,
   ETXTBSY: executable_file_busy,
   EDEADLK: deadlock,
   EAGAIN: would_block,
   EWOULDBLOCK: would_block,
 
-  // --- Structural Directory Rules ---
+  // Structural Directory Rules
   ENOTEMPTY: directory_not_empty,
   EXDEV: other,
   ELOOP: filesystem_loop,
 
-  // --- Hard Drives & Physical Operations ---
+  // Hard Drives & Physical Operations
   EIO: other,
   ENODEV: not_found,
   ENXIO: not_found,
   ESPIPE: not_seekable,
 
-  // --- Streams, Pipes, & Buffers ---
+  // Streams, Pipes, & Buffers
   EPIPE: broken_pipe,
   EINTR: interrupted,
   ENOTCONN: not_connected,
   ESHUTDOWN: broken_pipe,
   ECONNRESET: connection_reset,
 
-  // --- Fallbacks ---
+  // Fallbacks
   ENOSYS: unsupported,
   ENOTSUP: unsupported,
   EFAULT: invalid_input,
@@ -106,182 +93,94 @@ const map = {
 }
 
 /**
- * state
+ * standardize_errors
  */
+export async function normalize<F extends (...args: any[]) => any>(fn: F) {
+  const _ = await handle(fn)
+  if (is_error(_)) {
+    if (has(map, _.code)) {
+      throw err({ type: map[_.code], message: _ })
+    }
 
-let is_initialized = false;
-let data_folder = ''
-let config_folder = ''
-let cache_folder = ''
-
-type non_empty_string = `${string}${any}`;
-
-// /**
-//  * todo: dry?
-//  */
-// type init = typeof init
-// type path = typeof path
-// type data = typeof data
-// type config = typeof config
-// type cache = typeof cache
-// type write = typeof write
-// type read = typeof read
-// declare global {
-//   var init: init
-//   var path: path
-//   var data: data
-//   var config: config
-//   var cache: cache
-//   var write: write
-//   var read: read
-// }
-
-/**
- * init paths
- * 
- * do not care whether it's valid
- */
-export function init({ name, xdg = true }: { name: non_empty_string, xdg?: boolean }) {
-  if (is_initialized) {
-    return err(already_initialized)
+    throw _
   }
 
-  is_initialized = true
-
-  if (xdg) {
-    const { data, config, cache } = desktop({ subdir: name })
-
-    data_folder = data
-    config_folder = config
-    cache_folder = cache
-  } else {
-    const home = homedir()
-
-    data_folder = join(home, `.${name}`, 'data')
-    config_folder = join(home, `.${name}`, 'config')
-    cache_folder = join(home, `.${name}`, 'cache')
-  }
+  return _
 }
 
-export function path(...args) {
+export function home(...args: string[]) {
+  return join(homedir(), ...args)
+}
+
+export function path(...args: string[]) {
   return join(...args)
 }
 
-export function data(...args) {
-  if (!is_initialized) {
-    return err(not_initialized)
-  }
+export function data(...args: string[]) {
+  const data_folder = xdg ? desktop({ subdir: app_name }).data : home(`.${app_name}`, 'data')
+
   return join(data_folder, ...args)
 }
 
-export function config(...args) {
-  if (!is_initialized) {
-    return err(not_initialized)
-  }
+export function config(...args: string[]) {
+  const config_folder = xdg ? desktop({ subdir: app_name }).config : home(`.${app_name}`, 'config')
+
   return join(config_folder, ...args)
 }
 
-export function cache(...args) {
-  if (!is_initialized) {
-    return err(not_initialized)
-  }
+export function cache(...args: string[]) {
+  const cache_folder = xdg ? desktop({ subdir: app_name }).cache : home(`.${app_name}`, 'cache')
+
   return join(cache_folder, ...args)
 }
 
 /**
  * (over) write a file
+ * 
+ * no content = touch
  */
-export async function write({ path, content }): Promise<result<void>> {
-  /**
-   * todo: handle errors
-   * 
-   * e.g. illegal character, path too long, etc.
-   */
-
-  /**
-   * create path if needed
-   */
-  const make_dir_result = await make_dir(dir(path), { recursive: true });
-  if (is_error(make_dir_result)) {
-    if (has(map, make_dir_result.code)) {
-      return err({ type: map[make_dir_result.code], message: make_dir_result })
-    }
-  }
-
-  const write_file_result = await write_file(path, content, 'utf8');
-  if (is_error(write_file_result)) {
-    if (has(map, write_file_result.code)) {
-      return err({ type: map[write_file_result.code], message: write_file_result })
-    }
-  }
-
-  return write_file_result
+export async function write(path: string, content: string = '') {
+  await normalize(() => mkdir(dirname(path), { recursive: true }))
+  await normalize(() => writeFile(path, content, 'utf8'))
 }
 
 /**
  * read a file
- * 
- * use object params anyway for consistency, 
- * even though there is only one param currently
  */
-export async function read({ path }) {
-  /**
-   * todo: handle errors
-   * 
-   * e.g. not_found
-   * 
-   * handle non string files (?)
-   */
-
-  const content = await read_file(path, 'utf8');
-
-  if (is_error(content)) {
-    /**
-     * todo
-     * 
-     * - invalid filename does not work well, whether node or sys. rather check in ts.
-     * - fact check the mappings, rather resolve to others than having an incorrect mapping
-     */
-    if (has(map, content.code)) {
-      return err({ type: map[content.code], message: content })
-    }
-  }
+export async function read(path: string) {
+  const content = await normalize(() => readFile(path, 'utf8'))
 
   return content
 }
 
-export async function append({ path, content }) {
-  await append_file(path, content)
+export async function append(path: string, content: string) {
+  await normalize(() => appendFile(path, content))
 }
 
-export async function edit({ path, find, replace }) {
-  /**
-   * todo
-   * 
-   * perf: positional replace, memory efficient.
-   * 
-   * more edit modes
-   * 
-   * regex
-   * 
-   * replace or replace all
-   */
-
-  const content = await read({ path })
-
+/**
+ * todo
+ * 
+ * perf: positional replace, memory efficient.
+ * 
+ * more edit modes
+ * 
+ * regex
+ * 
+ * replace or replace all
+ */
+export async function edit(path: string, search: string, replace: string) {
+  const content = await read(path)
   if (typeof content != 'string') {
-    return err(not_string)
-  } 
+    throw err(non_string_content)
+  }
 
-  const updated_content = content.replaceAll(find, replace)
+  const updated_content = content.replaceAll(search, replace)
 
-  return await write({ path, content: updated_content })
+  await write(path, updated_content)
 }
 
 /**
  * remove a file
- * 
- * delete is reserved by ts
  * 
  * todo
  * 
@@ -291,15 +190,44 @@ export async function edit({ path, find, replace }) {
  * 
  * do i { path, options } or path, { options }? others?
  */
-export async function remove({ path }): Promise<result<void>> {
-  const _ = await delete_file(path)
-
+export async function remove(path: string, { can_non_exist = false }: { can_non_exist?: boolean } = {}): Promise<Result<void>> {
+  // must_exist = true // implicit true is somewhat inconsistent
+  _ = await handle(() => unlink(path))
   if (is_error(_)) {
     if (has(map, _.code)) {
-      return err({ type: map[_.code], message: _ })
+      if (map[_.code] == not_found && can_non_exist) {
+        return;
+      }
+      throw err({ type: map[_.code], message: _ })
     }
-  }
 
-  return _
+    throw _
+  }
 }
 
+export async function does_exist(path: string) {
+  _ = await handle(() => access(path))
+  if (is_error(_)) {
+    return false
+  }
+  return true
+}
+
+export async function clear(path: string) {
+  await normalize(() => rm(path, { recursive: true, force: true }))
+}
+
+export async function trash(path: string, { can_non_exist = false }) {
+  _ = await handle(() => trash_lib(path, { glob: false }))
+  if(is_error(_)){
+    if (has(map, _.code)) {
+      if (map[_.code] == not_found && can_non_exist) {
+        return;
+      }
+
+      throw err({ type: map[_.code], message: _ })
+    }
+        
+    throw _
+  }
+}

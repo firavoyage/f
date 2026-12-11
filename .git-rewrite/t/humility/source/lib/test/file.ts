@@ -1,21 +1,25 @@
+import { write, read, data, append, edit, remove, clear } from 'lib/file';
 // import * as file from 'lib/file';
 // use(file)
 
-import { write, read, data, append, edit, remove } from 'lib/file';
+log(await handle(() => clear(data())))
 
-// console.log(write, read)
+log(await handle(() => write(data('test'), 'foo \n')))
 
-await write({ path: data('test'), content: 'foo \n' })
+log(await handle(() => append(data('test'), 'bar foo')))
 
-await append({ path: data('test'), content: 'bar foo' })
+log(await handle(() => edit(data('test'), 'foo', 'hello')))
 
-await edit({ path: data('test'), find: 'foo', replace: 'hello' })
+// await remove(data('test') )
+log(await handle(() => read(data('test'))))
 
-// await remove({ path: data('test') })
-log(await read({ path: data('test') }))
+const foo = await handle(() => remove(data('nonexisting')))
+if (is_error(foo)) {
+  log('removing a nonexisting file errs as expected')
+}
 
-let foo = await remove({ path: data('nonexisting') })
+const bar = await handle(() => remove(data('nonexisting'), { can_non_exist: true }))
 
-if(is_error(foo)){
-  log(foo)
+if (!is_error(bar)) {
+  log('can non exist flag works')
 } 
