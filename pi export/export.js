@@ -24,10 +24,12 @@ const { promisify } = require("node:util");
 // ---------------------------------------------------------------------------
 
 const SESSIONS_DIR = process.env.PI_SESSION_DIR || join(homedir(), ".pi/agent/sessions");
-const OUTPUT_DIR = "/home/fira/Documents/nonexisting";
+const OUTPUT_DIR = "/home/fira/Documents/f/drafts";
+// const OUTPUT_DIR = "/home/fira/Documents/tmp";
 
 const EXPORT_JSONL = true;
-const EXPORT_HTML = true;
+const EXPORT_HTML = false;
+// const EXPORT_HTML = true;
 const OVERWRITE = true;
 const PI_BIN = process.env.PI_BIN || "pi";
 
