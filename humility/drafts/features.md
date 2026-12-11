@@ -121,16 +121,15 @@ appearance # combine general, appearance, and behavior to reduce mental overhead
 
   stream replies = true # later
   show only completed paragraphs = true # later
-  fade in = true # later
+  fade in = false # later
 
-  auto scroll on send: put your message on top | put your message on bottom | scroll to end of reply | off
-  auto scroll to bottom on open thread = off
-# keyboard shortcuts
-# devices # later
+  auto scroll on send: put your message on top | put your message on bottom | scroll to bottom of reply | off
+  auto scroll to bottom of thread on open = off
 customization
   model
   reasoning effort
   # instructions
+  # preset of instructions (personal info, tone, specific aspects)
 
   # memory
 
@@ -142,12 +141,14 @@ customization
     charts and diagrams in chat
     create and edit files
   knowledge # later, general on demand instructions, name desc and details
-notifications # later
 providers
   chat
   web search
   # specific model by use case
-plugins # later, specific highly powerful extensions
+devices # later
+plugins # later, specific powerful extensions
+notifications # later
+keyboard shortcuts
 ```
 
 global search
@@ -183,6 +184,8 @@ on web, you may attach `last` attr to the last msg, have plenty (1dvh) margin bo
 vim
 
 ```
+# extension/web/vim
+
 esc to blur
 i to focus prompt if document active element isnt of field tag
 
@@ -199,6 +202,10 @@ settings
 zen mode
 
 ```
+# extension/web/zen mode
+
+hide titlebar
+
 hide sidebar, message controls, and attach/options on prompt field, unless hover or focused
 
 hide scrollbar on chat
@@ -779,6 +786,8 @@ now -> timestamp
 format ...
 ```
 
+schedule
+
 generate
 
 ```
@@ -939,7 +948,13 @@ later
 
 later
 
-# refactor note from version 0
+# note on scope
+
+personal project.
+
+be pragmatic and straightforward.
+
+# note on refactor from version 0
 
 the last version of source is on `archive/0.17`.
 
