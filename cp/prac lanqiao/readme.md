@@ -18,6 +18,12 @@ take samples and find properties (e.g. stability)
 
 # wonderings
 
+11 nov 2026 b
+
+the greedy approach
+
+(or the greedy proof)
+
 # skipped
 
 # upsolved
