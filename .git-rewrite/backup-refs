@@ -1,0 +1,7 @@
+4bbc40e31b21d3704ba1a76a3885f1ba9fe42556 commit	refs/heads/master
+33ac1b8ed37b946e6e9f10207c30e3f54a8ad8bd commit	refs/heads/temp_copy_intercept
+b8cdcfbd15cad8de66b739b828d9dbebc94b8a02 commit	refs/heads/useless_test_branch
+4bbc40e31b21d3704ba1a76a3885f1ba9fe42556 commit	refs/remotes/a/master
+4bbc40e31b21d3704ba1a76a3885f1ba9fe42556 commit	refs/remotes/e/master
+bbcc6f146839db37ada409e9cf62670e1c809180 commit	refs/remotes/g/master
+abd667d9c1df3ec2da43594fe16d6fd9b45e742c commit	refs/remotes/l/master
