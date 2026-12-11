@@ -861,7 +861,7 @@ abort: {current: () => abort if possible}
 thread
 
 ```
-build path: thread -> message id[]
+build path: thread -> message id[] # exclude root
 
 build context: thread -> "messages" for oai compatible api
 

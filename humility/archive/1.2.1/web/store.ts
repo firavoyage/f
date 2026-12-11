@@ -1,0 +1,465 @@
+// global web state, actions, and broadcast handling.
+
+import { create } from 'zustand'
+import { connect, perform } from 'utility/web/websocket'
+import { empty_thread, find_parent } from 'web/thread'
+
+export type web_route = { view: 'chat'; thread_id?: id } | { view: 'files'; path?: string }
+
+export type search_mode = 'files' | 'commands' | 'messages' | 'threads'
+
+export type web_state = {
+  route: web_route
+
+  thread_index: thread_index
+  thread_id: id | undefined
+  thread: thread | undefined
+  is_active: boolean
+  is_loading: boolean
+
+  files: string[]
+  file_root: string
+  file_path: string | undefined
+  file_content: string | undefined
+
+  sidebar_open: boolean
+  theme: 'light' | 'dark' | 'system'
+  model: string
+  drafts: Record<string, string>
+  collapsed_folders: Record<string, boolean>
+
+  search_open: boolean
+  search_mode: search_mode
+  search_query: string
+  search_insert: boolean
+
+  settings_open: boolean
+
+  prompt_open: boolean
+  prompt_title: string
+  prompt_value: string
+  prompt_apply: ((value: string) => void) | undefined
+}
+
+let storage_key = 'humility'
+
+export let use_store = create<web_state>(() => ({
+  route: { view: 'chat' },
+  thread_index: {},
+  thread_id: undefined,
+  thread: undefined,
+  is_active: false,
+  is_loading: false,
+  files: [],
+  file_root: '',
+  file_path: undefined,
+  file_content: undefined,
+  sidebar_open: true,
+  theme: 'system',
+  model: '',
+  drafts: {},
+  collapsed_folders: {},
+  search_open: false,
+  search_mode: 'files',
+  search_query: '',
+  search_insert: false,
+  settings_open: false,
+  prompt_open: false,
+  prompt_title: '',
+  prompt_value: '',
+  prompt_apply: undefined,
+}))
+
+export function get_state() {
+  return use_store.getState()
+}
+
+export function set_state(patch: Partial<web_state>) {
+  use_store.setState(patch)
+}
+
+// --- broadcast handlers
+
+function update_thread_info(payload: { thread_id: id; thread_info: thread_info }) {
+  set_state({ thread_index: { ...get_state().thread_index, [payload.thread_id]: payload.thread_info } })
+}
+
+function update_thread(payload: { thread_id: id; thread: thread }) {
+  if (get_state().thread_id != payload.thread_id) return
+  set_state({ thread: payload.thread })
+}
+
+function update_tree(payload: { thread_id: id; tree: thread['tree'] }) {
+  let { thread_id, thread } = get_state()
+  if (thread_id != payload.thread_id || !thread) return
+  set_state({ thread: { ...thread, tree: payload.tree } })
+}
+
+function update_message(payload: { thread_id: id; message_id: id; message?: message }) {
+  let { thread_id, thread } = get_state()
+  if (thread_id != payload.thread_id || !thread) return
+
+  let messages = { ...thread.messages }
+
+  if (payload.message) messages[payload.message_id] = payload.message
+  else delete messages[payload.message_id]
+
+  set_state({ thread: { ...thread, messages } })
+}
+
+function append_message(payload: { thread_id: id; message_id: id; delta: Record<string, string> }) {
+  let { thread_id, thread } = get_state()
+  if (thread_id != payload.thread_id || !thread) return
+
+  let message = thread.messages[payload.message_id]
+  if (!message) return
+
+  let updated = { ...message } as Record<string, any>
+  for (let [key, value] of Object.entries(payload.delta)) {
+    updated[key] = (updated[key] ?? '') + value
+  }
+
+  set_state({ thread: { ...thread, messages: { ...thread.messages, [payload.message_id]: updated as message } } })
+}
+
+function set_thread_active(payload: { thread_id: id; is_active: boolean }) {
+  if (get_state().thread_id != payload.thread_id) return
+  set_state({ is_active: payload.is_active })
+}
+
+// --- routing
+
+export function parse_route(pathname: string): web_route {
+  let parts = pathname.split('/').filter(Boolean)
+
+  if (parts[0] == 'files') {
+    let path = parts.slice(1).map(decodeURIComponent).join('/')
+    return { view: 'files', path: path || undefined }
+  }
+
+  if (parts[0] == 'c' && parts[1]) return { view: 'chat', thread_id: parts[1] }
+
+  return { view: 'chat' }
+}
+
+export function route_path(route: web_route) {
+  if (route.view == 'files') {
+    if (!route.path) return '/files'
+    return '/files/' + route.path.split('/').map(encodeURIComponent).join('/')
+  }
+
+  return route.thread_id ? `/c/${route.thread_id}` : '/'
+}
+
+export function navigate(path: string) {
+  if (location.pathname == path) return
+  history.pushState({}, '', path)
+  sync_route()
+}
+
+function sync_route() {
+  let route = parse_route(location.pathname)
+  set_state({ route })
+
+  if (route.view == 'chat') {
+    open_thread(route.thread_id)
+  } else {
+    set_state({ thread_id: undefined, thread: undefined, is_active: false })
+    open_file(route.path)
+  }
+}
+
+// --- threads
+
+let subscribed: id | undefined
+
+export async function open_thread(thread_id?: id) {
+  if (subscribed && subscribed != thread_id) {
+    let previous = subscribed
+    subscribed = undefined
+    perform('unsubscribe', { thread_id: previous }).catch(() => {})
+  }
+
+  if (!thread_id) {
+    set_state({ thread_id: undefined, thread: undefined, is_active: false })
+    return
+  }
+
+  if (get_state().thread_id == thread_id && get_state().thread) return
+
+  set_state({ thread_id, thread: undefined, is_loading: true })
+
+  try {
+    await perform('subscribe', { thread_id })
+    subscribed = thread_id
+    let thread = await perform('read_thread', { thread_id })
+    if (get_state().thread_id != thread_id) return
+    set_state({ thread, is_loading: false })
+  } catch {
+    set_state({ is_loading: false })
+  }
+}
+
+export function draft_key(thread_id = get_state().thread_id) {
+  return thread_id ?? 'new'
+}
+
+export function set_draft(value: string, thread_id = get_state().thread_id) {
+  let key = draft_key(thread_id)
+  set_state({ drafts: { ...get_state().drafts, [key]: value } })
+  save_local()
+}
+
+export function insert_draft(text: string) {
+  let key = draft_key()
+  let current = get_state().drafts[key] ?? ''
+  set_draft(current ? `${current} ${text}` : text)
+}
+
+export async function send(content: string) {
+  content = content.trim()
+  if (!content) return
+
+  let { thread_id, model, is_active } = get_state()
+  let previous_key = draft_key(thread_id)
+
+  if (!thread_id) {
+    let thread = empty_thread()
+    thread.options = { model: model || undefined }
+    let id = (await perform('create_thread', { thread, info: { title: title_from(content) } })) as id
+    history.pushState({}, '', `/c/${id}`)
+    set_state({ route: { view: 'chat', thread_id: id } })
+    await open_thread(id)
+    thread_id = id
+  }
+
+  let drafts = { ...get_state().drafts }
+  delete drafts[previous_key]
+  delete drafts[thread_id]
+  set_state({ drafts })
+  save_local()
+
+  let timeout = 1000 * 60 * 60
+  if (is_active) perform('queue_message', { thread_id, content }, timeout).catch(() => {})
+  else perform('send_message', { thread_id, content }, timeout).catch(() => {})
+}
+
+export function edit(message_id: id, content: string) {
+  let { thread_id, thread } = get_state()
+  if (!thread_id || !thread) return
+
+  let parent = find_parent(thread, message_id) ?? 0
+  perform('edit_message', {
+    thread_id,
+    parent_message_id: parent,
+    message: { type: 'message', role: 'user', content, created_at: Date.now() },
+  }, 1000 * 60 * 60).catch(() => {})
+}
+
+export function retry(message_id: id) {
+  let { thread_id, thread } = get_state()
+  if (!thread_id || !thread) return
+
+  let parent = find_parent(thread, message_id)
+  if (parent == undefined) return
+
+  perform('retry_reply', { thread_id, parent_message_id: parent }, 1000 * 60 * 60).catch(() => {})
+}
+
+export async function branch(message_id: id) {
+  let { thread_id } = get_state()
+  if (!thread_id) return
+
+  let new_thread_id = (await perform('branch_thread', { thread_id, last_message_id: message_id })) as id
+  if (new_thread_id) navigate(`/c/${new_thread_id}`)
+}
+
+export async function branch_and_send(parent_id: node, content: string) {
+  let { thread_id } = get_state()
+  if (!thread_id) return
+
+  let new_thread_id = (await perform('branch_thread', { thread_id, last_message_id: parent_id })) as id
+  if (!new_thread_id) return
+
+  history.pushState({}, '', `/c/${new_thread_id}`)
+  set_state({ route: { view: 'chat', thread_id: new_thread_id } })
+  await open_thread(new_thread_id)
+  await send(content)
+}
+
+export function focus_version(message_id: id) {
+  let { thread_id } = get_state()
+  if (!thread_id) return
+  perform('focus_message', { thread_id, message_id }).catch(() => {})
+}
+
+
+export function abort() {
+  let { thread_id } = get_state()
+  if (!thread_id) return
+  perform('abort_thread', { thread_id }).catch(() => {})
+}
+
+export function rename_thread(thread_id: id, title: string) {
+  perform('rename_thread', { thread_id, title }).catch(() => {})
+}
+
+export function move_thread(thread_id: id, folder: string) {
+  perform('move_thread', { thread_id, folder }).catch(() => {})
+}
+
+export function pin_thread(thread_id: id) {
+  perform('pin_thread', { thread_id }).catch(() => {})
+}
+
+export function archive_thread(thread_id: id) {
+  perform('archive_thread', { thread_id }).catch(() => {})
+}
+
+export function delete_thread(thread_id: id) {
+  perform('delete_thread', { thread_id }).catch(() => {})
+  if (get_state().thread_id == thread_id) navigate('/')
+}
+
+export function toggle_folder(folder: string) {
+  let collapsed = { ...get_state().collapsed_folders, [folder]: !get_state().collapsed_folders[folder] }
+  set_state({ collapsed_folders: collapsed })
+  save_local()
+}
+
+// --- files
+
+export async function refresh_files(root?: string) {
+  try {
+    let result = await perform('list_files', { root })
+    set_state({ files: result.files, file_root: result.root })
+  } catch {
+    set_state({ files: [], file_root: root ?? '' })
+  }
+}
+
+export async function open_file(path?: string) {
+  set_state({ file_path: path, file_content: undefined })
+  if (!path) return
+
+  try {
+    let result = await perform('read_file', { root: get_state().file_root, path })
+    if (get_state().file_path != path) return
+    set_state({ file_content: result.content })
+  } catch (error) {
+    set_state({ file_content: `error: ${error}` })
+  }
+}
+
+// --- ui
+
+export function toggle_sidebar() {
+  set_state({ sidebar_open: !get_state().sidebar_open })
+  save_local()
+}
+
+export function set_theme(theme: web_state['theme']) {
+  set_state({ theme })
+  apply_theme(theme)
+  save_local()
+}
+
+export function apply_theme(theme: web_state['theme']) {
+  let resolved = theme
+  if (theme == 'system') resolved = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  document.documentElement.setAttribute('theme', resolved)
+}
+
+export function set_model(model: string) {
+  set_state({ model })
+  save_local()
+
+  let { thread_id, thread } = get_state()
+  if (thread_id && thread) {
+    perform('update_thread', { thread_id, thread: { ...thread, options: { ...thread.options, model } } }).catch(() => {})
+  }
+}
+
+export function open_settings() {
+  set_state({ settings_open: true })
+}
+
+export function close_settings() {
+  set_state({ settings_open: false })
+}
+
+export function open_search(mode: search_mode, query = '', insert = false) {
+  set_state({ search_open: true, search_mode: mode, search_query: query, search_insert: insert })
+}
+
+export function close_search() {
+  set_state({ search_open: false, search_query: '', search_insert: false })
+}
+
+export function open_prompt(title: string, value: string, apply: (value: string) => void) {
+  set_state({ prompt_open: true, prompt_title: title, prompt_value: value, prompt_apply: apply })
+}
+
+export function close_prompt() {
+  set_state({ prompt_open: false, prompt_apply: undefined })
+}
+
+// --- persist and init
+
+export function title_from(content: string) {
+  return content.trim().split('\n')[0].slice(0, 65)
+}
+
+function read_local() {
+  try {
+    let raw = localStorage.getItem(storage_key)
+    if (!raw) return
+    let data = JSON.parse(raw)
+    set_state({
+      sidebar_open: data.sidebar_open ?? true,
+      theme: data.theme ?? 'system',
+      model: data.model ?? '',
+      collapsed_folders: data.collapsed_folders ?? {},
+      drafts: data.drafts ?? {},
+    })
+  } catch {}
+}
+
+function save_local() {
+  let { sidebar_open, theme, model, collapsed_folders, drafts } = get_state()
+  try {
+    localStorage.setItem(storage_key, JSON.stringify({ sidebar_open, theme, model, collapsed_folders, drafts }))
+  } catch {}
+}
+
+let started = false
+
+export function init() {
+  if (started) return
+  started = true
+
+  read_local()
+  apply_theme(get_state().theme)
+
+  connect({
+    update_thread_info,
+    update_thread,
+    update_tree,
+    update_message,
+    append_message,
+    set_thread_active,
+  })
+
+  perform('read_thread_index', {}, 30000)
+    .then((thread_index) => set_state({ thread_index }))
+    .catch(() => {})
+
+  perform('list_files', {}, 60000)
+    .then((result) => set_state({ files: result.files, file_root: result.root }))
+    .catch(() => {})
+
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => apply_theme(get_state().theme))
+
+  window.addEventListener('popstate', sync_route)
+  sync_route()
+}
