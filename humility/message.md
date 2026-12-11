@@ -56,6 +56,6 @@ read drafts/features.md. build the foundation of source, like declare global typ
 
 ---
 
-read drafts/features.md. implement the plan. do not ask questions. whenever ambiguous, prefer smaller scope and simpler code. write `source/local/` to simulate a client and test actions. you may inspect `~/.humility`. env `openrouter, exa` exists.
+read drafts/features.md. implement the full plan. do not read any archive or legacy. do not ask questions. whenever ambiguous, prefer smaller scope and simpler code. write `action/test/(action name).ts` to test each, just check its most basic usage. actions will load data from `backend/state`, which gives in memory data or loads from disk. write `source/local/` to simulate a ws client and test actions. you may inspect `~/.humility`. env `openrouter, exa` exists.
 
 ---

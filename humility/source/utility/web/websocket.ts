@@ -4,8 +4,8 @@ let { stringify, parse } = JSON
 
 let default_endpoint = 'ws://localhost:8192/api/ws'
 let default_retry_delay = 1000
-let default_max_jitter = 1000
-let default_action_timeout = 1000
+let default_max_jitter = 0
+let default_action_timeout = 120000
 
 type connect_options = {
   endpoint?: string
