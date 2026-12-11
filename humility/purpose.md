@@ -2586,4 +2586,11 @@ it costs no money (ds flash), takes no time, and has strictly positive impact (i
 
 it's just game changing. and i can go anyway. any way to make it work.
 
+cheaper than maimai. lol.
+
 ---
+
+it absolutely inspected archives! didnt it.
+
+---
+

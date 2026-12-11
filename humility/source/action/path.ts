@@ -15,7 +15,7 @@ export let automation_index_file = data('automation', 'index')
 
 export let auth_file = config('auth')
 export let config_file = config('config')
-export let env_file = config('env')
+export let env_file = config('env.yaml')
 export let settings_file = config('chat', 'settings')
 
 export let model_index_file = cache('chat', 'model_index')

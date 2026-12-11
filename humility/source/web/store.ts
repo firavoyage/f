@@ -221,6 +221,7 @@ export async function send(content: string) {
   if (!content) return
 
   let { thread_id, model, is_active } = get_state()
+  let previous_key = draft_key(thread_id)
 
   if (!thread_id) {
     let thread = empty_thread()
@@ -232,7 +233,11 @@ export async function send(content: string) {
     thread_id = id
   }
 
-  set_draft('', thread_id)
+  let drafts = { ...get_state().drafts }
+  delete drafts[previous_key]
+  delete drafts[thread_id]
+  set_state({ drafts })
+  save_local()
 
   let timeout = 1000 * 60 * 60
   if (is_active) perform('queue_message', { thread_id, content }, timeout).catch(() => {})

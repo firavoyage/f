@@ -73,4 +73,10 @@ just a fixed list that calls the same store actions as the ui. no command regist
 - `action/file.ts` added, plus the action name in `type.ts`, `action/index.ts`, `backend/init.ts`.
 - `generate_reply` now broadcasts `append_message` while streaming, throttled to one flush per 100ms.
   the final `update_message` still sends the whole message, so the throttle only affects smoothness.
+- `broadcast_thread` dropped every local client. it excluded a client when `client.machine_id != machine_id`,
+  but local clients have `machine_id == undefined` and local actions broadcast with `machine_id == undefined`,
+  so `undefined != undefined` was false and nothing was sent. no message, tree, or stream update ever
+  arrived live; a refresh read the state back from disk. now a client is always included unless it is the
+  remote that originated the broadcast.
+- `env_file` is `config/env.yaml`, which is where the keys actually live (the path used to be `config/env`).
 - nothing else in the backend changed.

@@ -3,7 +3,7 @@
 import { randomUUID } from 'node:crypto'
 import { parse } from 'yaml'
 import { read } from 'utility/file'
-import { build_context } from 'utility/thread'
+import { build_context, build_path } from 'utility/thread'
 import { generate_openai_stream } from 'utility/generate'
 import { env_file } from 'action/path'
 import {
@@ -110,7 +110,7 @@ export function create_message(payload: {
   if (!thread) return
 
   let message_id = payload.message_id ?? randomUUID()
-  let parent_id = payload.parent_id ?? thread.tree[0]?.focus ?? 0
+  let parent_id = payload.parent_id ?? build_path(thread).at(-1) ?? 0
   let message = normalize_message(
     payload.message ?? { content: payload.content ?? '', role: payload.role ?? 'user' },
   )

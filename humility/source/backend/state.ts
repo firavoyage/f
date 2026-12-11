@@ -135,7 +135,7 @@ export function broadcast_thread(
   let clients = new Set<ws_client>()
 
   for (let client of state.subscribers[thread_id] ?? []) {
-    if (client.machine_id != machine_id) clients.add(client)
+    if (client.machine_id == undefined || client.machine_id != machine_id) clients.add(client)
   }
 
   broadcast_clients(clients, action, payload)
