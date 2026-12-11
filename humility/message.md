@@ -56,6 +56,6 @@ read drafts/features.md. build the foundation of source, like declare global typ
 
 ---
 
-implement the plan. do not ask questions. whenever ambiguous, prefer smaller scope and simpler code.
+read drafts/features.md. implement the plan. do not ask questions. whenever ambiguous, prefer smaller scope and simpler code.
 
 ---

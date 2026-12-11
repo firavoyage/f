@@ -2547,3 +2547,19 @@ i thought ive read "usually"!
 interesting, unusually is a word for praise, that means "exceptionally". and it's not about frequency.
 
 ---
+
+doesnt expect them to use sync file op or build xdg desktop manually.
+
+maybe legacy reference really pollute its brain.
+
+> init_desktop (manual XDG, no @folder/xdg typing gap)
+
+> Verification: tsc reports no errors in source/ (only pre-existing script/color palette.ts errors)
+
+maybe it's too weak. or maybe "never".
+
+> skip git, linting, or typecheck by default.
+
+fine. it absolutely works. it's even human readable. how could i demand more?
+
+---

@@ -32,6 +32,8 @@ define types to be clear, not to be safe.
 
 never try to fix types or use assertions. it's ts design flaw, not yours.
 
+never read notes purpose changes todo, or explore `docs/` unless told.
+
 prefer text config over shell env for secrets.
 
 # Error Handling Pattern

@@ -5,7 +5,7 @@ export type generate_options = {
   key: string
   model: string
   messages: plain_message[]
-  tools?: native_tool[]
+  tools?: tool_schema[]
 }
 
 export type generate_listeners = {

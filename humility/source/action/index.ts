@@ -1,63 +1,34 @@
-// action protocol types, shared across web and backend.
+// file locations, and reexport all actions.
 
-export {}
+import { stringify as serialize } from 'yaml'
+import { cache, config, data, init_desktop, join, mkpath, touch } from 'utility/file'
 
-declare global {
-  type action =
-    | 'create_thread'
-    | 'update_thread'
-    | 'update_thread_info'
-    | 'update_tree'
-    | 'create_message'
-    | 'append_message'
-    | 'update_message'
-    | 'set_thread_active'
-    | 'subscribe'
-    | 'unsubscribe'
-    | 'read_thread_index'
-    | 'read_thread'
-    | 'rename_thread'
-    | 'move_thread'
-    | 'pin_thread'
-    | 'archive_thread'
-    | 'delete_thread'
-    | 'branch_thread'
-    | 'generate_reply'
-    | 'call_tool'
-    | 'send_message'
-    | 'focus_message'
-    | 'delete_message'
-    | 'edit_message'
-    | 'retry_reply'
-    | 'abort_thread'
-    | 'steer_message'
-    | 'queue_message'
+init_desktop('humility')
 
-  type request_payload = {
-    type: 'request'
-    request: id
-    action: action
-    payload: any
-    // when given, the request is proxied to this remote
-    machine_id?: id
-  }
+export let thread_index_file = data('chat', 'thread_index')
+export let thread_folder = data('chat', 'thread')
+export let thread_log_folder = data('chat', 'log')
+export let object_folder = data('object')
 
-  type response_payload = {
-    type: 'response'
-    request: id
-    payload: any
-  }
+export let auth_file = config('auth')
+export let config_file = config('config')
+export let env_file = config('env')
+export let settings_file = config('chat', 'settings')
 
-  type broadcast_payload = {
-    type: 'broadcast'
-    action: action
-    payload: any
-  }
+export let model_index_file = cache('chat', 'model_index')
 
-  // a jsonl line for event sourcing
-  type event = {
-    action: action
-    created_at: number
-    payload: any
-  }
+export function get_thread_file(thread_id: id) {
+  return join(thread_folder, thread_id)
 }
+
+export function get_thread_log_file(thread_id: id) {
+  return join(thread_log_folder, `${thread_id}.jsonl`)
+}
+
+mkpath(thread_folder)
+mkpath(thread_log_folder)
+mkpath(object_folder)
+
+touch(thread_index_file, serialize({}))
+touch(config_file, serialize({}))
+touch(env_file, serialize({}))
