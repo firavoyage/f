@@ -101,11 +101,28 @@ status bar
     toolset # later
 ```
 
+file
+
+```
+# supported ext are rendered
+```
+
+markdown file
+
+```
+(prose)
+(toc) # on the right
+  
+```
+
 settings
 
 (todo)
 
 ```
+# appearance is the first focused tab, though you may toggle chat options more frequently
+# it's recommended to use commands (e.g. inc/dec/set reasoning effort, loop through pinned models), or options on prompt field if you prefer gui
+
 appearance # combine general, appearance, and behavior to reduce mental overhead
   lang = en
 
@@ -125,16 +142,22 @@ appearance # combine general, appearance, and behavior to reduce mental overhead
 
   auto scroll on send: put your message on top | put your message on bottom | scroll to bottom of reply | off
   auto scroll to bottom of thread on open = off
-customization
-  model
+chat
+  model # a dedicated component
   reasoning effort
-  # instructions
-  # preset of instructions (personal info, tone, specific aspects)
+
+  instructions # later
+  preset of instructions (personal info, tone, specific aspects) # later
 
   # memory
 
-  # use per thread options # later
-  # presets # later
+  use per thread options = off # later, replace current settings on open thread, or you may turn it off if you prefer simplicity or like you wanna ignore dated model or irrelevant config all at once
+
+  presets # later
+    save current
+    import/export
+    (preset)
+      default for new threads # replace current settings on new thread
 
   capabilities # later, general tools (connectors or functions)
     artifacts
