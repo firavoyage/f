@@ -157,7 +157,7 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 
 // entry
 
-bool is_single_task = false;
+bool is_single_task = true;
 bool should_debug = true;
 
 signed main() {

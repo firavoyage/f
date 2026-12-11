@@ -221,7 +221,7 @@ void solve() {
   each(i, 1, n){
     int v = a[i];
 
-    if(v > n / 5){
+    if(v * 5 > sum){
       prn('F');
       return;
     }
