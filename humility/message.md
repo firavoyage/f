@@ -52,12 +52,10 @@ use web search. never read local files. research how pi agent renders markdown o
 
 ---
 
-read drafts/features.md
-
-implement the plan. do not ask questions. whenever ambiguous, prefer smaller scope and simpler code.
+read drafts/features.md. build the foundation of source, like declare global types on action/thread, vite config on web, serve boilerplate on backend, and generate oai stream utility. you may copy stuff from archive/0.17 and revise to match current design. do not explore docs or read notes purpose changes todo.
 
 ---
 
 implement the plan. do not ask questions. whenever ambiguous, prefer smaller scope and simpler code.
 
-
+---
