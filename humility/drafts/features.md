@@ -71,6 +71,10 @@ chat
 # versions on prompt are edits
 # versions on reply are retries
 
+title bar
+  sidebar toggle
+  title, thread info actions, share, panel toggle # later
+
 (messages)
   message prose
   message controls
@@ -81,16 +85,17 @@ chat
       retry
       branch
 
-# attach only files. instructions (e.g. /search, /study) generally do things, even if they might be technically "attached" on message.
 prompt field
-  Message
-  attach ... options send
-  attach # "@"
+  "Write a message..."
+  attach # "@", "/"
     upload photo
-    upload from computer # later, models do not see arbitrary files directly, and, better to use cwd (relative path) for local setup
     take a screenshot # later
-    add from library/files # later
-  options # "/"
+    add from library (files), upload from computer # later
+  dictate, voice # later
+  send
+status bar
+  (folder) # "Add to project" when empty
+  options
     model
     reasoning effort
     toolset # later
@@ -113,8 +118,13 @@ appearance # combine general, appearance, and behavior to reduce mental overhead
   # dynamic loading = off
 
   wrap long code = off
-  # auto scroll on send: put your message on top | put your message on bottom | scroll to last paragraph of reply | off
-  # auto scroll to bottom on open thread = off
+
+  stream replies = true # later
+  show only completed paragraphs = true # later
+  fade in = true # later
+
+  auto scroll on send: put your message on top | put your message on bottom | scroll to end of reply | off
+  auto scroll to bottom on open thread = off
 # keyboard shortcuts
 # devices # later
 customization

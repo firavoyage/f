@@ -2530,10 +2530,12 @@ it can be before a change, or after a finish.
 
 ---
 
-generall `@` attachs, and `/` commands.
+generally `@` attachs, and `/` commands.
 
 what about an extension. do you attach its knowledge or call it.
 
 and it's basic meaning not well represented on both chatgpt and claude.
+
+you may have equivalence on ux. humans are messy.
 
 ---
