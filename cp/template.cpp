@@ -108,7 +108,7 @@ F(int, min_) {
 
 F(int, max_) {
   int _ = -inf;
-  U(_ = (v < _) ? v : _);
+  U(_ = (v > _) ? v : _);
   return _;
 }
 #define max max_
@@ -126,7 +126,7 @@ auto min_seq(auto&& a, int l, int r) {
 auto max_seq(auto&& a, int l, int r) {
   auto _ = a[l];
   each(i, l, r) {
-    if (a[i] < _) {
+    if (a[i] > _) {
       _ = a[i];
     }
   }
@@ -137,7 +137,23 @@ void solve();
 
 // iterables
 
-#define sort(a, l, r) sort(a.begin() + (l), a.begin() + (r) + 1);
+auto sort_arr(auto&& a, auto l, auto r) {
+  sort((a) + (l), (a) + (r) + 1);
+}
+
+auto sort_arr(auto&& a, auto l, auto r, auto cmp) {
+  sort((a) + (l), (a) + (r) + 1, cmp);
+}
+
+auto sort_vec(auto&& a, auto l, auto r) {
+  sort(a.begin() + (l), a.begin() + (r) + 1);
+}
+
+auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
+  sort(a.begin() + (l), a.begin() + (r) + 1, cmp);
+}
+
+#define sort sort_vec
 
 // entry
 

@@ -13,8 +13,9 @@ routing
 ```
 / # new chat
 /c/(thread_id)
-/chats
+/chats # /c -> /chats
 /files
+/files {path, machine_id?}
 ```
 
 ---
