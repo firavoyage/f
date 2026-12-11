@@ -222,6 +222,18 @@ settings
   copy as markdown = false
 ```
 
+---
+
+propmt drafts
+
+```
+# web
+
+you may maintain thread id -> lastest prompt mapping on localstorage
+```
+
+synced arbitrary storage is out of scope.
+
 # action and broadcast
 
 clients usually do not request data when possible. they perform actions via controls. they subscribe what they need (typically a specific thread). and they receive broadcasts to update ui state.
@@ -615,7 +627,8 @@ settings
 # user settings
 # extensible
 # generally flat in code (e.g. appearance.mode instead of appearance: { mode: ... })
-# does not dictate exact taxonomy of settings ux
+# the exact taxonomy of settings ux have a separate mapping on frontend
+# extensions are generally namespaced like `vim.scroll_height_jk` wo some "ext" prefix. do not handle name collision.
 
 appearance
   mode: system | light | dark
