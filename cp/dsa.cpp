@@ -228,25 +228,12 @@ int mod_inverse(int n, int mod = modulo) {
 
 // Numeric / Number Theory
 
-auto top(int k, auto&&... v) {
-  max_queue a;
-  (a.push(v), ...);
-
-  seq(result, k);
-
-  each(i, 1, k) {
-    result[i] = pop(a);
-  }
-  return result;
+int gcd(int a, int b) {
+  return b == 0 ? a : gcd(b, a % b);
 }
 
-auto digit_sum(int n) {
-  int sum = 0;
-  while (n > 0) {
-    sum += n % 10;
-    n /= 10;
-  }
-  return sum;
+int lcm(int a, int b){
+  return a * b / gcd(a, b);
 }
 
 bool is_prime(int n) {
@@ -295,6 +282,15 @@ auto prime_sieve(int n) {
   }
 }
 
+auto digit_sum(int n) {
+  int sum = 0;
+  while (n > 0) {
+    sum += n % 10;
+    n /= 10;
+  }
+  return sum;
+}
+
 // Combinatorics
 
 int comb(int n, int r, int mod = modulo) {
@@ -323,6 +319,18 @@ int perm(int n, int r, int mod = modulo) {
 }
 
 // Iterables
+
+auto top(int k, auto&&... v) {
+  max_queue a;
+  (a.push(v), ...);
+
+  seq(result, k);
+
+  each(i, 1, k) {
+    result[i] = pop(a);
+  }
+  return result;
+}
 
 auto sum_seq(auto&& a, int l, int r) {
   int sum = 0;
