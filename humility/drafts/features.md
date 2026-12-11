@@ -1008,6 +1008,10 @@ personal project.
 
 be pragmatic and straightforward.
 
+no law, no copyright license, no compliance of any kind.
+
+i dictate everything, not standards.
+
 # note on refactor from version 0
 
 the last version of source is on `archive/0.17`.

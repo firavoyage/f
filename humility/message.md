@@ -59,3 +59,7 @@ read drafts/features.md. build the foundation of source, like declare global typ
 read drafts/features.md. implement the full plan. do not read any archive or legacy. do not ask questions. whenever ambiguous, prefer smaller scope and simpler code. write `action/test/(action name).ts` to test each, just check its most basic usage. actions will load data from `backend/state`, which gives in memory data or loads from disk. write `source/local/` to simulate a ws client and test actions. you may inspect `~/.humility`. env `openrouter, exa` exists.
 
 ---
+
+give me some options for quick decisions. no law or license or wcag. use '@vscode/codicons' (assume it mit). support both oai style bracket math and gfm dollar symbol latex. no file editing for now, no code mirror. just use role='user' (no role/aria means ignore compliance, you can absolutely use it, data- are awful and i dictate everything not web standards). no custom fonts for now. no special handling for delete, it's in thread info and updated at takes both thread content and thread info.
+
+
