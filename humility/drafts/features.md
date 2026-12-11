@@ -112,7 +112,6 @@ markdown file
 ```
 (prose)
 (toc) # on the right
-  
 ```
 
 settings
@@ -286,6 +285,12 @@ thread
 
 # for the actions that may broadcast, they take an additional machine id, which passes down to broadcast fn. when you receive a broadcast from remote, you do not broadcast back to that exact machine id. (assume no complex looping remote graph)
 
+# only broadcasting actions eventually mutate
+# updates can look like polymorphed set state
+# update: data -> (set data)
+# update: (data -> new data) -> (set new data)
+# update: (data -> void) -> (set data, assume in place mutation)
+
 create thread
   thread id = random id
   thread = thread template
@@ -299,7 +304,6 @@ update thread
 update thread info # replace thread info as a whole
 
 # set thread tree (e.g. after sending a message)
-# a broadcast and maybe not an action you would call
 update tree
 
 create message: thread id, message id = random id, message -> message id
@@ -367,6 +371,7 @@ generate reply with tools
 
 send message = append and, if not already active (in loop), generate reply with tools
 
+# focus is content. it does persist on backend and sync across devices normally. not now, but you could skip its action on frontend controller and force tree to some localstorage state.
 focus message
 
 delete message
@@ -442,7 +447,7 @@ on connection, you read thread index, import new threads, take the latest (by `u
 
 you will read remote threads iff it's non existing here, or if it has more recent update.
 
-take means overwrite. you assume rare conflicts and overwrite anyway.
+take means overwrite. you assume very rare conflicts and overwrite anyway. it works pretty well and any hardening is out of scope.
 
 ---
 
