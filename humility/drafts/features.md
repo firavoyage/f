@@ -52,7 +52,9 @@ Chats
 Files
 
 (threads)
-  thread (more)
+  (folder) > ... (more)
+    popup: cwd, ...
+  (thread) ... (more)
     pin
     rename
     move to folder
@@ -79,14 +81,19 @@ chat
       retry
       branch
 
+# attach only files. instructions (e.g. /search, /study) generally do things, even if they might be technically "attached" on message.
 prompt field
   Message
   attach ... options send
-  attach
+  attach # "@"
     upload photo
+    upload from computer # later, models do not see arbitrary files directly, and, better to use cwd (relative path) for local setup
     take a screenshot # later
-    upload from computer # later, general files are not sent directly to models
-    add library/files # later
+    add from library/files # later
+  options # "/"
+    model
+    reasoning effort
+    toolset # later
 ```
 
 settings
