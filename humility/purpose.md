@@ -2539,3 +2539,11 @@ and it's basic meaning not well represented on both chatgpt and claude.
 you may have equivalence on ux. humans are messy.
 
 ---
+
+> My overall take: the design is sound and unusually well-matched to its builder's taste; nearly everything I'd flag is an invariant not yet written down (one writer, viewer-scoped vs shared state, hook composition) rather than a wrong choice.
+
+i thought ive read "usually"!
+
+interesting, unusually is a word for praise, that means "exceptionally". and it's not about frequency.
+
+---

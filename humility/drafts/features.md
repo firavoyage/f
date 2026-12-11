@@ -211,6 +211,17 @@ hide sidebar, message controls, and attach/options on prompt field, unless hover
 hide scrollbar on chat
 ```
 
+---
+
+copy on select
+
+```
+settings
+  copy on select for: everywhere | only replies
+  clear selection after copy = true
+  copy as markdown = false
+```
+
 # action and broadcast
 
 clients usually do not request data when possible. they perform actions via controls. they subscribe what they need (typically a specific thread). and they receive broadcasts to update ui state.
@@ -219,7 +230,7 @@ for example, they may send a message. and they will receive update tree (a new a
 
 you may connect remotes, such as your laptop localhost and your vps. they will do a complete sync on connection (startup or back online) and receive broadcasts from each other.
 
-in the future, broadcasts and file writes could be throttled, w delta concatted.
+in the future, broadcasts and file writes could be throttled. for broadcasts, you may append to an array and fire some special {type broadcast, action batch, payload broadcasts}. for files, you may simply take only the last write in a time window and raw append (if really used) can be concatted.
 
 broadcasts may also write jsonl log.
 
@@ -468,7 +479,7 @@ folder
 type: 'chat' | 'automation' | 'subagent' | ... = 'chat'
 status: '' # like html class, e.g. 'archived unread pinned shared'
 created_at
-updated_at
+updated_at # reflect both thread info and thread content
 parent id? # like automation id, or parent thread id for subagent
 user id? # no sec or isolation, but your trusted friends may see just their own threads on frontend
 ```
@@ -652,7 +663,7 @@ is active: thread id -> bool # if anything unfinished, iff no aborter
 thread_aborter: thread id -> Set<abort>
   abort if possible
   update (finish) message w current content, plus an aborted status
-  # if it really appends delta after abort, just let it append
+  # it should not append after abort. if it really does, just let it append normally. you do not handle undefined behaviors.
 
 ---
 
@@ -973,6 +984,8 @@ on web, use only one zustand global store and use no use state on app.
 it makes state transition clear and centralized and benefits extensions (get and set state anywhere wo hacking closure).
 
 use no middlewares. sync localstorage or url explicitly to avoid abstraction leaks, like in prev "lib/web/state" where routing, url push/replace, or initial (nil) state behavior could not be customized.
+
+skip perf engineering for now. it can rerender on every keystroke.
 
 ---
 
