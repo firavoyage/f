@@ -171,7 +171,10 @@ void solve() {
 
   each(i, 0, s.size() - 1){
     char c = s[i];
-    info((int)(c));
+    // info((int)(c), c);
+    if(c >= 'a'){
+      c -= 'a' - 'A';
+    }
     // if(c < 'A'){
     //   c += 'a' - 'A';
     // }

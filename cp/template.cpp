@@ -14,8 +14,8 @@ int inf = LLONG_MAX;
 #define vec(type, a, n) vector<type> a(n + 5)
 #define seq(a, n) vec(int, a, n)
 #define dict unordered_map<int, int>
-#define max_queue priority_queue<int>
-#define min_queue priority_queue<int, vector<int>, greater<int>>
+#define maxq priority_queue<int>
+#define minq priority_queue<int, vector<int>, greater<int>>
 
 #define F(type, name)   \
   template <class... T> \
@@ -51,8 +51,8 @@ int inf = LLONG_MAX;
   seq(a, r);          \
   read_seq(a, l, r);
 #define riseq(n, a) \
-  readint(n);       \
-  readseq(a, 1, n);
+  ri(n);       \
+  rseq(a, 1, n);
 
 #define read_seq(a, l, r) \
   each(i, l, r) {         \
@@ -157,7 +157,7 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 
 // entry
 
-bool is_single_task = true;
+bool is_single_task = false;
 bool should_debug = true;
 
 signed main() {
