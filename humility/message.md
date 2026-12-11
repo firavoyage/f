@@ -50,4 +50,14 @@ use web search. never read local files. write a comprehensive summary of claude 
 
 use web search. never read local files. research how pi agent renders markdown on tui. write /home/fira/Documents/f/humility/docs/pi tui markdown.md
 
+---
+
+read drafts/features.md
+
+implement the plan. do not ask questions. whenever ambiguous, prefer smaller scope and simpler code.
+
+---
+
+implement the plan. do not ask questions. whenever ambiguous, prefer smaller scope and simpler code.
+
 

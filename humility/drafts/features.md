@@ -12,7 +12,7 @@ routing
 
 ```
 / # new chat
-/c/(thread_id)
+/c/(thread_id) # message id are just id attr (role is role attr, ignore aria stuff) on html so linking would work, if supported in the future. you do not handle it when not on focus path. prefer branching for this use case.
 /chats # /c -> /chats
 /files
 /files {path, machine_id?}
@@ -390,7 +390,7 @@ retry reply: thread id, parent message id # parent message id is user
 
 abort thread
 
-pending steered messages, pending queued messages = []
+pending steered messages, pending queued messages = thread id -> []
 
 steer message
   send if inactive
@@ -654,7 +654,7 @@ settings
 ```
 # user settings
 # extensible
-# generally flat in code (e.g. appearance.mode instead of appearance: { mode: ... })
+# flat in code (e.g. appearance.mode instead of appearance: { mode: ... }), though nested here for readability
 # the exact taxonomy of settings ux have a separate mapping on frontend
 # extensions are generally namespaced like `vim.scroll_height_jk` wo some "ext" prefix. do not handle name collision.
 
@@ -785,7 +785,9 @@ an export extension may take thread index, read all threads, format filenames an
 
 ---
 
-two extensions might not be compatible regardless of loading order. it's not to be solved.
+two extensions might not be compatible regardless of loading order. it's not to be completely solved.
+
+in the future you may have some abstractions for common use cases or injection behaviors.
 
 # extension/tool
 
