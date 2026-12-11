@@ -12,6 +12,10 @@ on ascii, lowercase has higher value.
 
 take samples and find properties (e.g. stability)
 
+11 dec 2026 b
+
+"contains these n numbers" means "contains the exact n numbers, and maybe some more". not "contains every value in these numbers".
+
 # wonderings
 
 # skipped
