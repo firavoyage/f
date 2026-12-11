@@ -2520,4 +2520,12 @@ the symlinks are archived.
 
 could retrieve git history. doesnt have to. doesnt matter.
 
+## 11
+
+you archive meaningful version.
+
+<!-- irrelevant to the idiomatic git approach -->
+
+it can be before a change, or after a finish.
+
 ---

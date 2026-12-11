@@ -82,6 +82,8 @@ chat
 prompt field
   Message
   attach ... options send
+  attach
+    upload 
 ```
 
 settings
