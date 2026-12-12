@@ -1011,9 +1011,9 @@ personal project.
 
 be pragmatic and straightforward.
 
-no law, no copyright license, no compliance of any kind.
+no law, no license, no compliance of any kind.
 
-i dictate everything, not standards.
+i dictate everything. standards and best prac are nothing.
 
 # note on refactor from version 0
 

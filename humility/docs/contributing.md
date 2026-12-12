@@ -30,13 +30,9 @@ never use linting or typecheck.
 
 never create test cases yourself unless given expected result. use `node:assert`.
 
-you may run web build to catch syntax issues.
+for web, just test build to catch syntax issues. never use devtools or test visual design.
 
-define types to be clear, not to be safe.
-
-never try to fix types or use assertions. it's ts design flaw, not yours.
-
-never read notes purpose changes todo, or explore `docs/`. they are random thoughts, irrelevant to code impl for building.
+never read notes purpose changes todo or explore `docs/`. they are random irrelevant thoughts and misc articles. impl in `source` is single source of truth.
 
 prefer text config over shell env for secrets.
 
@@ -49,7 +45,7 @@ try assign foo
 catch assign fallback or early return
 ```
 
-never throw or conditionally rethrow in catch. better to simplify abstractions to make the last layer handle everything, or remove try and let it propagate.
+never use throw in catch. either remove try to propagate literally or simplify abstractions to handle all errors on the last layer.
 
 # Web
 
@@ -59,14 +55,15 @@ use semantic classes and sometimes util classes.
 
 ```
 .app
-  .nav
-    .nav_asdf
-  .component
-    .component_foo
-      .component_bar # not .component_foo_bar
-        .abc # create a new component (instead of .component_abc) when fits
-      .component_action.button # takes button style
-  .list.scroll # takes scroll style
+  .sidebar
+    .sidebar_toggle.button # take button style
+    .nav
+      .nav_asdf
+    .items.scroll # take scroll style
+  .page.scroll
+    .page_article.prose # take prose style
+      .page_foo # not .page_article_foo, take their semantic meaning regardless of dom nesting
+        .graph # see as a component (instead of .page_graph) when fits
 ```
 
 only separate functions for reuse, not for cleanness. you can define components wo hooks inside `App` closure.
@@ -88,17 +85,17 @@ App
   return jsx
 ```
 
-for custom attrs, write `foo` instead of `data-foo`. never write role or aria attrs.
+for custom attrs, write `foo` instead of `data-foo`.
+
+never write aria attrs or role.
 
 for boolean flags, write `foo={foo ? '' : undefined}`.
 
 # Localization
 
-`import { text } from 'utility/text'; text('search_threads')`
+`import { text } from 'utility/text'; text('new chat')`
 
-you may define `search_threads: Search threads by title` on `localization/en.yaml`
 
-only en for now
 
 # Docs
 
