@@ -51,7 +51,7 @@ int inf = LLONG_MAX;
   seq(a, r);          \
   read_seq(a, l, r);
 #define riseq(n, a) \
-  ri(n);       \
+  ri(n);            \
   rseq(a, 1, n);
 
 #define read_seq(a, l, r) \
@@ -205,19 +205,62 @@ why
 (you may think like "discuss..., calc and discuss fixed", same)
 
 # no highest digit available for _
-2024 = 
+2024 =
 calc ____ = 1 * 5^3
 calc 2___ = 0 # 0 is highest digit, try -1
 calc 20__ # 0 already invalid
 calc 202_ # 0 already invalid
-+ 
++
 # 0 on odd digit (but not first digit, since 0 is a number)
 calc 0__ # 5^2
+
+
+4 3 2 1
+2024 =
+____ +
+2___ +
+20__ +
+202_ +
+2024
+
+n in 1, e7
+
+for each digit 0 to 4,
+check all higher digits, if existing, are correct
+possible variation =
+v/2 for odd digit (excluding v)
+(v+1)/2 for even digit 
+* 5^i
 
 
 
 */
 
+int pow_(int base, int exp, int mod = modulo) {
+  int res = 1;
+  base %= mod;
+
+  while (exp > 0) {
+    if (exp & 1) {  // exp % 2 == 1
+      res = res * base % mod;
+    }
+    base = base * base % mod;
+    exp >>= 1;  // exp /= 2;
+  }
+  return res;
+}
+#define pow pow_
+
 void solve() {
-  
+  ri(n);
+
+  seq(a, 7);
+  // digit from last
+  int digit = 0;
+
+  while (n > 0) {
+    digit += 1;
+    a[digit] = n % 10;
+    n /= 10;
+  }
 }

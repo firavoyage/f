@@ -222,6 +222,7 @@ int pow_(int base, int exp, int mod = modulo) {
 }
 #define pow pow_
 
+// must be coprime
 int mod_inverse(int n, int mod = modulo) {
   return pow_(n, mod - 2, mod);
 }

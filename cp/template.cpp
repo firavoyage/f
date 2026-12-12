@@ -3,7 +3,8 @@ using namespace std;
 #define int long long
 #define float double
 
-int modulo = 1e9 + 7;
+int modulo = LLONG_MAX;
+// int modulo = 1e9 + 7;
 int nil = -1;
 int inf = LLONG_MAX;
 

@@ -91,11 +91,21 @@ never write aria attrs or role.
 
 for boolean flags, write `foo={foo ? '' : undefined}`.
 
+# Scope
+
+personal project. be pragmatic and straightforward.
+
+no law, no license, no compliance of any kind.
+
+i dictate everything. standards and best prac are nothing.
+
 # Localization
 
-`import { text } from 'utility/text'; text('new chat')`
+`import { text } from 'utility/text'; text('search_files')`
 
+for simplicity, define text as title case, i.e. split by underscore, captitalize by length threshold, and concat by spaces.
 
+support en on `source/localization/` later only when asked. never support other langs during active dev.
 
 # Docs
 

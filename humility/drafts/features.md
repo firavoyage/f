@@ -1005,16 +1005,6 @@ later
 
 later
 
-# note on scope
-
-personal project.
-
-be pragmatic and straightforward.
-
-no law, no license, no compliance of any kind.
-
-i dictate everything. standards and best prac are nothing.
-
 # note on refactor from version 0
 
 the last version of source is on `archive/0.17`.
