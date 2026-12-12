@@ -305,12 +305,6 @@ update thread
 
 update tree
 
-# included for simplicity
-create message: thread id, message id = random id, message, parent = last message id, should focus = true -> message id
-  update message
-  build path
-  update tree add children to parent, and focus
-      
 update message: thread id, message id = random id, message
 
 # arrow means mapping, whether dict or fn. delta is record<string, string> here.
@@ -324,13 +318,17 @@ subscribe thread
 unsubscribe thread
 ```
 
-thread stream
+thread builtin extensions
 
 ```
-# action/thread_stream
-# run on server, they just call fundamental actions
+# on action/thread as well
 
-# set active/inactive
+create message: thread id, message id = random id, message, parent = last message id, should focus = true -> message id
+  update message
+  build path
+  update tree add children to parent, and focus
+
+# set active/inactive properly
 
 generate reply: message id, messages = build context
   generate oai stream into message id
@@ -353,9 +351,10 @@ generate reply with tools
   trigger finish loop
 
 # trigger abort, finish everything as is, set error, set inactive
-# they are not expected to append or finish after abort, and do not handle undefined behavior, maybe they have some reason
+# they are not expected to append or finish after abort, and let it work normally if they do for some reasons
 abort thread
 
+# fire immediately if already rested
 create pending action
 ```
 
@@ -722,10 +721,12 @@ thread index
 threads: thread id -> thread
 
 is active: thread id -> bool # if anything unfinished, iff no aborter
-thread_aborter: thread id -> Set<abort>
+thread aborter: thread id -> Set<abort>
   abort if possible
   update (finish) message w current content, plus an aborted status
   # it should not append after abort. if it really does, just let it append normally. you do not handle undefined behaviors.
+
+pending actions: thread id, event -> action payload[]
 
 ---
 
