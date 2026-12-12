@@ -229,10 +229,12 @@ for each digit 0 to 4,
 check all higher digits, if existing, are correct
 possible variation =
 v/2 for odd digit (excluding v)
-(v+1)/2 for even digit 
+(v+1)/2 for even digit
 * 5^i
 
-
+plus cases for 0 on odd digit.
+for i in 3...digit, odd
+pow 5^(i-1)
 
 */
 
@@ -263,4 +265,43 @@ void solve() {
     a[digit] = n % 10;
     n /= 10;
   }
+
+  // info(pow(5, -1));
+
+  int sum = 0;
+
+  each(i, 0, digit) {
+    // check higher fixed digits
+    bool ok = true;
+
+    each(j, i + 1, digit) {
+      int v = a[j];
+      if (j % 2 != v % 2) {
+        ok = false;
+      }
+    }
+
+    // count
+    int c;
+    int v = a[i];
+    if (i % 2 == 1) {
+      c = v / 2 * pow(5, i - 1) * ok;
+    } else {
+      c = (v + 1) / 2 * pow(5, i - 1) * ok;
+    }
+
+    // info(i, c, v, ok);
+
+    sum += c;
+  }
+
+  each(i, 3, digit) {
+    if (i % 2 != 1) {
+      continue;
+    }
+
+    sum += pow(5, i - 1);
+  }
+
+  prn(sum);
 }

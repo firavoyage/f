@@ -6,7 +6,11 @@ random daily problems
 
 on ascii, lowercase has higher value.
 
+12 nov 2026 a
 
+nlogn on e7 takes less than 50ms.
+
+log e7 is instant, 4ms.
 
 10 dec 2026 b
 
