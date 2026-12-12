@@ -305,6 +305,12 @@ update thread
 
 update tree
 
+# included for simplicity
+create message: thread id, message id = random id, message, parent = last message id, should focus = true -> message id
+  update message
+  build path
+  update tree add children to parent, and focus
+      
 update message: thread id, message id = random id, message
 
 # arrow means mapping, whether dict or fn. delta is record<string, string> here.
@@ -324,26 +330,33 @@ thread stream
 # action/thread_stream
 # run on server, they just call fundamental actions
 
+# set active/inactive
+
 generate reply: message id, messages = build context
   generate oai stream into message id
+  trigger finish stream
 
 call tool
   create message
   get tool from server state, call it, stream into the message
+  trigger finish stream
 
+# does nothing when already running
 generate reply with tools
   generate reply
-  concat and send steered messages
+
   while tools
     parse tools
     for each tool sequentially
       call tool, await finish
-      concat and send steered messages
     generate reply
-    concat and send steered messages
-  concat and send queued messages
+  trigger finish loop
 
+# trigger abort, finish everything as is, set error, set inactive
+# they are not expected to append or finish after abort, and do not handle undefined behavior, maybe they have some reason
 abort thread
+
+create pending action
 ```
 
 controls and abstract actions
@@ -368,11 +381,6 @@ branch thread
 
   -> new thread id
 
-create message: thread id, message id = random id, message, parent = last message id, should focus = true -> message id
-  update message
-  build path
-  update tree add children to parent, and focus
-
 send message = create message and generate reply with tools
 
 edit message: thread id, parent message id, message
@@ -396,12 +404,14 @@ delete message
 pending steered messages, pending queued messages = thread id -> []
 
 steer message
-  send if inactive
-  append to pending steered messages
+  create pending action 'finish_stream'
+    create message
+    generate reply with tools
 
 queue message
-  send if inactive
-  append to pending queued messages
+  create pending action 'finish_loop'
+    create message
+    generate reply with tools
 ```
 
 ---
@@ -890,6 +900,7 @@ build message node path: thread -> message node[]
   focus
 
 build context: thread -> "messages" for oai compatible api
+  concat consecutive user msgs
 
 # progressive disclosure for response details
 render messages: thread
