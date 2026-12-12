@@ -2663,4 +2663,6 @@ it may go against its purpose if you overdo it.
 for example,
 generally you would expose the most fundamental apis on backend. you may have an util to toggle status. that's it. you have controls on web anyway. you may call these apis directly. not `util.pin({perform, ...})` and auto dep injection tricks.
 
+you may pick icon lib. meta muse has a lot of icons of distinct styles.
+
 

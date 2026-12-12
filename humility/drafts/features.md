@@ -320,8 +320,6 @@ update message
 
 set thread is active
 
-# only actions above broadcast or write to disk themselves
-
 subscribe thread
 
 unsubscribe thread
@@ -331,20 +329,6 @@ read thread index
   -> filtered thread index (or thread index when user id absent)
 
 read thread
-
-rename thread
-move thread
-pin/unpin/archive/unarchive/delete/restore/... thread
-
-branch thread
-  thread id
-  new thread id = random id
-  last message id
-
-  remove children and unset focus of last message on a copy
-  create thread
-
-  -> new thread id
 
 generate reply
   create message
@@ -397,6 +381,26 @@ steer message
 queue message
   send if inactive
   append to pending queued messages
+```
+
+controls
+
+```
+# controls is defined on client (e.g. web), they just call actions
+
+rename thread
+move thread
+pin/unpin/archive/unarchive/delete/restore/... thread
+
+branch thread
+  thread id
+  new thread id = random id
+  last message id
+
+  remove children and unset focus of last message on a copy
+  create thread
+
+  -> new thread id
 ```
 
 ---
@@ -600,7 +604,7 @@ extension
   web search
   ...
 utility
-  (util)
+  (util) # put it here if it doesnt use web/node api, even if it's meant for web
   web
     (util using web api)
   backend
@@ -848,6 +852,10 @@ format ...
 
 schedule
 
+(todo)
+
+---
+
 generate
 
 ```
@@ -864,16 +872,27 @@ listeners:
 abort: {current: () => abort if possible}
 ```
 
+---
+
 thread
 
 ```
-build path: thread -> message id[] # exclude root
+empty thread
+
+build path: thread -> message node[]
+  id: message id # exclude root
+  parent: node
+  siblings: message id[] # incl. itself
+  children: message id[]
+  focus
+
+build message id path: thread -> message id[]
 
 build context: thread -> "messages" for oai compatible api
 
 # progressive disclosure for response details
 render messages: thread
-  # a proposed algorithm (you may do it anyway as long as it works)
+  # example algorithm
   maintain details
 
   iterate messages,
@@ -888,6 +907,7 @@ render messages: thread
   ->
   type: prompt
   content: user message
+  versions: message id[]
   |
   type: details
   content[]: reasoning | tool
@@ -899,6 +919,7 @@ render messages: thread
   |
   type: reply
   content: assistant message
+  versions: message id[]
 ```
 
 thread index
@@ -931,6 +952,13 @@ render thread index hierarchy
   label
   |
   type: whitespace
+```
+
+thread info
+
+```
+# used by pin/unpin/...
+toggle status
 ```
 
 # utility/backend
