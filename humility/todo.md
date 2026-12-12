@@ -6,6 +6,18 @@ code review simply
 
 define web clearly and explicitly
 
+---
+
+research deps
+
+latex
+
+code hl
+
+mermaid
+
+...
+
 # todo
 
 m: usable. s: efficient/complete. c: polished. w: unopinionated.

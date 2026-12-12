@@ -2626,3 +2626,21 @@ clg test result is for debugging. right?
 you dont have to log successful results. you are still relying on eyeballs this way.
 
 ---
+
+in serenity it fits thinking and drafting. such as offline works.
+
+lively atmosphere fits chatting and quick decision making.
+
+---
+
+i dont quite appreciate iso time fmt. but maybe it's not some fixed fmt either. contextual.
+
+lib/time works. maybe i would go for it searching for a general solution, but it can be irrelevant.
+
+---
+
+yeah, as expected, they used regex for oai bracket latex, for "simplicity".
+
+well maybe that's not any simple in human sense. you would adopt a lib.
+
+---
