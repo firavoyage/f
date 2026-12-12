@@ -2644,3 +2644,11 @@ yeah, as expected, they used regex for oai bracket latex, for "simplicity".
 well maybe that's not any simple in human sense. you would adopt a lib.
 
 ---
+
+wait, why do you research md deps?
+
+current approach works. what for.
+
+maybe simpler and more reliable (proven code).
+
+---

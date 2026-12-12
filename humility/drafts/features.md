@@ -333,10 +333,8 @@ read thread index
 read thread
 
 rename thread
-
 move thread
-
-pin/archive/delete thread
+pin/unpin/archive/unarchive/delete/restore/... thread
 
 branch thread
   thread id
@@ -514,6 +512,11 @@ thread index
 
 ```
 thread id -> thread info
+```
+
+thread info
+
+```
 title
 folder
 type: 'chat' | 'automation' | 'subagent' | ... = 'chat'
