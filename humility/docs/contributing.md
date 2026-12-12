@@ -95,7 +95,9 @@ for boolean flags, write `foo={foo ? '' : undefined}`.
 
 personal project. be pragmatic and straightforward.
 
-no law, no license, no compliance of any kind.
+no law, no compliance of any kind. never mention wcag.
+
+assume everything is in public domain. never mention license.
 
 i dictate everything. standards and best prac are nothing.
 
