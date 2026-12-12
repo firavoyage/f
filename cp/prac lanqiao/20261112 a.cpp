@@ -202,6 +202,20 @@ why
 
 
 
+(you may think like "discuss..., calc and discuss fixed", same)
+
+# no highest digit available for _
+2024 = 
+calc ____ = 1 * 5^3
+calc 2___ = 0 # 0 is highest digit, try -1
+calc 20__ # 0 already invalid
+calc 202_ # 0 already invalid
++ 
+# 0 on odd digit (but not first digit, since 0 is a number)
+calc 0__ # 5^2
+
+
+
 */
 
 void solve() {
