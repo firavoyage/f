@@ -2665,4 +2665,8 @@ generally you would expose the most fundamental apis on backend. you may have an
 
 you may pick icon lib. meta muse has a lot of icons of distinct styles.
 
+a more brute force and reliable approach is to skip received broadcast on receiver remote. it even handles graph loop (you might not know where it inits).
+content hash is good given identical payload. explicit id is better. syncing is really trivial and you may do it later.
+~~and full sync avoids all these.~~
+
 

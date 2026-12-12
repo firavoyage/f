@@ -280,17 +280,9 @@ thread
 
 # all actions take one object param
 
-# you always broadcast to remotes
-# for thread index updates, you broadcast to all clients
-# for thread updates, you broadcast to subscribers
-
-# for the actions that may broadcast, they take an additional machine id, which passes down to broadcast fn. when you receive a broadcast from remote, you do not broadcast back to that exact machine id. (assume no complex looping remote graph)
-
-# only broadcasting actions eventually mutate
-# updates can look like polymorphed set state
-# update: data -> (set data)
-# update: (data -> new data) -> (set new data)
-# update: (data -> void) -> (set data, assume in place mutation)
+# broadcast all updates to all remote peers
+# for thread index, you broadcast updates to all clients
+# for thread, you broadcast updates to specific subscribers
 
 create thread
   thread id = random id
@@ -324,6 +316,13 @@ set thread is active
 subscribe thread
 
 unsubscribe thread
+```
+
+thread stream
+
+```
+# action/thread_stream
+# run on server, they just call fundamental actions
 
 generate reply: message id, messages = build context
   generate oai stream into message id
@@ -344,39 +343,14 @@ generate reply with tools
     concat and send steered messages
   concat and send queued messages
 
-send message = append and, if not already active (in loop), generate reply with tools
-
-# focus is content. it does persist on backend and sync across devices normally. not now, but you could skip its action on frontend controller and force tree to some localstorage state.
-focus message
-
-delete message
-  remove such child, set focus to (prev) sibling (unset if needed)
-
-edit message: thread id, parent message id, message
-  update tree, unset parent focus
-  send message
-
-retry reply: thread id, parent message id # parent message id is user
-  update tree, unset parent focus
-  send same message
-
 abort thread
-
-pending steered messages, pending queued messages = thread id -> []
-
-steer message
-  send if inactive
-  append to pending steered messages
-
-queue message
-  send if inactive
-  append to pending queued messages
 ```
 
-abstract actions and controls
+controls and abstract actions
 
 ```
-# defined on client (e.g. web), they just perform fundamental actions and have no capability of broadcasting or disk persistence
+# not inside source/action
+# defined on client (e.g. web), they just perform fundamental actions
 
 rename thread
 
@@ -394,15 +368,40 @@ branch thread
 
   -> new thread id
 
-# they see "modify" rather than a general "update"
-modify message = update message
-
 create message: thread id, message id = random id, message, parent = last message id, should focus = true -> message id
   update message
   build path
   update tree add children to parent, and focus
 
+send message = create message and generate reply with tools
 
+edit message: thread id, parent message id, message
+  create message and generate reply with tools
+
+retry reply: thread id, parent message id # parent is user message
+  create message send same message
+
+# they see "modify" rather than a general "update"
+modify message = update message
+
+# focus does persist and sync. in the future, skip this action if you wanna make it local on frontend
+focus message
+  update tree
+
+delete message
+  update tree
+    remove such child
+    if focused, set focus to (prev) sibling or unset
+
+pending steered messages, pending queued messages = thread id -> []
+
+steer message
+  send if inactive
+  append to pending steered messages
+
+queue message
+  send if inactive
+  append to pending queued messages
 ```
 
 ---
