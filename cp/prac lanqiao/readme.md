@@ -42,8 +42,16 @@ but why.
 
 # thoughts
 
-## 10 dec 2026
+10 dec 2026
 
 sim
 
 easy ones
+
+---
+
+quite weird. no math solution. lots of awe from newbies.
+
+https://www.luogu.com.cn/problem/solution/P10424
+
+---
