@@ -2669,4 +2669,6 @@ a more brute force and reliable approach is to skip received broadcast on receiv
 content hash is good given identical payload. explicit id is better. syncing is really trivial and you may do it later.
 ~~and full sync avoids all these.~~
 
+alternatively, you may just curate an extensive set of use cases to decide the initial web version.
 
+also notice the gaps against pi agent (and some more practical and widely adopted ones). they are minimal. they are polished. they do specific tuning (e.g. timeout, max length, and empirical tinkerings).

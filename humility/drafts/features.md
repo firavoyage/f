@@ -355,7 +355,9 @@ generate reply with tools
 abort thread
 
 # fire immediately if already rested
-create pending action
+create pending action: event, request payload
+
+# when trigger, take all pending, replace w [] (sync, no race cond), and call sequentially
 ```
 
 controls and abstract actions
@@ -726,7 +728,7 @@ thread aborter: thread id -> Set<abort>
   update (finish) message w current content, plus an aborted status
   # it should not append after abort. if it really does, just let it append normally. you do not handle undefined behaviors.
 
-pending actions: thread id, event -> action payload[]
+pending actions: thread id, event -> request payload[]
 
 ---
 
