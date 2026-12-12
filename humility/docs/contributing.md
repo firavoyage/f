@@ -22,9 +22,13 @@ use modern tech such as es module, and modern libs.
 
 tsconfig base url is source.
 
-skip git, linting, or typecheck by default.
+never rely on bun in code. only use bun command as a fast drop in replacement.
 
-do not create test cases yourself. you may write and run tests only when given expected result. use `node:assert`. log actual result when it's not simple eq check (e.g. pass when string contains).
+never use git.
+
+never use linting or typecheck.
+
+never create test cases yourself unless given expected result. use `node:assert`.
 
 you may run web build to catch syntax issues.
 
@@ -32,7 +36,7 @@ define types to be clear, not to be safe.
 
 never try to fix types or use assertions. it's ts design flaw, not yours.
 
-never read notes purpose changes todo, or explore `docs/` unless told.
+never read notes purpose changes todo, or explore `docs/`. they are random thoughts, irrelevant to code impl for building.
 
 prefer text config over shell env for secrets.
 

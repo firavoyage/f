@@ -2592,5 +2592,12 @@ cheaper than maimai. lol.
 
 it absolutely inspected archives! didnt it.
 
----
+## 12
 
+rather not test at all if tests always pass.
+
+there is absolute no gap between spec (expected result) and impl.
+
+and they could not know expected results (intent spec gap) anyway.
+
+---
