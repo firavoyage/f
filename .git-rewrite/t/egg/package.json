@@ -1,8 +1,0 @@
-{
-  "name": "egg",
-  "private": true,
-  "type": "module",
-  "workspaces": [
-    "backend"
-  ]
-}
