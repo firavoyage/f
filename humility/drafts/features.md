@@ -275,7 +275,8 @@ thread
 ```
 # crud
 
-# all delete are soft delete
+# read and update are essential
+# create and delete can be a kind of update
 
 # all actions take one object param
 
@@ -297,26 +298,26 @@ create thread
   thread info
   -> thread id
 
-# set full thread content (tree + messages + anything)
+read thread index
+  user id?
+  -> filtered thread index (or thread index when user id absent)
+
+# set thread info (metadata) as a whole on thread index
+update thread info
+
+# read thread content
+read thread
+
+# set thread content (tree, messages, ...) as a whole
 update thread
 
-# set thread info (metadata) on thread index
-update thread info # replace thread info as a whole
-
-# set thread tree (e.g. after sending a message)
 update tree
 
-create message: thread id, message id = random id, message -> message id
-  update message # already broadcasts update message itself
-  build path
-  add children to the last message id, and focus
-  broadcast update tree
+update message: thread id, message id = random id, message
 
 # arrow means mapping, whether dict or fn. delta is record<string, string> here.
 append message: thread id, message id, delta: (string -> string) ->
   for all key on delta, init as empty string on message if non existing, concat string
-
-update message
 
 set thread is active
 
@@ -324,16 +325,8 @@ subscribe thread
 
 unsubscribe thread
 
-read thread index
-  user id?
-  -> filtered thread index (or thread index when user id absent)
-
-read thread
-
-generate reply
-  create message
-  build context
-  generate oai stream
+generate reply: message id, messages = build context
+  generate oai stream into message id
 
 call tool
   create message
@@ -367,9 +360,6 @@ retry reply: thread id, parent message id # parent message id is user
   update tree, unset parent focus
   send same message
 
-# modify message
-#   update message in place
-
 abort thread
 
 pending steered messages, pending queued messages = thread id -> []
@@ -383,13 +373,15 @@ queue message
   append to pending queued messages
 ```
 
-controls
+abstract actions and controls
 
 ```
-# controls is defined on client (e.g. web), they just call actions
+# defined on client (e.g. web), they just perform fundamental actions and have no capability of broadcasting or disk persistence
 
 rename thread
+
 move thread
+
 pin/unpin/archive/unarchive/delete/restore/... thread
 
 branch thread
@@ -401,6 +393,16 @@ branch thread
   create thread
 
   -> new thread id
+
+# they see "modify" rather than a general "update"
+modify message = update message
+
+create message: thread id, message id = random id, message, parent = last message id, should focus = true -> message id
+  update message
+  build path
+  update tree add children to parent, and focus
+
+
 ```
 
 ---
@@ -879,14 +881,14 @@ thread
 ```
 empty thread
 
-build path: thread -> message node[]
+build path: thread -> message id[]
+
+build message node path: thread -> message node[]
   id: message id # exclude root
   parent: node
   siblings: message id[] # incl. itself
   children: message id[]
   focus
-
-build message id path: thread -> message id[]
 
 build context: thread -> "messages" for oai compatible api
 
