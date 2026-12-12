@@ -2652,3 +2652,15 @@ current approach works. what for.
 maybe simpler and more reliable (proven code).
 
 ---
+
+md rendering is of impl.
+it's clear, testable (maybe pure). it's of proven libs.
+you know the expected behavior. you have the requirements. and generally if you choose an extensible lib, it's trivial, esp for llms.
+you make it work. you make it reliable, if edge cases matter. you make it performant, if needed.
+
+dry code isnt sth to be obsessed.
+it may go against its purpose if you overdo it.
+for example,
+generally you would expose the most fundamental apis on backend. you may have an util to toggle status. that's it. you have controls on web anyway. you may call these apis directly. not `util.pin({perform, ...})` and auto dep injection tricks.
+
+

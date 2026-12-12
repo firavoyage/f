@@ -304,7 +304,7 @@ backend
 
 > 1.1
 
-web
+web (features 1.13)
 
 > 1.2
 
