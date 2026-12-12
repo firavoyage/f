@@ -2672,3 +2672,11 @@ content hash is good given identical payload. explicit id is better. syncing is 
 alternatively, you may just curate an extensive set of use cases to decide the initial web version.
 
 also notice the gaps against pi agent (and some more practical and widely adopted ones). they are minimal. they are polished. they do specific tuning (e.g. timeout, max length, and empirical tinkerings).
+
+---
+
+yes. Codicons from iconify.
+
+code syntax hl engine doesnt matter. theming matters. clearly you should adopt existing themes.
+
+---
