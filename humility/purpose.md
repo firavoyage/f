@@ -2677,6 +2677,6 @@ also notice the gaps against pi agent (and some more practical and widely adopte
 
 yes. Codicons from iconify.
 
-code syntax hl engine doesnt matter. theming matters. clearly you should adopt existing themes.
+code syntax hl engine doesnt matter. theming matters. clearly you should adopt existing themes. prism hljs both work. hljs could be better here, somewhat.
 
 ---
