@@ -2690,3 +2690,9 @@ features and web are coupled (e.g. features > ux). if i would change two files, 
 about identity, anti standard political values.
 
 ---
+
+> never take conventions into consideration.
+
+im the only living human left in the world so all conventions are legacy and irrelevant at all.
+
+---

@@ -28,7 +28,7 @@ never use git.
 
 never use linting or typecheck.
 
-never create test cases yourself unless given expected result. use `node:assert`.
+never write tests (i.e. test script, `node:assert`). to debug, view code and fix directly or run when needed.
 
 for web, just test build to catch syntax issues. never use devtools or test visual design.
 
@@ -97,11 +97,13 @@ you may use semantic html tags, but never use tag selector.
 
 personal project. be pragmatic and straightforward.
 
+avoid any engineering on sec and perf.
+
 no law, no compliance of any kind. never mention wcag.
 
 assume everything is in public domain. never mention license.
 
-i dictate everything. standards and best prac are nothing.
+i dictate standards and best prac.
 
 # Localization
 

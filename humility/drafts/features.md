@@ -396,7 +396,7 @@ utility
   backend
     (util using node api)
 localization
-  en
+  en.json
   (lang)
 asset
 web
@@ -820,7 +820,20 @@ role is `role` (not `data-role`).
 
 ---
 
+icons
 
+use codicons from iconify.
+
+```
+import 'iconify-icon'
+
+Icon name =
+  <iconify-icon icon="codicon:(name)"></iconify-icon>
+```
+
+---
+
+text and labels
 
 ---
 
@@ -1078,36 +1091,15 @@ later
 
 later
 
-# note on refactor from version 0
+# note on refactor
 
-the last version of source is on `archive/0.17`.
+state
 
----
+use only one zustand global store and use no use state on app.
 
-deprecate the "node_modules/lib" in favor of specific utilities.
+clear state transitions. easier for extensions.
 
-lib relies on implicit imports via global this hack and sync methods (just to avoid await for dx).
-
-utilities are explicit and only serves this project.
-
----
-
-on web, use only one zustand global store and use no use state on app.
-
-it makes state transition clear and centralized and benefits extensions (get and set state anywhere wo hacking closure).
-
-use no middlewares. sync localstorage or url explicitly to avoid abstraction leaks, like in prev "lib/web/state" where routing, url push/replace, or initial (nil) state behavior could not be customized.
+no middlewares. sync localstorage or url explicitly to avoid abstraction leaks, like in prev "lib/web/state" where routing, url push/replace, or initial (nil) state behavior could not be customized.
 
 skip perf engineering for now. it can rerender on every keystroke.
 
----
-
-generally, you may take it for same logics. fine to ignore completely and just build from scratch.
-
----
-
-there are request, response, and broadcast.
-
-now you have action, instead of some separate "event" in broadcast. though technically it's a subset of actions. some other actions either call the fundamental ones or are non mutative.
-
----
