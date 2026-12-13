@@ -872,21 +872,33 @@ app
   modal search # center top, spacing 3xl, max height on desktop
 
 sidebar
+  titlebar
+    [layout-sidebar-left-off] # sidebar toggle
+    # no logo or text
   scroll
     nav
       [add] New chat
+      [search] Search # open global search
       [comment-discussion] Chats
       [files] Files
       [clockface] Scheduled
+      [kebab-vertical] More
+        Preferences
+        Keyboard Shortcuts # later
+        Help # later
+        About # later
     items # threads currently
   footer
-    Settings 
+
+sidebar minimized # later
+  only show titlebar and nav icons
+
+sidebar collapsed
+  only show floating titlebar
 
 threads
 
 main
-  titlebar
-    [layout-sidebar-left-off] # sidebar toggle
 
 ```
 
