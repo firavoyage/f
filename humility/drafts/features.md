@@ -273,6 +273,8 @@ all imports are from index.
 broadcast
 
 ```
+# only when you perform action here, you generate broadcast id
+
 remotes: machine_id <-> client
 sent broadcasts: Set<broadcast id>
 received broadcasts: broadcast id -> machine id
@@ -287,7 +289,7 @@ thread specific actions =
   update message
   append message
 
-broadcast: action, payload, broadcast id
+broadcast: action, payload, broadcast id = random id
   broadcast to all remotes unless originated there
   broadcast to all clients unless it's thread specific and it's non subscriber
 
@@ -296,7 +298,10 @@ receive broadcast: action, payload, broadcast id, machine id
   skip if originated here
 
   save broadcast id, machine id
-  call action
+  call action from backend state (action registry)
+
+perform action
+  call action from backend state (action registry)
 
 subscribe thread
 
@@ -308,38 +313,45 @@ unsubscribe thread
 thread
 
 ```
-# crud
+# fundemental actions, crud
 
 # read and update are essential
 # create and delete can be update under the hood
 # no hard delete or gc
 
 # all actions take one object param
+# fundamental actions may take a second param, broadcast id
 
+# only create thread sets both thread and thread info
 create thread
   thread id = random id
   thread = thread template
   thread info
-  broadcast id = random id
+  broadcast id
   -> thread id
 
 read thread index
-  broadcast id = random id
 
-# set thread info (metadata) as a whole on thread index
 update thread info
   thread id
-  broadcast id = random id
+  thread info
+  broadcast id
 
-# read thread content
 read thread
 
-# set thread content (tree, messages, ...) as a whole
 update thread
+  thread id
+  thread
+  broadcast id
 
 update tree
+  thread id
+  tree
+  broadcast id
 
-update message: thread id, message id = random id, message
+update message
+  thread id, message id = random id, message
+  broadcast id
 
 # arrow means mapping, whether dict or fn. delta is record<string, string> here.
 append message: thread id, message id, delta: (string -> string) ->
@@ -555,8 +567,8 @@ folder
 type: 'chat' | 'automation' | 'subagent' | ... = 'chat'
 status: '' # like html class, e.g. 'archived unread pinned shared'
 created_at
-updated_at # reflect both thread info and thread content
-parent id? # like automation id, or parent thread id for subagent
+updated_at # both thread info and thread content update
+parent id? # like automation id, or parent thread id for subagents
 user id? # no isolation, maybe a frontend filter for trusted friends
 ```
 
@@ -901,7 +913,7 @@ abort: {current: () => abort if possible}
 thread
 
 ```
-empty thread
+thread template
 
 build path: thread -> message id[]
 
