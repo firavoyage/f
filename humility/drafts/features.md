@@ -1158,7 +1158,9 @@ global search
 
 select
 
-trap focus and handle outside click.
+trap focus, handle esc and outside click.
+
+loop.
 
 impose max width height and scroll.
 
@@ -1258,22 +1260,23 @@ scroll
 prose: style html tags inside
 
 link: focus hover click
-button: link rounded
+button: link rounded-full # only icon buttons
+select popup: py rounded
 ```
 
 ---
 
-since it's no inset, containers often do not impose padding directly.
+no inset, containers do not impose padding directly.
 
-links on sidebar stretch fully (for bg) and create whitespace themselves.
+links on sidebar take w-full and a bit px.
 
 ---
 
-modals are on center top (but not very top).
+modals are on center top (not absolute top).
 
-input (or first focus) should be on top golden ratio.
+input (or first focus) should be on like top 25%.
 
-max height
+on max height it should be centered.
 
 ---
 
