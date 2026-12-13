@@ -857,6 +857,10 @@ no middlewares. sync localstorage or url explicitly to customize routing, url pu
 
 no perf. it can rerender on every keystroke.
 
+---
+
+use native `<a>` for links.
+
 # ux and ia
 
 component structure
@@ -887,8 +891,10 @@ sidebar
         Keyboard Shortcuts # later
         Help # later
         About # later
-    items # threads currently
-  footer
+    Pinned # if any
+      thread...
+    Recents
+      thread...
 
 sidebar minimized # later
   only show titlebar and nav icons
@@ -896,7 +902,11 @@ sidebar minimized # later
 sidebar collapsed
   only show floating titlebar
 
-threads
+thread
+  (title) [kebab-vertical]
+    Pin
+    Rename
+    Move to folder
 
 main
 
@@ -918,25 +928,6 @@ main
     name
     date created # created at
     last activity # updated at
-  ---
-  preferences
-  keyboard shortcuts # later
-  help # later
-  about humility # later
-
-# nav links
-New Chat
-Chats
-Files
-
-(threads)
-  (folder) > ... (more)
-    popup: cwd, ...
-  (thread) ... (more)
-    pin
-    rename
-    move to folder
-  view all -> /chats # later
 ```
 
 chat
