@@ -1,0 +1,178 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { go } from 'fuzzysort'
+import { text } from 'utility/text'
+import {
+  abort,
+  close_search,
+  insert_draft,
+  navigate,
+  open_settings,
+  route_path,
+  set_state,
+  set_theme,
+  toggle_sidebar,
+  use_store,
+  type search_mode,
+} from 'web/store'
+import { Modal } from 'web/component/Modal'
+import { Scroll } from 'web/component/Scroll'
+
+type search_item = {
+  id: string
+  label: string
+  info: string
+  run: () => void
+}
+
+export function ModalSearch() {
+  let open = use_store((state) => state.search_open)
+  let default_mode = use_store((state) => state.search_mode)
+  let query = use_store((state) => state.search_query)
+  let files = use_store((state) => state.files)
+  let threads = use_store((state) => state.thread_index)
+  let thread = use_store((state) => state.thread)
+  let is_active = use_store((state) => state.is_active)
+  let insert = use_store((state) => state.search_insert)
+
+  let field = useRef<HTMLInputElement>(null)
+  let [focus, set_focus] = useState(0)
+
+  let prefix = query[0]
+  let mode: search_mode =
+    prefix == '>' ? 'commands' : prefix == '@' ? 'messages' : prefix == '#' ? 'threads' : default_mode
+  let term = '>@#'.includes(prefix) ? query.slice(1).trim() : query
+
+  let items = useMemo<search_item[]>(() => {
+    if (mode == 'commands') {
+      return [
+        { id: 'new_chat', label: text('new_chat'), info: 'alt+n', run: () => navigate('/') },
+        { id: 'files', label: text('files'), info: 'ctrl+p', run: () => navigate('/files') },
+        { id: 'threads', label: text('chats'), info: '', run: () => open_mode('threads') },
+        { id: 'toggle_sidebar', label: 'toggle sidebar', info: 'ctrl+b', run: toggle_sidebar },
+        { id: 'settings', label: 'settings', info: 'ctrl+,', run: open_settings },
+        { id: 'theme_light', label: 'theme: light', info: '', run: () => set_theme('light') },
+        { id: 'theme_dark', label: 'theme: dark', info: '', run: () => set_theme('dark') },
+        { id: 'theme_system', label: 'theme: system', info: '', run: () => set_theme('system') },
+        ...(is_active ? [{ id: 'abort', label: 'abort', info: '', run: abort }] : []),
+      ]
+    }
+
+    if (mode == 'threads') {
+      return Object.entries(threads)
+        .sort((a, b) => b[1].updated_at - a[1].updated_at)
+        .map(([id, info]) => ({
+          id,
+          label: info.title,
+          info: info.folder,
+          run: () => navigate(`/c/${id}`),
+        }))
+    }
+
+    if (mode == 'messages') {
+      let messages = thread ? Object.entries(thread.messages) : []
+      return messages
+        .sort((a, b) => b[1].created_at - a[1].created_at)
+        .map(([id, message]) => ({
+          id,
+          label: (message.content ?? message.reasoning ?? '').slice(0, 120) || message.role,
+          info: message.role,
+          run: () => document.getElementById(id)?.scrollIntoView({ block: 'center' }),
+        }))
+    }
+
+    return files.map((path) => ({
+      id: path,
+      label: path,
+      info: '',
+      run: () => {
+        if (insert) {
+          insert_draft(path)
+          return
+        }
+        navigate(route_path({ view: 'files', path }))
+      },
+    }))
+  }, [mode, files, threads, thread, is_active, insert])
+
+  let results = useMemo(() => {
+    if (!term) return items.slice(0, 100)
+    return go(
+      term,
+      items.map((item) => ({ ...item, target: `${item.label} ${item.info}` })),
+      { key: 'target', limit: 100 },
+    ).map((result) => result.obj)
+  }, [term, items])
+
+  useEffect(() => {
+    set_focus(0)
+  }, [query, mode, open])
+
+  useEffect(() => {
+    if (open) field.current?.focus()
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    document.getElementById(`search_result_${focus}`)?.scrollIntoView({ block: 'nearest' })
+  }, [focus, open])
+
+  function select(index: number) {
+    let item = results[index]
+    if (!item) return
+    close_search()
+    item.run()
+  }
+
+  return (
+    <Modal open={open} on_close={close_search}>
+      <div className="modal_search">
+        <input
+          className="input modal_search_query"
+          ref={field}
+          value={query}
+          placeholder={text('search_placeholder')}
+          onChange={(event) => set_state({ search_query: event.target.value })}
+          onKeyDown={(event) => {
+            if (event.key == 'ArrowDown') {
+              event.preventDefault()
+              set_focus((focus) => Math.min(focus + 1, results.length - 1))
+            }
+            if (event.key == 'ArrowUp') {
+              event.preventDefault()
+              set_focus((focus) => Math.max(focus - 1, 0))
+            }
+            if (event.key == 'Enter') {
+              event.preventDefault()
+              select(focus)
+            }
+            if (event.key == 'Escape') {
+              event.preventDefault()
+              close_search()
+            }
+          }}
+        />
+        <div className="modal_search_results">
+          <Scroll>
+            {results.map((item, index) => (
+              <button
+                className="modal_search_result"
+                key={item.id}
+                id={`search_result_${index}`}
+                {...{ focus: index == focus ? '' : undefined }}
+                onClick={() => select(index)}
+                onMouseMove={() => set_focus(index)}
+              >
+                <span className="modal_search_result_label">{item.label}</span>
+                <span className="modal_search_result_info">{item.info}</span>
+              </button>
+            ))}
+          </Scroll>
+        </div>
+      </div>
+    </Modal>
+  )
+}
+
+function open_mode(mode: search_mode) {
+  set_state({ search_open: true, search_mode: mode, search_query: mode == 'threads' ? '#' : '' })
+}

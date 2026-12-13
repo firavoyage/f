@@ -1,261 +1,5 @@
 features and ux
 
-# ux and ia
-
-on app you have sidebar, main, and side panel. sidebar for navigation. main and panel as workspace desk, can be chat, files, terminal, or views in general. you may use global search or command palette for efficiency.
-
-main and panel are similar. they display tabs. main shows one tab. panel shows one or a few and tab bar. you may show either or both on screen.
-
----
-
-routing
-
-```
-/ # new chat
-/c/(thread_id) # message id are just id attr (role is role attr, ignore aria stuff) on html so linking would work, if supported in the future. you do not handle it when not on focus path. prefer branching for this use case.
-/chats # /c -> /chats
-/files
-/files {path, machine_id?}
-```
-
----
-
-specifically,
-
-sidebar
-
-```
-(sidebar toggle) (search) (more)
-
-(more)
-  group by folder >
-    none # flat
-    project # only top level folder
-    folder # full folder hierarchy
-    date # later
-    unread # later
-    state # later
-    custom groups # later
-  sort by last activity >
-    name
-    date created # created at
-    last activity # updated at
-  ---
-  preferences
-  keyboard shortcuts # later
-  help # later
-  about humility # later
-
-# nav links
-New Chat
-Chats
-Files
-
-(threads)
-  (folder) > ... (more)
-    popup: cwd, ...
-  (thread) ... (more)
-    pin
-    rename
-    move to folder
-  view all -> /chats # later
-```
-
-chat
-
-```
-# user message prose is rendered as textarea, enter triggers edit/retry, ctrl enter triggers branch and send
-# edit button focuses user message for identical content (as you click, you have retry button otherwise)
-
-# retry and branch are shown on both prompt and reply but trigger the same action
-# versions on prompt are edits
-# versions on reply are retries
-
-title bar
-  sidebar toggle
-  title, thread info actions, share, panel toggle # later
-
-(messages)
-  message prose
-  message controls
-    copy edit more (versions) (timeago) # edit shows on user msg
-    versions
-      1 2 3 4 5 # by default you can go directly wo nav back and forth on <1/5>
-    more
-      retry
-      branch
-
-prompt field
-  "Write a message..."
-  attach # "@", "/"
-    upload photo
-    take a screenshot # later
-    add from library (files), upload from computer # later
-  dictate, voice # later
-  send
-status bar
-  (folder) # "Add to project" when empty
-  options
-    model
-    reasoning effort
-    toolset # later
-```
-
-file
-
-```
-# supported ext are rendered
-```
-
-markdown file
-
-```
-(prose)
-(toc) # on the right
-```
-
-settings
-
-(todo)
-
-```
-# appearance is the first focused tab, though you may toggle chat options more frequently
-# it's recommended to use commands (e.g. inc/dec/set reasoning effort, loop through pinned models), or options on prompt field if you prefer gui
-
-appearance # combine general, appearance, and behavior to reduce mental overhead
-  lang = en
-
-  color mode: system | light | dark = system
-  # theme
-  # accent
-  # density
-  # motion
-  # contrast
-  # dynamic loading = off
-
-  wrap long code = off
-
-  stream replies = true # later
-  show only completed paragraphs = true # later
-  fade in = false # later
-
-  auto scroll on send: put your message on top | put your message on bottom | scroll to bottom of reply | off
-  auto scroll to bottom of thread on open = off
-chat
-  model # a dedicated component
-  reasoning effort
-
-  instructions # later
-  preset of instructions (personal info, tone, specific aspects) # later
-
-  # memory
-
-  use per thread options = off # later, replace current settings on open thread, or you may turn it off if you prefer simplicity or like you wanna ignore dated model or irrelevant config all at once
-
-  presets # later
-    save current
-    import/export
-    (preset)
-      default for new threads # replace current settings on new thread
-
-  capabilities # later, general tools (connectors or functions)
-    artifacts
-    charts and diagrams in chat
-    create and edit files
-  knowledge # later, general on demand instructions, name desc and details
-providers
-  chat
-  web search
-  # specific model by use case
-devices # later
-plugins # later, specific powerful extensions
-notifications # later
-keyboard shortcuts
-```
-
-global search
-
-(todo)
-
-```
-# vscode like
-# search everything (incl. commands, though not prioritized)
-```
-
-command palette
-
-(todo)
-
-```
-# technically same ModalSearch component as global search
-# prepend `>`
-```
-
-# ixd
-
-you do not create arbitrary empty threads on new chat. you create after they send first message.
-
----
-
-by default you scroll the new user message to top on send.
-
-on web, you may attach `last` attr to the last msg, have plenty (1dvh) margin bottom if last msg is user, or min height for `last & role=assistant`.
-
----
-
-vim
-
-```
-# extension/web/vim
-
-esc to blur
-i to focus prompt if document active element isnt of field tag
-
-settings
-  # scroll height > 1 -> px, otherwise -> percentage of client height
-  scroll height for jk
-  scroll height for du
-  scroll height for (shift) space
-  scroll behavior: instant | smooth = instant
-```
-
----
-
-zen mode
-
-```
-# extension/web/zen mode
-
-hide titlebar
-
-hide sidebar, message controls, and attach/options on prompt field, unless hover or focused
-
-hide scrollbar on chat
-```
-
----
-
-copy on select
-
-```
-settings
-  copy on select for: everywhere | only replies
-  clear selection after copy = true
-  copy as markdown = false
-```
-
----
-
-propmt drafts
-
-```
-# web
-
-you may maintain thread id -> lastest prompt mapping on localstorage
-```
-
-no synced arbitrary storage.
-
 # action and broadcast
 
 client perform actions. most actions do not respond meaningfully. they broadcast state change. some actions (esp non mutative ones, e.g. read) may return data.
@@ -1057,11 +801,272 @@ scroll
 
 perform action (connect websocket, perform)
 
+# web: ux and ia
+
+routing
+
+```
+/ -> new chat
+/c/(thread_id) -> conversation
+/chats # /c -> /chats
+/files path = home, machine_id? -> files | file preview
+```
+
+on conversation,
+
+message id is id attr. so `#(message_id)` linking will work.
+
+role is `role` (not `data-role`).
+
+---
+
+
+
+---
+
+on app you have sidebar, main, and side panel. sidebar for navigation. main and panel as workspace desk, can be chat, files, terminal, or views in general. you may use global search or command palette for efficiency.
+
+main and panel are similar. they display tabs. main shows one tab. panel shows one or a few and tab bar. you may show either or both on screen.
+
+---
+
+specifically,
+
+sidebar
+
+```
+(sidebar toggle) (search) (more)
+
+(more)
+  group by folder >
+    none # flat
+    project # only top level folder
+    folder # full folder hierarchy
+    date # later
+    unread # later
+    state # later
+    custom groups # later
+  sort by last activity >
+    name
+    date created # created at
+    last activity # updated at
+  ---
+  preferences
+  keyboard shortcuts # later
+  help # later
+  about humility # later
+
+# nav links
+New Chat
+Chats
+Files
+
+(threads)
+  (folder) > ... (more)
+    popup: cwd, ...
+  (thread) ... (more)
+    pin
+    rename
+    move to folder
+  view all -> /chats # later
+```
+
+chat
+
+```
+# user message prose is rendered as textarea, enter triggers edit/retry, ctrl enter triggers branch and send
+# edit button focuses user message for identical content (as you click, you have retry button otherwise)
+
+# retry and branch are shown on both prompt and reply but trigger the same action
+# versions on prompt are edits
+# versions on reply are retries
+
+title bar
+  sidebar toggle
+  title, thread info actions, share, panel toggle # later
+
+(messages)
+  message prose
+  message controls
+    copy edit more (versions) (timeago) # edit shows on user msg
+    versions
+      1 2 3 4 5 # by default you can go directly wo nav back and forth on <1/5>
+    more
+      retry
+      branch
+
+prompt field
+  "Write a message..."
+  attach # "@", "/"
+    upload photo
+    take a screenshot # later
+    add from library (files), upload from computer # later
+  dictate, voice # later
+  send
+status bar
+  (folder) # "Add to project" when empty
+  options
+    model
+    reasoning effort
+    toolset # later
+```
+
+file
+
+```
+# supported ext are rendered
+```
+
+markdown file
+
+```
+(prose)
+(toc) # on the right
+```
+
+settings
+
+(todo)
+
+```
+# appearance is the first focused tab, though you may toggle chat options more frequently
+# it's recommended to use commands (e.g. inc/dec/set reasoning effort, loop through pinned models), or options on prompt field if you prefer gui
+
+appearance # combine general, appearance, and behavior to reduce mental overhead
+  lang = en
+
+  color mode: system | light | dark = system
+  # theme
+  # accent
+  # density
+  # motion
+  # contrast
+  # dynamic loading = off
+
+  wrap long code = off
+
+  stream replies = true # later
+  show only completed paragraphs = true # later
+  fade in = false # later
+
+  auto scroll on send: put your message on top | put your message on bottom | scroll to bottom of reply | off
+  auto scroll to bottom of thread on open = off
+chat
+  model # a dedicated component
+  reasoning effort
+
+  instructions # later
+  preset of instructions (personal info, tone, specific aspects) # later
+
+  # memory
+
+  use per thread options = off # later, replace current settings on open thread, or you may turn it off if you prefer simplicity or like you wanna ignore dated model or irrelevant config all at once
+
+  presets # later
+    save current
+    import/export
+    (preset)
+      default for new threads # replace current settings on new thread
+
+  capabilities # later, general tools (connectors or functions)
+    artifacts
+    charts and diagrams in chat
+    create and edit files
+  knowledge # later, general on demand instructions, name desc and details
+providers
+  chat
+  web search
+  # specific model by use case
+devices # later
+plugins # later, specific powerful extensions
+notifications # later
+keyboard shortcuts
+```
+
+global search
+
+(todo)
+
+```
+# vscode like
+# search everything (incl. commands, though not prioritized)
+```
+
+command palette
+
+(todo)
+
+```
+# technically same ModalSearch component as global search
+# prepend `>`
+```
+
+# web: ixd
+
+you do not create arbitrary empty threads on new chat. you create after they send first message.
+
+---
+
+by default you scroll the new user message to top on send.
+
+on web, you may attach `last` attr to the last msg, have plenty (1dvh) margin bottom if last msg is user, or min height for `last & role=assistant`.
+
+---
+
+vim
+
+```
+# extension/web/vim
+
+esc to blur
+i to focus prompt if document active element isnt of field tag
+
+settings
+  # scroll height > 1 -> px, otherwise -> percentage of client height
+  scroll height for jk
+  scroll height for du
+  scroll height for (shift) space
+  scroll behavior: instant | smooth = instant
+```
+
+---
+
+zen mode
+
+```
+# extension/web/zen mode
+
+hide titlebar
+
+hide sidebar, message controls, and attach/options on prompt field, unless hover or focused
+
+hide scrollbar on chat
+```
+
+---
+
+copy on select
+
+```
+settings
+  copy on select for: everywhere | only replies
+  clear selection after copy = true
+  copy as markdown = false
+```
+
+---
+
+propmt drafts
+
+```
 # web
 
-later
+you may maintain thread id -> lastest prompt mapping on localstorage
+```
 
-# visual design
+no synced arbitrary storage.
+
+# web: visual design
 
 later
 

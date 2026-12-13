@@ -2683,4 +2683,10 @@ code syntax hl engine doesnt matter. theming matters. clearly you should adopt e
 
 features and web are coupled (e.g. features > ux). if i would change two files, rather change only one.
 
+---
 
+> role is `role` (not `data-role`).
+
+about identity, anti standard political values.
+
+---

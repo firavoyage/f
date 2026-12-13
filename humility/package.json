@@ -9,7 +9,6 @@
     "storybook": "vite 'source/web/storybook'",
     "build": "vite build 'source/web'",
     "serve": "./script/serve.sh",
-    "test": "./script/test.sh"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

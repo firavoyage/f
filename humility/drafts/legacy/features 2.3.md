@@ -1,0 +1,1109 @@
+features and ux
+
+# action and broadcast
+
+client perform actions. most actions do not respond meaningfully. they broadcast state change. some actions (esp non mutative ones, e.g. read) may return data.
+
+no throttling or debouncing.
+
+no logging or event sourcing.
+
+---
+
+all imports are from index.
+
+---
+
+broadcast
+
+```
+# only when you perform action here, you generate broadcast id
+
+remotes: machine_id <-> client
+sent broadcasts: Set<broadcast id>
+received broadcasts: broadcast id -> machine id
+
+clients: Set<client> # all connected clients
+subscribers: thread id -> Set<client>
+
+# thread index (and thus thread info) is always needed, even if it may target some thread id
+thread specific actions = 
+  update thread
+  update tree
+  update message
+  append message
+
+broadcast: action, payload, broadcast id = random id
+  broadcast to all remotes unless originated there
+  broadcast to all clients unless it's thread specific and it's non subscriber
+
+# backend will only receive broadcasts from peer remotes
+receive broadcast: action, payload, broadcast id, machine id
+  skip if originated here
+
+  save broadcast id, machine id
+  call action from backend state (action registry)
+
+perform action
+  call action from backend state (action registry)
+
+subscribe thread
+
+unsubscribe thread
+```
+
+---
+
+thread
+
+```
+# fundemental actions, crud
+
+# read and update are essential
+# create and delete can be update under the hood
+# no hard delete or gc
+
+# all actions take one object param
+# fundamental actions may take a second param, broadcast id
+
+# only create thread sets both thread and thread info
+create thread
+  thread id = random id
+  thread = thread template
+  thread info
+  broadcast id
+  -> thread id
+
+read thread index
+
+update thread info
+  thread id
+  thread info
+  broadcast id
+
+read thread
+
+update thread
+  thread id
+  thread
+  broadcast id
+
+update tree
+  thread id
+  tree
+  broadcast id
+
+update message
+  thread id, message id = random id, message
+  broadcast id
+
+# arrow means mapping, whether dict or fn. delta is record<string, string> here.
+append message: thread id, message id, delta: (string -> string) ->
+  for all key on delta, init as empty string on message if non existing, concat string
+
+set thread is active
+```
+
+thread builtin extensions
+
+```
+# action/chat
+
+create message: thread id, message id = random id, message, parent = last message id, should focus = true -> message id
+  update message
+  build path
+  update tree add children to parent, and focus
+
+# set active/inactive properly
+
+generate reply: message id, messages = build context
+  generate oai stream into message id
+  trigger finish stream
+
+call tool
+  create message
+  get tool from server state, call it, stream into the message
+  trigger finish stream
+
+# does nothing when already running
+generate reply with tools
+  generate reply
+
+  while tools
+    parse tools
+    for each tool sequentially
+      call tool, await finish
+    generate reply
+  trigger finish loop
+
+# trigger abort, finish everything as is, set error, set inactive
+# they are not expected to append or finish after abort, and let it work normally if they do for some reasons
+abort thread
+
+# fire immediately if already rested
+create pending action: event, request payload
+
+# when trigger, take all pending, replace w [] (sync, no race cond), and call sequentially
+```
+
+controls, or abstract actions
+
+```
+# defined on client (e.g. web, not source/action), they just perform fundamental actions
+
+rename thread
+
+move thread
+
+pin/unpin/archive/unarchive/delete/restore/... thread
+
+branch thread
+  thread id
+  new thread id = random id
+  last message id
+
+  remove children and unset focus of last message on a copy
+  create thread
+
+  -> new thread id
+
+send message = create message and generate reply with tools
+
+edit message: thread id, parent message id, message
+  create message and generate reply with tools
+
+retry reply: thread id, parent message id # parent is user message
+  create message send same message
+
+# they see "modify" rather than a general "update"
+modify message = update message
+
+# focus does persist and sync. in the future, skip this action if you wanna make it local on frontend
+focus message
+  update tree
+
+delete message
+  update tree
+    remove such child
+    if focused, set focus to (prev) sibling or unset
+
+pending steered messages, pending queued messages = thread id -> []
+
+steer message
+  create pending action 'finish_stream'
+    create message
+    generate reply with tools
+
+queue message
+  create pending action 'finish_loop'
+    create message
+    generate reply with tools
+```
+
+---
+
+storage
+
+```
+# content addressed
+
+create object
+
+read object
+```
+
+---
+
+automation
+
+(todo)
+
+# sync
+
+you connect your laptop to vps. maybe not vice versa if behind cgnat. they can talk in two way after connection.
+
+will cause no problems if you connect back. it changes nothing on the `remotes: machine_id -> client` mapping.
+
+for all websockets, reconnect every second. no exponential backoff or random.
+
+---
+
+full sync
+
+on connection, you read thread index, import new threads, take the latest (by `updated_at`) for existing threads, and merge thread index.
+
+you will read remote threads iff it's non existing here, or if it has more recent update.
+
+take means overwrite. you assume very rare conflicts and overwrite anyway.
+
+---
+
+when connected, you listen for broadcasts and simulate the crud locally.
+
+# data structure
+
+thread
+
+```
+# a thread should have only one root
+# better to create special threads of parent id
+
+tree: root | message id -> # root: number = 0
+  children: message id[]
+  focus: message id?
+messages: message id -> message
+options? # per thread settings, like model reasoning effort
+```
+
+message
+
+```
+type: message | ... (custom data)
+created_at
+finished_at?
+role: system | user | assistant | tool
+...
+```
+
+system/user (prompt)
+
+```
+content
+```
+
+assistant message (tool calls / reply)
+
+```
+content
+reasoning
+tool_calls: tool_call[]
+  id
+  name: string
+  arguments: string
+usage?
+perf?
+model
+error?
+status?
+```
+
+tool message (result)
+
+```
+name
+arguments
+content
+error?
+status?
+```
+
+thread index
+
+```
+thread id -> thread info
+```
+
+thread info
+
+```
+title
+folder
+type: 'chat' | 'automation' | 'subagent' | ... = 'chat'
+status: '' # like html class, e.g. 'archived unread pinned shared'
+created_at
+updated_at # both thread info and thread content update
+parent id? # like automation id, or parent thread id for subagents
+user id? # no isolation, maybe a frontend filter for trusted friends
+```
+
+project index
+
+```
+# later
+# bind cwd, custom instructions, etc. to folders
+# also helps index files
+```
+
+payload (perform action and respond)
+
+```
+type: request | response | broadcast
+...
+```
+
+request payload
+
+```
+request id
+action
+payload
+private key?
+machine id? # when given, it proxies the request
+```
+
+response payload
+
+```
+request id
+payload # exact return of action, often void
+```
+
+broadcast payload
+
+```
+broadcast id
+action
+payload
+```
+
+event (in log, for event sourcing)
+
+```
+# a line in jsonl
+action
+created_at
+payload
+```
+
+# source file structure
+
+```
+action
+  thread # thread and message
+  storage # attachments and artifacts
+  automation
+  path # define file location via utility/file
+  index # reexport everything
+backend
+  serve # setup boilerplate
+  init # e.g. generate random machine id
+  state
+  respond # websocket, handle actions, broadcast
+  sync # handle broadcasts from remotes
+  auth
+extension
+  read
+  write
+  edit
+  bash
+  web fetch
+  web search
+  ...
+utility
+  (util) # put it here if it doesnt use web/node api, even if it's meant for web
+  web
+    (util using web api)
+  backend
+    (util using node api)
+localization
+  en
+  (lang)
+asset
+web
+(cli)
+```
+
+# storage file structure
+
+```
+# .yaml generally
+
+data
+  chat
+    thread_index
+    thread
+      (thread id)
+    log
+      (thread id)
+  object # later, content addressed storage for images attachments artifacts
+config
+  auth
+  config
+  env
+  chat
+    settings
+cache
+  chat
+    model_index
+```
+
+# config
+
+auth
+
+```
+private key # e.g. sha256 of random id
+```
+
+config
+
+```
+# static server config
+
+machine_id = random id # fixed after init if non existing
+no password = true # prefer local convenience default over remote sec
+xdg = false # widely requested among tinkerers
+```
+
+settings
+
+```
+# user settings
+# extensible
+# flat in code (e.g. appearance.mode instead of appearance: { mode: ... }), though nested here for readability
+# the exact taxonomy of settings ux have a separate mapping on frontend
+# extensions are generally namespaced like `vim.scroll_height_jk` wo some "ext" prefix. do not handle name collision.
+
+appearance
+  mode: system | light | dark
+
+privacy
+  share by default = true # they can access when they know thread id
+```
+
+env
+
+```
+# referenced as $key in settings (assume no secrets starting w dollar symbol)
+# key -> value
+
+openrouter: ...
+exa: ...
+```
+
+# backend
+
+auth
+
+```
+auth private key -> boolean
+  if no password, true
+  otherwise match
+```
+
+state
+
+```
+thread index
+
+threads: thread id -> thread
+
+is active: thread id -> bool # if anything unfinished, iff no aborter
+thread aborter: thread id -> Set<abort>
+  abort if possible
+  update (finish) message w current content, plus an aborted status
+  # it should not append after abort. if it really does, just let it append normally. you do not handle undefined behaviors.
+
+pending actions: thread id, event -> request payload[]
+
+---
+
+actions
+
+tools
+
+---
+
+# extensions may define new actions and perform their specific ones
+load action
+  overwrite action
+
+# extensions may override builtins
+load tool
+  overwrite tool
+```
+
+init
+
+```
+# like await import
+
+for now, just load every builtin extension and all actions
+```
+
+respond
+
+```
+auth request
+  try auth (if no password or if they have key)
+  check whitelisted actions (e.g. read on shared thread)
+
+respond request
+  auth only once
+  call action
+
+proxy request
+```
+
+# extension
+
+extensions take all server state (actions, tools, etc.) and current thread as mutative reference and inject any code, directly, or as functions on some registry.
+
+extensions can inject instructions and set config.
+
+plan mode can changes tool set and system prompt of current thread on (de)activate.
+
+knowledge extension grabs the index, i.e. names and desc, into system prompt, and tells where to read the details.
+
+extensions can decorate actions and render custom ui.
+
+a grammar learning extension decorates send. they create message of "grammar" type, send a direct "generate oai stream" extracting the last msg from thread, before calling the regular send. on web it may render a custom block. it would be rendered as normal assistant if they do not render.
+
+gen ui instructs custom formatting, and hooks render markdown. it may take certain code blocks or html tags, and render as mermaids, charts, or iframes. it may make follow ups clickable, which fires send message.
+
+ask, when it finds such output, mounts a selection component, which sends message.
+
+extensions can hook tools.
+
+a git extension captures state before mutative tools. it may hijack finish to inform the hash to revert.
+
+a permission extension takes the tool fn, does nothing until it broadcasts their own type, listens and shows on frontend, sends an approval or cancellation into the handler of its own action.
+
+extensions can mutate thread in non standard ways and trigger custom workflows or agentic loops.
+
+a fuse extension overrides send message and sends your request to a few models, overrides build context to only include prev reply from the same model (or first model if nonexistent), and decorates render message prose to prepend a model id on markdown content. it may also creates a summary.
+
+a bench extension overrides send message, does nothing, and create same sub threads ("subagents") of distinct models, hooks call tool to block web access and rewrite path to each folder (or docker).
+
+extensions can run code directly on web and mutate dom.
+
+a sidechat branches the current thread and shows on the same page.
+
+extensions can run code directly on backend and import all code like a builtin.
+
+an export extension may take thread index, read all threads, format filenames and markdown content in a custom way, and append into a folder.
+
+---
+
+two extensions might not be compatible regardless of loading order. it's not to be completely solved.
+
+in the future you may have some abstractions for common use cases or injection behaviors.
+
+# extension/tool
+
+builtin tools
+
+```
+# structure to match oai api
+# generally, the fn signature, or desc, on instructions, and the fn, maybe `call(params, listeners, abort)` (like generate_openai_stream)
+
+write
+
+read
+
+edit
+
+# no sec, full shell env
+# call an arbitrary string that can contain multiple commands or heredoc as if in terminal, rather than pointing to some binary and passing arg array
+bash
+
+web fetch = wrap web fetch jina like a tool
+
+# use a service
+web fetch jina
+
+# fetch, extract main content via mozilla readability, and convert to md
+# web fetch readability
+
+web search = wrap web search exa like a tool 
+
+web search exa
+```
+
+# utility
+
+text
+
+```
+text: string -> string
+  # in the future, take the localization text
+  make it title case, i.e. split by underscores, capitalize each part of length threshold, and concat w spaces
+```
+
+time
+
+```
+# in ms
+
+now -> timestamp
+
+format ...
+```
+
+schedule
+
+(todo)
+
+---
+
+generate
+
+```
+generate_openai_stream options listeners abort -> promise void | error
+
+options: { base_url, key, model, messages, tools }
+
+listeners:
+  append? # append message if it streams
+  finish # update message
+  append_raw? # maybe raw delta object
+  finish_raw? # maybe full stream text
+
+abort: {current: () => abort if possible}
+```
+
+---
+
+thread
+
+```
+thread template
+
+build path: thread -> message id[]
+
+build message node path: thread -> message node[]
+  id: message id # exclude root
+  parent: node
+  siblings: message id[] # incl. itself
+  children: message id[]
+  focus
+
+build context: thread -> "messages" for oai compatible api
+  concat consecutive user msgs
+
+# progressive disclosure for response details
+render messages: thread
+  # example algorithm
+  maintain details
+
+  iterate messages,
+  for prompt, append to result
+  for assistant,
+  append its reasoning and tool call requests to details
+  for assistant w non empty content,
+  append and clear details, append assistant message
+  for tool result,
+  put its content on the matching tool call request
+
+  ->
+  type: prompt
+  content: user message
+  versions: message id[]
+  |
+  type: details
+  content[]: reasoning | tool
+    type: reasoning
+    content: reasoning text
+    |
+    type: tool
+    content: tool message
+  |
+  type: reply
+  content: assistant message
+  versions: message id[]
+```
+
+thread index
+
+```
+build thread index hierarchy -> item[]
+  type: folder
+  content: item[]
+  |
+  type: atom
+  content: thread info
+
+# a custom way to render wo indentation
+render thread index hierarchy
+  thread index hierarchy
+  is collapsed: folder name -> bool
+
+  iterate items,
+  for atom, append it,
+  for folder, append its content recursively and append whitespace after it
+  merge consecutive whitespace to one
+
+  ->
+  type: folder
+  id: folder name
+  label
+  |
+  type: atom
+  id: thread id
+  label
+  |
+  type: whitespace
+```
+
+thread info
+
+```
+# used by pin/unpin/...
+toggle status
+```
+
+# utility/backend
+
+file
+
+```
+# async file op
+
+let app_name, should_follow_xdg
+
+init desktop
+  app_name
+  should_follow_xdg
+
+data ... -> xdg data, or .app_name/data/...
+
+config
+
+cache
+
+---
+
+home, cwd
+
+---
+
+join, resolve
+
+---
+
+basename, stemname, dirname, extname
+
+---
+
+mkpath
+
+---
+
+read
+
+# mkpath dirname if non existing
+touch
+
+# mkpath dirname if non existing
+write
+
+# touch if non existing
+append
+```
+
+# utility/web
+
+(later)
+
+keyboard
+
+scroll
+
+perform action (connect websocket, perform)
+
+# web: ux and ia
+
+routing
+
+```
+/ -> new chat
+/c/(thread_id) -> conversation
+/chats # /c -> /chats
+/files path = home, machine_id? -> files | file preview
+```
+
+on conversation,
+
+message id is id attr. role is role (explicitly decided, not `data-role`).
+
+---
+
+on app you have sidebar, main, and side panel. sidebar for navigation. main and panel as workspace desk, can be chat, files, terminal, or views in general. you may use global search or command palette for efficiency.
+
+main and panel are similar. they display tabs. main shows one tab. panel shows one or a few and tab bar. you may show either or both on screen.
+
+---
+
+---
+
+specifically,
+
+sidebar
+
+```
+(sidebar toggle) (search) (more)
+
+(more)
+  group by folder >
+    none # flat
+    project # only top level folder
+    folder # full folder hierarchy
+    date # later
+    unread # later
+    state # later
+    custom groups # later
+  sort by last activity >
+    name
+    date created # created at
+    last activity # updated at
+  ---
+  preferences
+  keyboard shortcuts # later
+  help # later
+  about humility # later
+
+# nav links
+New Chat
+Chats
+Files
+
+(threads)
+  (folder) > ... (more)
+    popup: cwd, ...
+  (thread) ... (more)
+    pin
+    rename
+    move to folder
+  view all -> /chats # later
+```
+
+chat
+
+```
+# user message prose is rendered as textarea, enter triggers edit/retry, ctrl enter triggers branch and send
+# edit button focuses user message for identical content (as you click, you have retry button otherwise)
+
+# retry and branch are shown on both prompt and reply but trigger the same action
+# versions on prompt are edits
+# versions on reply are retries
+
+title bar
+  sidebar toggle
+  title, thread info actions, share, panel toggle # later
+
+(messages)
+  message prose
+  message controls
+    copy edit more (versions) (timeago) # edit shows on user msg
+    versions
+      1 2 3 4 5 # by default you can go directly wo nav back and forth on <1/5>
+    more
+      retry
+      branch
+
+prompt field
+  "Write a message..."
+  attach # "@", "/"
+    upload photo
+    take a screenshot # later
+    add from library (files), upload from computer # later
+  dictate, voice # later
+  send
+status bar
+  (folder) # "Add to project" when empty
+  options
+    model
+    reasoning effort
+    toolset # later
+```
+
+file
+
+```
+# supported ext are rendered
+```
+
+markdown file
+
+```
+(prose)
+(toc) # on the right
+```
+
+settings
+
+(todo)
+
+```
+# appearance is the first focused tab, though you may toggle chat options more frequently
+# it's recommended to use commands (e.g. inc/dec/set reasoning effort, loop through pinned models), or options on prompt field if you prefer gui
+
+appearance # combine general, appearance, and behavior to reduce mental overhead
+  lang = en
+
+  color mode: system | light | dark = system
+  # theme
+  # accent
+  # density
+  # motion
+  # contrast
+  # dynamic loading = off
+
+  wrap long code = off
+
+  stream replies = true # later
+  show only completed paragraphs = true # later
+  fade in = false # later
+
+  auto scroll on send: put your message on top | put your message on bottom | scroll to bottom of reply | off
+  auto scroll to bottom of thread on open = off
+chat
+  model # a dedicated component
+  reasoning effort
+
+  instructions # later
+  preset of instructions (personal info, tone, specific aspects) # later
+
+  # memory
+
+  use per thread options = off # later, replace current settings on open thread, or you may turn it off if you prefer simplicity or like you wanna ignore dated model or irrelevant config all at once
+
+  presets # later
+    save current
+    import/export
+    (preset)
+      default for new threads # replace current settings on new thread
+
+  capabilities # later, general tools (connectors or functions)
+    artifacts
+    charts and diagrams in chat
+    create and edit files
+  knowledge # later, general on demand instructions, name desc and details
+providers
+  chat
+  web search
+  # specific model by use case
+devices # later
+plugins # later, specific powerful extensions
+notifications # later
+keyboard shortcuts
+```
+
+global search
+
+(todo)
+
+```
+# vscode like
+# search everything (incl. commands, though not prioritized)
+```
+
+command palette
+
+(todo)
+
+```
+# technically same ModalSearch component as global search
+# prepend `>`
+```
+
+# web: ixd
+
+you do not create arbitrary empty threads on new chat. you create after they send first message.
+
+---
+
+by default you scroll the new user message to top on send.
+
+on web, you may attach `last` attr to the last msg, have plenty (1dvh) margin bottom if last msg is user, or min height for `last & role=assistant`.
+
+---
+
+vim
+
+```
+# extension/web/vim
+
+esc to blur
+i to focus prompt if document active element isnt of field tag
+
+settings
+  # scroll height > 1 -> px, otherwise -> percentage of client height
+  scroll height for jk
+  scroll height for du
+  scroll height for (shift) space
+  scroll behavior: instant | smooth = instant
+```
+
+---
+
+zen mode
+
+```
+# extension/web/zen mode
+
+hide titlebar
+
+hide sidebar, message controls, and attach/options on prompt field, unless hover or focused
+
+hide scrollbar on chat
+```
+
+---
+
+copy on select
+
+```
+settings
+  copy on select for: everywhere | only replies
+  clear selection after copy = true
+  copy as markdown = false
+```
+
+---
+
+propmt drafts
+
+```
+# web
+
+you may maintain thread id -> lastest prompt mapping on localstorage
+```
+
+no synced arbitrary storage.
+
+# web: visual design
+
+later
+
+# cli
+
+later
+
+# tui
+
+later
+
+# note on refactor from version 0
+
+the last version of source is on `archive/0.17`.
+
+---
+
+deprecate the "node_modules/lib" in favor of specific utilities.
+
+lib relies on implicit imports via global this hack and sync methods (just to avoid await for dx).
+
+utilities are explicit and only serves this project.
+
+---
+
+on web, use only one zustand global store and use no use state on app.
+
+it makes state transition clear and centralized and benefits extensions (get and set state anywhere wo hacking closure).
+
+use no middlewares. sync localstorage or url explicitly to avoid abstraction leaks, like in prev "lib/web/state" where routing, url push/replace, or initial (nil) state behavior could not be customized.
+
+skip perf engineering for now. it can rerender on every keystroke.
+
+---
+
+generally, you may take it for same logics. fine to ignore completely and just build from scratch.
+
+---
+
+there are request, response, and broadcast.
+
+now you have action, instead of some separate "event" in broadcast. though technically it's a subset of actions. some other actions either call the fundamental ones or are non mutative.
+
+---
