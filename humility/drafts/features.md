@@ -423,9 +423,9 @@ data
     project_index
     thread
       (thread id)
-    log
+    log # later
       (thread id)
-  object # later, content addressed storage for images attachments artifacts
+  object # content addressed storage for images attachments artifacts
 config
   auth
   config
@@ -803,8 +803,6 @@ append
 
 # utility/web
 
-(later)
-
 keyboard
 
 scroll
@@ -861,12 +859,34 @@ no perf. it can rerender on every keystroke.
 
 # ux and ia
 
+component structure
+
+these are of semantic meaning, or css classes. actual tsx files do not structure this way.
+
 ```
 app
   sidebar # push on desktop, overlay on mobile
   main
+  float # only shown on desktop
   panel # push on desktop, page on mobile
   modal search # center top, spacing 3xl, max height on desktop
+
+sidebar
+  scroll
+    nav
+      [add] New chat
+      [comment-discussion] Chats
+      [files] files
+    items # threads currently
+  footer
+    Settings 
+
+threads
+
+main
+  titlebar
+    [layout-sidebar-left-off] # sidebar toggle
+
 ```
 
 ```

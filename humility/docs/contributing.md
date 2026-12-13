@@ -111,8 +111,4 @@ i dictate standards and best prac.
 
 for simplicity, define text as title case, i.e. split by underscore, captitalize by length threshold, and concat by spaces.
 
-support en on `source/localization/` later only when asked. never support other langs during active dev.
-
-# Docs
-
-before writing css, read corresponding design guidelines if existing, e.g. `web/design/utilitarian.md` for `utilitarian.css`
+support en on `source/localization/` later. never support other langs during active dev.
