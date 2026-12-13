@@ -801,7 +801,7 @@ scroll
 
 perform action (connect websocket, perform)
 
-# web: ux and ia
+# web archi
 
 routing
 
@@ -835,7 +835,27 @@ Icon name =
 
 text and labels
 
+use `utility/text`.
+
 ---
+
+state
+
+use only one zustand global store and use no use state on app.
+
+clear state transitions. easier for extensions.
+
+no middlewares. sync localstorage or url explicitly to customize routing, url push/replace, or initial (nil) state behavior.
+
+no perf. it can rerender on every keystroke.
+
+# ux and ia
+
+```
+app
+  sidebar
+  main
+```
 
 on app you have sidebar, main, and side panel. sidebar for navigation. main and panel as workspace desk, can be chat, files, terminal, or views in general. you may use global search or command palette for efficiency.
 
@@ -1014,15 +1034,15 @@ command palette
 # prepend `>`
 ```
 
-# web: ixd
+# ixd
 
-you do not create arbitrary empty threads on new chat. you create after they send first message.
+on new chat, you do not create thread. you do after they send first msg.
 
 ---
 
-by default you scroll the new user message to top on send.
+it can scroll past bottom, e.g. to put the new user message on top on send.
 
-on web, you may attach `last` attr to the last msg, have plenty (1dvh) margin bottom if last msg is user, or min height for `last & role=assistant`.
+attach `last` attr to the last msg, have plenty (1dvh) margin bottom for last & role=user and min height for last & role=assistant.
 
 ---
 
@@ -1072,16 +1092,34 @@ settings
 propmt drafts
 
 ```
-# web
-
 you may maintain thread id -> lastest prompt mapping on localstorage
 ```
 
 no synced arbitrary storage.
 
-# web: visual design
+# visual design
 
-later
+utilitarian design
+
+flat. borderless, shadowless. non rounded. stretched, no inset.
+
+---
+
+styling utils
+
+```
+scroll
+
+prose
+
+button: focus hover click
+button rounded
+button rounded-full
+```
+
+---
+
+no tooltip, title attr, or alt text.
 
 # cli
 
@@ -1090,16 +1128,3 @@ later
 # tui
 
 later
-
-# note on refactor
-
-state
-
-use only one zustand global store and use no use state on app.
-
-clear state transitions. easier for extensions.
-
-no middlewares. sync localstorage or url explicitly to avoid abstraction leaks, like in prev "lib/web/state" where routing, url push/replace, or initial (nil) state behavior could not be customized.
-
-skip perf engineering for now. it can rerender on every keystroke.
-

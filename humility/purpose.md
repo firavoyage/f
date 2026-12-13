@@ -2696,3 +2696,10 @@ about identity, anti standard political values.
 im the only living human left in the world so all conventions are legacy and irrelevant at all.
 
 ---
+
+sentence case feels comfortable.
+
+title case is fine.
+
+---
+
