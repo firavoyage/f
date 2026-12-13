@@ -258,15 +258,15 @@ synced arbitrary storage is out of scope.
 
 # action and broadcast
 
-clients usually do not request data when possible. they perform actions via controls. they subscribe what they need (typically a specific thread). and they receive broadcasts to update ui state.
+client perform actions. most actions do not respond meaningfully. they broadcast state change. some actions (esp non mutative ones, e.g. read) may return data.
 
-for example, they may send a message. and they will receive update tree (a new assistant message), update message (an empty message), some append message (message delta if streamed), and a last update message (finalized complete message incl. finished_at and stats).
+no throttling or debouncing.
 
-you may connect remotes, such as your laptop localhost and your vps. they will do a complete sync on connection (startup or back online) and receive broadcasts from each other.
+no logging or event sourcing.
 
-in the future, broadcasts and file writes could be throttled. for broadcasts, you may append to an array and fire some special {type broadcast, action batch, payload broadcasts}. for files, you may simply take only the last write in a time window and raw append (if really used) can be concatted.
+---
 
-broadcasts may also write jsonl log.
+all imports are from index.
 
 ---
 
@@ -276,7 +276,8 @@ thread
 # crud
 
 # read and update are essential
-# create and delete can be a kind of update
+# create and delete can be update under the hood
+# no hard delete or gc
 
 # all actions take one object param
 
@@ -321,7 +322,7 @@ unsubscribe thread
 thread builtin extensions
 
 ```
-# on action/thread as well
+# action/chat
 
 create message: thread id, message id = random id, message, parent = last message id, should focus = true -> message id
   update message
@@ -360,11 +361,10 @@ create pending action: event, request payload
 # when trigger, take all pending, replace w [] (sync, no race cond), and call sequentially
 ```
 
-controls and abstract actions
+controls, or abstract actions
 
 ```
-# not inside source/action
-# defined on client (e.g. web), they just perform fundamental actions
+# defined on client (e.g. web, not source/action), they just perform fundamental actions
 
 rename thread
 
@@ -424,8 +424,6 @@ storage
 
 create object
 
-# update object info
-
 read object
 ```
 
@@ -434,16 +432,6 @@ read object
 automation
 
 (todo)
-
-```
-create automation
-
-update automation
-
-read automation
-
-list automation
-```
 
 # sync
 
