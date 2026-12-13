@@ -975,7 +975,7 @@ conversation
 
 message prose
   textarea for role=user
-  markdown for role=assistant
+  markdown for role=assistant # support dollar symbol, oai style bracket latex, code blocks (no line num or copy button)
 
 # support "@", "/" later
 prompt
@@ -1025,8 +1025,6 @@ toc # on the right
 
 settings
 
-(todo)
-
 ```
 appearance # combine general, appearance, and behavior to reduce mental overhead
   lang = en
@@ -1039,15 +1037,17 @@ appearance # combine general, appearance, and behavior to reduce mental overhead
   # contrast
   # dynamic loading = off
 
-  code theme = solarized
+  code theme = solarized # light/dark properly
   wrap long code = off
 
-  stream replies = true # later
-  show only completed paragraphs = true # later
-  fade in = false # later
+  stream replies = true # ignore append message on frontend otherwise
+  show only completed paragraphs = true
+  fade in = false
 
-  auto scroll on send: put your message on top | put your message on bottom | scroll to bottom of reply | off
-  auto scroll to bottom of thread on open = off
+  auto scroll on send: put new message on top | put new message on bottom | scroll to bottom of reply | off = put new message on top
+  auto scroll to bottom of thread on open = on
+
+  number of recent threads = 10
 chat
   model # a dedicated component
   reasoning effort

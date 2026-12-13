@@ -1,4 +1,5 @@
 import 'the-new-css-reset/css/reset.css'
+import 'web/design/reset.css'
 import 'web/design/utilitarian.css'
 import 'web/design/app.css'
 
