@@ -1250,8 +1250,6 @@ utilitarian design
 
 flat. borderless, shadowless. stretched, no inset.
 
-
-
 ---
 
 styling utils
@@ -1262,8 +1260,11 @@ scroll
 prose: style html tags inside
 
 button: focus hover click
-rounded
-rounded-full
+
+# todo
+primary button: button rounded-full
+
+select popup: py 1.5, rounded
 ```
 
 ---
