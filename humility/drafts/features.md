@@ -999,14 +999,13 @@ thread hierarchy, render like on sidebar for now
 conversation
 
 ```
-# user message prose is rendered as textarea, enter triggers edit/retry, ctrl enter triggers branch and send
-# edit button focuses user message for identical content (as you click, you have retry button otherwise)
+# edit button focuses user message for identical content, and perform edit otherwise
 
 # retry and branch are shown on both prompt and reply but trigger the same action
 # versions on prompt are edits
 # versions on reply are retries
 
-# edit shows on user msg
+# edit only shows on user msg
 
 (messages)
   message prose
@@ -1035,7 +1034,7 @@ prompt
       add file # later
     dictate, voice # later
     [settings]
-      'Folder: foo/bar' | 'Add to folder'
+      'Folder foo/bar' | 'Add to folder'
       Model
         select of all models by popularity, pinned first
       Reasoning effort
@@ -1131,11 +1130,18 @@ devices # later
 plugins # later
 notifications # later
 privacy # later
-keyboard shortcuts # technically {command, key}[]
+keyboard shortcuts # technically {command, key, when?: fn, prevent default = true, stop propagation = true}[]
+  new chat: ctrl+shift+o
+  new chat: alt+n
   send message: enter
   search everything: ctrl+p
-  search messages
-  search messages
+  search commands: ctrl+shift+p
+  search in page: ctrl+k
+  # list down/up are used for select popup, modal search/select/autocomplete, etc.
+  list down: downarrow
+  list down: ctrl j
+  list up: uparrow
+  list up: ctrl k
 ```
 
 global search
@@ -1145,8 +1151,20 @@ global search
 ```
 (no prefix) -> search everything, prioritize threads
 > -> search commands
-@ -> search messages in current thread
+@ -> search messages in current thread | search files on current folder (direct children shown on page for now, no backend call)
 ```
+
+---
+
+select
+
+trap focus and handle outside click.
+
+impose max width height and scroll.
+
+use layout effect and position relative to show on the right direction.
+
+does not trap scroll.
 
 ---
 
@@ -1161,6 +1179,16 @@ attach `last` attr to the last msg, have plenty (1dvh) margin bottom for last & 
 # ixd
 
 `extension/web`
+
+---
+
+quick edit
+
+```
+user message prose is rendered as textarea.
+
+listen for enter. when focused on some user message, trigger edit or retry if identical, and ctrl enter for branch and send
+```
 
 ---
 
@@ -1208,7 +1236,8 @@ settings
 propmt drafts
 
 ```
-you may maintain thread id -> lastest prompt mapping on localstorage
+# clear after send, handle new chat properly
+maintain thread id -> lastest prompt mapping on localstorage
 ```
 
 no synced arbitrary storage.
@@ -1234,7 +1263,17 @@ button: link rounded
 
 ---
 
+since it's no inset, containers often do not impose padding directly.
 
+links on sidebar stretch fully (for bg) and create whitespace themselves.
+
+---
+
+modals are on center top (but not very top).
+
+input (or first focus) should be on top golden ratio.
+
+max height
 
 ---
 
