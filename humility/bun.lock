@@ -8,6 +8,7 @@
         "@date-fns/tz": "1.5.0",
         "@folder/xdg": "4.0.1",
         "@hono/node-server": "2.0.8",
+        "@iconify-json/codicon": "1.2.79",
         "@mantine/core": "9.8.2",
         "@mantine/hooks": "9.8.2",
         "@vscode/codicons": "0.0.46-24",
@@ -168,6 +169,10 @@
     "@humanwhocodes/module-importer": ["@humanwhocodes/module-importer@1.0.1", "", {}, "sha512-bxveV4V8v5Yb4ncFTT3rPSgZBOpCkjfK0y4oVVVJwIuDVBRMDXrPyXRL988i5ap9m9bnyEEjWfm5WkBmtffLfA=="],
 
     "@humanwhocodes/retry": ["@humanwhocodes/retry@0.4.3", "", {}, "sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ=="],
+
+    "@iconify-json/codicon": ["@iconify-json/codicon@1.2.79", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-w/mv7G64si4f4ghj7uPG8EbIw+eNMq9VIpt8KpZm4Iy14KaaRqNmafmfOo4yjwf2mHjTeKIqJCpye4DqYkWLPA=="],
+
+    "@iconify/types": ["@iconify/types@2.0.0", "", {}, "sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg=="],
 
     "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.0", "", {}, "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw=="],
 

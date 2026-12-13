@@ -43,6 +43,7 @@
     "@date-fns/tz": "1.5.0",
     "@folder/xdg": "4.0.1",
     "@hono/node-server": "2.0.8",
+    "@iconify-json/codicon": "1.2.79",
     "@mantine/core": "9.8.2",
     "@mantine/hooks": "9.8.2",
     "@vscode/codicons": "0.0.46-24",
