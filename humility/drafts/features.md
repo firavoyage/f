@@ -872,8 +872,8 @@ app
   sidebar # push on desktop, overlay on mobile
   main
   float # only shown on desktop
-  panel # push on desktop, page on mobile
-  modal search # center top, spacing 3xl, max height on desktop
+  panel # (later) push on desktop, page on mobile
+  modal # initial focus, shift(tab) trap, restore focus
 
 sidebar
   titlebar
@@ -893,8 +893,18 @@ sidebar
         About # later
     Pinned # if any
       thread...
-    Recents
-      thread...
+    Recents [chevron-down] [kebab-vertical]
+      [kebab-vertical]
+        group by folder >
+          none
+          project # only top level folder
+          folder # full folder hierarchy
+        sort by last activity >
+          name
+          date created
+          last activity
+      folder
+        thread
 
 sidebar minimized # later
   only show titlebar and nav icons
@@ -902,32 +912,19 @@ sidebar minimized # later
 sidebar collapsed
   only show floating titlebar
 
+folder
+  (folder) [chevron-down] [kebab-vertical]
+    # todo
+
 thread
   (title) [kebab-vertical]
-    Pin
-    Rename
-    Move to folder
+    [pinned] Pin | [unpin] Unpin
+    [edit] Rename
+    [folder] Move to folder
 
-main
+main: conversation | chats | files | file preview
 
-```
-
-```
-(sidebar toggle) (search) (more)
-
-(more)
-  group by folder >
-    none # flat
-    project # only top level folder
-    folder # full folder hierarchy
-    date # later
-    unread # later
-    state # later
-    custom groups # later
-  sort by last activity >
-    name
-    date created # created at
-    last activity # updated at
+modal: global search | input modal | select modal | autocomplete modal
 ```
 
 chat
