@@ -87,9 +87,11 @@ App
 
 for custom attrs, write `foo` instead of `data-foo`.
 
+for boolean flags, write `foo={foo ? '' : undefined}`.
+
 never write aria attrs or role.
 
-for boolean flags, write `foo={foo ? '' : undefined}`.
+you may use semantic html tags, but never use tag selector.
 
 # Scope
 
