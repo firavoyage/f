@@ -1026,6 +1026,8 @@ toc # on the right
 settings
 
 ```
+# all settings
+
 appearance # combine general, appearance, and behavior to reduce mental overhead
   lang = en
 
