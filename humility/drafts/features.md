@@ -254,7 +254,7 @@ propmt drafts
 you may maintain thread id -> lastest prompt mapping on localstorage
 ```
 
-synced arbitrary storage is out of scope.
+no synced arbitrary storage.
 
 # action and broadcast
 
@@ -270,6 +270,41 @@ all imports are from index.
 
 ---
 
+broadcast
+
+```
+remotes: machine_id <-> client
+sent broadcasts: Set<broadcast id>
+received broadcasts: broadcast id -> machine id
+
+clients: Set<client> # all connected clients
+subscribers: thread id -> Set<client>
+
+# thread index (and thus thread info) is always needed, even if it may target some thread id
+thread specific actions = 
+  update thread
+  update tree
+  update message
+  append message
+
+broadcast: action, payload, broadcast id
+  broadcast to all remotes unless originated there
+  broadcast to all clients unless it's thread specific and it's non subscriber
+
+# backend will only receive broadcasts from peer remotes
+receive broadcast: action, payload, broadcast id, machine id
+  skip if originated here
+
+  save broadcast id, machine id
+  call action
+
+subscribe thread
+
+unsubscribe thread
+```
+
+---
+
 thread
 
 ```
@@ -281,22 +316,20 @@ thread
 
 # all actions take one object param
 
-# broadcast all updates to all remote peers
-# for thread index, you broadcast updates to all clients
-# for thread, you broadcast updates to specific subscribers
-
 create thread
   thread id = random id
   thread = thread template
   thread info
+  broadcast id = random id
   -> thread id
 
 read thread index
-  user id?
-  -> filtered thread index (or thread index when user id absent)
+  broadcast id = random id
 
 # set thread info (metadata) as a whole on thread index
 update thread info
+  thread id
+  broadcast id = random id
 
 # read thread content
 read thread
@@ -313,10 +346,6 @@ append message: thread id, message id, delta: (string -> string) ->
   for all key on delta, init as empty string on message if non existing, concat string
 
 set thread is active
-
-subscribe thread
-
-unsubscribe thread
 ```
 
 thread builtin extensions
@@ -449,7 +478,7 @@ on connection, you read thread index, import new threads, take the latest (by `u
 
 you will read remote threads iff it's non existing here, or if it has more recent update.
 
-take means overwrite. you assume very rare conflicts and overwrite anyway. it works pretty well and any hardening is out of scope.
+take means overwrite. you assume very rare conflicts and overwrite anyway.
 
 ---
 
@@ -528,7 +557,7 @@ status: '' # like html class, e.g. 'archived unread pinned shared'
 created_at
 updated_at # reflect both thread info and thread content
 parent id? # like automation id, or parent thread id for subagent
-user id? # no sec or isolation, but your trusted friends may see just their own threads on frontend
+user id? # no isolation, maybe a frontend filter for trusted friends
 ```
 
 project index
@@ -560,12 +589,13 @@ response payload
 
 ```
 request id
-payload
+payload # exact return of action, often void
 ```
 
 broadcast payload
 
 ```
+broadcast id
 action
 payload
 ```
@@ -698,14 +728,6 @@ auth private key -> boolean
 state
 
 ```
-# perf/gc out of scope
-# client is stable across ws listener calls
-# you have client.send
-
-remotes: machine_id <-> client
-clients: Set<client> # all connected clients, e.g. for thread index updates
-subscribers: thread id -> Set<client>
-
 thread index
 
 threads: thread id -> thread
@@ -866,10 +888,10 @@ generate_openai_stream options listeners abort -> promise void | error
 options: { base_url, key, model, messages, tools }
 
 listeners:
-  append? # append message
+  append? # append message if it streams
   finish # update message
-  append_raw? # maybe raw delta object, out of scope
-  finish_raw? # maybe full stream text, out of scope
+  append_raw? # maybe raw delta object
+  finish_raw? # maybe full stream text
 
 abort: {current: () => abort if possible}
 ```
