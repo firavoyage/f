@@ -109,6 +109,6 @@ i dictate standards and best prac.
 
 `import { text } from 'utility/text'; text('search_files')`
 
-for simplicity, define text as title case, i.e. split by underscore, captitalize by length threshold, and concat by spaces.
+take default lang (en) on `source/localization/`. if non existent, fallback to console.warn and exact input.
 
-support en on `source/localization/` later. never support other langs during active dev.
+never support other langs during active dev.

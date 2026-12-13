@@ -894,7 +894,7 @@ sidebar
         Keyboard Shortcuts # later
         Help # later
         About # later
-    Pinned # if any
+    Pinned # if any, does not exclude from elsewhere
       thread...
     Recents [chevron-down] [kebab-vertical]
       [kebab-vertical]
@@ -906,8 +906,9 @@ sidebar
           name
           date created
           last activity
-      folder
-        thread
+      folder...
+        thread...
+      Show all -> /chats
 
 sidebar minimized # later
   only show titlebar and nav icons
