@@ -155,6 +155,9 @@ controls, or abstract actions
 ```
 # defined on client (e.g. web, not source/action), they just perform fundamental actions
 
+rename folder
+  update info for all threads inside
+
 rename thread
 
 move thread
@@ -312,13 +315,13 @@ parent id? # like automation id, or parent thread id for subagents
 user id? # no isolation, maybe a frontend filter for trusted friends
 ```
 
-project index
+folder index
 
 ```
-folder -> project info
+folder -> folder info
 ```
 
-project info
+folder info
 
 ```
 cwd
@@ -420,7 +423,7 @@ web
 data
   chat
     thread_index
-    project_index
+    folder_index
     thread
       (thread id)
     log # later
@@ -914,7 +917,8 @@ sidebar collapsed
 
 folder
   (folder) [chevron-down] [kebab-vertical]
-    # todo
+    [edit] Rename
+    [settings] Config
 
 thread
   (title) [kebab-vertical]
@@ -924,7 +928,18 @@ thread
 
 main: conversation | chats | files | file preview
 
-modal: global search | input modal | select modal | autocomplete modal
+modal: global search | input modal | select modal | autocomplete modal | preferences | folder config
+
+autocomplete: arbitrary input w a few existing options (e.g. move to folder)
+  select none by default, trapped inside 1 ~ n when you listup/listdown once
+  keyboard select fills input
+  mouse click submit directly
+  when typing, fill in and select the guess like omnibox, if the last key isnt backspace/del
+
+folder config
+  # machine id = local
+  local directory
+  instructions
 ```
 
 chat
@@ -937,19 +952,17 @@ chat
 # versions on prompt are edits
 # versions on reply are retries
 
-title bar
-  sidebar toggle
-  title, thread info actions, share, panel toggle # later
-
+# edit shows on user msg
+ 
 (messages)
   message prose
   message controls
-    copy edit more (versions) (timeago) # edit shows on user msg
+    [copy] [edit] [kebab-vertical] versions timeago
     versions
-      1 2 3 4 5 # by default you can go directly wo nav back and forth on <1/5>
-    more
-      retry
-      branch
+      [chevron-left] 1/5 [chevron-right]
+    [kebab-vertical]
+      [refresh] retry
+      [indent] branch
 
 prompt field
   "Write a message..."
@@ -960,14 +973,14 @@ prompt field
   dictate, voice # later
   send
 status bar
-  (folder) # "Add to project" when empty
+  (folder) | 'Add to project' when empty
   options
     model
     reasoning effort
     toolset # later
 ```
 
-file
+files
 
 ```
 # supported ext are rendered
