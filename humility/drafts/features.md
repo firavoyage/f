@@ -529,9 +529,9 @@ load tool
 init
 
 ```
-# like await import
+# await import
 
-for now, just load every builtin extension and all actions
+for now, load every builtin extension and all actions into state
 ```
 
 respond
@@ -943,7 +943,13 @@ folder config
   instructions
 ```
 
-chat
+chats
+
+```
+thread hierarchy, render like on sidebar for now
+```
+
+conversation
 
 ```
 # user message prose is rendered as textarea, enter triggers edit/retry, ctrl enter triggers branch and send
@@ -954,7 +960,7 @@ chat
 # versions on reply are retries
 
 # edit shows on user msg
- 
+
 (messages)
   message prose
   message controls
@@ -964,34 +970,57 @@ chat
     [kebab-vertical]
       [refresh] retry
       [indent] branch
+    timeago
+      just now | 2 mins ago | 23 hours ago | 2026-12-25 16:20
 
-prompt field
-  "Write a message..."
-  attach # "@", "/"
-    upload photo
-    take a screenshot # later
-    add from library (files), upload from computer # later
-  dictate, voice # later
-  send
+message prose
+  textarea for role=user
+  markdown for role=assistant
+
+# support "@", "/" later
+prompt
+  prompt field
+    "Write a message..."
+  prompt actions
+    [add] # attach
+      upload photo
+      take a screenshot # later
+      add file # later
+    dictate, voice # later
+    [arrow-up] # send
 status bar
   (folder) | 'Add to project' when empty
   options
     model
     reasoning effort
-    toolset # later
+    tools
+      [check] read | [] read
+      write
+      edit
+      bash
+      search # web_search
+      ...
 ```
 
 files
 
 ```
+# no icon
+# cwd = folder cwd = home
+..
+Documents
+Pictures
+Videos
+```
+
+file preview
+
+```
 # supported ext are rendered
-```
+# for now only markdown
 
-markdown file
-
-```
-(prose)
-(toc) # on the right
+prose
+toc # on the right
 ```
 
 settings
@@ -999,9 +1028,6 @@ settings
 (todo)
 
 ```
-# appearance is the first focused tab, though you may toggle chat options more frequently
-# it's recommended to use commands (e.g. inc/dec/set reasoning effort, loop through pinned models), or options on prompt field if you prefer gui
-
 appearance # combine general, appearance, and behavior to reduce mental overhead
   lang = en
 
@@ -1013,6 +1039,7 @@ appearance # combine general, appearance, and behavior to reduce mental overhead
   # contrast
   # dynamic loading = off
 
+  code theme = solarized
   wrap long code = off
 
   stream replies = true # later
@@ -1071,7 +1098,7 @@ command palette
 # prepend `>`
 ```
 
-# ixd
+---
 
 on new chat, you do not create thread. you do after they send first msg.
 
@@ -1081,15 +1108,9 @@ it can scroll past bottom, e.g. to put the new user message on top on send.
 
 attach `last` attr to the last msg, have plenty (1dvh) margin bottom for last & role=user and min height for last & role=assistant.
 
-# ixd (extensions)
+# ixd
 
-all features can be `extension/web`.
-
----
-
-toc
-
-
+`extension/web`
 
 ---
 
