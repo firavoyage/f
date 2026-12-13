@@ -793,6 +793,15 @@ thread info
 toggle status
 ```
 
+---
+
+search
+
+```
+# fuzzysort
+search: {target: string, result: any}[], top_k = inf -> result[]
+```
+
 # utility/backend
 
 file
@@ -1026,10 +1035,11 @@ prompt
       add file # later
     dictate, voice # later
     [settings]
-      model
+      'Folder: foo/bar' | 'Add to folder'
+      Model
         select of all models by popularity, pinned first
-      reasoning effort
-      tools
+      Reasoning effort
+      Tools [chevron-right]
         [check] read | [] read
         write
         edit
@@ -1037,8 +1047,6 @@ prompt
         search # web_search
         ...
     [arrow-up] # send
-status bar
-  (folder) | 'Add to project' when empty
 ```
 
 files
@@ -1091,15 +1099,17 @@ appearance # combine general, appearance, and behavior to reduce mental overhead
   number of recent threads = 10
 chat
   model # a dedicated component
-    
+    (search) # fuzzysort, index both id and name
+    [check], [pinned] | [unpin], model name, price, speed
+
   reasoning effort
 
   instructions # later
   preset of instructions (personal info, tone, specific aspects) # later
 
-  # memory
+  memory # later
 
-  use per thread options = off # later, replace current settings on open thread, or you may turn it off if you prefer simplicity or like you wanna ignore dated model or irrelevant config all at once
+  use per thread options = off # later
 
   presets # later
     save current
@@ -1114,13 +1124,18 @@ chat
   knowledge # later
 providers
   chat
-    
+    openrouter: key
   web search
+    exa: key
 devices # later
 plugins # later
 notifications # later
 privacy # later
-keyboard shortcuts
+keyboard shortcuts # technically {command, key}[]
+  send message: enter
+  search everything: ctrl+p
+  search messages
+  search messages
 ```
 
 global search
@@ -1128,17 +1143,9 @@ global search
 (todo)
 
 ```
-# vscode like
-# search everything (incl. commands, though not prioritized)
-```
-
-command palette
-
-(todo)
-
-```
-# technically same ModalSearch component as global search
-# prepend `>`
+(no prefix) -> search everything, prioritize threads
+> -> search commands
+@ -> search messages in current thread
 ```
 
 ---
