@@ -876,7 +876,8 @@ sidebar
     nav
       [add] New chat
       [comment-discussion] Chats
-      [files] files
+      [files] Files
+      [clockface] Scheduled
     items # threads currently
   footer
     Settings 
