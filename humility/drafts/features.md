@@ -10,6 +10,10 @@ no logging or event sourcing.
 
 ---
 
+for all websockets, reconnect every second. no exponential backoff or random.
+
+---
+
 all imports are from index.
 
 ---
@@ -204,6 +208,8 @@ queue message
 
 storage
 
+(todo)
+
 ```
 # content addressed
 
@@ -218,17 +224,9 @@ automation
 
 (todo)
 
-# sync
-
-you connect your laptop to vps. maybe not vice versa if behind cgnat. they can talk in two way after connection.
-
-will cause no problems if you connect back. it changes nothing on the `remotes: machine_id -> client` mapping.
-
-for all websockets, reconnect every second. no exponential backoff or random.
-
 ---
 
-full sync
+sync
 
 on connection, you read thread index, import new threads, take the latest (by `updated_at`) for existing threads, and merge thread index.
 
@@ -236,9 +234,7 @@ you will read remote threads iff it's non existing here, or if it has more recen
 
 take means overwrite. you assume very rare conflicts and overwrite anyway.
 
----
-
-when connected, you listen for broadcasts and simulate the crud locally.
+full sync is irrelevant when connected and broadcasts are used.
 
 # data structure
 
@@ -319,10 +315,17 @@ user id? # no isolation, maybe a frontend filter for trusted friends
 project index
 
 ```
-# later
-# bind cwd, custom instructions, etc. to folders
-# also helps index files
+folder -> project info
 ```
+
+project info
+
+```
+cwd
+chat options # later
+```
+
+---
 
 payload (perform action and respond)
 
@@ -356,7 +359,9 @@ action
 payload
 ```
 
-event (in log, for event sourcing)
+---
+
+event
 
 ```
 # a line in jsonl
@@ -382,12 +387,16 @@ backend
   sync # handle broadcasts from remotes
   auth
 extension
-  read
-  write
-  edit
-  bash
-  web fetch
-  web search
+  tool
+    read
+    write
+    edit
+    bash
+    web fetch
+    web search
+    ...
+  web
+    ...
   ...
 utility
   (util) # put it here if it doesnt use web/node api, even if it's meant for web
@@ -411,6 +420,7 @@ web
 data
   chat
     thread_index
+    project_index
     thread
       (thread id)
     log
@@ -853,19 +863,11 @@ no perf. it can rerender on every keystroke.
 
 ```
 app
-  sidebar
+  sidebar # push on desktop, overlay on mobile
   main
+  panel # push on desktop, page on mobile
+  modal search # center top, spacing 3xl, max height on desktop
 ```
-
-on app you have sidebar, main, and side panel. sidebar for navigation. main and panel as workspace desk, can be chat, files, terminal, or views in general. you may use global search or command palette for efficiency.
-
-main and panel are similar. they display tabs. main shows one tab. panel shows one or a few and tab bar. you may show either or both on screen.
-
----
-
-specifically,
-
-sidebar
 
 ```
 (sidebar toggle) (search) (more)
@@ -1044,13 +1046,21 @@ it can scroll past bottom, e.g. to put the new user message on top on send.
 
 attach `last` attr to the last msg, have plenty (1dvh) margin bottom for last & role=user and min height for last & role=assistant.
 
+# ixd (extensions)
+
+all features can be `extension/web`.
+
+---
+
+toc
+
+
+
 ---
 
 vim
 
 ```
-# extension/web/vim
-
 esc to blur
 i to focus prompt if document active element isnt of field tag
 
@@ -1067,8 +1077,6 @@ settings
 zen mode
 
 ```
-# extension/web/zen mode
-
 hide titlebar
 
 hide sidebar, message controls, and attach/options on prompt field, unless hover or focused
