@@ -209,6 +209,52 @@ queue message
 
 ---
 
+settings
+
+```
+read settings
+
+update settings
+  settings
+  broadcast id
+```
+
+---
+
+model index
+
+```
+# broadcast update modal index might be ignored by backend remotes and you broadcast anyway
+
+read model index -> void
+  if existing cache
+    broadcast update modal index
+
+  fetch basic info from openrouter
+  broadcast update modal index
+  fetch details (e.g. speed) for each model from openrouter
+  broadcast update modal index
+
+model index: model info[]
+
+model info:
+  id
+  name
+  popularity
+  price
+    input
+    cached_input
+    output
+  speed
+    ttft
+    tps
+  capabilities
+    # io formats
+  quality # later, benchmarks
+```
+
+---
+
 storage
 
 (todo)
@@ -237,7 +283,7 @@ you will read remote threads iff it's non existing here, or if it has more recen
 
 take means overwrite. you assume very rare conflicts and overwrite anyway.
 
-full sync is irrelevant when connected and broadcasts are used.
+full sync is irrelevant when connected and broadcasts will be used.
 
 # data structure
 
@@ -463,15 +509,7 @@ settings
 ```
 # user settings
 # extensible
-# flat in code (e.g. appearance.mode instead of appearance: { mode: ... }), though nested here for readability
-# the exact taxonomy of settings ux have a separate mapping on frontend
-# extensions are generally namespaced like `vim.scroll_height_jk` wo some "ext" prefix. do not handle name collision.
-
-appearance
-  mode: system | light | dark
-
-privacy
-  share by default = true # they can access when they know thread id
+# flat (e.g. appearance.mode instead of appearance: { mode: ... })
 ```
 
 env
@@ -987,19 +1025,20 @@ prompt
       take a screenshot # later
       add file # later
     dictate, voice # later
+    [settings]
+      model
+        select of all models by popularity, pinned first
+      reasoning effort
+      tools
+        [check] read | [] read
+        write
+        edit
+        bash
+        search # web_search
+        ...
     [arrow-up] # send
 status bar
   (folder) | 'Add to project' when empty
-  options
-    model
-    reasoning effort
-    tools
-      [check] read | [] read
-      write
-      edit
-      bash
-      search # web_search
-      ...
 ```
 
 files
@@ -1026,7 +1065,7 @@ toc # on the right
 settings
 
 ```
-# all settings
+# all settings sync and persist on backend
 
 appearance # combine general, appearance, and behavior to reduce mental overhead
   lang = en
@@ -1052,6 +1091,7 @@ appearance # combine general, appearance, and behavior to reduce mental overhead
   number of recent threads = 10
 chat
   model # a dedicated component
+    
   reasoning effort
 
   instructions # later
@@ -1067,18 +1107,19 @@ chat
     (preset)
       default for new threads # replace current settings on new thread
 
-  capabilities # later, general tools (connectors or functions)
+  capabilities # later
     artifacts
     charts and diagrams in chat
     create and edit files
-  knowledge # later, general on demand instructions, name desc and details
+  knowledge # later
 providers
   chat
+    
   web search
-  # specific model by use case
 devices # later
-plugins # later, specific powerful extensions
+plugins # later
 notifications # later
+privacy # later
 keyboard shortcuts
 ```
 
@@ -1135,9 +1176,11 @@ settings
 zen mode
 
 ```
+# hide: visibility hidden
+
 hide titlebar
 
-hide sidebar, message controls, and attach/options on prompt field, unless hover or focused
+hide message controls, and attach/options on prompt field, unless hover or focused
 
 hide scrollbar on chat
 ```
@@ -1167,7 +1210,7 @@ no synced arbitrary storage.
 
 utilitarian design
 
-flat. borderless, shadowless. non rounded. stretched, no inset.
+flat. borderless, shadowless. stretched, no inset.
 
 ---
 
@@ -1176,12 +1219,15 @@ styling utils
 ```
 scroll
 
-prose
+prose: style html tags inside
 
-button: focus hover click
-button rounded
-button rounded-full
+link: focus hover click
+button: link rounded
 ```
+
+---
+
+
 
 ---
 
