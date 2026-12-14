@@ -196,6 +196,9 @@ for the last turn i where you can still take some
 
 wa 0%?!
 
+is it prn/write?
+unlikely
+
 */
 
 string first = "niumei";
@@ -234,6 +237,39 @@ void solve() {
     prn(second);
   }
 }
+// void solve() {
+//   ri(n, skill_s, skill_f);
+//   if(skill_f > skill_s){
+//     prn(first);
+//     return;
+//   }
+
+//   if(skill_f < skill_s){
+//     prn(second);
+//     return;
+//   }
+
+//   // m in 1 n = last turn with some take
+//   int l = 1, r = n, m;
+//   while(l < r){
+//     m = (l + r + 1) / 2;
+//     int count = (1 + m) * m / 2;
+//     if(count > n){
+//       r = m - 1;
+//     } else {
+//       l = m;
+//     }
+//   }
+//   assert(l == r);
+
+//   info(l, (1 + l) * l / 2);
+
+//   if(l % 2 == 1){
+//     prn(first);
+//   } else {
+//     prn(second);
+//   }
+// }
 // void solve() {
 //   ri(n, skill_s, skill_f);
 //   if(skill_f > skill_s){

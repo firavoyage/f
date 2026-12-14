@@ -44,6 +44,20 @@ dont understand expected results
 
 # upsolved
 
+n
+
+well, no editorial.
+
+anyway i would solve it when i prepare an llm i would like.
+
+wait i can see subs of others.
+
+---
+
+`long long r=1,l=1000000000;` insane.
+
+
+
 # thoughts
 
 well, llm is so fast.

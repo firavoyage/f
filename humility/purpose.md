@@ -2731,3 +2731,10 @@ wdym.
 
 ---
 
+you work on a higher level. you do not define the function names. they are derived.
+
+that is, you do not ask "how to do a via b". you ask "how to do a". llms are smart. way smarter. increasingly smarter.
+
+you know how it would look like first. you draw it. you draw a rough prototype.
+
+---
