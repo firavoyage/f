@@ -1100,10 +1100,11 @@ chat
   model # a dedicated component
     (search) # fuzzysort, index both id and name
     [check], model name, price, speed, [pinned]/[unpin]
+    # when not available, show [ellipsis]
 
   reasoning effort
 
-  instructions # later
+  instructions # append literally to system prompt
   preset of instructions (personal info, tone, specific aspects) # later
 
   memory # later
@@ -1142,11 +1143,10 @@ keyboard shortcuts # technically {command, key, when?: fn, prevent default = tru
   list down: ctrl j
   list up: uparrow
   list up: ctrl k
+  dismiss: esc
 ```
 
 global search
-
-(todo)
 
 ```
 (no prefix) -> search everything, prioritize threads
@@ -1277,17 +1277,15 @@ links on sidebar take w-full and a bit px.
 
 icon buttons take `.button` style.
 
-others take `.link` style.
+others (thread link, select item, model list item, file list item, etc.) take `.link` style.
 
-when a link covers a button, it should have 
-
-
+when an icon button sits on a link, the icon button should be slightly smaller than full height of link. for example, more on thread, pin on model list.
 
 `<a>` in prose take whatever prose theme, separately (you never use tag selector in `App`).
 
 ---
 
-on icon buttons, no tooltip, title attr, or alt text.
+for now, on icon buttons, no tooltip, title attr, or alt text.
 
 # cli
 
