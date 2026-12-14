@@ -49,10 +49,10 @@ int inf = LLONG_MAX;
   read(__VA_ARGS__);
 
 #define rseq(a, n) \
-  seq(a, n);          \
+  seq(a, n);       \
   read_seq(a, 1, n);
 #define riseq(n, a) \
-  ri(n);       \
+  ri(n);            \
   rseq(a, 1, n);
 
 #define read_seq(a, l, r) \
@@ -185,7 +185,7 @@ ceil avg
 
 
 ambiguous.
-can you get more than n?
+can you get more than k?
 
 > you can left some (maybe as many as you like, not rem?)
 
@@ -194,5 +194,32 @@ can you get more than n?
 void solve() {
   ri(n, k);
 
+  rseq(a, n);
+
+  int l = 1, r = 1e8;
+
+  while (l < r) {
+    int m = ceil(truediv(l + r, 2));
+
+    int sum = 0;
+    each(i, 1, n) {
+      sum += a[i] / m;
+    }
+    if (sum >= k) {
+      l = m;
+    } else {
+      r = m - 1;
+    }
+  }
+
+  int sum = 0;
+  each(i, 1, n) {
+    sum += a[i] / l;
+  }
+  if(sum >= k){
+    prn(l);
+  } else {
+    prn(0);
+  }
 
 }

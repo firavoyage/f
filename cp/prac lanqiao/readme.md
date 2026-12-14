@@ -28,6 +28,10 @@ the greedy approach
 
 (or the greedy proof)
 
+14 dec 2026 a
+
+why does comb need mod inv?!
+
 # skipped
 
 # upsolved
