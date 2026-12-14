@@ -97,13 +97,11 @@ you may use semantic html tags, but never use tag selector.
 
 personal project. be pragmatic and straightforward.
 
-avoid any engineering on sec and perf.
+avoid engineering on sec and perf. do not care corp best prac.
 
-no law, no compliance of any kind. never mention wcag.
+no law or compliance of any kind. never mention wcag.
 
 assume everything is in public domain. never mention license.
-
-i dictate standards and best prac.
 
 # Localization
 

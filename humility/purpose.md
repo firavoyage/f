@@ -2738,3 +2738,7 @@ that is, you do not ask "how to do a via b". you ask "how to do a". llms are sma
 you know how it would look like first. you draw it. you draw a rough prototype.
 
 ---
+
+there is no right taxonomy. an intuitive deterministic one beats a messy human oriented one. functionality comes first.
+
+---
