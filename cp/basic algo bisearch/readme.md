@@ -22,6 +22,8 @@ a simple approach is to have clearer and more explicit variable names.
 
 n
 
+**read constraints carefully. never mul ll and ll.**
+
 <!-- init m = l to handle the case where l = r initially and it doesnt enter the loop at all. -->
 
 take l instead of m as you guarantee l = r eventually.
@@ -56,7 +58,9 @@ wait i can see subs of others.
 
 `long long r=1,l=1000000000;` insane.
 
+---
 
+`hi = min(n, 200000000LL);`
 
 # thoughts
 

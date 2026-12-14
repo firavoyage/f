@@ -199,6 +199,16 @@ wa 0%?!
 is it prn/write?
 unlikely
 
+
+
+n a b in e16
+
+and you multiply like n * n.
+
+
+
+ac
+
 */
 
 string first = "niumei";
@@ -217,7 +227,7 @@ void solve() {
   }
 
   // m in 1 n = last turn with some take
-  int l = 1, r = n, m;
+  int l = 1, r = 1e9, m;
   while(l < r){
     m = (l + r + 1) / 2;
     int count = (1 + m) * m / 2;
@@ -229,7 +239,7 @@ void solve() {
   }
   assert(l == r);
 
-  info(l, (1 + l) * l / 2);
+  // info(l, (1 + l) * l / 2);
 
   if(l % 2 == 1){
     prn(first);
