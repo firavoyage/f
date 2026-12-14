@@ -20,6 +20,12 @@ you always think like "length of something", so you point to n.
 
 a simple approach is to have clearer and more explicit variable names.
 
+n
+
+<!-- init m = l to handle the case where l = r initially and it doesnt enter the loop at all. -->
+
+take l instead of m as you guarantee l = r eventually.
+
 
 
 # wonderings

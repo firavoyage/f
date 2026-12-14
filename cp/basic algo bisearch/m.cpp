@@ -158,7 +158,7 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 
 // entry
 
-bool is_single_task = true;
+bool is_single_task = false;
 bool should_debug = true;
 
 signed main() {
@@ -234,10 +234,25 @@ fine still look at right
 8
 
 so can i sim.
-y. t in e5, 
+y. t in e5, l r in e6, c in 20
 
 */
 
 void solve() {
-  
+  ri(l, r, c);
+
+  int i = 0;
+  while(l <= r){
+    i += 1;
+    int m = (l + r) / 2;
+
+    if(i == c){
+      prn(m);
+      return;
+    }
+
+    l = m + 1;
+  }
+
+  prn(nil);
 }
