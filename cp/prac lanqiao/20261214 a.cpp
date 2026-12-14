@@ -190,6 +190,11 @@ a[i] in e5 ?!
 rem of prefix sum.
 sum of comb of count of the same rem
 
+
+
+for 0, it's not counted unless there is 0 on prev
+wait that's not how prefix sum works.
+
 */
 
 auto prefix_sum(auto&& a, int l, int r) {
@@ -226,25 +231,34 @@ void solve() {
   rseq(a, n);
 
   auto rem = prefix_sum(a, 1, n);
-  prn_seq(rem, 1, n);
+  // prn_seq(rem, 1, n);
   each(i, 1, n){
     rem[i] = rem[i] % mod;
   }
-  prn_seq(rem, 1, n);
+  // prn_seq(rem, 1, n);
 
   dict count;
-  each(i, 1, n){
+  each(i, 0, n){
     int v = rem[i];
     count[v] += 1;
   }
+  // each(i, 1, n){
+  //   int v = rem[i];
+  //   count[v] += 1;
+  // }
 
   int sum = 0;
-  each(i, 1, 1e5){
+  each(i, 0, 1e5){
     int v = count[i];
     if(v >= 2){
       sum += v * (v - 1) / 2;
     }
   }
+  // each(i, 1, n){
+  //   if(rem[i] == 0 && (i == 1 || rem[i - 1] != 0)){
+  //     sum += 1;
+  //   }
+  // }
 
   prn(sum);
 }
