@@ -12,7 +12,6 @@ export function update_folder_info(payload: {
   machine_id?: id
 }) {
   state.folder_index[payload.folder] = {
-    cwd: '',
     ...state.folder_index[payload.folder],
     ...payload.folder_info,
   }

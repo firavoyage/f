@@ -4,9 +4,31 @@ import { create } from 'zustand'
 import { connect, perform } from 'utility/web/websocket'
 import { empty_thread, find_parent } from 'web/thread'
 
-export type web_route = { view: 'chat'; thread_id?: id } | { view: 'files'; path?: string }
+export type web_route =
+  | { view: 'chat'; thread_id?: id }
+  | { view: 'chats' }
+  | { view: 'files'; path?: string }
 
-export type search_mode = 'files' | 'commands' | 'messages' | 'threads'
+export type menu_item = { label: string; icon?: string; run: () => void }
+export type menu_state = { items: menu_item[]; x: number; y: number }
+
+export type select_item = { id: string; label: string; info?: string }
+export type select_state = {
+  items: select_item[]
+  value: string
+  on_select: (id: string) => void
+  on_submit?: (value: string) => void
+}
+
+export type ixd_settings = {
+  zen: boolean
+  copy_on_select: 'off' | 'everywhere' | 'replies'
+  copy_as_markdown: boolean
+  clear_selection: boolean
+  vim: boolean
+}
+
+export type search_mode = 'all' | 'commands' | 'messages' | 'files' | 'threads'
 
 export type web_state = {
   route: web_route
@@ -29,6 +51,12 @@ export type web_state = {
   collapsed_folders: Record<string, boolean>
   settings: Record<string, any>
   model_index: model_index
+  folder_index: folder_index
+  ixd: ixd_settings
+  menu: menu_state | undefined
+  select: select_state | undefined
+  folder_config: { name: string } | undefined
+  prompt_settings_open: boolean
 
   search_open: boolean
   search_mode: search_mode
@@ -63,8 +91,14 @@ export let use_store = create<web_state>(() => ({
   collapsed_folders: {},
   settings: {},
   model_index: [],
+  folder_index: {},
+  ixd: { zen: false, copy_on_select: 'off', copy_as_markdown: false, clear_selection: true, vim: false },
+  menu: undefined,
+  select: undefined,
+  folder_config: undefined,
+  prompt_settings_open: false,
   search_open: false,
-  search_mode: 'files',
+  search_mode: 'all',
   search_query: '',
   search_insert: false,
   settings_open: false,
@@ -141,12 +175,17 @@ function update_model_index(payload: { model_index: model_index }) {
   set_state({ model_index: payload.model_index })
 }
 
+function update_folder_info(payload: { folder: string; folder_info: folder_info }) {
+  set_state({ folder_index: { ...get_state().folder_index, [payload.folder]: payload.folder_info } })
+}
+
 function settings_to_state(settings: Record<string, any>): Partial<web_state> {
   let patch: Partial<web_state> = {}
   if (settings.theme) patch.theme = settings.theme
   if (settings.model != undefined) patch.model = settings.model
   if (settings.sidebar_open != undefined) patch.sidebar_open = settings.sidebar_open
   if (settings.collapsed_folders) patch.collapsed_folders = settings.collapsed_folders
+  if (settings.ixd) patch.ixd = { ...get_state().ixd, ...settings.ixd }
   return patch
 }
 
@@ -167,6 +206,8 @@ export function parse_route(pathname: string): web_route {
 
   if (parts[0] == 'c' && parts[1]) return { view: 'chat', thread_id: parts[1] }
 
+  if (parts[0] == 'chats' || parts[0] == 'c') return { view: 'chats' }
+
   return { view: 'chat' }
 }
 
@@ -175,6 +216,8 @@ export function route_path(route: web_route) {
     if (!route.path) return '/files'
     return '/files/' + route.path.split('/').map(encodeURIComponent).join('/')
   }
+
+  if (route.view == 'chats') return '/chats'
 
   return route.thread_id ? `/c/${route.thread_id}` : '/'
 }
@@ -191,10 +234,13 @@ function sync_route() {
 
   if (route.view == 'chat') {
     open_thread(route.thread_id)
-  } else {
+  } else if (route.view == 'files') {
     set_state({ thread_id: undefined, thread: undefined, is_active: false })
     open_file(route.path)
+  } else {
+    set_state({ thread_id: undefined, thread: undefined, is_active: false })
   }
+}
 }
 
 // --- threads
@@ -433,6 +479,66 @@ export function close_prompt() {
   set_state({ prompt_open: false, prompt_apply: undefined })
 }
 
+// --- menus
+
+export function open_menu(items: menu_item[], x: number, y: number) {
+  set_state({ menu: { items, x, y } })
+}
+
+export function close_menu() {
+  set_state({ menu: undefined })
+}
+
+// --- select and autocomplete
+
+export function open_select(select: select_state) {
+  set_state({ select })
+}
+
+export function close_select() {
+  set_state({ select: undefined })
+}
+
+// --- folder config
+
+export function open_folder_config(name: string) {
+  set_state({ folder_config: { name } })
+}
+
+export function close_folder_config() {
+  set_state({ folder_config: undefined })
+}
+
+// --- settings
+
+export function get_setting(key: string, fallback?: any) {
+  return get_state().settings[key] ?? fallback
+}
+
+export function set_setting(key: string, value: any) {
+  update_setting(key, value)
+}
+
+export function set_ixd(patch: Partial<ixd_settings>) {
+  let ixd = { ...get_state().ixd, ...patch }
+  set_state({ ixd })
+  update_setting('ixd', ixd)
+}
+
+// --- folders
+
+export function rename_folder(folder: string, name: string) {
+  let prefix = folder ? `${folder}/` : ''
+
+  for (let [thread_id, info] of Object.entries(get_state().thread_index)) {
+    let current = info.folder ?? ''
+    if (current != folder && !current.startsWith(prefix)) continue
+
+    let updated = name + current.slice(folder.length)
+    perform('update_thread_info', { thread_id, thread_info: { ...info, folder: updated } }).catch(() => {})
+  }
+}
+
 // --- persist and init
 
 export function title_from(content: string) {
@@ -479,6 +585,7 @@ export function init() {
     set_thread_active,
     update_settings,
     update_model_index,
+    update_folder_info,
   })
 
   perform('read_settings', {}, 30000)
@@ -488,6 +595,10 @@ export function init() {
     .catch(() => {})
 
   perform('read_model_index', {}, 30000).catch(() => {})
+
+  perform('read_folder_index', {}, 30000)
+    .then((folder_index) => set_state({ folder_index: folder_index ?? {} }))
+    .catch(() => {})
 
   perform('read_thread_index', {}, 30000)
     .then((thread_index) => set_state({ thread_index }))

@@ -114,7 +114,8 @@ declare global {
   type thread_index = Record<id, thread_info>
 
   type folder_info = {
-    cwd: string
+    cwd?: string
+    instructions?: string
   }
 
   type folder_index = Record<string, folder_info>

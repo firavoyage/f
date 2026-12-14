@@ -5,15 +5,20 @@ export function now() {
 }
 
 export function format(timestamp: number) {
-  return new Date(timestamp).toISOString()
+  let date = new Date(timestamp)
+  let pad = (value: number) => String(value).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
 
 export function ago(timestamp: number) {
   let seconds = Math.max(0, Math.floor((Date.now() - timestamp) / 1000))
-  if (seconds < 60) return `${seconds}s`
+  if (seconds < 60) return 'just now'
+
   let minutes = Math.floor(seconds / 60)
-  if (minutes < 60) return `${minutes}m`
+  if (minutes < 60) return `${minutes} min${minutes == 1 ? '' : 's'} ago`
+
   let hours = Math.floor(minutes / 60)
-  if (hours < 24) return `${hours}h`
-  return `${Math.floor(hours / 24)}d`
+  if (hours < 24) return `${hours} hour${hours == 1 ? '' : 's'} ago`
+
+  return format(timestamp)
 }
