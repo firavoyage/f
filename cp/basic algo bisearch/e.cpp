@@ -159,7 +159,7 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 // entry
 
 bool is_single_task = false;
-bool should_debug = true;
+bool should_debug = false;
 
 signed main() {
   ios_base::sync_with_stdio(false);
@@ -246,9 +246,35 @@ void solve() {
   int k;
   int l = 0, r = n;
 
+  // guaranteed exist in [0, n]
   while(l < r){
     int m = floor(truediv(l + r, 2));
+    info(l, r, m);
 
-    
+    // if does work, r = m, otherwise l = m + 1
+    bool does_work = true;
+    int last = -inf;
+    each(i, 1, n){
+      // current max, current min
+      int cmax = a[i] + m, cmin = a[i] - m;
+      // int cmax = a[i] + k, cmin = a[i] - k;
+      if(cmax <= last){
+        does_work = false;
+        break;
+      }
+
+      last = max(cmin, last + 1);
+      info(i, last);
+    }
+
+    if(does_work){
+      r = m;
+    } else {
+      l = m + 1;
+    }
   }
+  // l == r
+  k = l;
+
+  prn(k);
 }

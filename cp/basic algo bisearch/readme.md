@@ -6,6 +6,12 @@ a
 
 floor(sqrt) can be inaccurate for large numbers.
 
+e
+
+the general caveat of biseach is to know where it's guranteed to shrink for each step, and take m = ceil/floor avg depending.
+
+(and edge case if non existent within l r)
+
 
 
 # wonderings
