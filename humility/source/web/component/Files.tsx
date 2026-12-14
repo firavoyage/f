@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { text } from 'utility/text'
-import { navigate, route_path, use_store } from 'web/store'
+import { navigate, open_file, route_path, use_store } from 'web/store'
 import { Markdown } from 'web/component/Markdown'
 import { Scroll } from 'web/component/Scroll'
 
@@ -9,19 +9,12 @@ type heading = { id: string; text: string; level: number }
 let markdown_extensions = ['.md', '.mdx', '.markdown']
 
 export function Files() {
-  let files = use_store((state) => state.files)
-  let file_root = use_store((state) => state.file_root)
+  let dir_path = use_store((state) => state.dir_path)
+  let dir_entries = use_store((state) => state.dir_entries)
   let file_path = use_store((state) => state.file_path)
   let file_content = use_store((state) => state.file_content)
-  let [query, set_query] = useState('')
   let [headings, set_headings] = useState<heading[]>([])
   let preview = useRef<HTMLDivElement>(null)
-
-  let filtered = useMemo(() => {
-    let term = query.trim().toLowerCase()
-    let result = term ? files.filter((path) => path.toLowerCase().includes(term)) : files
-    return result.slice(0, 300)
-  }, [files, query])
 
   let is_markdown = Boolean(file_path && markdown_extensions.some((ext) => file_path!.endsWith(ext)))
 
@@ -37,30 +30,36 @@ export function Files() {
     )
   }, [file_content])
 
+  let parent = dir_path.replace(/\/[^/]+\/?$/, '') || '/'
+
   return (
     <div className="files">
       <div className="files_list">
-        <input
-          className="input files_search"
-          value={query}
-          placeholder={text('search_files')}
-          onChange={(event) => set_query(event.target.value)}
-        />
         <div className="files_entries scroll">
-          {filtered.map((path) => (
+          <button
+            className="files_entry link"
+            onClick={() => navigate(route_path({ view: 'files', path: parent }))}
+          >
+            ..
+          </button>
+
+          {dir_entries.map((entry) => (
             <button
-              className="files_entry"
-              key={path}
-              {...{ focus: path == file_path ? '' : undefined }}
-              onClick={() => navigate(route_path({ view: 'files', path }))}
+              className="files_entry link"
+              key={entry.path}
+              {...{ focus: entry.path == file_path ? '' : undefined }}
+              onClick={() => {
+                if (entry.is_dir) navigate(route_path({ view: 'files', path: entry.path }))
+                else open_file(entry.path)
+              }}
             >
-              {path}
+              {entry.name}
+              {entry.is_dir ? '/' : ''}
             </button>
           ))}
         </div>
-        <div className="files_root" title={file_root}>
-          {file_root}
-        </div>
+
+        <div className="files_root">{dir_path}</div>
       </div>
 
       <div className="files_preview">
@@ -81,7 +80,7 @@ export function Files() {
           <div className="toc">
             {headings.map((heading) => (
               <a
-                className="toc_item"
+                className="toc_item link"
                 key={heading.id}
                 href={`#${heading.id}`}
                 style={{ paddingLeft: (heading.level - 1) * 12 }}

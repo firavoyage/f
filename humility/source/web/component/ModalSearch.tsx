@@ -80,6 +80,27 @@ export function ModalSearch() {
         }))
     }
 
+    if (mode == 'all') {
+      let thread_items = Object.entries(threads)
+        .sort((a, b) => b[1].updated_at - a[1].updated_at)
+        .map(([id, info]) => ({
+          id,
+          label: info.title,
+          info: info.folder,
+          run: () => navigate(`/c/${id}`),
+        }))
+
+      let file_items = files.map((path) => ({
+        id: path,
+        label: path,
+        info: '',
+        run: () => navigate(route_path({ view: 'files', path })),
+      }))
+
+      return [...thread_items, ...file_items]
+    }
+
+
     return files.map((path) => ({
       id: path,
       label: path,

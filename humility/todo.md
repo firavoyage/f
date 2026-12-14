@@ -1,5 +1,11 @@
 # plan
 
+pi agent doesnt auto reconnect well as you close laptop.
+
+you may config your laptop. you dont have to and it may just continue as if last tool exit 0 (well, what about generation?).
+
+---
+
 usage
 
 worked for 1m10s

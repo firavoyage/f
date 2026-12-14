@@ -2,8 +2,8 @@
 
 import { execFileSync } from 'node:child_process'
 import { readdirSync } from 'node:fs'
-import { resolve } from 'node:path'
-import { cwd, read } from 'utility/file'
+import { join, resolve } from 'node:path'
+import { cwd, home, read } from 'utility/file'
 
 let max_files = 20000
 let skipped = new Set(['node_modules', '.git', '.cache', 'dist', 'build', '.venv', '__pycache__'])
@@ -15,6 +15,28 @@ export function list_files(payload: { root?: string } = {}) {
   if (!files) files = walk(root, '', 0)
 
   return { root, files: files.slice(0, max_files) }
+}
+export function list_dir(payload: { path?: string } = {}) {
+  let path = payload.path ? resolve(payload.path) : home()
+  let entries: { name: string; path: string; is_dir: boolean }[] = []
+
+  try {
+    for (let entry of readdirSync(path, { withFileTypes: true })) {
+      if (entry.name.startsWith('.')) continue
+
+      entries.push({
+        name: entry.name,
+        path: join(path, entry.name),
+        is_dir: entry.isDirectory(),
+      })
+    }
+  } catch {}
+
+  entries.sort((a, b) =>
+    a.is_dir == b.is_dir ? a.name.localeCompare(b.name) : a.is_dir ? -1 : 1,
+  )
+
+  return { path, entries }
 }
 
 export function read_file(payload: { root?: string; path: string }) {

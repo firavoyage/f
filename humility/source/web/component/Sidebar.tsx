@@ -8,6 +8,7 @@ import {
   navigate,
   open_folder_config,
   open_menu,
+  open_search,
   open_prompt,
   pin_thread,
   rename_folder,
@@ -163,7 +164,7 @@ export function Sidebar() {
       <div className="sidebar_scroll scroll">
         <div className="nav">
           {nav_item('add', text('new_chat'), () => navigate('/'), route.view == 'chat' && !route.thread_id)}
-          {nav_item('search', 'Search', () => navigate('/'), false)}
+          {nav_item('search', 'Search', () => open_search('all'), false)}
           {nav_item('comment-discussion', text('chats'), () => navigate('/chats'), route.view == 'chats')}
           {nav_item('files', text('files'), () => navigate('/files'), route.view == 'files')}
           {nav_item('history', 'Scheduled', () => {}, false)}

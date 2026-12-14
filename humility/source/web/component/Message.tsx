@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { ago } from 'utility/time'
-import { branch, branch_and_send, edit, focus_version, retry, use_store } from 'web/store'
+import {
+  branch,
+  branch_and_send,
+  edit,
+  focus_version,
+  open_menu,
+  retry,
+  use_store,
+} from 'web/store'
 import { find_parent, get_versions } from 'web/thread'
 import { Markdown } from 'web/component/Markdown'
 import { Icon } from 'web/component/Icon'
@@ -42,6 +50,17 @@ export function Message({ message_id, message, last }: MessageProps) {
     }
 
     edit(message_id, draft)
+  }
+
+  function open_message_menu(event: React.MouseEvent) {
+    open_menu(
+      [
+        { label: 'Retry', run: () => retry(message_id) },
+        { label: 'Branch', run: () => branch(message_id) },
+      ],
+      event.clientX,
+      event.clientY,
+    )
   }
 
   return (
@@ -120,30 +139,24 @@ export function Message({ message_id, message, last }: MessageProps) {
             </span>
           )}
 
+          <button className="message_control button" onClick={copy}>
+            <Icon name="copy" />
+          </button>
+
           {is_user && (
             <button
-              className="message_control"
+              className="message_control button"
               onClick={() => {
                 set_draft(message.content ?? '')
                 set_editing(true)
               }}
             >
-              edit
+              <Icon name="edit" />
             </button>
           )}
 
-          {is_assistant && (
-            <button className="message_control" onClick={() => retry(message_id)}>
-              retry
-            </button>
-          )}
-
-          <button className="message_control" onClick={() => branch(message_id)}>
-            branch
-          </button>
-
-          <button className="message_control" onClick={copy}>
-            copy
+          <button className="message_control button" onClick={open_message_menu}>
+            <Icon name="ellipsis" />
           </button>
 
           {message.created_at && <span className="message_time">{ago(message.created_at)}</span>}

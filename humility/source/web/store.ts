@@ -3,6 +3,7 @@
 import { create } from 'zustand'
 import { connect, perform } from 'utility/web/websocket'
 import { empty_thread, find_parent } from 'web/thread'
+import { init_ixd } from 'extension/web/ixd'
 
 export type web_route =
   | { view: 'chat'; thread_id?: id }
@@ -43,6 +44,8 @@ export type web_state = {
   file_root: string
   file_path: string | undefined
   file_content: string | undefined
+  dir_path: string
+  dir_entries: { name: string; path: string; is_dir: boolean }[]
 
   sidebar_open: boolean
   theme: 'light' | 'dark' | 'system'
@@ -84,6 +87,8 @@ export let use_store = create<web_state>(() => ({
   file_root: '',
   file_path: undefined,
   file_content: undefined,
+  dir_path: '',
+  dir_entries: [],
   sidebar_open: true,
   theme: 'system',
   model: '',
@@ -146,6 +151,8 @@ function update_message(payload: { thread_id: id; message_id: id; message?: mess
 }
 
 function append_message(payload: { thread_id: id; message_id: id; delta: Record<string, string> }) {
+  if (get_state().settings['appearance.stream_replies'] == false) return
+
   let { thread_id, thread } = get_state()
   if (thread_id != payload.thread_id || !thread) return
 
@@ -236,11 +243,10 @@ function sync_route() {
     open_thread(route.thread_id)
   } else if (route.view == 'files') {
     set_state({ thread_id: undefined, thread: undefined, is_active: false })
-    open_file(route.path)
+    open_dir(route.path)
   } else {
     set_state({ thread_id: undefined, thread: undefined, is_active: false })
   }
-}
 }
 
 // --- threads
@@ -403,12 +409,12 @@ export function toggle_folder(folder: string) {
 
 // --- files
 
-export async function refresh_files(root?: string) {
+export async function open_dir(path?: string) {
   try {
-    let result = await perform('list_files', { root })
-    set_state({ files: result.files, file_root: result.root })
+    let result = await perform('list_dir', { path })
+    set_state({ dir_path: result.path, dir_entries: result.entries, file_path: undefined, file_content: undefined })
   } catch {
-    set_state({ files: [], file_root: root ?? '' })
+    set_state({ dir_entries: [] })
   }
 }
 
@@ -417,7 +423,7 @@ export async function open_file(path?: string) {
   if (!path) return
 
   try {
-    let result = await perform('read_file', { root: get_state().file_root, path })
+    let result = await perform('read_file', { path })
     if (get_state().file_path != path) return
     set_state({ file_content: result.content })
   } catch (error) {
@@ -454,6 +460,27 @@ export function set_model(model: string) {
     perform('update_thread', { thread_id, thread: { ...thread, options: { ...thread.options, model } } }).catch(() => {})
   }
 }
+
+export function set_thread_option(key: string, value: any) {
+  let { thread_id, thread } = get_state()
+  if (!thread_id || !thread) return
+
+  let options = { ...thread.options, [key]: value }
+  let updated = { ...thread, options }
+  set_state({ thread: updated })
+  perform('update_thread', { thread_id, thread: updated }).catch(() => {})
+}
+
+export function folders() {
+  let result = new Set<string>()
+
+  for (let info of Object.values(get_state().thread_index)) {
+    if (info.folder) result.add(info.folder)
+  }
+
+  return [...result].sort()
+}
+
 
 export function open_settings() {
   set_state({ settings_open: true })
@@ -575,6 +602,7 @@ export function init() {
 
   read_local()
   apply_theme(get_state().theme)
+  init_ixd()
 
   connect({
     update_thread_info,

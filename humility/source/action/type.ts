@@ -195,6 +195,7 @@ declare global {
     | 'list_automation'
     | 'list_files'
     | 'read_file'
+    | 'list_dir'
     | 'read_settings'
     | 'update_settings'
     | 'read_model_index'
