@@ -49,10 +49,10 @@ int inf = LLONG_MAX;
   read(__VA_ARGS__);
 
 #define rseq(a, n) \
-  seq(a, n);          \
+  seq(a, n);       \
   read_seq(a, 1, n);
 #define riseq(n, a) \
-  ri(n);       \
+  ri(n);            \
   rseq(a, 1, n);
 
 #define read_seq(a, l, r) \
@@ -183,10 +183,86 @@ noip 2001 p1
 
 
 
-root in 
+root in -100, 100
+.00 precision
+three roots guaranteed
+
+
+
+2 wa
+"too short"
+
+
+
+given abs delta of two roots > 1
 
 */
 
 void solve() {
-  
+  setprecision(2);
+
+  int threshold = 0.0001;
+
+  ri(a, b, c, d);
+  auto f = [&](float x) { return a * pow(x, 3) + b * pow(x, 2) + c * x + d; };
+
+  float x = -100;
+
+  while (x <= 100) {
+    if ((f(x) * f(x + 0.01) < 0 || abs(f(x) - 0) < threshold) &&
+        abs(f(x + 0.01) - 0) >= threshold) {
+      info(f(x), f(x + 0.01), f(x) * f(x + 0.01), abs(f(x + 0.01) - 0), threshold);
+      pr(x);
+    }
+    x += 0.01;
+  }
 }
+// void solve() {
+//   setprecision(2);
+
+//   int threshold = 0.0000001;
+
+//   ri(a, b, c, d);
+//   auto f = [&](float x){
+//     return a * pow(x, 3) + b * pow(x, 2) + c * x + d;
+//   };
+
+//   float x = -100;
+
+//   // info(f(-2), f(0), f(2));
+
+//   while(x <= 100){
+//     x += 0.001;
+
+//     if(f(x) * f(x + 0.001) < 0 || abs(f(x) - 0) < threshold){
+//       pr(x);
+//     }
+//   }
+// }
+// void solve() {
+//   setprecision(2);
+
+//   ri(a, b, c, d);
+//   auto f = [&](float x){
+//     return a * pow(x, 3) + b * pow(x, 2) + c * x + d;
+//   };
+//   // auto f = [&](int x){
+//   //   return a * pow(x, 3) + b * pow(x, 2) + c * x + d;
+//   // };
+
+//   float x = -100;
+
+//   // info(f(-2), f(0), f(2));
+
+//   while(x <= 100){
+//     x += 0.001;
+
+//     if(f(x) * f(x + 0.001) < 0 || f(x) == 0){
+//       // info(x, f(x), f(x + 0.001), f(x) * f(x + 0.001));
+//       pr(x);
+//     }
+//     // if(f(x) <= 0 && f(x + 0.001) > 0){
+//     //   pr(x);
+//     // }
+//   }
+// }
