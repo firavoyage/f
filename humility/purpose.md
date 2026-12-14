@@ -2741,4 +2741,6 @@ you know how it would look like first. you draw it. you draw a rough prototype.
 
 there is no right taxonomy. an intuitive deterministic one beats a messy human oriented one. functionality comes first.
 
+still. no general, or advanced. it means nothing. (kde)
+
 ---
