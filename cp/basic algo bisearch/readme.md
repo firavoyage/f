@@ -24,4 +24,13 @@ agent is really instant and i dont have to parallel it.
 
 ---
 
+# duplicates
 
+idk
+
+```
+d: syntax v o
+g: basic algo greedy a
+i: syntax v q
+j: basic algo greedy j
+```

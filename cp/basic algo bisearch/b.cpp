@@ -184,7 +184,10 @@ x in 2, e5
 for i in 1..inf,
 output =c^i if possible
 
-x = c^i, c = log(x, i)
+# x = c^i, c = log(x, i)
+x = c^i, c = x^(1/i)
+
+
 
 */
 
@@ -195,5 +198,28 @@ auto logab = [](auto a, auto b) { return ln(a) / ln(b); };
 void solve() {
   // info(logab(4, 2));
 
-  
+  // info(pow(2, 0.5));
+
+  ri(x);
+  prn(x);
+
+  // c^i
+  each(i, 1, logab(x, 2) + 5){
+    // int c;
+    
+    each(c, pow(x, truediv(1, i)) - 5, pow(x, truediv(1, i)) + 5){
+      if(c <= 0){
+        continue;
+      }
+
+      int prod = 1;
+      repeat(i){
+        prod *= c;
+      }
+      if(prod == x){
+        write('=', c, '^', i);
+        prn();
+      }
+    }
+  }
 }
