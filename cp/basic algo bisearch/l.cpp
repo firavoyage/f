@@ -202,24 +202,72 @@ wa 30%
 
 idk
 
+
+
+ah, maybe you could not guarantee l = x * 2.
+
+
+
+greedy. math shortcut.
+
+
+
+wa 85%?!
+
+
+
+wtf.
+
 */
 
 void solve() {
   ri(n, len, x);
 
-  // l = x * 2, r = l + len - 1
-  // n multiples of x within
-  // i.e. x * (2 + n - 1)
-  int l = x * 2, r = l + len - 1;
+  int l, r, last;
+  l = x * 1, r = l + len - 1;
 
-  int last = x * (2 + n - 1);
+  last = x * (n);
 
-  if(last <= r && last + x > r && r <= 2e9 - 1){
+  if(last <= r && last + x > r){
     prn(l, r);
-  } else {
-    write(nil);
+    return;
   }
+  
+  l = 1, r = l + len - 1;
+
+  last = x * (n);
+
+  if(last <= r && last + x > r){
+    prn(l, r);
+    return;
+  }
+  
+  write(nil);
 }
+// void solve() {
+//   ri(n, len, x);
+
+//   int l, r, last;
+//   l = x * 2, r = l + len - 1;
+
+//   last = x * (2 + n - 1);
+
+//   if(last <= r && last + x > r && r <= 2e9 - 1){
+//     prn(l, r);
+//     return;
+//   }
+  
+//   l = x * 2 + 1, r = l + len - 1;
+
+//   last = x * (2 + n);
+
+//   if(last <= r && last + x > r && r <= 2e9 - 1){
+//     prn(l, r);
+//     return;
+//   }
+  
+//   write(nil);
+// }
 // void solve() {
 //   // int a = 2e9;
 //   // info(a);

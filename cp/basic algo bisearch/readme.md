@@ -48,6 +48,12 @@ i get the idea. digit counting.
 
 > that is, for each digit, you take all digits before it, and you can reach current - 1 on this digit, and you can take arbitrary on later digits, sum
 
+---
+
+l
+
+bad problem.
+
 # duplicates
 
 idk
