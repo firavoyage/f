@@ -377,7 +377,7 @@ auto prefix_sum(auto&& a, int l, int r) {
 
 // max index satisfying value <= target in an ascending sequence
 // l - 1 if such index doesnt exist
-auto binary_search(auto&& a, int l, int r, int target) {
+auto bisearch(auto&& a, int l, int r, int target) {
   if (!(a[l] <= target)) {
     return l - 1;
   }
@@ -405,7 +405,7 @@ auto binary_search(auto&& a, int l, int r, int target) {
 
 // max index satisfying value < target in an ascending sequence
 // l - 1 if such index doesnt exist
-auto binary_search_strict(auto&& a, int l, int r, int target) {
+auto bisearch_strict(auto&& a, int l, int r, int target) {
   if (!(a[l] < target)) {
     return l - 1;
   }

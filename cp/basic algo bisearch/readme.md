@@ -26,6 +26,14 @@ n
 
 take l instead of m as you guarantee l = r eventually.
 
+r
+
+read problem statement carefully.
+
+if they input double, or int.
+
+samples are... just, not reliable.
+
 
 
 # wonderings

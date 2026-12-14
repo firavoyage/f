@@ -196,27 +196,66 @@ three roots guaranteed
 
 given abs delta of two roots > 1
 
+
+
+how edge can you go!
+
+
+
+wait, a b c d in R?!
+
+
+
+ac 100ms
+
 */
 
 void solve() {
   setprecision(2);
 
-  int threshold = 0.0001;
-
-  ri(a, b, c, d);
-  auto f = [&](float x) { return a * pow(x, 3) + b * pow(x, 2) + c * x + d; };
+  double a, b, c, d;
+  read(a, b, c, d);
+  auto f = [&](float x){
+    return a * pow(x, 3) + b * pow(x, 2) + c * x + d;
+  };
 
   float x = -100;
 
-  while (x <= 100) {
-    if ((f(x) * f(x + 0.01) < 0 || abs(f(x) - 0) < threshold) &&
-        abs(f(x + 0.01) - 0) >= threshold) {
-      info(f(x), f(x + 0.01), f(x) * f(x + 0.01), abs(f(x + 0.01) - 0), threshold);
+  float step = 0.0001;
+  // float step = 0.000001;
+
+  while(x <= 100){
+    if(f(x) * f(x + step) < 0 || f(x) == 0){
       pr(x);
     }
-    x += 0.01;
+
+    x += step;
   }
 }
+// void solve() {
+//   setprecision(2);
+
+//   int threshold = 0.0001;
+
+//   ri(a, b, c, d);
+//   auto f = [&](float x) { return a * pow(x, 3) + b * pow(x, 2) + c * x + d; };
+
+//   float x = -100;
+
+//   while (x <= 100) {
+//     if(abs(f(x) - 0) < threshold ||
+      
+//     )
+
+
+//     if ((f(x) * f(x + 0.01) < 0 || abs(f(x) - 0) < threshold) &&
+//         abs(f(x + 0.01) - 0) >= threshold) {
+//       info(f(x), f(x + 0.01), f(x) * f(x + 0.01), abs(f(x + 0.01) - 0), threshold);
+//       pr(x);
+//     }
+//     x += 0.01;
+//   }
+// }
 // void solve() {
 //   setprecision(2);
 
