@@ -10,13 +10,14 @@ export type web_route =
   | { view: 'chats' }
   | { view: 'files'; path?: string }
 
-export type menu_item = { label: string; icon?: string; run: () => void }
+export type menu_item = { label: string; icon?: string; children?: menu_item[]; run?: () => void }
 export type menu_state = { items: menu_item[]; x: number; y: number }
 
 export type select_item = { id: string; label: string; info?: string }
 export type select_state = {
   items: select_item[]
   value: string
+  anchor?: HTMLElement
   on_select: (id: string) => void
   on_submit?: (value: string) => void
 }
@@ -44,14 +45,15 @@ export type web_state = {
   file_root: string
   file_path: string | undefined
   file_content: string | undefined
+  file_headings: { id: string; text: string; level: number }[]
   dir_path: string
   dir_entries: { name: string; path: string; is_dir: boolean }[]
-
   sidebar_open: boolean
   theme: 'light' | 'dark' | 'system'
   model: string
   drafts: Record<string, string>
   collapsed_folders: Record<string, boolean>
+  recents_open: boolean
   settings: Record<string, any>
   model_index: model_index
   folder_index: folder_index
@@ -65,14 +67,20 @@ export type web_state = {
   search_mode: search_mode
   search_query: string
   search_insert: boolean
-
+  search_focus: number
   settings_open: boolean
+
+  model_picker_open: boolean
+  model_picker_query: string
+
+  editing_id: id | undefined
+  edit_draft: string
 
   prompt_open: boolean
   prompt_title: string
   prompt_value: string
   prompt_apply: ((value: string) => void) | undefined
-}
+  select_focus: number
 
 let storage_key = 'humility'
 

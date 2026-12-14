@@ -223,8 +223,8 @@ declare global {
   type broadcast_payload = {
     type: 'broadcast'
     action: action
+    payload: any
     broadcast_id: id
-    action: action
   }
 
   // a jsonl line for event sourcing

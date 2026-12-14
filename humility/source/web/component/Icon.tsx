@@ -1,14 +1,7 @@
-import { codicons } from 'web/icon/codicons'
+import 'iconify-icon'
 
 export function Icon({ name }: { name: string }) {
-  return (
-    <svg
-      className="icon"
-      viewBox="0 0 16 16"
-      width="1em"
-      height="1em"
-      fill="currentColor"
-      dangerouslySetInnerHTML={{ __html: codicons[name] ?? '' }}
-    />
-  )
+  if (!name) return null
+
+  return <iconify-icon className="icon" icon={`codicon:${name}`} />
 }

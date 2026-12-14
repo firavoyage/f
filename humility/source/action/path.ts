@@ -5,24 +5,24 @@ import { cache, config, data, init_desktop, join, mkpath, touch } from 'utility/
 
 init_desktop('humility')
 
-export let thread_index_file = data('chat', 'thread_index')
-export let folder_index_file = data('chat', 'folder_index')
+export let thread_index_file = data('chat', 'thread_index.yaml')
+export let folder_index_file = data('chat', 'folder_index.yaml')
 export let thread_folder = data('chat', 'thread')
 export let thread_log_folder = data('chat', 'log')
 export let object_folder = data('object')
 export let object_info_folder = data('object_info')
 export let automation_folder = data('automation')
-export let automation_index_file = data('automation', 'index')
+export let automation_index_file = data('automation', 'index.yaml')
 
-export let auth_file = config('auth')
-export let config_file = config('config')
+export let auth_file = config('auth.yaml')
+export let config_file = config('config.yaml')
 export let env_file = config('env.yaml')
-export let settings_file = config('chat', 'settings')
+export let settings_file = config('chat', 'settings.yaml')
 
-export let model_index_file = cache('chat', 'model_index')
+export let model_index_file = cache('chat', 'model_index.yaml')
 
 export function get_thread_file(thread_id: id) {
-  return join(thread_folder, thread_id)
+  return join(thread_folder, `${thread_id}.yaml`)
 }
 
 export function get_thread_log_file(thread_id: id) {
