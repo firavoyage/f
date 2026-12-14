@@ -1099,7 +1099,7 @@ appearance # combine general, appearance, and behavior to reduce mental overhead
 chat
   model # a dedicated component
     (search) # fuzzysort, index both id and name
-    [check], [pinned] | [unpin], model name, price, speed
+    [check], model name, price, speed, [pinned]/[unpin]
 
   reasoning effort
 
@@ -1259,7 +1259,7 @@ scroll
 
 prose: style html tags inside
 
-link: focus hover click
+link: w-full focus hover click
 
 button: focus hover click rounded-full
 
@@ -1275,15 +1275,19 @@ links on sidebar take w-full and a bit px.
 
 ---
 
-modals are on center top (not absolute top).
+icon buttons take `.button` style.
 
-input (or first focus) should be on like top 25%.
+others take `.link` style.
 
-on max height it should be centered.
+when a link covers a button, it should have 
+
+
+
+`<a>` in prose take whatever prose theme, separately (you never use tag selector in `App`).
 
 ---
 
-no tooltip, title attr, or alt text.
+on icon buttons, no tooltip, title attr, or alt text.
 
 # cli
 
