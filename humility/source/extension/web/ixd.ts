@@ -48,20 +48,26 @@ function on_keydown(event: KeyboardEvent) {
   let scroller = document.querySelector<HTMLElement>('.chat_messages')
   if (!scroller) return
 
+  let behavior = ixd.scroll_behavior
+  let amount = (value: number) => (value > 1 ? value : value * scroller.clientHeight)
+
   if (event.key == 'j') {
-    scroller.scrollBy({ top: scroller.clientHeight / 2 })
+    scroller.scrollBy({ top: amount(ixd.scroll_height_jk), behavior })
     event.preventDefault()
   } else if (event.key == 'k') {
-    scroller.scrollBy({ top: -scroller.clientHeight / 2 })
+    scroller.scrollBy({ top: -amount(ixd.scroll_height_jk), behavior })
     event.preventDefault()
   } else if (event.key == 'd') {
-    scroller.scrollBy({ top: scroller.clientHeight * 0.9 })
+    scroller.scrollBy({ top: amount(ixd.scroll_height_du), behavior })
     event.preventDefault()
   } else if (event.key == 'u') {
-    scroller.scrollBy({ top: -scroller.clientHeight * 0.9 })
+    scroller.scrollBy({ top: -amount(ixd.scroll_height_du), behavior })
     event.preventDefault()
   } else if (event.key == ' ') {
-    scroller.scrollBy({ top: event.shiftKey ? -scroller.clientHeight : scroller.clientHeight })
+    scroller.scrollBy({
+      top: event.shiftKey ? -amount(ixd.scroll_height_space) : amount(ixd.scroll_height_space),
+      behavior,
+    })
     event.preventDefault()
   }
 }

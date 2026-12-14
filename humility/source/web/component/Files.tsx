@@ -1,10 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { text } from 'utility/text'
-import { navigate, open_file, route_path, use_store } from 'web/store'
+import { navigate, open_file, route_path, set_file_headings, use_store } from 'web/store'
 import { Markdown } from 'web/component/Markdown'
 import { Scroll } from 'web/component/Scroll'
-
-type heading = { id: string; text: string; level: number }
 
 let markdown_extensions = ['.md', '.mdx', '.markdown']
 
@@ -13,15 +11,19 @@ export function Files() {
   let dir_entries = use_store((state) => state.dir_entries)
   let file_path = use_store((state) => state.file_path)
   let file_content = use_store((state) => state.file_content)
-  let [headings, set_headings] = useState<heading[]>([])
+  let headings = use_store((state) => state.file_headings)
   let preview = useRef<HTMLDivElement>(null)
 
   let is_markdown = Boolean(file_path && markdown_extensions.some((ext) => file_path!.endsWith(ext)))
 
   useEffect(() => {
-    if (!preview.current) return
+    if (!preview.current) {
+      set_file_headings([])
+      return
+    }
+
     let elements = preview.current.querySelectorAll('h1, h2, h3, h4')
-    set_headings(
+    set_file_headings(
       [...elements].map((element) => ({
         id: element.id,
         text: element.textContent ?? '',
@@ -66,7 +68,7 @@ export function Files() {
         <Scroll>
           <div className="files_preview_inner" ref={preview}>
             {!file_path && <div className="files_empty">{text('select_file')}</div>}
-            {file_path && file_content == undefined && <div className="files_empty">loading…</div>}
+            {file_path && file_content == undefined && <div className="files_empty">{text('loading')}</div>}
             {file_path && file_content != undefined && is_markdown && <Markdown>{file_content}</Markdown>}
             {file_path && file_content != undefined && !is_markdown && (
               <pre className="code_preview">

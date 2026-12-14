@@ -15,8 +15,10 @@ import {
   rename_thread,
   set_setting,
   toggle_folder,
+  toggle_recents,
   toggle_sidebar,
   use_store,
+  type menu_item,
 } from 'web/store'
 import { Icon } from 'web/component/Icon'
 
@@ -27,6 +29,7 @@ export function Sidebar() {
   let route = use_store((state) => state.route)
   let group = use_store((state) => state.settings['recents.group'] ?? 'folder')
   let sort = use_store((state) => state.settings['recents.sort'] ?? 'activity')
+  let recents_open = use_store((state) => state.recents_open)
 
   let visible = useMemo(() => {
     let entries = Object.entries(thread_index).filter(([, info]) => !info.status?.includes('deleted'))
@@ -44,26 +47,48 @@ export function Sidebar() {
 
   let groups = useMemo(() => {
     if (group == 'none') return
-    return build_thread_index_hierarchy(Object.fromEntries(visible))
+
+    let indexed = Object.fromEntries(
+      visible.map(([thread_id, info]) => [
+        thread_id,
+        group == 'project' ? { ...info, folder: info.folder?.split('/').filter(Boolean)[0] ?? '' } : info,
+      ]),
+    )
+
+    return build_thread_index_hierarchy(indexed)
   }, [visible, group])
 
-  function thread_menu(thread_id: id) {
+  function navigate_link(path: string) {
+    return (event: React.MouseEvent) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return
+      event.preventDefault()
+      navigate(path)
+    }
+  }
+
+  function thread_menu(thread_id: id): menu_item[] {
     let info = thread_index[thread_id]
-    let items = [
+    let is_pinned = Boolean(info?.status?.includes('pinned'))
+
+    return [
       {
-        label: info?.status?.includes('pinned') ? 'Unpin' : 'Pin',
+        label: text(is_pinned ? 'unpin' : 'pin'),
+        icon: is_pinned ? 'unpin' : 'pinned',
         run: () => pin_thread(thread_id),
       },
-      { label: 'Rename', run: () => open_prompt('Rename thread', info?.title ?? '', (value) => rename_thread(thread_id, value)) },
       {
-        label: 'Move to folder',
-        run: () =>
-          open_prompt('Move to folder', info?.folder ?? '', (value) => move_thread(thread_id, value)),
+        label: text('rename'),
+        icon: 'edit',
+        run: () => open_prompt(text('rename_thread'), info?.title ?? '', (value) => rename_thread(thread_id, value)),
       },
-      { label: 'Archive', run: () => archive_thread(thread_id) },
-      { label: 'Delete', run: () => delete_thread(thread_id) },
+      {
+        label: text('move_to_folder'),
+        icon: 'folder',
+        run: () => open_prompt(text('move_to_folder'), info?.folder ?? '', (value) => move_thread(thread_id, value)),
+      },
+      { label: text('archive'), icon: 'archive', run: () => archive_thread(thread_id) },
+      { label: text('delete'), icon: 'trash', run: () => delete_thread(thread_id) },
     ]
-    return items
   }
 
   function open_thread_menu(event: React.MouseEvent, thread_id: id) {
@@ -72,25 +97,20 @@ export function Sidebar() {
   }
 
   function thread_row(thread_id: id, title: string, depth: number) {
-    let info = thread_index[thread_id]
     let focused = thread_id == current_thread_id
 
     return (
       <div className="threads_thread" key={thread_id} {...{ focus: focused ? '' : undefined }}>
         <a
           className="threads_set_thread link"
-          style={{ paddingLeft: depth * 12 }}
+          style={{ paddingLeft: `calc(var(--spacing-2) + ${depth * 12}px)` }}
           href={`/c/${thread_id}`}
-          onClick={(event) => {
-            event.preventDefault()
-            navigate(`/c/${thread_id}`)
-          }}
+          onClick={navigate_link(`/c/${thread_id}`)}
         >
           <span className="threads_title">{title}</span>
-          {info?.status?.includes('pinned') && <Icon name="pin" />}
         </a>
         <button className="threads_more button" onClick={(event) => open_thread_menu(event, thread_id)}>
-          <Icon name="ellipsis" />
+          <Icon name="kebab-vertical" />
         </button>
       </div>
     )
@@ -116,18 +136,19 @@ export function Sidebar() {
                 open_menu(
                   [
                     {
-                      label: 'Rename',
+                      label: text('rename'),
+                      icon: 'edit',
                       run: () =>
-                        open_prompt('Rename folder', item.label, (value) => rename_folder(item.id, value)),
+                        open_prompt(text('rename_folder'), item.label, (value) => rename_folder(item.id, value)),
                     },
-                    { label: 'Config', run: () => open_folder_config(item.id) },
+                    { label: text('config'), icon: 'settings', run: () => open_folder_config(item.id) },
                   ],
                   event.clientX,
                   event.clientY,
                 )
               }}
             >
-              <Icon name="ellipsis" />
+              <Icon name="kebab-vertical" />
             </button>
           </div>
           {!is_collapsed && render_groups(item.content, depth + 1)}
@@ -136,16 +157,13 @@ export function Sidebar() {
     })
   }
 
-  function nav_item(icon: string, label: string, run: () => void, active = false) {
+  function nav_link(icon: string, label: string, path: string, active = false) {
     return (
       <a
         className="nav_item link"
-        href="#"
+        href={path}
         {...{ focus: active ? '' : undefined }}
-        onClick={(event) => {
-          event.preventDefault()
-          run()
-        }}
+        onClick={navigate_link(path)}
       >
         <Icon name={icon} />
         <span>{label}</span>
@@ -153,89 +171,100 @@ export function Sidebar() {
     )
   }
 
+  function nav_button(icon: string, label: string, run: () => void, active = false) {
+    return (
+      <button className="nav_item link" {...{ focus: active ? '' : undefined }} onClick={run}>
+        <Icon name={icon} />
+        <span>{label}</span>
+      </button>
+    )
+  }
+
+  let recents_menu: menu_item[] = [
+    {
+      label: text('group_by_folder'),
+      children: [
+        { label: text('none'), run: () => set_setting('recents.group', 'none') },
+        { label: text('project'), run: () => set_setting('recents.group', 'project') },
+        { label: text('folder'), run: () => set_setting('recents.group', 'folder') },
+      ],
+    },
+    {
+      label: text('sort_by_last_activity'),
+      children: [
+        { label: text('name'), run: () => set_setting('recents.sort', 'name') },
+        { label: text('date_created'), run: () => set_setting('recents.sort', 'created') },
+        { label: text('last_activity'), run: () => set_setting('recents.sort', 'activity') },
+      ],
+    },
+  ]
+
   return (
     <div className="sidebar">
       <div className="sidebar_titlebar">
         <button className="button" onClick={toggle_sidebar}>
-          <Icon name="layout-sidebar-left" />
+          <Icon name="layout-sidebar-left-off" />
         </button>
       </div>
 
       <div className="sidebar_scroll scroll">
         <div className="nav">
-          {nav_item('add', text('new_chat'), () => navigate('/'), route.view == 'chat' && !route.thread_id)}
-          {nav_item('search', 'Search', () => open_search('all'), false)}
-          {nav_item('comment-discussion', text('chats'), () => navigate('/chats'), route.view == 'chats')}
-          {nav_item('files', text('files'), () => navigate('/files'), route.view == 'files')}
-          {nav_item('history', 'Scheduled', () => {}, false)}
-          <a
-            className="nav_item link"
-            href="#"
-            onClick={(event) => {
-              event.preventDefault()
-              open_menu(
-                [
-                  { label: 'Preferences', run: () => {} },
-                  { label: 'Keyboard Shortcuts', run: () => {} },
-                  { label: 'Help', run: () => {} },
-                  { label: 'About', run: () => {} },
-                ],
-                event.clientX,
-                event.clientY,
-              )
-            }}
-          >
-            <Icon name="ellipsis" />
-            <span>More</span>
-          </a>
+          {nav_link('add', text('new_chat'), '/', route.view == 'chat' && !route.thread_id)}
+          {nav_button('search', text('search'), () => open_search('all'))}
+          {nav_link('comment-discussion', text('chats'), '/chats', route.view == 'chats')}
+          {nav_link('files', text('files'), '/files', route.view == 'files')}
+          {nav_button('clockface', text('scheduled'), () => {})}
+          {nav_button('kebab-vertical', text('more'), (event) =>
+            open_menu(
+              [
+                { label: text('preferences'), run: () => {} },
+                { label: text('keyboard_shortcuts'), run: () => {} },
+                { label: text('help'), run: () => {} },
+                { label: text('about'), run: () => {} },
+              ],
+              (event as unknown as React.MouseEvent).clientX,
+              (event as unknown as React.MouseEvent).clientY,
+            ),
+          )}
         </div>
 
         {pinned.length > 0 && (
           <div className="sidebar_section">
-            <div className="sidebar_section_title">Pinned</div>
+            <div className="sidebar_section_title">{text('pinned')}</div>
             {pinned.map(([thread_id, info]) => thread_row(thread_id, info.title, 0))}
           </div>
         )}
 
         <div className="sidebar_section">
           <div className="sidebar_section_header">
-            <span className="sidebar_section_title">Recents</span>
+            <button className="sidebar_section_label link" onClick={toggle_recents}>
+              <Icon name={recents_open ? 'chevron-down' : 'chevron-right'} />
+              <span className="sidebar_section_title">{text('recents')}</span>
+            </button>
             <button
               className="button"
               onClick={(event) => {
                 event.stopPropagation()
-                open_menu(
-                  [
-                    { label: 'group by folder: none', run: () => set_setting('recents.group', 'none') },
-                    { label: 'group by folder: project', run: () => set_setting('recents.group', 'project') },
-                    { label: 'group by folder: folder', run: () => set_setting('recents.group', 'folder') },
-                    { label: 'sort by: name', run: () => set_setting('recents.sort', 'name') },
-                    { label: 'sort by: date created', run: () => set_setting('recents.sort', 'created') },
-                    { label: 'sort by: last activity', run: () => set_setting('recents.sort', 'activity') },
-                  ],
-                  event.clientX,
-                  event.clientY,
-                )
+                open_menu(recents_menu, event.clientX, event.clientY)
               }}
             >
-              <Icon name="ellipsis" />
+              <Icon name="kebab-vertical" />
             </button>
           </div>
 
-          {group == 'none'
-            ? visible.map(([thread_id, info]) => thread_row(thread_id, info.title, 0))
-            : render_groups(groups ?? [], 0)}
+          {recents_open && (
+            <>
+              <div className="sidebar_recents">
+                {group == 'none'
+                  ? visible.map(([thread_id, info]) => thread_row(thread_id, info.title, 0))
+                  : render_groups(groups ?? [], 0)}
+              </div>
 
-          <a
-            className="sidebar_show_all link"
-            href="/chats"
-            onClick={(event) => {
-              event.preventDefault()
-              navigate('/chats')
-            }}
-          >
-            Show all
-          </a>
+              <a className="sidebar_show_all link" href="/chats" onClick={navigate_link('/chats')}>
+                {text('show_all')}
+              </a>
+            </>
+          )}
         </div>
       </div>
     </div>

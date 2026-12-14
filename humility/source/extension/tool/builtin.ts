@@ -107,9 +107,8 @@ export let builtin_tools: Record<string, tool> = {
       },
     },
     async call({ url }) {
-      let response = await fetch(url)
-      let text = await response.text()
-      return text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+      let response = await fetch(`https://r.jina.ai/${url}`)
+      return response.text()
     },
   },
 

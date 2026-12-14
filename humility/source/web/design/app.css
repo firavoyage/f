@@ -104,7 +104,7 @@
 .nav {
   display: flex;
   flex-direction: column;
-  padding: var(--spacing-2);
+  padding-block: var(--spacing-2);
   gap: var(--spacing-1);
 }
 
@@ -134,6 +134,7 @@
   align-items: center;
   gap: var(--spacing-2);
   align-self: stretch;
+  padding-inline: var(--spacing-2);
 }
 
 .threads_title {
@@ -187,6 +188,10 @@
 }
 
 .menu_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
   padding: var(--spacing-2);
   text-align: left;
 
@@ -196,6 +201,32 @@
   &:focus-visible {
     box-shadow: var(--focus-outline);
   }
+}
+
+.menu_group {
+  position: relative;
+}
+
+.menu_submenu {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  z-index: 902;
+  display: none;
+  min-width: var(--spacing-40);
+  flex-direction: column;
+  padding: var(--spacing-1);
+  background-color: var(--color-surface-high);
+  border-radius: var(--rounded-md);
+}
+
+.menu_group:hover > .menu_submenu,
+.menu_group:focus-within > .menu_submenu {
+  display: flex;
+}
+
+.menu_item_parent {
+  cursor: default;
 }
 
 /* main */
@@ -895,7 +926,6 @@
   padding: var(--spacing-1) var(--spacing-2);
   color: var(--color-on-surface-lower);
   font-size: var(--text-xs-font-size);
-  text-transform: uppercase;
 }
 
 .sidebar_show_all {
@@ -995,7 +1025,6 @@
   padding: var(--spacing-2) 0;
   color: var(--color-on-surface-lower);
   font-size: var(--text-xs-font-size);
-  text-transform: uppercase;
 }
 
 .settings_row {
@@ -1029,47 +1058,51 @@
 
 /* modal select */
 
-.modal_select {
+/* select */
+
+.select {
+  z-index: 902;
   display: flex;
+  max-width: var(--spacing-md);
   flex-direction: column;
+  padding-block: var(--spacing-1\.5);
+  background-color: var(--color-surface-high);
+  border-radius: var(--rounded-md);
 }
 
-.modal_select_query {
+.select_query {
   height: var(--spacing-12);
   flex: 0 0 auto;
   background-color: var(--color-surface-higher);
 }
 
-.modal_select_items {
+.select_items {
   max-height: var(--spacing-sm);
-  overflow: auto;
 }
 
-.modal_select_item {
+.select_item {
   display: flex;
   width: 100%;
   height: var(--spacing-8);
   align-items: center;
   gap: var(--spacing-2);
-  padding-inline: var(--spacing-4);
   text-align: left;
 }
 
-.modal_select_item[focus] {
+.select_item[focus] {
   background-color: var(--color-focus);
 }
 
-.modal_select_item_label {
+.select_item_label {
   overflow: clip;
   flex: 1;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.modal_select_item_info {
+.select_item_info {
   color: var(--color-on-surface-low);
 }
-
 /* folder config */
 
 .folder_config {
@@ -1079,17 +1112,19 @@
 
 /* zen mode */
 
-.app[zen] .topbar,
+.app[zen] .sidebar_titlebar,
 .app[zen] .message_controls,
 .app[zen] .prompt_attach,
-.app[zen] .prompt_settings {
+.app[zen] .prompt_settings,
+.app[zen] .prompt_options {
   visibility: hidden;
 }
 
 .app[zen] .message_content:hover .message_controls,
 .app[zen] .message_controls:focus-within,
 .app[zen] .prompt:focus-within .prompt_attach,
-.app[zen] .prompt:focus-within .prompt_settings {
+.app[zen] .prompt:focus-within .prompt_settings,
+.app[zen] .prompt:focus-within .prompt_options {
   visibility: visible;
 }
 
@@ -1108,7 +1143,6 @@
 .model_picker_menu,
 .prompt_options,
 .modal_content,
-.modal_select,
 .folder_config {
   border-radius: var(--rounded-md);
 }
@@ -1119,3 +1153,29 @@
   height: var(--spacing-6);
 }
 
+.float {
+  position: fixed;
+  top: var(--spacing-2);
+  left: var(--spacing-2);
+  z-index: 700;
+}
+
+.sidebar_section_label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-1) var(--spacing-2);
+}
+
+.sidebar_recents {
+  display: flex;
+  flex-direction: column;
+}
+
+.multiselect_mark {
+  display: inline-flex;
+  width: var(--spacing-icon-md);
+  flex: 0 0 auto;
+  justify-content: center;
+}

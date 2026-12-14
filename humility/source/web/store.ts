@@ -28,6 +28,10 @@ export type ixd_settings = {
   copy_as_markdown: boolean
   clear_selection: boolean
   vim: boolean
+  scroll_height_jk: number
+  scroll_height_du: number
+  scroll_height_space: number
+  scroll_behavior: 'instant' | 'smooth'
 }
 
 export type search_mode = 'all' | 'commands' | 'messages' | 'files' | 'threads'
@@ -62,6 +66,7 @@ export type web_state = {
   select: select_state | undefined
   folder_config: { name: string } | undefined
   prompt_settings_open: boolean
+  prompt_tools_open: boolean
 
   search_open: boolean
   search_mode: search_mode
@@ -81,6 +86,7 @@ export type web_state = {
   prompt_value: string
   prompt_apply: ((value: string) => void) | undefined
   select_focus: number
+}
 
 let storage_key = 'humility'
 
@@ -95,6 +101,7 @@ export let use_store = create<web_state>(() => ({
   file_root: '',
   file_path: undefined,
   file_content: undefined,
+  file_headings: [],
   dir_path: '',
   dir_entries: [],
   sidebar_open: true,
@@ -102,23 +109,41 @@ export let use_store = create<web_state>(() => ({
   model: '',
   drafts: {},
   collapsed_folders: {},
+  recents_open: true,
   settings: {},
   model_index: [],
   folder_index: {},
-  ixd: { zen: false, copy_on_select: 'off', copy_as_markdown: false, clear_selection: true, vim: false },
+  ixd: {
+    zen: false,
+    copy_on_select: 'off',
+    copy_as_markdown: false,
+    clear_selection: true,
+    vim: false,
+    scroll_height_jk: 0.5,
+    scroll_height_du: 0.9,
+    scroll_height_space: 1,
+    scroll_behavior: 'instant',
+  },
   menu: undefined,
   select: undefined,
   folder_config: undefined,
   prompt_settings_open: false,
+  prompt_tools_open: false,
   search_open: false,
   search_mode: 'all',
   search_query: '',
   search_insert: false,
+  search_focus: 0,
   settings_open: false,
   prompt_open: false,
   prompt_title: '',
   prompt_value: '',
   prompt_apply: undefined,
+  model_picker_open: false,
+  model_picker_query: '',
+  editing_id: undefined,
+  edit_draft: '',
+  select_focus: -1,
 }))
 
 export function get_state() {
@@ -200,6 +225,7 @@ function settings_to_state(settings: Record<string, any>): Partial<web_state> {
   if (settings.model != undefined) patch.model = settings.model
   if (settings.sidebar_open != undefined) patch.sidebar_open = settings.sidebar_open
   if (settings.collapsed_folders) patch.collapsed_folders = settings.collapsed_folders
+  if (settings.recents_open != undefined) patch.recents_open = settings.recents_open
   if (settings.ixd) patch.ixd = { ...get_state().ixd, ...settings.ixd }
   return patch
 }
@@ -427,7 +453,7 @@ export async function open_dir(path?: string) {
 }
 
 export async function open_file(path?: string) {
-  set_state({ file_path: path, file_content: undefined })
+  set_state({ file_path: path, file_content: undefined, file_headings: [] })
   if (!path) return
 
   try {
@@ -527,11 +553,58 @@ export function close_menu() {
 // --- select and autocomplete
 
 export function open_select(select: select_state) {
-  set_state({ select })
+  set_state({ select, select_focus: -1 })
 }
 
 export function close_select() {
-  set_state({ select: undefined })
+  set_state({ select: undefined, select_focus: -1 })
+}
+
+export function set_select_focus(focus: number) {
+  set_state({ select_focus: focus })
+}
+
+export function open_model_picker() {
+  set_state({ model_picker_open: true, model_picker_query: '' })
+}
+
+export function close_model_picker() {
+  set_state({ model_picker_open: false })
+}
+
+export function set_model_picker_query(query: string) {
+  set_state({ model_picker_query: query })
+}
+
+export function set_search_focus(focus: number) {
+  set_state({ search_focus: focus })
+}
+
+export function set_file_headings(headings: { id: string; text: string; level: number }[]) {
+  set_state({ file_headings: headings })
+}
+
+export function begin_edit(message_id: id, draft: string) {
+  set_state({ editing_id: message_id, edit_draft: draft })
+}
+
+export function set_edit_draft(draft: string) {
+  set_state({ edit_draft: draft })
+}
+
+export function end_edit() {
+  set_state({ editing_id: undefined, edit_draft: '' })
+}
+
+export function toggle_recents() {
+  let recents_open = !get_state().recents_open
+  set_state({ recents_open })
+  update_setting('recents_open', recents_open)
+}
+
+export function set_recents_open(recents_open: boolean) {
+  set_state({ recents_open })
+  update_setting('recents_open', recents_open)
 }
 
 // --- folder config
@@ -590,17 +663,22 @@ function read_local() {
       theme: data.theme ?? 'system',
       model: data.model ?? '',
       collapsed_folders: data.collapsed_folders ?? {},
+      recents_open: data.recents_open ?? true,
       drafts: data.drafts ?? {},
     })
   } catch {}
 }
 
 function save_local() {
-  let { sidebar_open, theme, model, collapsed_folders, drafts } = get_state()
+  let { sidebar_open, theme, model, collapsed_folders, recents_open, drafts } = get_state()
   try {
-    localStorage.setItem(storage_key, JSON.stringify({ sidebar_open, theme, model, collapsed_folders, drafts }))
+    localStorage.setItem(
+      storage_key,
+      JSON.stringify({ sidebar_open, theme, model, collapsed_folders, recents_open, drafts }),
+    )
   } catch {}
 }
+
 
 let started = false
 

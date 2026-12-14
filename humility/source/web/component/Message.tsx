@@ -1,12 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { ago } from 'utility/time'
+import { text } from 'utility/text'
 import {
+  begin_edit,
   branch,
   branch_and_send,
   edit,
+  end_edit,
   focus_version,
   open_menu,
   retry,
+  set_edit_draft,
   use_store,
 } from 'web/store'
 import { find_parent, get_versions } from 'web/thread'
@@ -21,15 +25,16 @@ type MessageProps = {
 
 export function Message({ message_id, message, last }: MessageProps) {
   let thread = use_store((state) => state.thread)
-  let [editing, set_editing] = useState(false)
-  let [draft, set_draft] = useState(message.content ?? '')
+  let editing_id = use_store((state) => state.editing_id)
+  let draft = use_store((state) => state.edit_draft)
   let field = useRef<HTMLTextAreaElement>(null)
+
+  let editing = editing_id == message_id
 
   useEffect(() => {
     if (editing) field.current?.focus()
   }, [editing])
 
-  let parent = thread ? find_parent(thread, message_id) : undefined
   let versions = thread ? get_versions(thread, message_id) : []
   let version_index = versions.indexOf(message_id)
 
@@ -42,7 +47,8 @@ export function Message({ message_id, message, last }: MessageProps) {
   }
 
   function submit_edit(should_branch: boolean) {
-    set_editing(false)
+    let parent = thread ? find_parent(thread, message_id) : undefined
+    end_edit()
 
     if (should_branch) {
       if (parent != undefined) branch_and_send(parent, draft)
@@ -55,8 +61,8 @@ export function Message({ message_id, message, last }: MessageProps) {
   function open_message_menu(event: React.MouseEvent) {
     open_menu(
       [
-        { label: 'Retry', run: () => retry(message_id) },
-        { label: 'Branch', run: () => branch(message_id) },
+        { label: text('retry'), icon: 'refresh', run: () => retry(message_id) },
+        { label: text('branch'), icon: 'indent', run: () => branch(message_id) },
       ],
       event.clientX,
       event.clientY,
@@ -73,7 +79,7 @@ export function Message({ message_id, message, last }: MessageProps) {
             className="textarea message_edit"
             ref={field}
             value={draft}
-            onChange={(event) => set_draft(event.target.value)}
+            onChange={(event) => set_edit_draft(event.target.value)}
             onKeyDown={(event) => {
               if (event.key == 'Enter' && (event.ctrlKey || event.metaKey)) {
                 event.preventDefault()
@@ -83,7 +89,7 @@ export function Message({ message_id, message, last }: MessageProps) {
                 submit_edit(false)
               } else if (event.key == 'Escape') {
                 event.preventDefault()
-                set_editing(false)
+                end_edit()
               }
             }}
           />
@@ -91,7 +97,7 @@ export function Message({ message_id, message, last }: MessageProps) {
 
         {is_assistant && message.reasoning && (
           <details className="message_reasoning">
-            <summary>reasoning</summary>
+            <summary>{text('reasoning')}</summary>
             <div>{message.reasoning}</div>
           </details>
         )}
@@ -144,19 +150,13 @@ export function Message({ message_id, message, last }: MessageProps) {
           </button>
 
           {is_user && (
-            <button
-              className="message_control button"
-              onClick={() => {
-                set_draft(message.content ?? '')
-                set_editing(true)
-              }}
-            >
+            <button className="message_control button" onClick={() => begin_edit(message_id, message.content ?? '')}>
               <Icon name="edit" />
             </button>
           )}
 
           <button className="message_control button" onClick={open_message_menu}>
-            <Icon name="ellipsis" />
+            <Icon name="kebab-vertical" />
           </button>
 
           {message.created_at && <span className="message_time">{ago(message.created_at)}</span>}

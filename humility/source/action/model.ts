@@ -18,6 +18,27 @@ export async function read_model_index(payload: { machine_id?: id } = {}) {
   } catch {}
 
   broadcast_all('update_model_index', { model_index: state.model_index }, payload.machine_id)
+
+  await fetch_model_details()
+  save_model_index()
+  broadcast_all('update_model_index', { model_index: state.model_index }, payload.machine_id)
+}
+
+async function fetch_model_details() {
+  for (let model of state.model_index) {
+    try {
+      let response = await fetch(`https://openrouter.ai/api/v1/models/${model.id}/endpoints`)
+      let data = await response.json()
+      let stats = data.data?.endpoints?.[0]?.stats
+
+      if (stats) {
+        model.speed = {
+          time_to_first_token: stats.time_to_first_token,
+          tokens_per_second: stats.tokens_per_second,
+        }
+      }
+    } catch {}
+  }
 }
 
 export function update_model_index(payload: { model_index: model_index; machine_id?: id }) {

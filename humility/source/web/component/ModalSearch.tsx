@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { go } from 'fuzzysort'
 import { text } from 'utility/text'
 import {
@@ -8,6 +8,7 @@ import {
   navigate,
   open_settings,
   route_path,
+  set_search_focus,
   set_state,
   set_theme,
   toggle_sidebar,
@@ -33,9 +34,9 @@ export function ModalSearch() {
   let thread = use_store((state) => state.thread)
   let is_active = use_store((state) => state.is_active)
   let insert = use_store((state) => state.search_insert)
+  let focus = use_store((state) => state.search_focus)
 
   let field = useRef<HTMLInputElement>(null)
-  let [focus, set_focus] = useState(0)
 
   let prefix = query[0]
   let mode: search_mode =
@@ -48,12 +49,12 @@ export function ModalSearch() {
         { id: 'new_chat', label: text('new_chat'), info: 'alt+n', run: () => navigate('/') },
         { id: 'files', label: text('files'), info: 'ctrl+p', run: () => navigate('/files') },
         { id: 'threads', label: text('chats'), info: '', run: () => open_mode('threads') },
-        { id: 'toggle_sidebar', label: 'toggle sidebar', info: 'ctrl+b', run: toggle_sidebar },
-        { id: 'settings', label: 'settings', info: 'ctrl+,', run: open_settings },
-        { id: 'theme_light', label: 'theme: light', info: '', run: () => set_theme('light') },
-        { id: 'theme_dark', label: 'theme: dark', info: '', run: () => set_theme('dark') },
-        { id: 'theme_system', label: 'theme: system', info: '', run: () => set_theme('system') },
-        ...(is_active ? [{ id: 'abort', label: 'abort', info: '', run: abort }] : []),
+        { id: 'toggle_sidebar', label: text('toggle_sidebar'), info: 'ctrl+b', run: toggle_sidebar },
+        { id: 'settings', label: text('settings'), info: 'ctrl+,', run: open_settings },
+        { id: 'theme_light', label: text('theme_light'), info: '', run: () => set_theme('light') },
+        { id: 'theme_dark', label: text('theme_dark'), info: '', run: () => set_theme('dark') },
+        { id: 'theme_system', label: text('theme_system'), info: '', run: () => set_theme('system') },
+        ...(is_active ? [{ id: 'abort', label: text('abort'), info: '', run: abort }] : []),
       ]
     }
 
@@ -100,7 +101,6 @@ export function ModalSearch() {
       return [...thread_items, ...file_items]
     }
 
-
     return files.map((path) => ({
       id: path,
       label: path,
@@ -125,7 +125,7 @@ export function ModalSearch() {
   }, [term, items])
 
   useEffect(() => {
-    set_focus(0)
+    set_search_focus(0)
   }, [query, mode, open])
 
   useEffect(() => {
@@ -136,6 +136,12 @@ export function ModalSearch() {
     if (!open) return
     document.getElementById(`search_result_${focus}`)?.scrollIntoView({ block: 'nearest' })
   }, [focus, open])
+
+  function move(delta: number) {
+    if (!results.length) return
+    let next = (focus + delta + results.length) % results.length
+    set_search_focus(next)
+  }
 
   function select(index: number) {
     let item = results[index]
@@ -154,19 +160,19 @@ export function ModalSearch() {
           placeholder={text('search_placeholder')}
           onChange={(event) => set_state({ search_query: event.target.value })}
           onKeyDown={(event) => {
-            if (event.key == 'ArrowDown') {
+            let list_down = event.key == 'ArrowDown' || (event.ctrlKey && event.key.toLowerCase() == 'j')
+            let list_up = event.key == 'ArrowUp' || (event.ctrlKey && event.key.toLowerCase() == 'k')
+
+            if (list_down) {
               event.preventDefault()
-              set_focus((focus) => Math.min(focus + 1, results.length - 1))
-            }
-            if (event.key == 'ArrowUp') {
+              move(1)
+            } else if (list_up) {
               event.preventDefault()
-              set_focus((focus) => Math.max(focus - 1, 0))
-            }
-            if (event.key == 'Enter') {
+              move(-1)
+            } else if (event.key == 'Enter') {
               event.preventDefault()
               select(focus)
-            }
-            if (event.key == 'Escape') {
+            } else if (event.key == 'Escape') {
               event.preventDefault()
               close_search()
             }
@@ -181,7 +187,7 @@ export function ModalSearch() {
                 id={`search_result_${index}`}
                 {...{ focus: index == focus ? '' : undefined }}
                 onClick={() => select(index)}
-                onMouseMove={() => set_focus(index)}
+                onMouseMove={() => set_search_focus(index)}
               >
                 <span className="modal_search_result_label">{item.label}</span>
                 <span className="modal_search_result_info">{item.info}</span>

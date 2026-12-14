@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import { build_thread_index_hierarchy } from 'utility/thread'
 import { navigate, open_folder_config, use_store } from 'web/store'
-import { Icon } from 'web/component/Icon'
 
 export function Chats() {
   let thread_index = use_store((state) => state.thread_index)
@@ -31,7 +30,6 @@ export function Chats() {
               }}
             >
               <span className="chats_title">{info?.title ?? item.label}</span>
-              {info?.status?.includes('pinned') && <Icon name="pin" />}
             </a>
           </div>
         )

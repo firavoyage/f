@@ -24,8 +24,6 @@ type backend_state = {
   threads: Record<id, thread>
   is_active: Record<id, boolean>
   thread_aborter: Record<id, Set<() => void>>
-  pending_steer: Record<id, message[]>
-  pending_queue: Record<id, message[]>
   sent_broadcasts: Set<id>
   received_broadcasts: Record<id, id>
   pending_actions: Record<id, Record<string, request_payload[]>>
@@ -52,8 +50,6 @@ export let state: backend_state = {
   threads: {},
   is_active: {},
   thread_aborter: {},
-  pending_steer: {},
-  pending_queue: {},
   sent_broadcasts: new Set(),
   received_broadcasts: {},
   pending_actions: {},
@@ -75,8 +71,6 @@ export function reset_state({ memory = true }: { memory?: boolean } = {}) {
   state.threads = {}
   state.is_active = {}
   state.thread_aborter = {}
-  state.pending_steer = {}
-  state.pending_queue = {}
   state.sent_broadcasts = new Set()
   state.received_broadcasts = {}
   state.pending_actions = {}

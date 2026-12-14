@@ -88,6 +88,11 @@ export function build_context(thread: thread, node?: node): plain_message[] {
       continue
     }
 
+    if (message.role == 'user' && context.at(-1)?.role == 'user') {
+      context.at(-1)!.content += `\n${message.content ?? ''}`
+      continue
+    }
+
     context.push({
       role: message.role,
       content: message.content ?? '',
@@ -127,13 +132,20 @@ export function toggle_status(status: string, token: string) {
 
 export function render_messages(thread: thread): render_block[] {
   let blocks: render_block[] = []
-  let details: render_block & { type: 'details' } = { type: 'details', content: [] }
+  let details: Extract<render_block, { type: 'details' }> = { type: 'details', content: [] }
+
+  function flush_details() {
+    if (!details.content.length) return
+    blocks.push(details)
+    details = { type: 'details', content: [] }
+  }
 
   for (let message_id of build_path(thread)) {
     let message = thread.messages[message_id]
     if (!message) continue
 
     if (message.role == 'user' || message.role == 'system') {
+      flush_details()
       blocks.push({ type: 'prompt', content: message, versions: get_versions(thread, message_id) })
       continue
     }
@@ -143,16 +155,40 @@ export function render_messages(thread: thread): render_block[] {
     }
 
     if (message.role == 'tool') {
-      details.content.push({ type: 'tool', content: message })
+      for (let entry of details.content) {
+        if (entry.type != 'tool') continue
+        if (!entry.content.tool_call_id || entry.content.tool_call_id != message.tool_call_id) continue
+
+        entry.content.content = message.content
+        entry.content.error = message.error
+        entry.content.status = message.status
+      }
       continue
     }
 
-    if (message.role == 'assistant' && message.content) {
-      blocks.push({ type: 'reply', content: message, versions: get_versions(thread, message_id) })
-      details = { type: 'details', content: [] }
+    if (message.role == 'assistant') {
+      for (let call of message.tool_calls ?? []) {
+        details.content.push({
+          type: 'tool',
+          content: {
+            type: 'message',
+            role: 'tool',
+            name: call.name,
+            arguments: call.arguments,
+            tool_call_id: call.id,
+            created_at: message.created_at,
+          },
+        })
+      }
+
+      if (message.content) {
+        flush_details()
+        blocks.push({ type: 'reply', content: message, versions: get_versions(thread, message_id) })
+      }
     }
   }
 
+  flush_details()
   return blocks
 }
 

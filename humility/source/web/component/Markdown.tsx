@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { text } from 'utility/text'
 import { Marked, type Tokens } from 'marked'
 import katex from 'katex'
 import marked_katex from 'marked-katex-extension'
@@ -26,7 +27,7 @@ marked.use({
         : hljs.highlight(text, { language: 'plaintext' }).value
       let label = language || 'text'
 
-      return `<div class="code_block"><div class="code_block_bar"><span class="code_block_lang">${label}</span><button class="code_block_copy" type="button">copy</button></div><pre class="hljs"><code class="language-${label}">${highlighted}</code></pre></div>`
+      return `<div class="code_block"><div class="code_block_bar"><span class="code_block_lang">${label}</span><button class="code_block_copy" type="button">${text('copy')}</button></div><pre class="hljs"><code class="language-${label}">${highlighted}</code></pre></div>`
     },
   },
 })

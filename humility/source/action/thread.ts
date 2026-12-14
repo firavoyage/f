@@ -15,6 +15,7 @@ import {
   save_thread_index,
   state,
 } from 'backend/state'
+import { create_pending_action, trigger_pending_actions } from 'action/pending'
 
 let { stringify } = JSON
 
@@ -104,6 +105,7 @@ export function create_message(payload: {
   content?: string
   role?: role
   parent_id?: node
+  focus?: boolean
   machine_id?: id
 }) {
   let thread = get_thread(payload.thread_id)
@@ -121,7 +123,7 @@ export function create_message(payload: {
 
   let parent = thread.tree[parent_id]
   if (!parent.children.includes(message_id)) parent.children.push(message_id)
-  parent.focus = message_id
+  if (payload.focus ?? true) parent.focus = message_id
 
   touch_thread_info(payload.thread_id)
   save_thread(payload.thread_id)
@@ -346,6 +348,10 @@ export async function generate_reply(payload: {
   let base_url = thread.options?.base_url ?? 'https://openrouter.ai/api'
   let key = read_env().openrouter ?? ''
   let messages = build_context(thread, parent_id)
+  let instructions = [state.settings['chat.instructions'], state.folder_index[state.thread_index[payload.thread_id]?.folder]?.instructions]
+    .filter(Boolean)
+    .join('\n\n')
+  if (instructions) messages = [{ role: 'system', content: String(instructions) }, ...messages]
   let tools = get_tool_schemas(thread.options?.tools)
   let partial: message = {
     type: 'message',
@@ -550,28 +556,8 @@ export async function generate_reply_with_tools(payload: {
     parent_id = last_message_id
   }
 
-  let steered = state.pending_steer[payload.thread_id] ?? []
-  state.pending_steer[payload.thread_id] = []
-
-  if (steered.length) {
-    let steer_parent: id | undefined
-
-    for (let message of steered) {
-      steer_parent = create_message({
-        thread_id: payload.thread_id,
-        parent_id: steer_parent ?? last_message_id,
-        message,
-        machine_id: payload.machine_id,
-      })
-    }
-
-    return generate_reply_with_tools({
-      thread_id: payload.thread_id,
-      parent_id: steer_parent,
-      machine_id: payload.machine_id,
-      depth: depth + 1,
-    })
-  }
+  await trigger_pending_actions({ thread_id: payload.thread_id, event: 'finish_stream' })
+  await trigger_pending_actions({ thread_id: payload.thread_id, event: 'finish_loop' })
 
   return last_message_id
 }
@@ -607,16 +593,6 @@ export async function send_message(payload: {
     })
   }
 
-  let queued = state.pending_queue[payload.thread_id] ?? []
-  state.pending_queue[payload.thread_id] = []
-
-  for (let queued_message of queued) {
-    await send_message({
-      thread_id: payload.thread_id,
-      message: queued_message,
-      machine_id: payload.machine_id,
-    })
-  }
 
   return message_id
 }
@@ -762,8 +738,14 @@ export async function steer_message(payload: {
     })
   }
 
-  ;(state.pending_steer[payload.thread_id] ??= []).push(message)
-  return message
+  return create_pending_action({
+    thread_id: payload.thread_id,
+    event: 'finish_stream',
+    request: {
+      action: 'send_message',
+      payload: { thread_id: payload.thread_id, message, machine_id: payload.machine_id },
+    },
+  })
 }
 
 export async function queue_message(payload: {
@@ -784,8 +766,14 @@ export async function queue_message(payload: {
     })
   }
 
-  ;(state.pending_queue[payload.thread_id] ??= []).push(message)
-  return message
+  return create_pending_action({
+    thread_id: payload.thread_id,
+    event: 'finish_loop',
+    request: {
+      action: 'send_message',
+      payload: { thread_id: payload.thread_id, message, machine_id: payload.machine_id },
+    },
+  })
 }
 
 export function create_thread_template(): thread {

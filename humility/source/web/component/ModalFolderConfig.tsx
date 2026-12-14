@@ -1,3 +1,4 @@
+import { text } from 'utility/text'
 import { close_folder_config, use_store } from 'web/store'
 import { perform } from 'utility/web/websocket'
 import { Modal } from 'web/component/Modal'
@@ -17,14 +18,14 @@ export function ModalFolderConfig() {
     <Modal open={true} on_close={close_folder_config} position="center">
       <div className="folder_config">
         <div className="settings_header">
-          <span className="settings_title">{folder.name || 'root'}</span>
+          <span className="settings_title">{folder.name || text('folder')}</span>
           <button className="button" onClick={close_folder_config}>
             <Icon name="close" />
           </button>
         </div>
 
         <div className="settings_section">
-          <div className="settings_label">Local directory</div>
+          <div className="settings_label">{text('local_directory')}</div>
           <input
             className="input"
             defaultValue={info?.cwd ?? ''}
@@ -34,7 +35,7 @@ export function ModalFolderConfig() {
         </div>
 
         <div className="settings_section">
-          <div className="settings_label">Instructions</div>
+          <div className="settings_label">{text('instructions')}</div>
           <textarea
             className="textarea folder_config_instructions"
             defaultValue={info?.instructions ?? ''}

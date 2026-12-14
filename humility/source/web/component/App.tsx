@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { text } from 'utility/text'
 import { init, navigate, open_search, open_settings, toggle_sidebar, use_store } from 'web/store'
 import { Sidebar } from 'web/component/Sidebar'
 import { Chat } from 'web/component/Chat'
@@ -16,7 +15,6 @@ import { Icon } from 'web/component/Icon'
 export function App() {
   let route = use_store((state) => state.route)
   let sidebar_open = use_store((state) => state.sidebar_open)
-  let thread_index = use_store((state) => state.thread_index)
   let zen = use_store((state) => state.ixd.zen)
 
   useEffect(() => {
@@ -61,37 +59,19 @@ export function App() {
     return () => window.removeEventListener('keydown', on_key)
   }, [])
 
-  let title =
-    route.view == 'files'
-      ? text('files')
-      : route.view == 'chats'
-        ? text('chats')
-        : route.thread_id
-          ? (thread_index[route.thread_id]?.title ?? '')
-          : text('new_chat')
-
   return (
     <div className="app" {...{ zen: zen ? '' : undefined }}>
       {sidebar_open && <Sidebar />}
 
-      <div className="main">
-        <div className="topbar">
-          {!sidebar_open && (
-            <button className="topbar_toggle button" onClick={toggle_sidebar}>
-              <Icon name="layout-sidebar-left" />
-            </button>
-          )}
-          <div className="topbar_title">{title}</div>
-          <div className="topbar_actions">
-            <button className="button" onClick={() => open_search('all')}>
-              <Icon name="search" />
-            </button>
-            <button className="button" onClick={open_settings}>
-              <Icon name="settings" />
-            </button>
-          </div>
+      {!sidebar_open && (
+        <div className="float">
+          <button className="button" onClick={toggle_sidebar}>
+            <Icon name="layout-sidebar-left" />
+          </button>
         </div>
+      )}
 
+      <div className="main">
         {route.view == 'chat' && <Chat />}
         {route.view == 'chats' && <Chats />}
         {route.view == 'files' && <Files />}
