@@ -2718,3 +2718,16 @@ eventually they define `types` file. it's clear. doesnt have to be inside somewh
 i could be wrong.
 
 ---
+
+there are infinite edge cases that would not be described in natural lang on web.
+
+maybe that's not the right approach.
+
+also, humility is to be extended. but not everything irrelevant.
+
+> an elegant human machine interface for a more civilized age
+
+wdym.
+
+---
+
