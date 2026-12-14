@@ -194,6 +194,16 @@ maybe for each checkpoint,
 you find the max location strictly on its left,
 if exists, you check v + l
 
+
+
+segfault 69.56?!
+
+
+
+it would be re for assertion failure.
+and segfault for, index out of bound likely.
+on nowcoder.
+
 */
 
 // max index satisfying value < target in an ascending sequence
@@ -243,20 +253,81 @@ void solve() {
   ri(n, m, l);
 
   rseq(stones, 1, n);
-  rseq(steps, 1, n);
+  rseq(steps, 1, m);
 
   // 1..n
   auto checkpoints = prefix_sum(stones, 1, n);
   // 0..n, (default 0 on vec init)
-  auto locations = prefix_sum(steps, 1, n);
+  auto locations = prefix_sum(steps, 1, m);
 
   each(i, 1, n){
     int c = checkpoints[i];
 
-    // must exist
-    int j = binary_search_strict(locations, 0, n, c);
+    int j = binary_search_strict(locations, 0, m, c);
+    assert(j >= 0);
 
-    int v = locations[v];
-    
+    int v = locations[j];
+    if(v < c && c < v + l){
+      prn("YES");
+      return;
+    }
   }
+
+  prn("NO");
 }
+// void solve() {
+//   assert(false);
+
+//   // stone count, step count, step length
+//   ri(n, m, l);
+
+//   rseq(stones, 1, n);
+//   rseq(steps, 1, m);
+
+//   // 1..n
+//   auto checkpoints = prefix_sum(stones, 1, n);
+//   // 0..n, (default 0 on vec init)
+//   auto locations = prefix_sum(steps, 1, n);
+
+//   each(i, 1, n){
+//     int c = checkpoints[i];
+
+//     int j = binary_search_strict(locations, 0, n, c);
+//     assert(j >= 0);
+
+//     int v = locations[j];
+//     if(v < c && c < v + l){
+//       prn("YES");
+//       return;
+//     }
+//   }
+
+//   prn("NO");
+// }
+// void solve() {
+//   // stone count, step count, step length
+//   ri(n, m, l);
+
+//   rseq(stones, 1, n);
+//   rseq(steps, 1, m);
+
+//   // 1..n
+//   auto checkpoints = prefix_sum(stones, 1, n);
+//   // 0..n, (default 0 on vec init)
+//   auto locations = prefix_sum(steps, 1, n);
+
+//   each(i, 1, n){
+//     int c = checkpoints[i];
+
+//     // must exist
+//     int j = binary_search_strict(locations, 0, n, c);
+
+//     int v = locations[j];
+//     if(v < c && c < v + l){
+//       prn("YES");
+//       return;
+//     }
+//   }
+
+//   prn("NO");
+// }

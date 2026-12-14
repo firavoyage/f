@@ -48,9 +48,9 @@ int inf = LLONG_MAX;
   char __VA_ARGS__; \
   read(__VA_ARGS__);
 
-#define rseq(a, l, r) \
-  seq(a, r);          \
-  read_seq(a, l, r);
+#define rseq(a, n) \
+  seq(a, n);          \
+  read_seq(a, 1, n);
 #define riseq(n, a) \
   ri(n);       \
   rseq(a, 1, n);

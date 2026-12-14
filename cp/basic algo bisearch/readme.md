@@ -12,6 +12,14 @@ the general caveat of biseach is to know where it's guranteed to shrink for each
 
 (and edge case if non existent within l r)
 
+f
+
+be careful on variable name when there are n and m.
+
+you always think like "length of something", so you point to n.
+
+a simple approach is to have clearer and more explicit variable names.
+
 
 
 # wonderings
