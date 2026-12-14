@@ -1259,12 +1259,12 @@ scroll
 
 prose: style html tags inside
 
-button: focus hover click
+link: focus hover click
 
-# todo
-primary button: button rounded-full
+button: focus hover click rounded-full
 
-select popup: py 1.5, rounded
+# select popup, modal
+popup: py 1.5, rounded
 ```
 
 ---
