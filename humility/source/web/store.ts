@@ -27,6 +27,8 @@ export type web_state = {
   model: string
   drafts: Record<string, string>
   collapsed_folders: Record<string, boolean>
+  settings: Record<string, any>
+  model_index: model_index
 
   search_open: boolean
   search_mode: search_mode
@@ -59,6 +61,8 @@ export let use_store = create<web_state>(() => ({
   model: '',
   drafts: {},
   collapsed_folders: {},
+  settings: {},
+  model_index: [],
   search_open: false,
   search_mode: 'files',
   search_query: '',
@@ -125,6 +129,30 @@ function append_message(payload: { thread_id: id; message_id: id; delta: Record<
 function set_thread_active(payload: { thread_id: id; is_active: boolean }) {
   if (get_state().thread_id != payload.thread_id) return
   set_state({ is_active: payload.is_active })
+}
+
+function update_settings(payload: { settings: Record<string, any> }) {
+  let patch = settings_to_state(payload.settings)
+  set_state({ settings: payload.settings, ...patch })
+  if (patch.theme) apply_theme(patch.theme)
+}
+
+function update_model_index(payload: { model_index: model_index }) {
+  set_state({ model_index: payload.model_index })
+}
+
+function settings_to_state(settings: Record<string, any>): Partial<web_state> {
+  let patch: Partial<web_state> = {}
+  if (settings.theme) patch.theme = settings.theme
+  if (settings.model != undefined) patch.model = settings.model
+  if (settings.sidebar_open != undefined) patch.sidebar_open = settings.sidebar_open
+  if (settings.collapsed_folders) patch.collapsed_folders = settings.collapsed_folders
+  return patch
+}
+
+function update_setting(key: string, value: any) {
+  set_state({ settings: { ...get_state().settings, [key]: value } })
+  perform('update_settings', { settings: { [key]: value } }).catch(() => {})
 }
 
 // --- routing
@@ -322,9 +350,9 @@ export function delete_thread(thread_id: id) {
 }
 
 export function toggle_folder(folder: string) {
-  let collapsed = { ...get_state().collapsed_folders, [folder]: !get_state().collapsed_folders[folder] }
-  set_state({ collapsed_folders: collapsed })
-  save_local()
+  let collapsed_folders = { ...get_state().collapsed_folders, [folder]: !get_state().collapsed_folders[folder] }
+  set_state({ collapsed_folders })
+  update_setting('collapsed_folders', collapsed_folders)
 }
 
 // --- files
@@ -354,14 +382,15 @@ export async function open_file(path?: string) {
 // --- ui
 
 export function toggle_sidebar() {
-  set_state({ sidebar_open: !get_state().sidebar_open })
-  save_local()
+  let sidebar_open = !get_state().sidebar_open
+  set_state({ sidebar_open })
+  update_setting('sidebar_open', sidebar_open)
 }
 
 export function set_theme(theme: web_state['theme']) {
   set_state({ theme })
   apply_theme(theme)
-  save_local()
+  update_setting('theme', theme)
 }
 
 export function apply_theme(theme: web_state['theme']) {
@@ -372,7 +401,7 @@ export function apply_theme(theme: web_state['theme']) {
 
 export function set_model(model: string) {
   set_state({ model })
-  save_local()
+  update_setting('model', model)
 
   let { thread_id, thread } = get_state()
   if (thread_id && thread) {
@@ -448,7 +477,17 @@ export function init() {
     update_message,
     append_message,
     set_thread_active,
+    update_settings,
+    update_model_index,
   })
+
+  perform('read_settings', {}, 30000)
+    .then((settings) => {
+      if (settings) update_settings({ settings })
+    })
+    .catch(() => {})
+
+  perform('read_model_index', {}, 30000).catch(() => {})
 
   perform('read_thread_index', {}, 30000)
     .then((thread_index) => set_state({ thread_index }))

@@ -72,7 +72,7 @@ export async function handle_message(raw: string, client?: ws_client) {
   }
 
   if (data.type == 'broadcast') {
-    receive_broadcast(data.action, data.payload, client.machine_id)
+    receive_broadcast(data.action, data.payload, data.broadcast_id, client.machine_id)
     return
   }
 

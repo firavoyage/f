@@ -1,6 +1,6 @@
 // localized text and fallback title casing.
 
-import en from 'localization/en.yaml'
+import en from 'localization/en.json'
 
 let translations = en as Record<string, string>
 let lowercase_words = new Set(['a', 'an', 'and', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to'])

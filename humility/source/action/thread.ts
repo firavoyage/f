@@ -3,7 +3,7 @@
 import { randomUUID } from 'node:crypto'
 import { parse } from 'yaml'
 import { read } from 'utility/file'
-import { build_context, build_path } from 'utility/thread'
+import { build_context, build_path, toggle_status } from 'utility/thread'
 import { generate_openai_stream } from 'utility/generate'
 import { env_file } from 'action/path'
 import {
@@ -273,19 +273,19 @@ export function move_thread(payload: { thread_id: id; folder: string; machine_id
 
 export function pin_thread(payload: { thread_id: id; machine_id?: id }) {
   return change_thread_info(payload, (info) => {
-    info.status = add_status(info.status, 'pinned')
+    info.status = toggle_status(info.status, 'pinned')
   })
 }
 
 export function archive_thread(payload: { thread_id: id; machine_id?: id }) {
   return change_thread_info(payload, (info) => {
-    info.status = add_status(info.status, 'archived')
+    info.status = toggle_status(info.status, 'archived')
   })
 }
 
 export function delete_thread(payload: { thread_id: id; machine_id?: id }) {
   return change_thread_info(payload, (info) => {
-    info.status = add_status(info.status, 'deleted')
+    info.status = toggle_status(info.status, 'deleted')
   })
 }
 
@@ -869,11 +869,6 @@ function find_parent(thread: thread, target: id): node | undefined {
   }
 }
 
-function add_status(status: string, token: string) {
-  let tokens = new Set(status.split(/\s+/).filter(Boolean))
-  tokens.add(token)
-  return [...tokens].join(' ')
-}
 
 function get_tool_schemas(names?: string[]) {
   if (!names?.length) return

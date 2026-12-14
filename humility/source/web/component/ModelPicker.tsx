@@ -4,12 +4,20 @@ import { set_model, use_store } from 'web/store'
 
 export function ModelPicker() {
   let default_model = use_store((state) => state.model)
+  let model_index = use_store((state) => state.model_index)
   let thread = use_store((state) => state.thread)
   let [open, set_open] = useState(false)
   let [query, set_query] = useState('')
 
   let current = thread?.options?.model ?? default_model
-  let filtered = models.filter((model) => model.includes(query.toLowerCase()))
+  let all = model_index.length
+    ? model_index.map((info) => ({ id: info.id, name: info.name, info }))
+    : models.map((id) => ({ id, name: id, info: undefined }))
+
+  let term = query.toLowerCase()
+  let filtered = all.filter(
+    (model) => model.id.toLowerCase().includes(term) || model.name.toLowerCase().includes(term),
+  )
 
   return (
     <div className="model_picker">
@@ -38,20 +46,25 @@ export function ModelPicker() {
             <div className="model_picker_list scroll">
               {filtered.map((model) => (
                 <button
-                  className="model_picker_item"
-                  key={model}
-                  {...{ focus: model == current ? '' : undefined }}
+                  className="model_picker_item link"
+                  key={model.id}
+                  {...{ focus: model.id == current ? '' : undefined }}
                   onClick={() => {
-                    set_model(model)
+                    set_model(model.id)
                     set_open(false)
                   }}
                 >
-                  {model}
+                  <span className="model_picker_name">{model.name}</span>
+                  {model.info?.price && (
+                    <span className="model_picker_price">
+                      {model.info.price.input}/{model.info.price.output}
+                    </span>
+                  )}
                 </button>
               ))}
-              {query && !models.includes(query) && (
+              {query && !all.some((model) => model.id == query) && (
                 <button
-                  className="model_picker_item"
+                  className="model_picker_item link"
                   onClick={() => {
                     set_model(query)
                     set_open(false)

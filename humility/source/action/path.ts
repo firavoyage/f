@@ -6,6 +6,7 @@ import { cache, config, data, init_desktop, join, mkpath, touch } from 'utility/
 init_desktop('humility')
 
 export let thread_index_file = data('chat', 'thread_index')
+export let folder_index_file = data('chat', 'folder_index')
 export let thread_folder = data('chat', 'thread')
 export let thread_log_folder = data('chat', 'log')
 export let object_folder = data('object')
@@ -47,6 +48,9 @@ mkpath(object_info_folder)
 mkpath(automation_folder)
 
 touch(thread_index_file, serialize({}))
+touch(folder_index_file, serialize({}))
 touch(config_file, serialize({}))
 touch(env_file, serialize({}))
+touch(settings_file, serialize({}))
+touch(model_index_file, serialize({}))
 touch(automation_index_file, serialize({}))

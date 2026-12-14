@@ -113,6 +113,24 @@ declare global {
 
   type thread_index = Record<id, thread_info>
 
+  type folder_info = {
+    cwd: string
+  }
+
+  type folder_index = Record<string, folder_info>
+
+  type model_info = {
+    id: string
+    name: string
+    popularity?: number
+    price?: { input?: number; output?: number }
+    speed?: { time_to_first_token?: number; tokens_per_second?: number }
+    capabilities?: Record<string, any>
+    quality?: number
+  }
+
+  type model_index = model_info[]
+
   type object_info = {
     type?: string
     name?: string
@@ -176,7 +194,14 @@ declare global {
     | 'list_automation'
     | 'list_files'
     | 'read_file'
-
+    | 'read_settings'
+    | 'update_settings'
+    | 'read_model_index'
+    | 'update_model_index'
+    | 'read_folder_index'
+    | 'update_folder_info'
+    | 'create_pending_action'
+    | 'trigger_pending_actions'
   type request_payload = {
     type: 'request'
     request: id
@@ -196,7 +221,8 @@ declare global {
   type broadcast_payload = {
     type: 'broadcast'
     action: action
-    payload: any
+    broadcast_id: id
+    action: action
   }
 
   // a jsonl line for event sourcing

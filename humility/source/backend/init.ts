@@ -76,6 +76,14 @@ export function load_action() {
     'list_automation',
     'list_files',
     'read_file',
+    'read_settings',
+    'update_settings',
+    'read_model_index',
+    'update_model_index',
+    'read_folder_index',
+    'update_folder_info',
+    'create_pending_action',
+    'trigger_pending_actions',
   ]
 
   for (let name of action_names) {

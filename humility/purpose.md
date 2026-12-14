@@ -2701,5 +2701,12 @@ sentence case feels comfortable.
 
 title case is fine.
 
+## 14
+
+> select popup does not follow mouse
+
+maybe low priority, actually.
+
 ---
+
 

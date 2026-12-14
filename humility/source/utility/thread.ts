@@ -1,9 +1,17 @@
 // thread path, context, and progressive render helpers.
 
+export type message_node = {
+  id: id
+  parent: node
+  siblings: node[]
+  children: node[]
+  focus?: node
+}
+
 type render_block =
-  | { type: 'prompt'; content: message }
+  | { type: 'prompt'; content: message; versions: id[] }
   | { type: 'details'; content: ({ type: 'reasoning'; content: string } | { type: 'tool'; content: message })[] }
-  | { type: 'reply'; content: message }
+  | { type: 'reply'; content: message; versions: id[] }
 
 type index_item =
   | { type: 'folder'; id: string; label: string; content: index_item[] }
@@ -88,6 +96,34 @@ export function build_context(thread: thread, node?: node): plain_message[] {
 
   return context
 }
+export function build_message_node_path(thread: thread, node?: node): message_node[] {
+  let result: message_node[] = []
+
+  for (let message_id of build_path(thread, node)) {
+    let parent = find_parent(thread, message_id) ?? 0
+    let parent_state = thread.tree[parent]
+    let node_state = thread.tree[message_id]
+
+    result.push({
+      id: message_id,
+      parent,
+      siblings: parent_state?.children ?? [],
+      children: node_state?.children ?? [],
+      focus: node_state?.focus,
+    })
+  }
+
+  return result
+}
+
+export function toggle_status(status: string, token: string) {
+  let tokens = new Set(status.split(/\s+/).filter(Boolean))
+
+  if (tokens.has(token)) tokens.delete(token)
+  else tokens.add(token)
+
+  return [...tokens].join(' ')
+}
 
 export function render_messages(thread: thread): render_block[] {
   let blocks: render_block[] = []
@@ -98,7 +134,7 @@ export function render_messages(thread: thread): render_block[] {
     if (!message) continue
 
     if (message.role == 'user' || message.role == 'system') {
-      blocks.push({ type: 'prompt', content: message })
+      blocks.push({ type: 'prompt', content: message, versions: get_versions(thread, message_id) })
       continue
     }
 
@@ -112,7 +148,7 @@ export function render_messages(thread: thread): render_block[] {
     }
 
     if (message.role == 'assistant' && message.content) {
-      blocks.push({ type: 'reply', content: message })
+      blocks.push({ type: 'reply', content: message, versions: get_versions(thread, message_id) })
       details = { type: 'details', content: [] }
     }
   }
@@ -173,6 +209,12 @@ export function render_thread_index_hierarchy(
   }
 
   return compact
+}
+
+function get_versions(thread: thread, message_id: id): id[] {
+  let parent = find_parent(thread, message_id)
+  if (parent == undefined) return [message_id]
+  return thread.tree[parent]?.children ?? [message_id]
 }
 
 function find_parent(thread: thread, target: node): node | undefined {

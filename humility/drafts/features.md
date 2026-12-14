@@ -18,6 +18,10 @@ all imports are from index.
 
 ---
 
+actions can be extended to make features work. and extensions often inject or override actions.
+
+---
+
 broadcast
 
 ```
@@ -243,7 +247,6 @@ model info:
   popularity
   price
     input
-    cached_input
     output
   speed
     ttft
@@ -515,6 +518,8 @@ settings
 env
 
 ```
+# env is only used on server startup and expanded ever since
+
 # referenced as $key in settings (assume no secrets starting w dollar symbol)
 # key -> value
 
@@ -1167,6 +1172,8 @@ impose max width height and scroll.
 use layout effect and position relative to show on the right direction.
 
 does not trap scroll.
+
+does not follow mouse.
 
 ---
 
