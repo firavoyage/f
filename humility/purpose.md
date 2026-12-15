@@ -2743,4 +2743,8 @@ there is no right taxonomy. an intuitive deterministic one beats a messy human o
 
 still. no general, or advanced. it means nothing. (kde)
 
----
+## 15
+
+> xy problem
+
+
