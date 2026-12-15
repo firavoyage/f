@@ -5,13 +5,24 @@ ux
 app
 
 ```
-sidebar (apps | nav) | main | panel
+sidebar (apps | nav)
+main
+panel
 ```
 
 sidebar is two column, like vscode. app icons and an app specific navigation
 
 ```
-
+sidebar
+  apps
+    [message-circle]
+    [files]
+    [dots-vertical]
+      preferences
+      keyboard shortcuts # -> preferences/keyboard shortcuts
+      about
+  nav
+    (app specific)
 ```
 
 ---
@@ -24,7 +35,9 @@ appearance
 
   color mode: system | light | dark
   font size: small | normal | large | extralarge
+  density: comfortable | compact
   motion: fluid | reduced
+
   theme: circular # only circular.css for now, define everything in one css file for easy swapping
   code theme: solarized # support light dark in one css file the same as main theme
 chat
@@ -47,11 +60,32 @@ props: id, value, ... (component specific, most take a label)
 
 all pref are persisted on backend and synced across devices.
 
+---
+
+about
+
+```
+# centered popup
+
+[x] # titlebar wo title
+
+Humility # centered
+0.0-dev # centered
+```
+
 # components
+
+sidebar
+
+push on desktop. overlay on mobile.
+
+---
 
 code block
 
 hljs.
+
+no line num. no copy button.
 
 ---
 
@@ -105,8 +139,6 @@ it should attach `color-mode=light | color-mode=dark` on `<html>`. when `color m
 
 ```
 primitives
-  # spacing # use rem directly
-
   rounded
   rounded-full
 
@@ -118,6 +150,8 @@ primitives
   font-mono: 'Fira Code', monospace
 
 semantics
+  spacing-(semantic meaning): rem
+
   h1-size
   h1-leading
   body-size
@@ -140,6 +174,26 @@ semantics
 [density=comfortable], :root
 
 [density=compact]
+
+...
+```
+
+---
+
+utils
+
+you use both semantic classes and util classes.
+
+a button may have class like `.titlebar_toggle_sidebar .icon_button`
+
+```
+scroll: css scrollbar, no chevron
+
+prose
+
+button: focus hover click rounded
+
+icon_button: button rounded-full
 
 ...
 ```
@@ -175,3 +229,9 @@ when a client needs some information, it subscribes (and unsub on cleanup). for 
 machines are synced and subscribe everything. when they first connect or reconnect, they perform full sync that merges all data and overwrite by updated at, regardless of conflicts.
 
 proxy is a special action that takes machine id and action payload.
+
+# notes
+
+ground up.
+
+not a rewrite or refactor. never read legacy or archives.
