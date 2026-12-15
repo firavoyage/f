@@ -10,6 +10,10 @@ select should use relative positioning and expand on the right side depending on
 
 modals should trap and restore focus after close.
 
+---
+
+for link navigation, it should use `<a>` tag and only handle as spa when wo modifier keys. never use `href=#`, use `<button>` instead.
+
 # visual design
 
 `web/design/circular.css`
