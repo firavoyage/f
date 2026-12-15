@@ -34,6 +34,8 @@ it routes by app. the specific app parses subpath or params.
 
 # keyboard shortcuts
 
+todo
+
 # gestures
 
 swipe to right to open sidebar.
@@ -115,7 +117,9 @@ model picker
 
 ```
 (search) # fuzzysort, index both id and name
-[check], model name, price, speed, [pin]/[pin-filled]
+[check] / [], model name, price, speed, [pin]/[pin-filled]
+
+# model index from openrouter, sort by popularity initially
 ```
 
 # files
@@ -184,8 +188,7 @@ preferences
   theme: circular # only circular.css for now, define everything in one css file for easy swapping
   code theme: solarized # support light dark in one css file the same as main theme
 [message-circle] chat
-  model
-
+  instructions # system prompt
   providers
     openrouter
       key
