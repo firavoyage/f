@@ -2,15 +2,76 @@ ux
 
 # ia and ixd
 
+app
 
+```
+sidebar (apps | nav) | main | panel
+```
+
+sidebar is two column, like vscode. app icons and an app specific navigation
+
+```
+
+```
 
 ---
 
-select should use relative positioning and expand on the right side depending on viewport, and have a max height.
+preferences
 
-modals should trap and restore focus after close.
+```
+appearance
+  lang
+
+  color mode: system | light | dark
+  font size: small | normal | large | extralarge
+  motion: fluid | reduced
+  theme: circular # only circular.css for now, define everything in one css file for easy swapping
+  code theme: solarized # support light dark in one css file the same as main theme
+chat
+files
+devices
+keyboard shortcuts
+extensions
+```
+
+structure
+
+```
+pref: pages
+page: groups, title, icon
+group: options
+option: type, props
+type: switch | select | ... # incl. dedicated components like model picker
+props: id, value, ... (component specific, most take a label)
+```
+
+all pref are persisted on backend and synced across devices.
+
+# components
+
+code block
+
+hljs.
 
 ---
+
+select
+
+use relative positioning and expand on the right side
+
+have max height scroll auto and max width nowrap ellipse.
+
+---
+
+modal
+
+trap (shift) tab.
+
+restore focus after close.
+
+---
+
+link
 
 for link navigation, it should use `<a>` tag and only handle as spa when wo modifier keys. never use `href=#`, use `<button>` instead.
 
@@ -26,13 +87,15 @@ philosophy
 
 flat. borderless shadowless.
 
+mobile friendly.
+
 use color to present hierarchy.
 
 all elements are rounded, or stretches fully (w-full or h-full).
 
 all icon buttons are rounded-full.
 
-monochrome
+monochrome for now
 
 ---
 
@@ -42,7 +105,7 @@ it should attach `color-mode=light | color-mode=dark` on `<html>`. when `color m
 
 ```
 primitives
-  # spacing # use rem directly on 4px grid
+  # spacing # use rem directly
 
   rounded
   rounded-full
@@ -55,8 +118,14 @@ primitives
   font-mono: 'Fira Code', monospace
 
 semantics
-  spacing 
+  h1-size
+  h1-leading
+  body-size
+  body-leading
 
+  color-surface
+  color-surface-variant
+  color-[on?]-surface-[lower/low/high/higher]-[variant?]
 ```
 
 ```
@@ -106,5 +175,3 @@ when a client needs some information, it subscribes (and unsub on cleanup). for 
 machines are synced and subscribe everything. when they first connect or reconnect, they perform full sync that merges all data and overwrite by updated at, regardless of conflicts.
 
 proxy is a special action that takes machine id and action payload.
-
-

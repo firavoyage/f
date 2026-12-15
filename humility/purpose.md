@@ -2759,4 +2759,10 @@ dont quite need drawio i guess.
 
 ---
 
+priority?
+
+y. if you desire it, eventually. a line of intent costs nothing.
+
+---
+
 
