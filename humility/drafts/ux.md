@@ -14,6 +14,10 @@ modals should trap and restore focus after close.
 
 for link navigation, it should use `<a>` tag and only handle as spa when wo modifier keys. never use `href=#`, use `<button>` instead.
 
+---
+
+no tooltip (or title attr). no alt text.
+
 # visual design
 
 `web/design/circular.css`
@@ -42,7 +46,7 @@ only en for now.
 
 # icons
 
-use mdi from iconify.
+use tabler from iconify.
 
 on ia, `[icon]` means an icon of exact id. `[]` means whitespace (take space of an icon and render nothing).
 
