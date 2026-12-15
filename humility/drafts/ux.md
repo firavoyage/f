@@ -32,19 +32,48 @@ all elements are rounded, or stretches fully (w-full or h-full).
 
 all icon buttons are rounded-full.
 
+monochrome
+
 ---
 
 variants
 
-it should attach `color-mode=light | color-mode=dark` on `<html>`. for color mode system, it should listen and sync.
+it should attach `color-mode=light | color-mode=dark` on `<html>`. when `color mode = system`, it should listen and sync.
 
 ```
-:root {
-  
-}
+primitives
+  # spacing # use rem directly on 4px grid
+
+  rounded
+  rounded-full
+
+  palette-gray-50..950
+  palette-slate-50..950 # gray variant
+
+  font-sans: 'Ubuntu Sans', sans-serif
+  font-serif: 'EB Garamond', serif
+  font-mono: 'Fira Code', monospace
+
+semantics
+  spacing 
+
 ```
 
+```
+:root
+  # primitives
 
+[color-mode='light'], :root # default to light
+  # semantics
+
+[color-mode='dark']
+
+[density=comfortable], :root
+
+[density=compact]
+
+...
+```
 
 # text and labels
 
