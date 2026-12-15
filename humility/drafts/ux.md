@@ -22,6 +22,8 @@ no tooltip (or title attr). no alt text.
 
 `web/design/circular.css`
 
+philosophy
+
 flat. borderless shadowless.
 
 use color to present hierarchy.
@@ -32,7 +34,15 @@ all icon buttons are rounded-full.
 
 ---
 
+variants
+
 it should attach `color-mode=light | color-mode=dark` on `<html>`. for color mode system, it should listen and sync.
+
+```
+:root {
+  
+}
+```
 
 
 
