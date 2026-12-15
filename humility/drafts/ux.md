@@ -44,7 +44,51 @@ autofocus is disabled on mobile.
 
 # chat
 
+nav
 
+```
+[plus] new chat
+chats [dots-vertical]
+  group by = none
+    none
+    folder
+    date
+  sort by = last activity
+    name
+    last activity
+    date created
+(folder) [chevron-down] # have whitespace below last children, no indentation
+(title) [dots-vertical]
+  [pin] pin / [pin-filled] unpin # "pinned" is always a folder at top, if any
+  [pencil] rename
+  [folder-arrow-right] move to folder
+```
+
+main
+
+new chat
+
+```
+# on desktop, center field
+# no fluff
+```
+
+conversation
+
+```
+# user msg rounded bg-surface-variant
+
+prompt
+[pencil] 
+
+reply
+```
+
+field
+
+```
+
+```
 
 # files
 
@@ -58,14 +102,28 @@ downloads
 music
 pictures
 videos
----
-
 ```
 
 main
 
+for folder
+
+```
+[chevron-left] (current path) # input
+
+(list of children as plain text, no icon)
 ```
 
+for file preview
+
+readonly
+
+```
+render markdown
+
+render code or plain text
+
+anything else as filename
 ```
 
 # preferences
@@ -213,9 +271,8 @@ semantics
   body-size
   body-leading
 
-  color-surface
-  color-surface-variant
-  color-[on?]-surface-[lower/low/high/higher]-[variant?]
+  color-surface-[lower/low/high/higher]?-[variant]?
+  color-on-surface-[lower/low/high/higher]?
 ```
 
 ```
