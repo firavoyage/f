@@ -8,17 +8,27 @@ ux
 
 `web/design/circular.css`
 
+flat. borderless shadowless.
 
+use color to present hierarchy.
+
+all elements are rounded, or stretches fully (w-full or h-full).
+
+all icon buttons are rounded-full.
 
 # text and labels
 
 use sentence case everywhere.
 
+all text are inside `localization/en.json`, referenced via `utility/text: text(text id)`.
+
+only en for now.
+
 # icons
 
 use mdi from iconify.
 
-
+on ia, `[icon]` means an icon of exact id. `[]` means whitespace (take space of an icon and render nothing).
 
 # impl archi
 
