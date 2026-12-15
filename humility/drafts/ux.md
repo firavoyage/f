@@ -5,34 +5,17 @@ ux
 app
 
 ```
-sidebar (apps | nav)
-main
-panel
-```
-
-sidebar is two column, like vscode. app icons and an app specific navigation
-
-```
 sidebar
   apps
-    [message-circle]
-    [files]
-    [dots-vertical]
-      preferences
-      keyboard shortcuts # -> preferences/keyboard shortcuts
-      about
+    [message-circle] # chat
+    [files] # files
+    [settings] # preferences, at bottom
   nav
     (app specific)
+main
 ```
 
-preferences is technically app.
-
-panel is fullscreen page on mobile that glides in from the right.
-
-```
-[chevron-left] Title
-(page)
-```
+sidebar is two column, of app icons and app specific navigation.
 
 ---
 
@@ -46,6 +29,26 @@ routing
 /files path, machine id?
 /preferences
 ```
+
+it routes by app. the specific app parses subpath or params.
+
+# keyboard shortcuts
+
+# gestures
+
+swipe to right to open sidebar.
+
+swipe to left to open "on this page".
+
+autofocus is disabled on mobile.
+
+# chat
+
+
+
+# files
+
+
 
 # preferences
 
@@ -69,7 +72,7 @@ preferences
 [layout-grid-add] extensions
 ```
 
-structure
+it's derived by an extensible structure
 
 ```
 pref: pages
@@ -82,28 +85,8 @@ props: id, value, ... (component specific, most take a label)
 
 all pref are persisted on backend and synced across devices.
 
-pages on nav, page content (groups) on main
-
-# keyboard shortcuts
-
-# gestures
-
-swipe to right to open sidebar.
-
-swipe to left to open "on this page".
-
-autofocus is disabled on mobile.
-
-# about
-
-```
-# centered popup
-
-[x] # titlebar wo title
-
-Humility # centered
-0.0-dev # centered
-```
+nav: pages
+main: page content (groups)
 
 # components
 
@@ -139,7 +122,9 @@ restore focus after close.
 
 link
 
-for link navigation, it should use `<a>` tag and only handle as spa when wo modifier keys. never use `href=#`, use `<button>` instead.
+use `<a>` tag when mutates url. never use `href=#`, use `<button>` instead.
+
+only handle as spa when wo modifier keys.
 
 ---
 

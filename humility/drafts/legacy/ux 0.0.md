@@ -1,0 +1,273 @@
+ux
+
+# ia and ixd
+
+app
+
+```
+sidebar (apps | nav)
+main
+panel
+```
+
+sidebar is two column, like vscode. app icons and an app specific navigation.
+
+```
+sidebar
+  apps
+    [message-circle]
+    [files]
+    [dots-vertical]
+      preferences
+      keyboard shortcuts # -> preferences/keyboard shortcuts
+      about
+  nav
+    (app specific)
+```
+
+preferences is technically app.
+
+panel is fullscreen page on mobile that glides in from the right.
+
+```
+[chevron-left] Title
+(page)
+```
+
+---
+
+routing
+
+```
+/ -> default app = /chat
+/chat
+/chat/(thread id)
+/files # show home wo redirection
+/files path, machine id?
+/preferences
+```
+
+it just routes by app.
+
+the specific app parses subpath or params.
+
+# preferences
+
+preferences
+
+```
+[typography] appearance
+  language
+
+  color mode: system | light | dark
+  font size: small | normal | large | extralarge
+  density: comfortable | compact
+  motion: fluid | reduced
+
+  theme: circular # only circular.css for now, define everything in one css file for easy swapping
+  code theme: solarized # support light dark in one css file the same as main theme
+[message-circle] chat
+[files] files
+[devices] devices
+[keyboard] keyboard shortcuts
+[layout-grid-add] extensions
+```
+
+structure
+
+```
+pref: pages
+page: icon, title, groups
+group: options
+option: type, props
+type: switch | select | ... # incl. dedicated components like model picker
+props: id, value, ... (component specific, most take a label)
+```
+
+all pref are persisted on backend and synced across devices.
+
+pages on nav, page content (groups) on main
+
+# keyboard shortcuts
+
+# gestures
+
+swipe to right to open sidebar.
+
+swipe to left to open "on this page".
+
+autofocus is disabled on mobile.
+
+# about
+
+```
+# centered popup
+
+[x] # titlebar wo title
+
+Humility # centered
+0.0-dev # centered
+```
+
+# components
+
+sidebar
+
+push on desktop. overlay on mobile.
+
+---
+
+code block
+
+hljs.
+
+no line num. no copy button.
+
+---
+
+select
+
+use relative positioning and expand on the right side
+
+have max height scroll auto and max width nowrap ellipse.
+
+---
+
+modal
+
+trap (shift) tab.
+
+restore focus after close.
+
+---
+
+link
+
+for link navigation, it should use `<a>` tag and only handle as spa when wo modifier keys. never use `href=#`, use `<button>` instead.
+
+---
+
+no tooltip (or title attr). no alt text.
+
+# visual design
+
+`web/design/circular.css`
+
+philosophy
+
+flat. borderless shadowless.
+
+mobile friendly.
+
+use color to present hierarchy.
+
+all elements are rounded, or stretches fully (w-full or h-full).
+
+all icon buttons are rounded-full.
+
+monochrome for now
+
+---
+
+variants
+
+it should attach `color-mode=light | color-mode=dark` on `<html>`. when `color mode = system`, it should listen and sync.
+
+```
+primitives
+  rounded
+  rounded-full
+
+  palette-gray-50..950
+  palette-slate-50..950 # gray variant
+
+  font-sans: 'Ubuntu Sans', sans-serif
+  font-serif: 'EB Garamond', serif
+  font-mono: 'Fira Code', monospace
+
+semantics
+  spacing-(semantic meaning): rem
+
+  h1-size
+  h1-leading
+  body-size
+  body-leading
+
+  color-surface
+  color-surface-variant
+  color-[on?]-surface-[lower/low/high/higher]-[variant?]
+```
+
+```
+:root
+  # primitives
+
+[color-mode='light'], :root # default to light
+  # semantics
+
+[color-mode='dark']
+
+[density=comfortable], :root
+
+[density=compact]
+
+...
+```
+
+---
+
+utils
+
+you use both semantic classes and util classes.
+
+a button may have class like `.titlebar_toggle_sidebar .icon_button`
+
+```
+scroll: css scrollbar, no chevron
+
+prose
+
+button: focus hover click rounded
+
+icon_button: button rounded-full
+
+...
+```
+
+# text and labels
+
+use sentence case everywhere.
+
+all text are inside `localization/en.json`, referenced via `utility/text: text(text id)`.
+
+only en for now.
+
+# icons
+
+use tabler from iconify.
+
+on ia, `[icon]` means an icon of exact id. `[]` means whitespace (take space of an icon and render nothing).
+
+# impl archi
+
+single user, multi machine, local first
+
+use only websocket everywhere. machines. backends. clients. browsers.
+
+on websocket, there are request, response, and broadcast.
+
+all requests should have response. request takes an id. when you perform action on web, it returns a promise, which will be resolved when a response of such id arrives or rejected when timeout.
+
+responses are often nil and state changes are later broadcasted.
+
+when a client needs some information, it subscribes (and unsub on cleanup). for example, a web client may subscribe a specific thread currently opened.
+
+machines are synced and subscribe everything. when they first connect or reconnect, they perform full sync that merges all data and overwrite by updated at, regardless of conflicts.
+
+proxy is a special action that takes machine id and action payload.
+
+# notes
+
+ground up.
+
+not a rewrite or refactor. never read legacy or archives.
