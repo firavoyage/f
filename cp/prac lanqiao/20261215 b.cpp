@@ -159,7 +159,7 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 // entry
 
 bool is_single_task = true;
-bool should_debug = true;
+bool should_debug = false;
 
 signed main() {
   ios_base::sync_with_stdio(false);
@@ -222,9 +222,49 @@ void solve() {
     if(i == 1){
       sum[i] = items[i].cost;
     } else {
-      sum[i] = items[i].cost + items[i-1].cost;
+      sum[i] = items[i].cost + sum[i-1];
+      // sum[i] = items[i].cost + items[i-1].cost;
     }
   }
 
-  each(level, 1, )
+  info("items");
+  // each(i, 1, n){
+  //   prn(items[i].cost, items[i].req);
+  // }
+
+  info("prefix sum");
+  // each(i, 1, n){
+  //   prn(sum[i]);
+  // }
+
+  int max_req = 1e6;
+
+  int sum_cost = 0;
+
+  each(level, 1, max_req){
+    if(level > items[1].req){
+      break;
+    }
+
+    // last index of req >= level
+    int l = 1, r = n;
+    while(l < r){
+      // too low -> r = m - 1
+      // r must dec, ceil
+      int m = ceil(truediv(l + r, 2));
+
+      if(items[m].req >= level){
+        l = m;
+      } else {
+        r = m - 1;
+      }
+    }
+    int last_index = l;
+
+    info("level", level, "last_index", last_index)
+
+    sum_cost += min(batch_cost, sum[last_index]);
+  }
+
+  prn(sum_cost);
 }

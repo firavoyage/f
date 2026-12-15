@@ -20,6 +20,12 @@ take samples and find properties (e.g. stability)
 
 "contains these n numbers" means "contains the exact n numbers, and maybe some more". not "contains every value in these numbers".
 
+15 dec 2026 b
+
+prefix sum: add prev sum, not prev scalar.
+
+bisearch: not within l r edge case.
+
 # wonderings
 
 11 nov 2026 b
