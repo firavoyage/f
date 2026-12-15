@@ -25,13 +25,35 @@ sidebar
     (app specific)
 ```
 
+preferences is technically app.
+
+panel is fullscreen page on mobile that glides in from the right.
+
+```
+[chevron-left] Title
+(page)
+```
+
 ---
+
+routing
+
+```
+/ -> default app = /chat
+/chat
+/chat/(thread id)
+/files # show home wo redirection
+/files path, machine id?
+/preferences
+```
+
+# preferences
 
 preferences
 
 ```
-appearance
-  lang
+[typography] appearance
+  language
 
   color mode: system | light | dark
   font size: small | normal | large | extralarge
@@ -40,18 +62,18 @@ appearance
 
   theme: circular # only circular.css for now, define everything in one css file for easy swapping
   code theme: solarized # support light dark in one css file the same as main theme
-chat
-files
-devices
-keyboard shortcuts
-extensions
+[message-circle] chat
+[files] files
+[devices] devices
+[keyboard] keyboard shortcuts
+[layout-grid-add] extensions
 ```
 
 structure
 
 ```
 pref: pages
-page: groups, title, icon
+page: icon, title, groups
 group: options
 option: type, props
 type: switch | select | ... # incl. dedicated components like model picker
@@ -60,9 +82,19 @@ props: id, value, ... (component specific, most take a label)
 
 all pref are persisted on backend and synced across devices.
 
----
+pages on nav, page content (groups) on main
 
-about
+# keyboard shortcuts
+
+# gestures
+
+swipe to right to open sidebar.
+
+swipe to left to open "on this page".
+
+autofocus is disabled on mobile.
+
+# about
 
 ```
 # centered popup
