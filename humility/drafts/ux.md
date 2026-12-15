@@ -4,6 +4,12 @@ ux
 
 
 
+---
+
+select should use relative positioning and expand on the right side depending on viewport, and have a max height.
+
+modals should trap and restore focus after close.
+
 # visual design
 
 `web/design/circular.css`
@@ -15,6 +21,12 @@ use color to present hierarchy.
 all elements are rounded, or stretches fully (w-full or h-full).
 
 all icon buttons are rounded-full.
+
+---
+
+it should attach `color-mode=light | color-mode=dark` on `<html>`. for color mode system, it should listen and sync.
+
+
 
 # text and labels
 
