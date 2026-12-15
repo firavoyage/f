@@ -76,18 +76,46 @@ new chat
 conversation
 
 ```
-# user msg rounded bg-surface-variant
+# user msg rounded bg-surface-variant, rendered as plain text
+# reply rended as md
 
-prompt
-[pencil] 
+prompt # for edit, render prompt exactly as field
+[pencil] [dots-vertical] [chevron-left] 1/2 [chevron-right]
+  [copy] copy
+
+reply details # all reasoning and tool calls before any non empty content
+[dots] # click to expand
+thinking [chevron-down]
+  (render as markdown)
+read path [chevron-down] # tools define the text next to it (e.g. the primary arg, tool call -> string), text-on-surface-low
+  (two plain code blocks, args in yaml and result in plain text, no label for now)
 
 reply
+[pencil] [dots-vertical] [chevron-left] 1/2 [chevron-right]
+  [copy] copy
+  [refresh] retry
+  [arrow-forward] branch
 ```
 
 field
 
 ```
+# no placeholder
 
+textarea
+[plus] (whitespace) [arrow-up] / [circle-stop] # abort
+
+[plus]
+  add photo
+  model # open model picker
+  effort # reasoning effort
+```
+
+model picker
+
+```
+(search) # fuzzysort, index both id and name
+[check], model name, price, speed, [pin]/[pin-filled]
 ```
 
 # files
@@ -156,7 +184,12 @@ preferences
   theme: circular # only circular.css for now, define everything in one css file for easy swapping
   code theme: solarized # support light dark in one css file the same as main theme
 [message-circle] chat
-[files] files
+  model
+
+  providers
+    openrouter
+      key
+[files] files # todo
 # machine id is generated on backend init, root password is none for now (assume local setup)
 # when root password is none, any password ok
 [devices] devices
@@ -168,8 +201,8 @@ preferences
     name
     url
     root password
-[keyboard] keyboard shortcuts
-[layout-grid-add] extensions
+[keyboard] keyboard shortcuts # todo
+[layout-grid-add] extensions # todo
 ```
 
 it's derived by an extensible structure
