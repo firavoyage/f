@@ -48,9 +48,41 @@ autofocus is disabled on mobile.
 
 # files
 
+nav
 
+```
+home
+desktop
+documents
+downloads
+music
+pictures
+videos
+---
+
+```
+
+main
+
+```
+
+```
 
 # preferences
+
+nav
+
+```
+preferences
+
+(icon, title of pages)
+```
+
+main
+
+```
+(groups)
+```
 
 preferences
 
@@ -67,7 +99,17 @@ preferences
   code theme: solarized # support light dark in one css file the same as main theme
 [message-circle] chat
 [files] files
+# machine id is generated on backend init, root password is none for now (assume local setup)
+# when root password is none, any password ok
 [devices] devices
+  server: localhost:8192 # for now, maybe location.href in the future
+  devices: # dedicated table
+    machine a1b2 current server [pencil]
+    machine c3d4 connected [pencil]
+  [pencil] # popup
+    name
+    url
+    root password
 [keyboard] keyboard shortcuts
 [layout-grid-add] extensions
 ```
@@ -84,9 +126,6 @@ props: id, value, ... (component specific, most take a label)
 ```
 
 all pref are persisted on backend and synced across devices.
-
-nav: pages
-main: page content (groups)
 
 # components
 
