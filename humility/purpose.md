@@ -2824,6 +2824,10 @@ proxy
 
 that's consider proxying.
 
+a tool has some args and some listeners, commonly, stream and finish.
+
+<!-- append message is ambiguous. append new msg on tree/jsonl, or append delta on message? also, there is no generate_openai_stream. streaming is strictly better. -->
+
 
 
 ---
