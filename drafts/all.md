@@ -1332,6 +1332,7 @@ humility:
 - refactor version one
 - ssh config
 - have tg userbot tdl
+- debian xfce remote control setup
 
 legacy:
 
