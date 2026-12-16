@@ -2809,5 +2809,25 @@ but really it...
 well, if you are the one... you know what you are doing. and actually it's the same, when you chat on vps on phone and it has to receive broadcast from which anyway, whether or not you connect directly or via a localhost backend, no extra latency. <!-- though the exact behavior before syncs differs. on vps it will append your msg, while on localhost it will branch or conflict as it tries to handle locally on outdated state. --> and if you are not the same human, well it doesnt matter, a sudden implicit branching is still awkward.
 and under that philosophy, though you may still bundle for consistency (and simplicity), it just takes a remocon tool dispatcher. maybe not even an action dispatcher, as you do not manage state, and it doesnt matter where you call llms (if it does, you may expose... yeah it's trivial, ssh remote port fwd caddy/nginx rev proxy).
 
+still, you can config it to auto sync locally. when it's down or slow, you can just work locally.
+
+the broadcast logics is the same. when local state transition (action) happens, regardless of trigger, you mutate state, (generate broadcast id) and broadcast everywhere. when you receive a broadcast from remote, you record the origin of such broadcast and broadcast everywhere but not back. you may maintain processed broadcasts so it can work even w loops.
+simpler, when performing action, you generate broadcast id and broadcasting everywhere, incl. yourself. the broadcast fn calls receive broadcast and sends everywhere (all remotes to be synced and all relevant clients), but not any (non local) remote of origin of such broadcast id. when receive broadcast, you skip or mark as processed, record origin, and mutate state.
+
 maybe as proposed, you can go any way. if you have one way broadcasting across remotes, it's easy to make it two way.
+
+it looks really scalable.
+
+---
+
+proxy
+
+that's consider proxying.
+
+
+
+---
+
+db archi
+
 
