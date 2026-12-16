@@ -1331,6 +1331,7 @@ humility:
 - vcs git manual folders
 - refactor version one
 - ssh config
+- have tg userbot tdl
 
 legacy:
 

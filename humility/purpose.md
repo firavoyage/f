@@ -2785,6 +2785,10 @@ ppl use humility. there are a few ways.
 
 local laptop setup. they can use humility like any coding agents. not easily connected on phone. not feasible to work when laptop sleeping.
 
-phone (web) app. feasible. no websocket or broadcast protocol, and fragile persistency.
+phone (web) app. feasible. no websocket or broadcast protocol, and fragile persistency. things could work on native app, but no syncing. and you have to connect to something on public internet anyway.
+
+vps, i.e. internet and compute, is cheap.
+
+so you connect to vps on mobile. you just goes there. or via server config (cors enabled by default), where you fill in server url, user, and password (or just one root password) on spa hosted on github/codeberg pages.
 
 
