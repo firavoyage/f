@@ -2852,3 +2852,15 @@ event sourcing is fast. way faster to write than yaml or json. and faster than y
 in memory json structure for tree.
 
 ---
+
+frontend
+
+it's not react's problem.
+
+> by adopting solidjs, you write react. and you lose react libs. so you naturally think in vanilla way.
+
+doesnt feel such constraint works. and i would write a better zustand or ui kit that fits my own need and lean toward tradeoffs favoring dx. llms wont.
+
+what about preact.
+
+
