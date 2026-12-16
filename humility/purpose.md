@@ -2790,5 +2790,13 @@ phone (web) app. feasible. no websocket or broadcast protocol, and fragile persi
 vps, i.e. internet and compute, is cheap.
 
 so you connect to vps on mobile. you just goes there. or via server config (cors enabled by default), where you fill in server url, user, and password (or just one root password) on spa hosted on github/codeberg pages. maybe you only auth once and store by client. maybe you get a cookie and incl in ws payload everytime anyway.
-clearly you 
+clearly you store things on vps.
+
+you could remote control your laptop this way. terminal is trivial. files via socket might be harder. desktop video streaming is hardest and possibly incompatible. likely you just wanna work on your local git project wo git syncing complexities (github often down) when the user is always you yourself. maybe some unsynced setup... it's just often so you need remocon anyway. and if you can remocon terminal you automatically get the capability of everything else.
+the idea is simple. bash command can carry an optional machine id. or every tool/action, actually. 
+
+all data are auto synced on connection and whenever connected if you want. trivial. lww. will work well.
+
+the naive syncing can break when you really span multi device simultaneously or in group chat (real group chat).
+
 
