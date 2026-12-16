@@ -4446,3 +4446,362 @@ Are you trying to **customize or override the cursor style** in an embedded noVN
 
 
 
+
+# how to run some commands non interactively on ssh wo quitting after first
+
+8:13 AM
+
+### how to run some commands non interactively on ssh wo quitting after first
+
+To run multiple commands over SSH without quitting after the first one,  \[Highlight start\] **chain the commands inside single quotes** or **pipe a multi-line script into SSH** \[Highlight end\] . By default, SSH opens a single remote shell, executes everything inside your command string, and only exits once the entire string finishes. [](https://rocketee.rs/run-command-over-ssh)
+
+#### 1\. Chain Commands on One Line
+
+Wrap all your commands inside single quotes so your local terminal passes them to the remote server as a single block. [](https://rocketee.rs/run-command-over-ssh)
+
+* **Run sequentially regardless of errors.** Use a semicolon (`;`) to run each command one after another, even if an earlier command fails.  
+bash  
+```  
+ssh user@host 'command1; command2; command3'  
+```  
+
+* **Stop immediately if a command fails.** Use `&&` so the next command only runs if the previous one succeeded.  
+bash  
+```  
+ssh user@host 'cd /var/www/app && git pull && systemctl restart app'  
+```  
+
+* **Use single quotes instead of double quotes.** Single quotes prevent your local computer from expanding variables like `$HOME` or `$PATH` before sending them to the server. [](https://rocketee.rs/run-command-over-ssh)
+
+#### 2\. Run a Multi-Line Block (Heredoc)
+
+If you have several commands, loops, or conditional logic, pipe a quoted heredoc into `bash -s` to run them cleanly without worrying about quote escaping. 
+
+bash
+
+```
+ssh user@host 'bash -s' <<'EOF'
+cd /var/www/app
+git status
+echo "Running on remote host: $HOSTNAME"
+EOF
+
+```
+
+
+
+* **Prevent local variable expansion.** Putting single quotes around `'EOF'` ensures all variables inside the block are evaluated on the remote server.
+
+#### 3\. Keep the Session Open After Commands Finish
+
+If "without quitting" means you want to drop into an interactive prompt after your setup commands finish, force a terminal with `-t` and end your command chain with `exec bash`. [](https://askubuntu.com/questions/685132/run-command-on-remote-server-over-ssh-without-exiting)
+
+* **Allocate a TTY and launch a shell.** Users on [Ask Ubuntu](https://askubuntu.com/questions/685132/run-command-on-remote-server-over-ssh-without-exiting) agree that appending a shell invocation with `-t` keeps the connection open for interactive use. [](https://askubuntu.com/questions/685132/run-command-on-remote-server-over-ssh-without-exiting)  
+bash  
+```  
+ssh -t user@host 'cd /var/www/app; ls -la; exec bash -l'  
+```  
+
+
+#### 4\. Prevent SSH From Hanging on Prompts
+
+For fully automated scripts, include connection flags so SSH never pauses waiting for human input. [](https://stackoverflow.com/questions/17089808/how-to-do-remote-ssh-non-interactively)
+
+* **Fail fast instead of asking for passwords.** Commenters on [Stack Overflow](https://stackoverflow.com/questions/17089808/how-to-do-remote-ssh-non-interactively) note that adding `-o BatchMode=yes` disables interactive password and passphrase prompts. [](https://stackoverflow.com/questions/17089808/how-to-do-remote-ssh-non-interactively)  
+bash  
+```  
+ssh -o BatchMode=yes user@host 'command1 && command2'  
+```  
+
+* **Redirect standard input if running inside a loop.** Pass the `-n` flag (`ssh -n user@host '...'`) when running SSH inside a `while read` loop so SSH does not accidentally consume the rest of your loop's input file.
+
+If you're running into a specific issue, let me know:
+
+* **Whether you want the session to close** after the commands finish or stay open
+* **If you are running this inside a script or loop**
+* **Any specific error or hang** you're seeing
+
+I can tailor the exact command and SSH flags for your setup.
+
++1
+
+## why doesnt it work when pasted
+
+why doesnt it work when pasted
+
+8:13 AM
+
+### why doesnt it work when pasted
+
+When you paste multiple lines directly into a terminal, **the `ssh` command consumes the rest of your pasted text as its own standard input (`stdin`)**, causing the remaining commands to execute on the remote server (or get swallowed) instead of running sequentially as expected.
+
+If you mean you are pasting a multi-line script _into_ an interactive SSH session, or pasting an `ssh` command followed by local commands, here is why it breaks and how to fix it:
+
+#### 1\. Pasting an `ssh` command followed by local commands
+
+If you paste this block into your local terminal:
+
+bash
+
+```
+ssh user@host 'command1'
+local_command2
+local_command3
+
+```
+
+
+
+* **What happens:** `ssh` reads `local_command2` and `local_command3` from your terminal's input buffer while it is connecting. Once `ssh` finishes, those lines are gone and never run locally.
+* **The Fix:** Add the **`-n` flag** to your `ssh` command so it ignores standard input and leaves the rest of your pasted lines alone for your local terminal.  
+bash  
+```  
+ssh -n user@host 'command1'  
+local_command2  
+local_command3  
+```  
+
+
+#### 2\. Pasting a multi-line Heredoc (`<<'EOF'`)
+
+If you copied a heredoc block (like Option 2 in the previous message) and pasted it directly into your terminal:
+
+* **What happens:** Terminals sometimes strip or alter newlines, or if there are leading spaces before the closing `EOF`, the shell doesn't recognize the end of the block and hangs waiting for `EOF`. Also, if you copied from a rich-text editor or browser, **smart quotes (`‘` or `’`)** may have replaced straight single quotes (`'`), breaking the syntax.
+* **The Fix:** Make sure `EOF` is on its very own line with **zero leading or trailing spaces**, and verify all quotes are straight (`'`).
+
+#### 3\. Pasting multiple lines _inside_ an active SSH session
+
+If you are already logged into the server and paste a block of commands:
+
+* **What happens:** One of the commands you pasted (like `sudo`, `apt`, `ssh`, or `cat`) reads the remaining pasted lines as its own input, starving the shell of the rest of your commands. Or, if the first command fails or triggers a password prompt, the pasted text gets dumped into the password field.
+* **The Fix:** Wrap your pasted commands in curly braces `{ ... }` so the remote shell reads the entire block into memory before executing any of it:  
+bash  
+```  
+{  
+command1  
+command2  
+command3  
+}  
+```  
+
+
+If you can share **the exact snippet you're pasting** and **what happens when you paste it** (e.g., hangs, skips lines, or gives a syntax error), I can pinpoint the exact cause and fix it for you.
+
+## why does braces fix it
+
+why does braces fix it
+
+8:15 AM
+
+### why does braces fix it
+
+Wrapping commands in curly braces (`{ ... }`) fixes the issue because  \[Highlight start\] **the shell is forced to parse and buffer the entire block in memory before executing the first command** \[Highlight end\] .
+
+When you paste raw lines without braces, the shell reads and executes your text line-by-line, creating a race condition over your terminal's input stream (`stdin`).
+
+#### How the Shell Reads Input
+
+* **Without braces (Line-by-Line Execution):** When you paste 5 lines, all 5 lines sit in your terminal's keyboard input buffer. The shell reads Line 1 (`ssh ...` or `sudo ...`) and starts running it immediately. While Line 1 is running, it has full access to that same keyboard input buffer—so it reads Lines 2 through 5 as its own input, leaving nothing left for the shell when Line 1 finishes.
+* **With braces (Parse-First Execution):** When the shell sees an opening `{`, it knows a compound command has started. The shell's parser refuses to run anything until it finds the matching closing `}`. It rapidly consumes all pasted lines from the keyboard buffer and stores them in memory as a single syntax tree. Only _after_ you paste the `}` does `command1` start—at which point the keyboard buffer is already empty.
+
+#### Two Quick Rules for Curly Braces
+
+If you use `{ ... }` in bash or zsh, keep two syntax quirks in mind so it doesn't throw an error:
+
+1. **Spaces are mandatory:** You must put a space (or newline) after `{` and before `}`. `{command1}` without spaces will fail.
+2. **End with a semicolon or newline:** If you write it on one line, the last command needs a semicolon before the closing brace: `{ command1; command2; }`.
+
+If you'd like to know **how curly braces differ from parentheses `( ... )`** (which run commands in a subshell) or want help **turning a specific pasted block into a clean one-liner**, let me know!
+
+This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes. [Learn more](https://support.google.com/websearch?p=aimode&gl=us)
+
+## why does it work wo braces on local terminal
+
+why does it work wo braces on local terminal
+
+8:16 AM
+
+### why does it work wo braces on local terminal
+
+It works on your local terminal without braces because  \[Highlight start\] **modern local shells use bracketed paste mode, and local commands run too fast to trigger the race condition** \[Highlight end\] .
+
+When you paste text locally versus over SSH, two key differences keep your commands from getting swallowed:
+
+#### 1\. Bracketed Paste Mode (Modern Local Shells)
+
+Most modern local terminals (iTerm2, GNOME Terminal, Windows Terminal) and shells (Zsh, modern Bash) support **bracketed paste**.
+
+* **How it works:** When you paste text locally, your terminal wraps the entire pasted block in invisible escape codes (`\e[200~` at the start and `\e[201~` at the end).
+* **Why it saves you:** Your local shell sees those tags, holds the entire multi-line paste inside its line-editor buffer as a single block, and only executes it after the paste finishes—acting just like curly braces automatically.
+* **Why SSH breaks it:** Over SSH, network latency, older remote shell configurations, or tools like `tmux` and `screen` often strip or desynchronize those bracketed paste codes, causing the remote shell to treat your paste as rapid-fire manual typing instead.
+
+#### 2\. Execution Speed and `stdin` Behavior
+
+Even without bracketed paste, local pastes rarely fail unless a specific command reads from standard input (`stdin`).
+
+* **Fast commands don't collide:** Commands like `ls`, `mkdir`, or `echo` ignore `stdin` and finish in milliseconds, so they never touch the remaining lines sitting in your keyboard buffer.
+* **SSH is a `stdin` vacuum:** Unlike `ls`, the `ssh` command is explicitly designed to forward everything from your keyboard (`stdin`) to the remote server. When you paste an `ssh` command locally without `-n`, it _will_ swallow the lines pasted after it—just like it does remotely.
+
+If you want to ensure **bracketed paste stays enabled** in your SSH or `tmux` sessions, let me know **which terminal and shell you use** (e.g., Bash, Zsh, Mac, Linux) and I can give you the exact config line to add.
+
+# how to use the default iconset on xfce on web app
+
+8:02 AM
+
+### how to use the default iconset on xfce on web app
+
+To use XFCE's default icon set in a web app,  \[Highlight start\] locate the raw **SVG or PNG icon files** on your Linux system and copy them into your web project's static assets folder \[Highlight end\] . XFCE uses the **Tango** or **elementary Xfce** icon themes by default, which are stored locally as standard image files.
+
+#### 1\. Locate the XFCE Icon Files
+
+XFCE stores system-wide icon sets in `/usr/share/icons/`. You can find the exact files by browsing that directory:
+
+* **Find your active theme.** Open **Settings Manager > Appearance > Icons** to see which icon set is currently active (usually **elementary Xfce**, **Tango**, or **Adwaita**). [](https://docs.xfce.org/xfce/xfce4-settings/4.16/appearance)
+* **Navigate to the icon folder.** Open your terminal or file manager and go to `/usr/share/icons/<theme-name>/`.
+* **Choose the right format.** Look inside the `scalable/` subfolder for resolution-independent `.svg` files, or pick fixed-size `.png` files from folders like `24x24/` or `48x48/`. [](https://www.reddit.com/r/xfce/comments/4dwe23/how%5Fto%5Fdisplay%5Fcorrect%5Ficons%5Fon%5Fxfce%5Fpanel/)
+
+#### 2\. Copy Icons Into Your Web App
+
+Because web browsers cannot access `/usr/share/icons/` directly for security reasons, you must bundle the icons with your web application:
+
+* **Copy the needed icons.** Copy only the specific `.svg` or `.png` files your interface requires into your web project's public assets directory (such as `public/icons/` or `src/assets/icons/`).
+* **Check licensing.** Most default XFCE icon sets (like Tango and elementary Xfce) are licensed under the **GPL** or **Creative Commons**. Verify the `COPYING` or `LICENSE` file inside the icon folder if you plan to distribute your web app publicly.
+
+#### 3\. Render the Icons in Your Web App
+
+Once the files are inside your project's public directory, you can display them using standard HTML or CSS:
+
+* **Standard image tag.** Reference the file directly using an `<img>` element:  
+html  
+```  
+<img src="/icons/document-save.svg" alt="Save" width="24" height="24" />  
+```  
+
+* **CSS background icon.** Apply the icon to buttons or UI elements using CSS:  
+css  
+```  
+.icon-folder {  
+  display: inline-block;  
+  width: 24px;  
+  height: 24px;  
+  background-image: url('/icons/folder.svg');  
+  background-size: contain;  
+  background-repeat: no-repeat;  
+}  
+```  
+
+
+#### Alternative: Use a Web-Ready Icon Library
+
+If you do not want to manually extract files from a Linux installation, you can install an open-source web icon package that mirrors classic desktop aesthetics, such as Tango Icon Library on Wikimedia or elementary Icons on GitHub.
+
+Are you building a **desktop-style web UI** (like a web OS) or looking to **export the entire icon set** into a web font or SVG sprite? Let me know your **frontend framework** (e.g., React, Vue, plain HTML) and I can give you a quick script to batch-convert or bundle them.
+
++2
+
+## iconlib
+
+iconlib
+
+8:02 AM
+
+### iconlib
+
+There is no official web **iconlib** package for XFCE, so the best approach is to either bundle the local XFCE SVG files into a custom SVG sprite/component library or install an open-source web icon library.
+
+_(Note: Existing libraries named **IconLib** are unrelated tools for Windows `.ico` files or macOS `.icns` restoration, though `@dile/iconlib` offers Web Component wrappers for standard web icon sets.)_ [](https://github.com/Jamedjo/IconLib)
+
+#### Option 1: Build a Custom Icon Library from XFCE's SVGs
+
+If you want the exact **elementary Xfce** or **Tango** look in a reusable web format, convert the local SVGs into a single SVG sprite or framework components:
+
+1. **Extract the SVGs.** Copy the `.svg` files you need from `/usr/share/icons/elementary-xfce/` (or `Tango/`) into a folder like `src/assets/xfce-icons/`.
+2. **Generate an SVG Sprite or Components.** Use a build tool to package them so you can call them like a standard icon library:
+  * **React / Vue / Svelte:** Use [SVGR](https://react-svgr.com/) or `vite-plugin-svg-icons` to import each `.svg` directly as a component (e.g., `<FolderIcon />`).
+  * **Plain HTML / CSS:** Combine the files into a single `icons.svg` sprite sheet using a CLI tool like `svg-sprite` and reference them cleanly:  
+  html  
+  ```  
+  <svg width="24" height="24">  
+    <use href="/icons.svg#document-save"></use>  
+  </svg>  
+  ```  
+  
+
+#### Option 2: Use a Web-Ready Icon Library Package
+
+If you just need clean, lightweight UI icons via `npm` or CDN without manually managing XFCE files, these libraries work across any web framework:
+
+| Library                                                                                                | Style                             | Install / Usage                                  | License    |
+| ------------------------------------------------------------------------------------------------------ | --------------------------------- | ------------------------------------------------ | ---------- |
+| **[Lucide](https://lucide.dev/)**                                                                      | Clean 2px outline icons           | npm install lucide-react (or Vue/Svelte/JS)      | ISC (Free) |
+| **[Tabler Icons](https://tabler.io/icons)**                                                            | Large catalog (6,800+ icons)      | npm install @tabler/icons-react or webfont       | MIT (Free) |
+| **[Bootstrap Icons](https://getbootstrap.com/docs/5.0/extend/icons/)**                                 | Classic filled & outline UI icons | npm install bootstrap-icons or SVG sprite        | MIT (Free) |
+| **[Dile IconLib](https://github.com/Polydile/dile-components/blob/master/packages/iconlib/README.md)** | Web Component wrapper             | npm install @dile/iconlib (no build tool needed) | MIT (Free) |
+
+Did you mean a specific tool or package named **iconlib**, or would you like a quick command to bundle your local **XFCE icons into an SVG sprite or React/Vue library**?
+
++2
+
+# how to use the default iconset on xfce on web app via some libs
+
+To use XFCE's default icon sets in a web application, you need to  \[Highlight start\] pull the raw SVG assets from the icon themes and load them via an SVG sprite generator or a bundler plugin \[Highlight end\] , because **there is no official npm package for XFCE icons**. [](https://www.reddit.com/r/xfce/comments/oh5hck/what%5Fis%5Fthe%5Fdefault%5Ftheme/)
+
+Depending on which Linux distribution you are thinking of, "default XFCE icons" usually refers to **elementary-xfce** (used by Xubuntu and Debian XFCE), **Adwaita** (upstream XFCE fallback), or **Tango** (classic XFCE). [](https://forum.endeavouros.com/t/looking-for-the-name-of-default-icon-theme/68714)
+
+### 1\. Download the Icon Assets
+
+Since these sets live in Linux desktop repositories rather than npm, download the raw SVG folders directly from their source repositories:
+
+* **elementary-xfce (Most recognizable XFCE look).** Download the SVG files from the [Shimmer Project elementary-xfce repository](https://github.com/shimmerproject/elementary-xfce). Grab the folders inside `elementary-xfce/` (like `actions`, `apps`, `places`, and `status`). [](https://github.com/shimmerproject/elementary-xfce)
+* **Adwaita (Standard GTK/XFCE fallback).** Clone or download the SVGs from the GNOME Adwaita Icon Theme GitLab. [](https://forum.endeavouros.com/t/looking-for-the-name-of-default-icon-theme/68714)
+* **Tango (Classic retro XFCE look).** Grab the flattened SVG and PNG files from the [tango-icon-library-pngs repository](https://github.com/nigeltao/tango-icon-library-pngs). Note that Tango icons are Public Domain, whereas `elementary-xfce` is GPLv3. [](https://ftp.netbsd.org/pub/pkgsrc/current/pkgsrc/graphics/elementary-xfce-icon-theme/index.html)
+
+### 2\. Integrate Them Using Web Libraries
+
+Once you place the downloaded `.svg` files into a folder in your project (such as `src/assets/xfce-icons/`), use one of these library setups to render them cleanly:
+
+#### Option A: React / Vue / Svelte (via `unplugin-icons` or `vite-plugin-svgr`)
+
+If you are using Vite, Webpack, or Rollup, you can convert local SVG folders into on-demand UI components without manually importing each file.
+
+* **Setup with `unplugin-icons`.** Install `unplugin-icons` and configure its `FileSystemIconLoader` to point to your `src/assets/xfce-icons` directory.
+* **Usage.** You can then import any XFCE icon directly as a component, such as `import FolderIcon from '~icons/xfce/folder'`.
+
+#### Option B: Vanilla JS or Any Framework (via `svg-sprite-loader` or `vite-plugin-svg-icons`)
+
+If you want to reference icons by string name (similar to how XFCE's `.desktop` files call `Icon=user-home`): [](https://unix.stackexchange.com/questions/480728/add-icons-menu-items-for-applications-in-xfce)
+
+* **Setup.** Configure a sprite bundler like `vite-plugin-svg-icons` to scan your local XFCE icon directory and inject a hidden `<svg>` sprite sheet into your HTML body.
+* **Usage.** Render any icon using a standard `<svg><use href="#icon-user-home" /></svg>` tag, or wrap it in a tiny helper component `<XfceIcon name="user-home" />`.
+
+#### Option C: Direct CSS / `<img>` Loading (No Build Libraries Needed)
+
+Because XFCE icons are pre-colored, multi-layered illustrations rather than single-color monochrome glyphs, CSS font-icon libraries (like FontAwesome) will strip their colors.
+
+* **Usage.** Serve the folder from your app's `public/icons/` directory and render them directly with `<img src="/icons/places/folder.svg" width="24" height="24" alt="Folder" />`.
+
+If you'd like help setting up the exact configuration, let me know:
+
+* Which **frontend framework or bundler** you are using (React, Vue, Vite, Webpack, or plain HTML)
+* Which specific **XFCE icon style** you want to match (Xubuntu's **elementary-xfce**, **Adwaita**, or classic **Tango**)
+
+I can give you the exact installation commands and wrapper component code.
+
++6
+
+* [](https://docs.xfce.org/xfce/xfce4-settings/appearance)  
+Xfce Docs  
+xfce4-settings - Appearance - Xfce Documentation  
+Dec 11, 2024 — This tab controls the visual appearance of icons which are shown in e.g. the panel, on the desktop, in the file manager and menus.
+* [](https://www.reddit.com/r/xfce/comments/oh5hck/what%5Fis%5Fthe%5Fdefault%5Ftheme/)  
+Reddit·r/xfce  
+What is the default theme : r/xfce - Reddit  
+Jul 9, 2021 — Many commenters identify Greybird as the unofficial default theme for XFCE, noting that it is standard on Xubuntu. XFCE aims to be...
+* [](https://forum.endeavouros.com/t/looking-for-the-name-of-default-icon-theme/68714)  
+EndeavourOS  
+Looking for the name of 'default' (?) icon theme - XFCE - EndeavourOS  
+Mar 6, 2025 — default icon theme used in EndeavourOS XFCE installations as the Adwaita Icon theme … which is pre-installed into \`/usr/share/icon...
+
+Show all
+
+
