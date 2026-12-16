@@ -2828,10 +2828,21 @@ a tool has some args and some listeners, commonly, stream and finish.
 
 <!-- append message is ambiguous. append new msg on tree/jsonl, or append delta on message? also, there is no generate_openai_stream. streaming is strictly better. -->
 
+> balancing perceived latency against implementation simplicity
 
+it's nothing.
+
+when you call a tool locally, the agent loop handles it. when you proxy a tool, streaming and finishing triggers network request.
+
+at the end of the day, `proxy({tool, args, machine id, timeout?}, {stream, finish})` can behave the same as `tool fn(args, listeners)`, besides possible timeout and hard finish when it's not connected at all (no such machine id on two way mapping) or compatibility issues (no such tool).
+or maybe you do not care proxying at all. you just call like `call_tool({tool, args, machine id?, timeout?}, listeners)`. timeout is essentially finish. it may load existing stream though. like `call tool = intercept stream, sto finish(timeout(streamed stuff))`
+
+i guess i may use machine id -> ws primarily, and ws -> machine id as weakmap. anyway perf is not a concern.
 
 ---
 
 db archi
 
 
+
+---
