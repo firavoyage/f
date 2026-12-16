@@ -2843,6 +2843,12 @@ i guess i may use machine id -> ws primarily, and ws -> machine id as weakmap. a
 
 db archi
 
+sqlite for chat index. <!-- why call it thread when you display chat on ux? also, pref. not config, options, or settings. -->
 
+jsonl for chat.
+
+event sourcing is fast. way faster to write than yaml or json. and faster than yaml to read and parse anyway.
+
+in memory json structure for tree.
 
 ---
