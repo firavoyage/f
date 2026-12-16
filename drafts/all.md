@@ -1330,6 +1330,7 @@ humility:
 - web stack misc
 - vcs git manual folders
 - refactor version one
+- ssh config
 
 legacy:
 
