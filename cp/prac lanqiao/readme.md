@@ -26,6 +26,14 @@ prefix sum: add prev sum, not prev scalar.
 
 bisearch: not within l r edge case.
 
+16 dec 2026 a
+
+use `cin.peek() == '\n' or EOF` to read ints wo knowing n.
+
+use while cin to just read to eof
+
+use `ctrl d` to sim eof in terminal.
+
 # wonderings
 
 11 nov 2026 b
