@@ -2771,5 +2771,10 @@ doesnt make any sense to have the adwaita idiomatic
 - kb sc
 - about (app)
 
----
+## 16
+
+it you take it, you take all its opinionated design.
+
+if you design how it should be and use it, it's swappable.
+
 
