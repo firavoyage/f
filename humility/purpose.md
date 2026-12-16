@@ -2777,4 +2777,14 @@ it you take it, you take all its opinionated design.
 
 if you design how it should be and use it, it's swappable.
 
+---
+
+setup
+
+ppl use humility. there are a few ways.
+
+local laptop setup. they can use humility like any coding agents. not easily connected on phone. not feasible to work when laptop sleeping.
+
+phone (web) app. feasible. no websocket or broadcast protocol, and fragile persistency.
+
 
