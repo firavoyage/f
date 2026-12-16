@@ -2789,6 +2789,6 @@ phone (web) app. feasible. no websocket or broadcast protocol, and fragile persi
 
 vps, i.e. internet and compute, is cheap.
 
-so you connect to vps on mobile. you just goes there. or via server config (cors enabled by default), where you fill in server url, user, and password (or just one root password) on spa hosted on github/codeberg pages.
-
+so you connect to vps on mobile. you just goes there. or via server config (cors enabled by default), where you fill in server url, user, and password (or just one root password) on spa hosted on github/codeberg pages. maybe you only auth once and store by client. maybe you get a cookie and incl in ws payload everytime anyway.
+clearly you 
 

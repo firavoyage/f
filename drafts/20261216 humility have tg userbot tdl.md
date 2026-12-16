@@ -15405,6 +15405,12 @@ maybe i could test it.
 and i guess multi account is trivial w correct namespacing.
 i.e. `tdl` layer would be sufficient.
 
+# . thinking
+
+on tg, you can delete a chat for others.
+
+nickel angel deletes my anonymous? sub.
+
 # how to use telegram cli
 
 To use Telegram from the command line,  \[Highlight start\] **you must choose a maintained terminal client like**  \[Highlight end\] **`nchat`, `tg`, or `telegram-send`, because the original `telegram-cli` is deprecated and no longer connects to Telegram's servers.** [](https://wiki.archlinux.org/title/Telegram)
