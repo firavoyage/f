@@ -183,8 +183,58 @@ n in e5, abs v in e6
 
 
 
+for all nodes from bottom to top,
+its value is the sum of all its children plus itself,
+at least 0
+
+and you take the node of most value
+
+
+
+idk if it's sorted initially, or doesnt matter
+
+
+
+for each, you consider it children if it's more than you
+
 */
 
 void solve() {
-  
+  ri(n);
+
+  rseq(v, n);
+
+  // seq(edge_count, n);
+  // int edge[n][n];
+
+  vector<vector<int>> edge(n + 5);
+
+  repeat(n - 1){
+    ri(u, v);
+    edge[u].push_back(v);
+    edge[v].push_back(u);
+  }
+
+  seq(result, n);
+
+  reveach(node, n, 1){
+    result[node] = v[node];
+    each(child_index, 0, edge[node].size() - 1){
+      int child = edge[node][child_index];
+      if(child > node){
+        result[node] += result[child];
+      }
+    }
+
+    result[node] = max(result[node], 0);
+  }
+
+  int ma = -inf;
+
+  each(node, 1, n){
+    ma = max(ma, result[node]);
+    // info(node, result[node]);
+  }
+
+  prn(ma);
 }

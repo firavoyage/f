@@ -34,6 +34,10 @@ use while cin to just read to eof
 
 use `ctrl d` to sim eof in terminal.
 
+16 dec 2026 b
+
+be aware of `i` or `v[i]`.
+
 # wonderings
 
 11 nov 2026 b
@@ -45,6 +49,12 @@ the greedy approach
 14 dec 2026 a
 
 why does comb need mod inv?!
+
+16 dec 2026 b
+
+how do you build a tree if it's not sorted initially
+
+(root on 1, ltr)
 
 # skipped
 
