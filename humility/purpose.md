@@ -2802,6 +2802,12 @@ the naive syncing can break when you really span multi device simultaneously or 
 what if centralized.
 vcs is irrelevant. versions are discrete and order independent. it's an efficient specialized fs and some pure fn on top.
 
-for chatting, if you send a msg there, and before it even sets active, you, or someone sends another msg, it desyncs.
+for chatting, if you send a msg there, and before it even sets active, you, or someone sends another msg, it desyncs. for code, ...
+well, what if you merge anyway.
+it doesnt matter to have a few more edits on tree.
+but really it...
+well, if you are the one... you know what you are doing. and actually it's the same, when you chat on vps on phone and it has to receive broadcast from which anyway, whether or not you connect directly or via a localhost backend, no extra latency. <!-- though the exact behavior before syncs differs. on vps it will append your msg, while on localhost it will branch or conflict as it tries to handle locally on outdated state. --> and if you are not the same human, well it doesnt matter, a sudden implicit branching is still awkward.
+and under that philosophy, though you may still bundle for consistency (and simplicity), it just takes a remocon tool dispatcher. maybe not even an action dispatcher, as you do not manage state, and it doesnt matter where you call llms (if it does, you may expose... yeah it's trivial, ssh remote port fwd caddy/nginx rev proxy).
 
+maybe as proposed, you can go any way. if you have one way broadcasting across remotes, it's easy to make it two way.
 
