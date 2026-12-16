@@ -2799,4 +2799,9 @@ all data are auto synced on connection and whenever connected if you want. trivi
 
 the naive syncing can break when you really span multi device simultaneously or in group chat (real group chat).
 
+what if centralized.
+vcs is irrelevant. versions are discrete and order independent. it's an efficient specialized fs and some pure fn on top.
+
+for chatting, if you send a msg there, and before it even sets active, you, or someone sends another msg, it desyncs.
+
 
