@@ -2898,3 +2898,17 @@ notion embeds home, chat and mettings horizontally on sidebar, w text label afte
 consistency beats ux tricks. it's obviously awkward if you have the concept of apps and all apps declare a sidebar and a main page.
 
 ---
+
+> full nextcloud changelog
+
+> full notion changelog
+
+maybe i would have it. it feels irrelevant though.
+
+"do not include references, citations, limitations, or random researcher names"
+
+it can make you worry if you go too far apart from default.
+
+i may have "refer to docs/coding,documenting when relevant" on contributing.
+
+---
