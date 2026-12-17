@@ -2915,4 +2915,20 @@ i may have "refer to docs/coding,documenting when relevant" on contributing.
 
 i wonder if nextcloud is sth, really.
 
-it plays the eu game. 
+it plays the eu game. but that's not the whole story. that's not it, at least, i think.
+
+eu isnt wrong btw, it's of quality. somewhat. <!-- better than arbitrary design. like issue based feature bloat. awkward text and labels, and patterns like dev msg, vitepress, confusing text and ia. cookie popup is anonying, it's at least dedicated and consistent on visual design. --> it's of eu style.
+
+idk nextcloud alternatives. a lot. indirect.
+not in terms of "self hosted collaborative office"
+
+maybe simply it doesnt serve real need for us.
+
+the idiomatic way for collab is github, whenever it works. it's local first and distributed. does take some learning curve, but trivial at the end of the day.
+it is flawed but their users certainly bear php.
+
+and that's my conclusion!
+
+takeaway is i could make the file ui more friendly.
+
+---
