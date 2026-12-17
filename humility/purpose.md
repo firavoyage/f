@@ -2865,6 +2865,12 @@ what about preact.
 
 <!-- > .cursorrules -->
 
----
+## 17
+
+preferences
+
+preferences, key values. flat.
+
+schema. or taxonomy.
 
 
