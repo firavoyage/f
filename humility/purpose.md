@@ -2863,4 +2863,8 @@ doesnt feel such constraint works. and i would write a better zustand or ui kit 
 
 what about preact.
 
+<!-- > .cursorrules -->
+
+---
+
 
