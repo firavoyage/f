@@ -2917,6 +2917,12 @@ i wonder if nextcloud is sth, really.
 
 it plays the eu game. but that's not the whole story. that's not it, at least, i think.
 
+> Nextcloud is widely used by government agencies, universities, businesses, non-profits, and individual home users[Highlight end]
+>
+> looking for a self-hosted, open-source alternative to Google Workspace and Microsoft 365. 
+> 
+> Organizations primarily choose it for strict data privacy, regulatory compliance (like GDPR), and digital sovereignty. 
+
 eu isnt wrong btw, it's of quality. somewhat. <!-- better than arbitrary design. like issue based feature bloat. awkward text and labels, and patterns like dev msg, vitepress, confusing text and ia. cookie popup is anonying, it's at least dedicated and consistent on visual design. --> it's of eu style.
 
 idk nextcloud alternatives. a lot. indirect.
@@ -2924,11 +2930,20 @@ not in terms of "self hosted collaborative office"
 
 maybe simply it doesnt serve real need for us.
 
-the idiomatic way for collab is github, whenever it works. it's local first and distributed. does take some learning curve, but trivial at the end of the day.
+the idiomatic way for collab is github <!-- or git (forgejo) in general -->, whenever it works. it's local first and distributed. does take some learning curve, but trivial at the end of the day.
 it is flawed but their users certainly bear php.
+
+<!-- yeah, many suggest use dedicated best apps for each use case, album, document, cal, chat. -->
 
 and that's my conclusion!
 
 takeaway is i could make the file ui more friendly.
+that's it?
+
+> mainstream cloud
+>
+> "privacy cloud"
+> 
+> self hosted, do one thing well
 
 ---
