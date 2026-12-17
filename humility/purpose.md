@@ -2948,7 +2948,10 @@ that's it?
 
 maybe i should take this lesson.
 just feels it's just precisely bloated for eu. sec. privacy. management. it's not really feature rich.
-could be wrong
-<!-- > user sentiment -->
+could be wrong <!-- > nextcloud user sentiment for individuals, compare w dedicated apps... -->
+<!-- it's mostly ux level stuff and i think i have the capability to build them. as long as i need it, really i would build it. it fits the vision. and usually, im not special. the ia is conventional as well. functionality comes first. -->
+but anyway, a useful reference.
+
+see how google works. hundreds of apps. it's really appname.google.com. though it's backend routing and traditional links rather than spa, but it's similar from the user's perspective.
 
 ---
