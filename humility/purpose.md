@@ -2873,4 +2873,28 @@ preferences, key values. flat.
 
 schema. or taxonomy.
 
+maybe just one taxonomy. schema may dictate type. like boolean. it doesnt dictate its value, such as switch or checkbox.
+
+maybe yaml for this. and an in memory object for the taxonomy.
+
+extension archi is of limitations. you desire out of box polish, first. and customization second. maybe you could actually just have builtin extensions, normal extensions.
+
+extensions are extensions. vimium sits inside its own settings page.
+
+---
+
+ia
+
+you can really go w html native forms and details summary. no css (or some css theme).
+
+css is powerful. but it works best when the structure fits it.
+
+nextcloud have apps on a regular nav. common choice in php stack.
+vscode has a two layer sidebar. productivity app. but maybe not mobile friendly. also a bit more mental overhead.
+notion embeds home, chat and mettings horizontally on sidebar, w text label after the current tab. great idea. memoh does the same.
+<!-- well, on memoh mobile, it has  -->
+
+consistency beats ux tricks. it's obviously awkward if you have the concept of apps and all apps declare a sidebar and a main page.
+
+---
 
