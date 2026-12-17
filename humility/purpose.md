@@ -2912,3 +2912,7 @@ it can make you worry if you go too far apart from default.
 i may have "refer to docs/coding,documenting when relevant" on contributing.
 
 ---
+
+i wonder if nextcloud is sth, really.
+
+it plays the eu game. 
