@@ -2946,4 +2946,9 @@ that's it?
 > 
 > self hosted, do one thing well
 
+maybe i should take this lesson.
+just feels it's just precisely bloated for eu. sec. privacy. management. it's not really feature rich.
+could be wrong
+<!-- > user sentiment -->
+
 ---
