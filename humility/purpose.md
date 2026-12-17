@@ -2953,5 +2953,6 @@ could be wrong <!-- > nextcloud user sentiment for individuals, compare w dedica
 but anyway, a useful reference.
 
 see how google works. hundreds of apps. it's really appname.google.com. though it's backend routing and traditional links rather than spa, but it's similar from the user's perspective.
+yes. on ia, it's just more comfortable and slightly less efficient w progressive disclosure. worth the tradeoff, maybe.
 
 ---
