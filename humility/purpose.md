@@ -2891,10 +2891,10 @@ css is powerful. but it works best when the structure fits it.
 
 nextcloud have apps on a regular nav. common choice in php stack.
 vscode has a two layer sidebar. productivity app. but maybe not mobile friendly. also a bit more mental overhead.
-notion embeds home, chat and mettings horizontally on sidebar, w text label after the current tab. great idea. memoh does the same.
-<!-- well, on memoh mobile, it has  -->
+notion embeds home, chat and mettings horizontally on sidebar, w text label after the current tab. great idea. memoh does the same. <!-- that's really contextual. on larger screen, it displays both regardless. it doesnt listen for resize. -->
+<!-- well, on memoh mobile, it has a different design, more akin to chatgpt mobile. a few rows of icon label nav on the top of sidebar. -->
+<!-- i dont quite get the mobile design of notion web. yeah, it prompts for dl notion app when you click the "notion ai" fab. so the web ui is irrelevant. -->
 
 consistency beats ux tricks. it's obviously awkward if you have the concept of apps and all apps declare a sidebar and a main page.
 
 ---
-
