@@ -49,10 +49,10 @@ int inf = LLONG_MAX;
   read(__VA_ARGS__);
 
 #define rseq(a, n) \
-  seq(a, n);          \
+  seq(a, n);       \
   read_seq(a, 1, n);
 #define riseq(n, a) \
-  ri(n);       \
+  ri(n);            \
   rseq(a, 1, n);
 
 #define read_seq(a, l, r) \
@@ -190,39 +190,105 @@ work 1 to i means
     a[j] = a[i - j + 1]
 
 
-  
+
 wow tle, no wonder it's yellow on luogu
 
 t in 10,
 sigma size in e6
+
+
+
+still one tle on hack.
+
+
+
+maybe it looks like
+
+llllllllllallllllllllllllllllllllll
+
+llllllllllaaaaaaaaaaaaaallllllllll
+
+maybe you check the first and the last non special char.
+
+
+
+notes from editorial
+
+a simpler approach is to check if the seq of non special char
+in the middle works
+and, if the prefix on the left works
+that's it
 
 */
 
 void solve() {
   rs(s);
 
-  reveach(i, s.size() - 1, 0){
+  int first_a_i = 0, last_a_i = 0;
+  each(i, 0, s.size() - 1) {
+    if (s[i] != 'l' && s[i] != 'q' && s[i] != 'b') {
+      first_a_i = i;
+      break;
+    }
+  }
+  reveach(i, s.size() - 1, 0) {
+    if (s[i] != 'l' && s[i] != 'q' && s[i] != 'b') {
+      last_a_i = i;
+      break;
+    }
+  }
+
+  reveach(i, s.size() - 1, 0) {
     // if works, yes
     bool ok = true;
-    each(j, 0, i){
-      if(s[j] != s[i - j]){
-        ok = false;
-        break;
+    if (s[first_a_i] != s[i - first_a_i] || s[last_a_i] != s[i - last_a_i]) {
+      ok = false;
+    } else {
+      each(j, 0, i) {
+        if (s[j] != s[i - j]) {
+          ok = false;
+          break;
+        }
       }
     }
-    if(ok){
+    if (ok) {
       prn("Yes");
       return;
     }
 
     // if not lqb, you could not trim any more
-    if(s[i] != 'l' && s[i] != 'q' && s[i] != 'b'){
+    if (s[i] != 'l' && s[i] != 'q' && s[i] != 'b') {
       break;
     }
   }
 
   prn("No");
 }
+// void solve() {
+//   rs(s);
+
+//   reveach(i, s.size() - 1, 0){
+//     // if works, yes
+//     bool ok = true;
+//     each(j, 0, i){
+//       if(s[j] != s[i - j]){
+//         ok = false;
+//         break;
+//       }
+//     }
+//     if(ok){
+//       prn("Yes");
+//       return;
+//     }
+
+//     // if not lqb, you could not trim any more
+//     if(s[i] != 'l' && s[i] != 'q' && s[i] != 'b'){
+//       break;
+//     }
+//   }
+
+//   prn("No");
+// }
 // void solve() {
 //   rs(s);
 

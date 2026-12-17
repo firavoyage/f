@@ -38,6 +38,11 @@ use `ctrl d` to sim eof in terminal.
 
 be aware of `i` or `v[i]`.
 
+17 dec 2026 b
+
+some repetitive cycling string can cause tle.
+try some heuristics to defeat them.
+
 # wonderings
 
 11 nov 2026 b
