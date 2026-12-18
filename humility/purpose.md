@@ -3161,7 +3161,10 @@ storage:
         id title ...
       chat
         (id).jsonl
+
 ```
+
+wait, what does user mean in chat index. sqlite fields are generally fixed to filter and sort.
 
 ---
 
@@ -3177,3 +3180,8 @@ just use a non builtin type.
 
 ---
 
+dont really expect them to write docs in lowercase.
+
+comfortable and easy it feels, though.
+
+---
