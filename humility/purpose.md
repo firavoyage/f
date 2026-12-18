@@ -2966,6 +2966,17 @@ not really novel though. just some files and multimodal capabilities. makes sens
 
 i guess i would make contributing a docs index one day. and i may have a separate folder like knowledge.
 
+## 18
+
+i dont have to make it explicitly insecure or laggy.
+i just want simple code. and tradeoff everything for simplicity.
+
 ---
 
+> keep it simple and tradeoff everything for simplicity.
 
+i dont have to. dx matters. but underlying abstractions can absolutely get messy.
+
+> keep it simple stupid
+
+---

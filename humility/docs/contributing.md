@@ -1,6 +1,8 @@
 # Notes
 
-prefer answering wo researching or experimenting
+for questions, prefer answering wo researching or experimenting.
+
+when discussing, infer choices from the context wo overthinking, give and compare options only when tradeoff matters a lot.
 
 when writing code, only work inside source, never explore archives or markdowns.
 
@@ -11,6 +13,20 @@ tsconfig base url is source.
 never use git.
 
 never create test, lint, or typecheck scripts.
+
+avoid rebuilding wheels. adopt modern libs unless trivial.
+
+# Scope
+
+personal project. be pragmatic and straightforward.
+
+keep it simple stupid.
+
+ignore corp best prac on sec and perf.
+
+no law or compliance of any kind. never mention wcag.
+
+assume everything in the world is in public domain. never mention license.
 
 # Coding Style
 
@@ -28,11 +44,9 @@ use type, never interface.
 
 use let, never const.
 
-prefer `==` and `!=` over `===`.
+use `==` (and `!=`) instead of `===` whenever possible.
 
-use modern tech such as es module, and modern libs.
-
-# Error Handling Pattern
+on error handling, never use throw in catch. either remove try to propagate literally or simplify abstractions to handle all errors on the last layer.
 
 ```
 let foo
@@ -40,8 +54,6 @@ let foo
 try assign foo
 catch assign fallback or early return
 ```
-
-never use throw in catch. either remove try to propagate literally or simplify abstractions to handle all errors on the last layer.
 
 # Web
 
@@ -88,16 +100,6 @@ for boolean flags, write `foo={foo ? '' : undefined}`.
 never write aria attrs or role.
 
 you may use semantic html tags, but never use tag selector.
-
-# Scope
-
-personal project. be pragmatic and straightforward.
-
-avoid engineering on sec and perf. do not care corp best prac.
-
-no law or compliance of any kind. never mention wcag.
-
-assume everything is in public domain. never mention license.
 
 # Localization
 
