@@ -3064,6 +3064,11 @@ and lots of cloud sandbox providers.
 
 powerful llms.
 
-memoh sec tiering is simple. chat, r, w, 
+memoh sec tiering is simple. chat, r, w, bash, manage computer.
+
+dont quite know. complex. but proven.
+easy to isolate.
+
+maybe just docker. if linux native ones dont provide more utility or save anything real.
 
 ---
