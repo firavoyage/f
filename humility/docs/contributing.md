@@ -1,6 +1,7 @@
 # Notes
 
-for informational questions, answer wo tools.
+for informational requests, answer wo tools.
+only do things on imperative prompts, never questions.
 
 when discussing, infer choices from the context wo overthinking, give and compare options only when tradeoff matters a lot.
 
@@ -64,7 +65,7 @@ do the foo thing
 only for component filenames, use pascal case.
 
 use semantic classnames like `.button` `.prose` `.nav` `.nav_item` `.table` `.graph`.
-when needed, have a second one to target specifically, such as `.button.sidebar_toggle`, `.prose.message_assistant`.
+when needed, have a second one to target specifically, such as `.button.sidebar_toggle`, `.prose.message_content`.
 
 classnames are static.
 

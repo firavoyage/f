@@ -3079,6 +3079,40 @@ would be quicker. not necessarily better.
 
 ---
 
+> for informational requests, answer wo tools.
+> only do things on imperative prompts, never questions.
+
+```
+The user is asking a question: "how to use sqlite". Per AGENTS.md: "for informational requests, answer wo tools."
+ and "only do things on imperative prompts, never questions."
+
+ So just answer without tools. But wait — context is a personal project using bun/node. They said never import
+ from bun, be node compatible. So sqlite usage should be node-compatible.
+
+ Just answer. Keep concise. Maybe check their project? No, informational, answer without tools.
+
+ Node has built-in node:sqlite in newer versions. Also better-sqlite3. Given "avoid rebuilding wheels. adopt
+ modern libs unless trivial."
+
+ Let me answer concisely with examples.
+```
+
+great it works (ds flash low)
+
+> for questions, prefer answering wo researching or experimenting.
+
+prev one doesnt
+
+```
+ The user asks "how to use sqlite". Informational request, prefer answering without researching. But context: this
+ is a project. Let me just answer concisely. Probably they want node-compatible usage. No bun imports allowed,
+ node compatible.
+
+ Let me check if there's existing sqlite usage in source.
+```
+
+---
+
 prototype.
 
 ```yaml
@@ -3106,14 +3140,40 @@ chat:
 
 backend:
   websocket
-  
+
+action:
+  create thread
+  append thread # jsonl
+
+jsonl event:
+  create thread
+    id title
+  update message
+
+message: as usual
+
+thread: as usual i guess
+
 storage:
   data
     chat
-      index.sqlite
+      chat_index.sqlite
         id title ...
-    
+      chat
+        (id).jsonl
 ```
+
+---
+
+pi
+
+```
+{"type":"custom","customType":"pi.bug-report",
+{"type":"custom","customType":"web-search-results"
+```
+
+doesnt feel it helpful.
+just use a non builtin type.
 
 ---
 
