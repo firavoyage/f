@@ -157,7 +157,7 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 
 // entry
 
-bool is_single_task = true;
+bool is_single_task = false;
 bool should_debug = true;
 
 signed main() {
@@ -178,10 +178,79 @@ signed main() {
 
 /*
 
+take all smaller ones first.
+(otherwise you can always rp larger w rem smaller ones)
+
+assume va < vb
+
+fill smaller backpack first.
+
+
+
+0 4 6
+3 4
+0 3 3 -> no space left for 4
+0 4 3*2 -> great
+
+you try to fill in as many larger one as possible.
+if not possible, you try to make space by moving to right.
+
+it's impossible to move to left
+
 
 
 */
 
+auto sum_seq(auto&& a, int l, int r) {
+  int sum = 0;
+  each(i, l, r) {
+    sum += a[i];
+  }
+
+  return sum;
+}
+
 void solve() {
+  rseq(capacity, 3)
   
+  ri(na, nb);
+  ri(va, vb);
+
+  sort(capacity, 1, 3);
+  if(va > vb){
+    swap(na, nb);
+    swap(va, vb);
+  }
+
+  // int count = 0;
+  seq(count, 3);
+
+  each(i, 1, 3){
+    int nfill = min(capacity[i] / va, na);
+    capacity[i] -= va * nfill;
+    count[i] += nfill;
+    na -= nfill;
+  }
+
+  reveach(i, 3, 1){
+    // make space by moving right
+    each(j, i + 1, 3){
+      int nmove = min(capacity[j] / va, count[i]);
+
+      count[i] -= nmove;
+      count[j] += nmove;
+      capacity[i] += nmove * va;
+      capacity[j] -= nmove * va;
+    }
+
+    // a bit awkward (should be counta, countb)
+    // but would work i guess
+    int nfill = min(capacity[i] / vb, nb);
+
+    capacity[i] -= nfill * vb;
+    count[i] += nfill;
+    nb -= nfill;
+  }
+
+  prn(sum_seq(count, 1, 3));
 }

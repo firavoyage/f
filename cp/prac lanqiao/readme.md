@@ -16,9 +16,13 @@ log e7 is instant, 4ms.
 
 ```cpp
 float tolerance = 0.00000000001;
+float tolerance = 0.0000000001;
 ```
 
 that's the only right tolerance. (ten zeros after float point)
+nine is fine.
+
+alternatively, consider thinking in int, and cancel out exponents.
 
 10 dec 2026 b
 
