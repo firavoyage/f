@@ -1,7 +1,6 @@
 # Notes
 
-for questions, prefer answering wo researching or experimenting.
-never change things for informational requests.
+for informational questions, answer wo tools.
 
 when discussing, infer choices from the context wo overthinking, give and compare options only when tradeoff matters a lot.
 

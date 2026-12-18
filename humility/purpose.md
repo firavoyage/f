@@ -3072,3 +3072,48 @@ easy to isolate.
 maybe just docker. if linux native ones dont provide more utility or save anything real.
 
 ---
+
+> prefer quick online search over local tools or reasoning.
+
+would be quicker. not necessarily better.
+
+---
+
+prototype.
+
+```yaml
+nav: chat.
+
+sidebar: threads.
+
+chat:
+  message id role
+    message prose
+      raw markdown
+    # message controls
+    #   message edit
+    #   more
+    #     message copy
+    #     message retry
+    #     message branch
+    #     message info/usage/timeago...
+  prompt
+    prompt field
+    prompt send
+    # prompt steer
+    # prompt queue
+    # prompt abort
+
+backend:
+  websocket
+  
+storage:
+  data
+    chat
+      index.sqlite
+        id title ...
+    
+```
+
+---
+
