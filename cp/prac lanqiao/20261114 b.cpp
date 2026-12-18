@@ -192,10 +192,82 @@ then it's o(n). unlikely.
 
 fastpass?
 
+3 1 2
+2 1 1
+1: 1 step, 1 better
+2: 1 step, 1 better
 
+2 1 3
+1 1 0
+1: 1 step 1 better
+
+idk, i wonder if it's sim
+
+
+
+yeah, wa, tle.
+
+upsolve.
+
+
+
+wait ive misread the problem.
+you can swap any two arbitrary...
+
+
+
+heuristics.
+you swap if doesnt work.
+you expect accidental optimal anyway.
 
 */
 
 void solve() {
-  
+  ri(n);
+
+  rseq(a, n);
+  seq(loc, n);
+  each(i, 1, n){
+    int v = a[i];
+    loc[v] = i;
+  }
+
+  int count = 0;
+  each(i, 1, n){
+    int v = a[i];
+
+    if(v != i){
+      int j = loc[v];
+      swap(loc[v], loc[a[j]]);
+      swap(a[i], a[j]);
+      count += 1;
+    }
+  }
+
+  prn(count);
 }
+// void solve() {
+//   ri(n);
+
+//   // v in 1, n
+//   // loc -> v
+//   rseq(a, n);
+//   // v -> location
+//   seq(loc, n);
+//   each(i, 1, n){
+//     loc[a[i]] = i;
+//   }
+//   // prn_seq(loc, 1, n);
+
+//   int count = 0;
+//   each(i, 1, n){
+//     while(loc[i] != i){
+//       int prev = a[loc[i] - 1];
+//       swap(a[loc[i]], a[loc[prev]]);
+//       swap(loc[i], loc[prev]);
+//       count += 1;
+//     }
+//   }
+
+//   prn(count);
+// }

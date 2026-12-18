@@ -73,6 +73,11 @@ the greedy approach
 
 some math insights?
 
+16 nov 2026 b
+
+read carefully.
+do not work at late night.
+
 14 dec 2026 a
 
 why does comb need mod inv?!
