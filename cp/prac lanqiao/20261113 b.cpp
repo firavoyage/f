@@ -199,58 +199,145 @@ it's impossible to move to left
 
 
 
+wa 35pt
+consistently less
+quite messy code isnt it
+
+maybe it's just incorrect
+(rather than impl wrong)
+
+it's not optimal to fill as many b as possible rtl
+
+4 4 6
+2*3 inf*4
+3 3 0 -> 3 3 4 -> .
+4 4 3*2 ideally
+
+i think it's more about rem delta than simple ltr rtl
+
+what about the idea
+to make it bigger whenever it can
+
+
+
+idk, rather upsolve
+it's yellow. im overthinking.
+
+what? complete search?
+
+t in 100, capacity in e9, v in e9, n in 1000
+
+
+
+you dont even apply any heuristics!
+(like, is it solvable for nfilla, nfillb)
+
+you iterate the na1 na2 na3
+
+n^2 (they say n^3, it's incorrect)
+
+and it's just e8 in total.
+
+deliberate constraints!
+
 */
 
-auto sum_seq(auto&& a, int l, int r) {
-  int sum = 0;
-  each(i, l, r) {
-    sum += a[i];
-  }
 
-  return sum;
-}
 
-void solve() {
-  rseq(capacity, 3)
+// auto sum_seq(auto&& a, int l, int r) {
+//   int sum = 0;
+//   each(i, l, r) {
+//     sum += a[i];
+//   }
+
+//   return sum;
+// }
+
+// void solve() {
+//   rseq(capacity, 3)
   
-  ri(na, nb);
-  ri(va, vb);
+//   ri(na, nb);
+//   ri(va, vb);
 
-  sort(capacity, 1, 3);
-  if(va > vb){
-    swap(na, nb);
-    swap(va, vb);
-  }
+//   sort(capacity, 1, 3);
+//   if(va > vb){
+//     swap(na, nb);
+//     swap(va, vb);
+//   }
 
-  // int count = 0;
-  seq(count, 3);
+//   // int count = 0;
+//   seq(count, 3);
 
-  each(i, 1, 3){
-    int nfill = min(capacity[i] / va, na);
-    capacity[i] -= va * nfill;
-    count[i] += nfill;
-    na -= nfill;
-  }
+//   each(i, 1, 3){
+//     int nfill = min(capacity[i] / va, na);
+//     capacity[i] -= va * nfill;
+//     count[i] += nfill;
+//     na -= nfill;
+//   }
 
-  reveach(i, 3, 1){
-    // make space by moving right
-    each(j, i + 1, 3){
-      int nmove = min(capacity[j] / va, count[i]);
+//   reveach(i, 3, 1){
+//     // make space by moving right
+//     each(j, i + 1, 3){
+//       int nmove = min(capacity[j] / va, count[i]);
 
-      count[i] -= nmove;
-      count[j] += nmove;
-      capacity[i] += nmove * va;
-      capacity[j] -= nmove * va;
-    }
+//       count[i] -= nmove;
+//       count[j] += nmove;
+//       capacity[i] += nmove * va;
+//       capacity[j] -= nmove * va;
+//     }
 
-    // a bit awkward (should be counta, countb)
-    // but would work i guess
-    int nfill = min(capacity[i] / vb, nb);
+//     // a bit awkward (should be counta, countb)
+//     // but would work i guess
+//     int nfill = min(capacity[i] / vb, nb);
 
-    capacity[i] -= nfill * vb;
-    count[i] += nfill;
-    nb -= nfill;
-  }
+//     capacity[i] -= nfill * vb;
+//     count[i] += nfill;
+//     nb -= nfill;
+//   }
 
-  prn(sum_seq(count, 1, 3));
-}
+//   prn(sum_seq(count, 1, 3));
+// }
+// void solve() {
+//   rseq(capacity, 3)
+  
+//   ri(na, nb);
+//   ri(va, vb);
+
+//   sort(capacity, 1, 3);
+//   if(va > vb){
+//     swap(na, nb);
+//     swap(va, vb);
+//   }
+
+//   // int count = 0;
+//   seq(count, 3);
+
+//   each(i, 1, 3){
+//     int nfill = min(capacity[i] / va, na);
+//     capacity[i] -= va * nfill;
+//     count[i] += nfill;
+//     na -= nfill;
+//   }
+
+//   reveach(i, 3, 1){
+//     // make space by moving right
+//     each(j, i + 1, 3){
+//       int nmove = min(capacity[j] / va, count[i]);
+
+//       count[i] -= nmove;
+//       count[j] += nmove;
+//       capacity[i] += nmove * va;
+//       capacity[j] -= nmove * va;
+//     }
+
+//     // a bit awkward (should be counta, countb)
+//     // but would work i guess
+//     int nfill = min(capacity[i] / vb, nb);
+
+//     capacity[i] -= nfill * vb;
+//     count[i] += nfill;
+//     nb -= nfill;
+//   }
+
+//   prn(sum_seq(count, 1, 3));
+// }

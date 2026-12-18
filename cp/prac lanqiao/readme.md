@@ -24,6 +24,12 @@ nine is fine.
 
 alternatively, consider thinking in int, and cancel out exponents.
 
+13 nov 2026 b
+
+read problem statement carefully. check constraints first.
+
+consider complete search.
+
 10 dec 2026 b
 
 take samples and find properties (e.g. stability)
