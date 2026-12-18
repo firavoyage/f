@@ -240,9 +240,119 @@ and it's just e8 in total.
 
 deliberate constraints!
 
+
+
+wait, tle?
+
+idk. i think they could tle on worst case anyway.
+
+yeah, still tle.
+
+i dont think they could bypass it via conditional early break.
+and yet i dont think e8 would fail.
+
+
+
+wait, it is n^2 to place two separators.
+but you dont have to take all 1000.
+
+
+
+it works?!
+via global allocation?
+
+#include<bits/stdc++.h>
+using namespace std;
+int t,bags[5],va,vb,a,b,ans=INT_MIN;
+signed main()
+{
+	cin>>t;
+	while(t--)
+	{
+		ans=INT_MIN;
+		cin>>bags[1]>>bags[2]>>bags[3]>>a>>b>>va>>vb;
+		for(int i=0;i<=a&&i*va<=bags[1];i++) 
+        	for(int j=0;j<=a-i&&j*va<=bags[2];j++) 
+        	    for(int k=0;k<=a-i-j&&k*va<=bags[3];k++) 
+        	        ans=max(ans,i+j+k+min(b,(bags[1]-i*va)/vb)+min(b-min(b,(bags[1]-i*va)/vb),(bags[2]-j*va)/vb)+min(b-min(b,(bags[1]-i*va)/vb)-min(b-min(b,(bags[1]-i*va)/vb),(bags[2]-j*va)/vb),(bags[3]-k*va)/vb));
+		cout<<ans<<'\n';
+	}
+	return 0;//完结撒花
+}
+
+and why int min? it's not even correct.
+well, it does run at least once on 0 0 0.
+so it accidentally fixes it.
+
+
+
+yeah, it should be a little greedy.
+and in 1s instead of 3.
+
 */
 
+void solve() {
+  ri(x, y, z);
 
+  ri(na, nb);
+
+  ri(va, vb);
+
+  int count = 0;
+
+  each(i, 0, na) {
+    if(va * i > x){
+      break;
+    }
+    each(j, 0, na - i) {
+      if(va * j > y){
+        break;
+      }
+      each(k, 0, na - i - j) {
+        if (va * k > z) {
+          break;
+        }
+
+        count = max(
+            i + j + k +
+                min((x - va * i) / vb + (y - va * j) / vb + (z - va * k) / vb,
+                    nb),
+            count);
+      }
+    }
+  }
+
+  prn(count);
+}
+// void solve() {
+//   // rseq(a, 3);
+//   // rseq(capacity, 3);
+//   ri(x, y, z);
+
+//   ri(na, nb);
+
+//   ri(va, vb);
+
+//   int count = 0;
+
+//   each(i, 0, na) {
+//     each(j, 0, na - i) {
+//       each(k, 0, na - i - j) {
+//         if (va * i > x || va * j > y || va * k > z) {
+//           continue;
+//         }
+
+//         count = max(
+//             i + j + k +
+//                 min((x - va * i) / vb + (y - va * j) / vb + (z - va * k) / vb,
+//                     nb),
+//             count);
+//       }
+//     }
+//   }
+
+//   prn(count);
+// }
 
 // auto sum_seq(auto&& a, int l, int r) {
 //   int sum = 0;
@@ -255,7 +365,7 @@ deliberate constraints!
 
 // void solve() {
 //   rseq(capacity, 3)
-  
+
 //   ri(na, nb);
 //   ri(va, vb);
 
@@ -299,7 +409,7 @@ deliberate constraints!
 // }
 // void solve() {
 //   rseq(capacity, 3)
-  
+
 //   ri(na, nb);
 //   ri(va, vb);
 
