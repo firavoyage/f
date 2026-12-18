@@ -266,28 +266,34 @@ using namespace std;
 int t,bags[5],va,vb,a,b,ans=INT_MIN;
 signed main()
 {
-	cin>>t;
-	while(t--)
-	{
-		ans=INT_MIN;
-		cin>>bags[1]>>bags[2]>>bags[3]>>a>>b>>va>>vb;
-		for(int i=0;i<=a&&i*va<=bags[1];i++) 
-        	for(int j=0;j<=a-i&&j*va<=bags[2];j++) 
-        	    for(int k=0;k<=a-i-j&&k*va<=bags[3];k++) 
-        	        ans=max(ans,i+j+k+min(b,(bags[1]-i*va)/vb)+min(b-min(b,(bags[1]-i*va)/vb),(bags[2]-j*va)/vb)+min(b-min(b,(bags[1]-i*va)/vb)-min(b-min(b,(bags[1]-i*va)/vb),(bags[2]-j*va)/vb),(bags[3]-k*va)/vb));
-		cout<<ans<<'\n';
-	}
-	return 0;//完结撒花
+    cin>>t;
+    while(t--)
+    {
+        ans=INT_MIN;
+        cin>>bags[1]>>bags[2]>>bags[3]>>a>>b>>va>>vb;
+        for(int i=0;i<=a&&i*va<=bags[1];i++)
+            for(int j=0;j<=a-i&&j*va<=bags[2];j++)
+                for(int k=0;k<=a-i-j&&k*va<=bags[3];k++)
+                    ans=max(ans,i+j+k+min(b,(bags[1]-i*va)/vb)+min(b-min(b,(bags[1]-i*va)/vb),(bags[2]-j*va)/vb)+min(b-min(b,(bags[1]-i*va)/vb)-min(b-min(b,(bags[1]-i*va)/vb),(bags[2]-j*va)/vb),(bags[3]-k*va)/vb));
+        cout<<ans<<'\n';
+    }
+    return 0;//完结撒花
 }
 
 and why int min? it's not even correct.
 well, it does run at least once on 0 0 0.
 so it accidentally fixes it.
 
-
+(well it really works, reaching 2.84s)
+constants are wicked.
 
 yeah, it should be a little greedy.
 and in 1s instead of 3.
+
+
+
+a solution uses dp and prefix sum
+but it's still o n^2
 
 */
 
@@ -298,32 +304,67 @@ void solve() {
 
   ri(va, vb);
 
+  if (va > vb) {
+    swap(na, nb);
+    swap(va, vb);
+  }
+
   int count = 0;
 
   each(i, 0, na) {
-    if(va * i > x){
+    if (va * i > x) {
       break;
     }
+    int nbx = (x - va * i) / vb;
     each(j, 0, na - i) {
-      if(va * j > y){
+      if (va * j > y) {
         break;
       }
-      each(k, 0, na - i - j) {
-        if (va * k > z) {
-          break;
-        }
+      int nby = (y - va * j) / vb;
 
-        count = max(
-            i + j + k +
-                min((x - va * i) / vb + (y - va * j) / vb + (z - va * k) / vb,
-                    nb),
-            count);
-      }
+      int k = min(z / va, na - i - j);
+      int nbz = (z - va * k) / vb;
+
+      count = max(i + j + k + min(nbx + nby + nbz, nb), count);
     }
   }
 
   prn(count);
 }
+// void solve() {
+//   ri(x, y, z);
+
+//   ri(na, nb);
+
+//   ri(va, vb);
+
+//   int count = 0;
+
+//   each(i, 0, na) {
+//     if(va * i > x){
+//       break;
+//     }
+//     each(j, 0, na - i) {
+//       if(va * j > y){
+//         break;
+//       }
+//       each(k, 0, na - i - j) {
+//         if (va * k > z) {
+//           break;
+//         }
+
+//         count = max(
+//             i + j + k +
+//                 min((x - va * i) / vb + (y - va * j) / vb + (z - va * k) /
+//                 vb,
+//                     nb),
+//             count);
+//       }
+//     }
+//   }
+
+//   prn(count);
+// }
 // void solve() {
 //   // rseq(a, 3);
 //   // rseq(capacity, 3);
@@ -344,7 +385,8 @@ void solve() {
 
 //         count = max(
 //             i + j + k +
-//                 min((x - va * i) / vb + (y - va * j) / vb + (z - va * k) / vb,
+//                 min((x - va * i) / vb + (y - va * j) / vb + (z - va * k) /
+//                 vb,
 //                     nb),
 //             count);
 //       }

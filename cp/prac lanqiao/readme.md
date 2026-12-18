@@ -69,6 +69,10 @@ the greedy approach
 
 (or the greedy proof)
 
+13 nov 2026 b
+
+some math insights?
+
 14 dec 2026 a
 
 why does comb need mod inv?!

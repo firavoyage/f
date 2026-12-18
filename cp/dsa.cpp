@@ -3,7 +3,8 @@ using namespace std;
 #define int long long
 #define float double
 
-int modulo = 1e9 + 7;
+int modulo = LLONG_MAX;
+// int modulo = 1e9 + 7;
 int nil = -1;
 int inf = LLONG_MAX;
 
@@ -11,11 +12,10 @@ int inf = LLONG_MAX;
 #define each(i, a, b) for (int i = a; i <= b; i += 1)
 #define reveach(i, b, a) for (int i = b; i >= a; i -= 1)
 
-#define vec(type, a, n) vector<type> a(n + 5)
-#define seq(a, n) vec(int, a, n)
+#define seq(a, n) vector<int> a(n + 5)
 #define dict unordered_map<int, int>
-#define max_queue priority_queue<int>
-#define min_queue priority_queue<int, vector<int>, greater<int>>
+#define maxq priority_queue<int>
+#define minq priority_queue<int, vector<int>, greater<int>>
 
 #define F(type, name)   \
   template <class... T> \
@@ -47,12 +47,12 @@ int inf = LLONG_MAX;
   char __VA_ARGS__; \
   read(__VA_ARGS__);
 
-#define rseq(a, l, r) \
-  seq(a, r);          \
-  read_seq(a, l, r);
+#define rseq(a, n) \
+  seq(a, n);       \
+  read_seq(a, 1, n);
 #define riseq(n, a) \
-  readint(n);       \
-  readseq(a, 1, n);
+  ri(n);            \
+  rseq(a, 1, n);
 
 #define read_seq(a, l, r) \
   each(i, l, r) {         \
@@ -108,7 +108,7 @@ F(int, min_) {
 
 F(int, max_) {
   int _ = -inf;
-  U(_ = (v < _) ? v : _);
+  U(_ = (v > _) ? v : _);
   return _;
 }
 #define max max_
@@ -126,7 +126,7 @@ auto min_seq(auto&& a, int l, int r) {
 auto max_seq(auto&& a, int l, int r) {
   auto _ = a[l];
   each(i, l, r) {
-    if (a[i] < _) {
+    if (a[i] > _) {
       _ = a[i];
     }
   }
@@ -137,7 +137,23 @@ void solve();
 
 // iterables
 
-#define sort(a, l, r) sort(a.begin() + (l), a.begin() + (r) + 1);
+auto sort_arr(auto&& a, auto l, auto r) {
+  sort((a) + (l), (a) + (r) + 1);
+}
+
+auto sort_arr(auto&& a, auto l, auto r, auto cmp) {
+  sort((a) + (l), (a) + (r) + 1, cmp);
+}
+
+auto sort_vec(auto&& a, auto l, auto r) {
+  sort(a.begin() + (l), a.begin() + (r) + 1);
+}
+
+auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
+  sort(a.begin() + (l), a.begin() + (r) + 1, cmp);
+}
+
+#define sort sort_vec
 
 // entry
 
@@ -166,7 +182,9 @@ signed main() {
 
 */
 
-void solve() {}
+void solve() {
+  
+}
 
 // Debug
 
@@ -322,7 +340,7 @@ int perm(int n, int r, int mod = modulo) {
 // Iterables
 
 auto top(int k, auto&&... v) {
-  max_queue a;
+  maxq a;
   (a.push(v), ...);
 
   seq(result, k);
