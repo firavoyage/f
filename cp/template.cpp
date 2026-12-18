@@ -12,8 +12,7 @@ int inf = LLONG_MAX;
 #define each(i, a, b) for (int i = a; i <= b; i += 1)
 #define reveach(i, b, a) for (int i = b; i >= a; i -= 1)
 
-#define vec(type, a, n) vector<type> a(n + 5)
-#define seq(a, n) vec(int, a, n)
+#define seq(a, n) vector<int> a(n + 5)
 #define dict unordered_map<int, int>
 #define maxq priority_queue<int>
 #define minq priority_queue<int, vector<int>, greater<int>>
@@ -49,10 +48,10 @@ int inf = LLONG_MAX;
   read(__VA_ARGS__);
 
 #define rseq(a, n) \
-  seq(a, n);          \
+  seq(a, n);       \
   read_seq(a, 1, n);
 #define riseq(n, a) \
-  ri(n);       \
+  ri(n);            \
   rseq(a, 1, n);
 
 #define read_seq(a, l, r) \

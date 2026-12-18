@@ -621,5 +621,6 @@ weird.
 
 how do you define or init vector of type vector?
 
----
+also, the syntax (`v a(n+5)` or `i a[n+5]`) is inconsistent.
 
+---
