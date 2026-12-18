@@ -2967,3 +2967,5 @@ not really novel though. just some files and multimodal capabilities. makes sens
 i guess i would make contributing a docs index one day. and i may have a separate folder like knowledge.
 
 ---
+
+
