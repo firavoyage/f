@@ -3185,3 +3185,11 @@ dont really expect them to write docs in lowercase.
 comfortable and easy it feels, though.
 
 ---
+
+primarily support or now.
+
+maybe json for index. not really.
+sqlite is easy.
+
+---
+
