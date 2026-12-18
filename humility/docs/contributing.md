@@ -61,53 +61,22 @@ do the foo thing
 
 # Web
 
-for component filenames specifically, use pascal case.
+only for component filenames, use pascal case.
 
-use semantic class names.
+use semantic classnames like `.button` `.prose` `.nav` `.nav_item` `.table` `.graph`.
+when needed, have a second one to target specifically, such as `.button.sidebar_toggle`, `.prose.message_assistant`.
 
-```
-.app
-  .sidebar
-    .button.sidebar_toggle
-    .nav
-      .nav_asdf
-    .items.scroll
-  .page.scroll
-    .page_article.prose
-      .page_foo
-        .graph
-```
-
-only separate functions for reuse, not for cleanness. you can define components wo hooks inside `App` closure.
-
-```
-global states
-
-controls # user actions, not just state transitions
-
-App
-  take global states
-
-  compute derived states if any
-
-  use effects
-
-  reused jsx patterns of no hooks if any
-
-  return jsx
-```
+classnames are static.
 
 for custom attrs, no `data-` prefix even if conflicting.
 for boolean, write `foo={foo ? '' : null}`.
 
 never write aria attrs.
 
-you may use semantic html tags, but never use tag selector.
-
 # Localization
 
 `import { text } from 'utility/text'; text('search_files')`
 
-take default lang (en) on `source/localization/`. if non existent, fallback to console.warn and exact input.
+take current lang (default to `en.json`) on `source/localization/`.
 
 never support other langs during active dev.
