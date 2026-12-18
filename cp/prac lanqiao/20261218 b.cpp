@@ -179,7 +179,7 @@ signed main() {
 
 /*
 
-n in e5, 1 <= y <= x <= 1000
+n in e5, 1 <= cost <= req <= 1000
 
 sort and greedy?
 
@@ -194,7 +194,40 @@ take 7, you need at least 11.
 10 first -> 10
 7 first -> 15
 
-by value?
+by cost?
+7 1
+10 5
+
+10 1
+7 5
+y maybe
+
+3 1
+10 5
+3 first -> 11
+10 first -> 10
+not really
+
+to take,
+you need max(req, cost + take next)
+
+
+
+e5 implies a simple sort. maybe delta.
+10 5 = 5
+7 1 = 6 f
+
+10 1 = 9 f
+7 5 = 2
+
+3 1 = 2
+10 5 = 5 f
+
+y, max delta?
+
+min
+max req a, cost a + max (req b, cost b)
+
 
 
 */
