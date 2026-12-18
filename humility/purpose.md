@@ -2980,3 +2980,17 @@ i dont have to. dx matters. but underlying abstractions can absolutely get messy
 > keep it simple stupid
 
 ---
+
+> on error handling, only catch on last layer (never rethrow), and avoid nesting.
+
+maybe it's flawed under the hood, and some errors are not errors for you, so you conditionally rethrow anyway.
+
+---
+
+you can use data attrs. it's argubly ugly. it's not wrong. and it's consistent and explicit.
+
+but it really doesnt conflict.
+
+some html tags could not be arbitrary so rather separate styling and behavior.
+
+---

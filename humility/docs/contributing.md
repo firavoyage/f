@@ -14,7 +14,9 @@ never use git.
 
 never create test, lint, or typecheck scripts.
 
-avoid rebuilding wheels. adopt modern libs unless trivial.
+never import from bun. be node compatible.
+
+avoid rebuilding wheels. adopt modern libs unless trivial. copy common approaches rather than inventing.
 
 # Scope
 
@@ -46,32 +48,34 @@ use let, never const.
 
 use `==` (and `!=`) instead of `===` whenever possible.
 
-on error handling, never use throw in catch. either remove try to propagate literally or simplify abstractions to handle all errors on the last layer.
+on errors, only handle on last layer and avoid nesting.
 
 ```
 let foo
 
 try assign foo
 catch assign fallback or early return
+
+do the foo thing
 ```
 
 # Web
 
 for component filenames specifically, use pascal case.
 
-use semantic classes and sometimes util classes.
+use semantic class names.
 
 ```
 .app
   .sidebar
-    .sidebar_toggle.button # take button style
+    .button.sidebar_toggle
     .nav
       .nav_asdf
-    .items.scroll # take scroll style
+    .items.scroll
   .page.scroll
-    .page_article.prose # take prose style
-      .page_foo # not .page_article_foo, take their semantic meaning regardless of dom nesting
-        .graph # see as a component (instead of .page_graph) when fits
+    .page_article.prose
+      .page_foo
+        .graph
 ```
 
 only separate functions for reuse, not for cleanness. you can define components wo hooks inside `App` closure.
@@ -93,11 +97,10 @@ App
   return jsx
 ```
 
-for custom attrs, write `foo` instead of `data-foo`.
+for custom attrs, no `data-` prefix even if conflicting.
+for boolean, write `foo={foo ? '' : null}`.
 
-for boolean flags, write `foo={foo ? '' : undefined}`.
-
-never write aria attrs or role.
+never write aria attrs.
 
 you may use semantic html tags, but never use tag selector.
 
