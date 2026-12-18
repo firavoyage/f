@@ -225,13 +225,81 @@ e5 implies a simple sort. maybe delta.
 
 y, max delta?
 
-min
 max req a, cost a + max (req b, cost b)
+= max req a, cost a + req b
+
+min
+max req a, cost a + req b
+max req b, cost b + req a
+=
+min
+max c a + d a, c a + c b + d b
+max c b + d b, c b + c a + d a
+=
+min
+max c a + d a, c a + c b + d b
+max c b + d b, c a + c b + d a
+
+when da >= db
+=
+min
+max c a + d a, c a + c b + d b
+c a + c b + d a
+=
+max c a + d a, c a + c b + d b
+
+that's it.
+
+for three or more, it's just higher cb.
+but it's irrelevant.
+
+so we have the order.
+
+res = max 
+  ra
+  ca + max 
+    rb
+    cb + max
+      rc
+      ...
+
+we may go rtl
+every step, we take max ri, ri + res[i + 1]
+where res[n + 1] = 0
+
+
+
+我们先来考虑第一个问题：假设任务次序已经确认，该如何求解所需的最小能量？
+
+很明显，假设能量 x 可以完成所有任务，那么能量大于 x 时一定可以。假设能量 y 不能完成所有任务，那么小于 x 时一定也不可以。举有单调性，可以使用二分求解。
+
+insane
 
 
 
 */
 
+struct item {
+  int r;
+  int c;
+};
+
 void solve() {
-  
+  ri(n);
+
+  vector<item> a(n + 5);
+  each(i, 1, n){
+    read(a[i].r, a[i].c);
+  }
+
+  sort(a, 1, n, [&](item a, item b){
+    return a.r - a.c > b.r - b.c;
+  });
+
+  seq(result, n);
+  reveach(i, n, 1){
+    result[i] = max(a[i].r, a[i].c + result[i + 1]);
+  }
+
+  prn(result[1]);
 }

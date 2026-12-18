@@ -611,5 +611,15 @@ while vec doesnt.
 
 but anyway.
 
+## 18
+
+```cpp
+#define vec(type, a, n) vector<type> a(n + 5)
+```
+
+weird.
+
+how do you define or init vector of type vector?
+
 ---
 
