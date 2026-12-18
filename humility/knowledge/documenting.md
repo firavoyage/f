@@ -1,5 +1,5 @@
 # Docs
 
-no citation
+avoid random names.
 
-never read other docs
+never read other docs.
