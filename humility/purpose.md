@@ -3193,3 +3193,17 @@ sqlite is easy.
 
 ---
 
+i dont quite know what team means.
+or owner.
+
+i think it's either private or public.
+
+and about unlisted, you should be able to share chat index first.
+
+is it in scope?
+
+and, really, on ux, you may have like "save to my chats".
+
+i can migrate db later. with ease.
+
+---
