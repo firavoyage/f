@@ -3006,3 +3006,8 @@ it's easy if you trust though.
 
 ---
 
+thread status, per thread arbitrary storage
+
+steering, queueing.
+
+---
