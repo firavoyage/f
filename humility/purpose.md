@@ -2997,4 +2997,12 @@ some html tags could not be arbitrary so rather separate styling and behavior.
 
 privacy is messy.
 
+granular control. share, but readonly/branchable/editable. share, but only up to current.
+
+generally you prefer convenience over isolation. reflected on fs.
+
+and interesting, is file collab in scope?
+it's easy if you trust though.
+
+---
 
