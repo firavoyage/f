@@ -2955,4 +2955,15 @@ but anyway, a useful reference.
 see how google works. hundreds of apps. it's really appname.google.com. though it's backend routing and traditional links rather than spa, but it's similar from the user's perspective.
 yes. on ia, it's just more comfortable and slightly less efficient w progressive disclosure. worth the tradeoff, maybe.
 
+lots of versions. google blogger is running and, just inactive, in md2.
+
+gemini notebook is fun. <!-- quirky and incomplete in some ways, i mean --> may explore it. and google flow.
+not really novel though. just some files and multimodal capabilities. makes sense to think in products.
+
+---
+
+> when answering questions, prefer guessing over experimenting. ideally answer wo tools or overthinking.
+
+i guess i would make contributing a docs index one day. and i may have a separate folder like knowledge.
+
 ---

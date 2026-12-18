@@ -2,7 +2,7 @@ preferences
 
 preferences, key values. flat.
 
-schema. or taxonomy.
+taxonomy. layers. key, and how it's rendered.
 
 
 
