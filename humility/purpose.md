@@ -3006,8 +3006,64 @@ it's easy if you trust though.
 
 ---
 
+management
+
+root (server admin) > user (team owner > team member) > guest
+
+you may restrict tools and certain actions, and fix certain settings.
+
+root may restrict root level bash and control fs access.
+root may provide some llm api w usage limits.
+ofc others could not see the raw env.
+
+guest may read shared threads in a dedicated readonly mode.
+no "up to current" restriction. that's weird (that's human). export or share branch instead.
+
+---
+
 thread status, per thread arbitrary storage
 
-steering, queueing.
+steering, queueing. is active. draft by user.
+
+steer and queue are listeners.
+
+steer appends all messages on finish tool or finish generation.
+just append. no weird role constraints. just concat on build context.
+
+queue popups and appends one on finish loop.
+
+---
+
+url params.
+
+you can do a lot via url params.
+
+~~you can auto send a prompt.~~
+well, insecure it looks. and maybe you could just make it browser new tab.
+fine to have an extension for this.
+
+you can define the server.
+for gh pages host, you may hardcode the default one to your vps.
+like via base64 data script.
+
+---
+
+sec
+
+razako just uses docker by default.
+maybe that's the answer.
+
+functionality comes first!
+
+well, it really takes a lot of solutions.
+docker by default for self hosted.
+apple container on apple.
+
+gvisor for public facing.
+and lots of cloud sandbox providers.
+
+powerful llms.
+
+memoh sec tiering is simple. chat, r, w, 
 
 ---
