@@ -187,6 +187,38 @@ a[i] * 2^n
 n in 2e5, v in 2^32 (int?)
 y, less than int
 
+
+
+wa 55pt
+consistently less than expected
+
+
+
+wtf, 80pt after tolerance toggle.
+
+
+now more than expected.
+tolerance is tricky!
+
+interesting.
+
+
+
+editorial
+
+no one thinks of log trick!
+
+well some do
+
+sum+=ceil(log2(1.*a[i-1]/a[i]));
+
+wtf
+
+
+
+but anyway they have to maintain
+the op count
+
 */
 
 #define ln log
@@ -195,6 +227,8 @@ void solve() {
   // info(log(2.7));
 
   // info(to_string(pow(2, 32) / 2), INT_MAX);
+
+  // info(to_string(ln(2147483647)), to_string(ln(2147483648)));
 
   ri(n);
   vector<double> a(n + 5);
@@ -205,5 +239,144 @@ void solve() {
     a[i] = ln(x);
   }
 
-  
+  float ln2 = ln(2);
+  int count = 0;
+
+  float tolerance = 0.00000000001;
+  // float tolerance = 0.000000000001;
+  // float tolerance = 0.000000001;
+
+  each(i, 2, n){
+    float prev = a[i - 1];
+    float v = a[i];
+    
+    if(v < prev){
+      each(j, max((prev - v) / ln2 - 5, 0), (prev - v) / ln2 + 5){
+        if(v + j * ln2 >= prev - tolerance){
+          count += j;
+          a[i] = v + j * ln2;
+          break;
+        }
+      }
+    }
+  }
+
+  prn(count);
 }
+// void solve() {
+//   // info(log(2.7));
+
+//   // info(to_string(pow(2, 32) / 2), INT_MAX);
+
+//   // info(to_string(ln(2147483647)), to_string(ln(2147483648)));
+
+//   ri(n);
+//   vector<double> a(n + 5);
+  
+//   each(i, 1, n){
+//     ri(x);
+
+//     a[i] = ln(x);
+//   }
+
+//   float ln2 = ln(2);
+//   int count = 0;
+
+//   float tolerance = 0;
+
+//   each(i, 2, n){
+//     float prev = a[i - 1];
+//     float v = a[i];
+    
+//     if(v < prev){
+//       each(j, max((prev - v) / ln2 - 5, 0), (prev - v) / ln2 + 5){
+//         if(v + j * ln2 >= prev - tolerance){
+//           count += j;
+//           a[i] = v + j * ln2;
+//           break;
+//         }
+//       }
+//     }
+//   }
+
+//   prn(count);
+// }
+// void solve() {
+//   // info(log(2.7));
+
+//   // info(to_string(pow(2, 32) / 2), INT_MAX);
+
+//   // info(to_string(ln(2147483647)), to_string(ln(2147483648)));
+
+//   ri(n);
+//   vector<double> a(n + 5);
+  
+//   each(i, 1, n){
+//     ri(x);
+
+//     a[i] = ln(x);
+//   }
+
+//   float ln2 = ln(2);
+//   int count = 0;
+
+//   // way more than ln2
+//   float tolerance = 0.000001;
+//   // float tolerance = 0.001;
+
+//   each(i, 2, n){
+//     float prev = a[i - 1];
+//     float v = a[i];
+    
+//     if(v < prev){
+//       each(j, max((prev - v) / ln2 - 5, 0), (prev - v) / ln2 + 5){
+//         if(v + j * ln2 >= prev - tolerance){
+//           count += j;
+//           a[i] = v + j * ln2;
+//           break;
+//         }
+//       }
+//     }
+//   }
+
+//   prn(count);
+// }
+// void solve() {
+//   // info(log(2.7));
+
+//   // info(to_string(pow(2, 32) / 2), INT_MAX);
+
+//   // info(to_string(ln(2147483647)), to_string(ln(2147483648)));
+
+//   ri(n);
+//   vector<double> a(n + 5);
+  
+//   each(i, 1, n){
+//     ri(x);
+
+//     a[i] = ln(x);
+//   }
+
+//   float ln2 = ln(2);
+//   int count = 0;
+
+//   // way more than ln2
+//   float tolerance = 0.001;
+
+//   each(i, 2, n){
+//     float prev = a[i - 1];
+//     float v = a[i];
+    
+//     if(v < prev){
+//       each(j, max((prev - v) / ln2 - 5, 0), (prev - v) / ln2 + 5){
+//         if(v + j * ln2 >= prev - tolerance){
+//           count += j;
+//           a[i] = v + j * ln2;
+//           break;
+//         }
+//       }
+//     }
+//   }
+
+//   prn(count);
+// }

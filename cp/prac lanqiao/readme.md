@@ -12,6 +12,14 @@ nlogn on e7 takes less than 50ms.
 
 log e7 is instant, 4ms.
 
+13 nov 2026 a
+
+```cpp
+float tolerance = 0.00000000001;
+```
+
+that's the only right tolerance. (ten zeros after float point)
+
 10 dec 2026 b
 
 take samples and find properties (e.g. stability)
