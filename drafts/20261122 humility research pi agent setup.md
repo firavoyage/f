@@ -3342,3 +3342,136 @@ Apr 27, 2026 — Create a shim for Bun and place it in $HOME/.local/bin/bun-as-n
 
 Show all
 
+# how to scroll on pi agent tui wo mouse
+
+9:24 PM
+
+### how to scroll on pi agent tui wo mouse
+
+To scroll in the Pi coding agent TUI without a mouse,  \[Highlight start\] use **`PageUp` / `PageDown`** in fullscreen mode (the default in Pi 1.0+), or use your **terminal's native scrollback shortcuts** in regular mode \[Highlight end\] . [](https://docs.pi.dev/latest/keybindings)
+
+#### 1\. Fullscreen Mode (Default in Pi 1.0+)
+
+In fullscreen mode, Pi manages its own viewport and supports built-in keyboard shortcuts: 
+
+* **Scroll by page.** `PageUp` / `PageDown`
+* **Jump to top or bottom.** `Ctrl+Home` / `Ctrl+End`
+* **Jump between prompts.** `Ctrl+Shift+Up` / `Ctrl+Shift+Down` (`Ctrl+Up` / `Ctrl+Down` on Windows and WSL)
+* **Search the transcript.** `Ctrl+Shift+F` (`Ctrl+F` on Windows and WSL)
+
+**Custom half-page or line scrolling:**  
+Pi also includes unbound actions for finer scrolling. You can bind them in `~/.pi/agent/keybindings.json`: [](https://github.com/earendil-works/pi/issues/7735)
+
+json
+
+```
+{
+  "tui.altScreen.halfPageUp": "ctrl+u",
+  "tui.altScreen.halfPageDown": "ctrl+d",
+  "tui.altScreen.lineUp": "alt+up",
+  "tui.altScreen.lineDown": "alt+down"
+}
+
+```
+
+
+
+_(You can check all active bindings in your session anytime by running `/hotkeys`.)_ [](https://docs.pi.dev/latest/usage)
+
+---
+
+#### 2\. Regular Mode (or Older Pi Versions)
+
+If you run Pi with `--tui-mode regular` (or `"tuiMode": "regular"` in `~/.pi/agent/settings.json`), Pi writes directly to your terminal's native scrollback instead of capturing scroll keys. Scroll using your terminal emulator or multiplexer shortcuts: [](https://github.com/can1357/oh-my-pi/issues/3441)
+
+* **macOS terminals (iTerm2,** [Terminal.app](http://Terminal.app)**).** `Cmd+Up` / `Cmd+Down` or `Cmd+PageUp` / `Cmd+PageDown`
+* **Linux terminals (GNOME Terminal, Konsole, Alacritty).** `Shift+PageUp` / `Shift+PageDown` or `Shift+Up` / `Shift+Down`
+* **Windows Terminal.** `Ctrl+Shift+Up` / `Ctrl+Shift+Down` or `Ctrl+Shift+PageUp` / `Ctrl+Shift+PageDown`
+* **tmux.** Press your tmux prefix + `[` to enter copy mode, then navigate with arrow keys, `PageUp`/`PageDown`, or `Ctrl+U`/`Ctrl+D`.
+
+_(Note: If you are using the `oh-my-pi` fork in regular mode, you can press `PageUp` while the input editor is empty to open its built-in keyboard-scrollable transcript browser.)_ 
+
+If those shortcuts aren't working for you, let me know:
+
+* Your **operating system** and **terminal emulator** (e.g., iTerm2, Kitty, Windows Terminal)
+* Whether you are running inside **tmux** or **screen**
+* Your **Pi version** or if you're using a fork like **oh-my-pi**
+
+I can help you troubleshoot key interception or set up custom bindings.
+
++2
+
+* [](https://docs.pi.dev/latest/keybindings)  
+Pi Agent  
+Keybindings Reference - Pi Documentation  
+Scroll up by page. Scroll the transcript up by one page … ctrl+up only on Windows and WSL) Scroll to the beginning of the transcri...
+* [](https://github.com/earendil-works/pi/issues/7735)  
+GitHub  
+feat(tui): half-page scroll keybindings for fullscreen transcript #7735  
+Binding (default) New keybinding ids for half-page up/down. User-configurable via \~/.pi/agent/keybindings.json \* Existing full-pag...
+* [](https://github.com/can1357/oh-my-pi/issues/3441)  
+GitHub  
+Scrolling the chat · Issue #3441 · can1357/oh-my-pi - GitHub  
+Scroll using your terminal's own keys: - iTerm2 / Cmd+Up / Cmd+Down , Cmd+PageUp / Cmd+PageDown , or two-finger scroll. Windows Te...
+
+Show all
+
+## bind like vimium
+
+bind like vimium
+
+9:25 PM
+
+### bind like vimium
+
+To get Vimium-style scrolling in Pi without breaking text input,  \[Highlight start\] map your scroll actions to **`Ctrl` or `Alt` \+ Vim keys** in \[Highlight end\] `~/.pi/agent/keybindings.json`. Because Pi's input box is always focused for typing prompts, plain letter keys (`j`, `k`, `d`, `u`, `gg`, `G`) cannot be bound directly without blocking normal typing—modifier keys give you the closest equivalent. [](https://docs.pi.dev/latest/keybindings)
+
+#### Recommended `~/.pi/agent/keybindings.json`
+
+Create or update `~/.pi/agent/keybindings.json` with the following configuration: 
+
+json
+
+```
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "tui.altScreen.halfPageDown": "ctrl+d",
+  "tui.altScreen.halfPageUp": "ctrl+u",
+  "tui.altScreen.lineDown": ["ctrl+j", "alt+j"],
+  "tui.altScreen.lineUp": ["ctrl+k", "alt+k"],
+  "tui.altScreen.top": ["ctrl+home", "alt+g"],
+  "tui.altScreen.bottom": ["ctrl+end", "alt+shift+g"],
+  "tui.editor.deleteCharForward": ["delete", "shift+delete"],
+  "tui.editor.deleteToLineStart": "alt+u",
+  "tui.editor.deleteToLineEnd": "alt+k"
+}
+
+```
+
+
+
+#### What This Changes
+
+* **Half-page scrolling (`Ctrl+D` / `Ctrl+U`).** Mirrors Vimium's `d` and `u` half-page jumps. This unbinds Pi's default Emacs-style editor shortcuts (`ctrl+d` for delete-forward and `ctrl+u` for delete-to-line-start) and moves them to `alt+u` so they don't conflict.
+* **Line-by-line scrolling (`Ctrl+J` / `Ctrl+K` or `Alt+J` / `Alt+K`).** Mirrors Vimium's `j` and `k` smooth scrolling. Note that `ctrl+j` may act as `Enter` in some terminals (since `Ctrl+J` sends a newline byte `0x0A`), so `alt+j` / `alt+k` are included as reliable backups.
+* **Jump to top/bottom (`Alt+G` / `Alt+Shift+G`).** Mirrors Vimium's `gg` and `G` while keeping `Ctrl+Home` and `Ctrl+End` active.
+
+_(Note: After saving the file, run `/reload` inside Pi to apply the new bindings immediately, or check `/hotkeys` to verify there are no conflicts.)_ [](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md)
+
+Would you also like to:
+
+* Rebind **transcript search** (Vimium's `/`) or **prompt jumping** to match Vim keys?
+* Troubleshoot if **Alt** or **Ctrl** keys aren't passing through your terminal emulator?
+
+* [](https://docs.pi.dev/latest/keybindings)  
+Pi Agent  
+Keybindings Reference - Pi Documentation  
+SDK Pi exposes named actions, such as app. Run /hotkeys to see the active shortcuts for the main editor and application. Scroll up...
+* [](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md)  
+GitHub  
+pi/packages/coding-agent/docs/configuration.md at main - GitHub  
+Configuration Pi supports user-level and project configuration. Run /reload after manually changing settings, keybindings, instruc...
+* [](https://pi.dev/packages/pi-vim)  
+Pi.dev  
+pi-vim · Packages  
+... Normal mode → pass to Pi (aborts the agent under default Pi keybindings). Enter, Submit the prompt through Pi from idle Normal...
