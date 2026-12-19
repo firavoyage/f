@@ -245,9 +245,27 @@ void solve() {
   int start = atmost(bisearch(a, 1, nmine, -1) + 1, nmine);
 
   int result = 0;
-  reveach(i, start, 1){
-    int lv = a[i];
+  reveach(l, start, 1){
+    int lv = a[l];
 
-    if(abs(lv) ? i)
+    if(abs(lv) > nstep){
+      continue;
+    }
+
+    int r;
+    if(lv >= 0){
+      r = bisearch(a, 1, nmine, nstep);
+    } else {
+      int v = abs(lv);
+      r = max(
+        bisearch(a, 1, nmine, nstep - 2 * v),
+        bisearch(a, 1, nmine, (nstep - v) / 2)
+      );
+      assert(r >= l);
+    }
+
+    result = max(r - l + 1, result);
   }
+
+  prn(result);
 }
