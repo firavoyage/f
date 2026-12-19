@@ -3206,4 +3206,19 @@ and, really, on ux, you may have like "save to my chats".
 
 i can migrate db later. with ease.
 
+## 19
+
+db
+
+you index by id.
+you sort by title, maybe folder, and time.
+you filter by user, team, whatever.
+within a chat you check its info.
+
+generally, filter is trivial. a list of id.
+that is you may store it separately.
+and there are infinite ways of it on ux. like favlist, sec privacy, management, arbitrary overlapping taxonomy, whatever.
+
 ---
+
+
