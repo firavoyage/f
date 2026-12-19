@@ -3246,3 +3246,7 @@ and automate when you feel like it.
 
 ---
 
+env? nothing.
+unless you wanna make it write only.
+
+---

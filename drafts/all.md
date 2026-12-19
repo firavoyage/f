@@ -1333,6 +1333,7 @@ humility:
 - ssh config
 - have tg userbot tdl
 - debian xfce remote control setup
+- agentic coding prd design doc spec
 
 legacy:
 
