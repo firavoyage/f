@@ -6,7 +6,7 @@
 """Write metadata.csv for the files under a folder.
 
 Usage:
-    uv run metadata/metadata.py <folder>
+    uv run metadata/legacy/metadata.py <folder>
 
 Writes (overwriting) <folder>/metadata.csv with columns:
 

@@ -1,7 +1,7 @@
 # Notes
 
 for informational requests, answer wo tools.
-only do things on imperative prompts, never questions.
+only do things on imperative instructions, never questions.
 
 when discussing, infer choices from the context wo overthinking, give and compare options only when tradeoff matters a lot.
 
