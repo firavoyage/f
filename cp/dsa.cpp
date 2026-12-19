@@ -310,6 +310,15 @@ auto digit_sum(int n) {
   return sum;
 }
 
+int digit_count(int n){
+  return ceil(logab(n + 1, 10));
+}
+
+bool is_square(int n){
+  int l = floor(sqrt(n)), r = ceil(sqrt(n));
+  return l * l == n || r * r == n;
+}
+
 // Combinatorics
 
 int comb(int n, int r, int mod = modulo) {

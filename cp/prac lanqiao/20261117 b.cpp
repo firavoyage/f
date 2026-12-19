@@ -249,7 +249,24 @@ void solve() {
   // prn_seq(a, 0, a.size() - 1);
 
   ri(a, b);
-  each(i, a, b){
-    
+  each(_, floor(sqrt(a)), ceil(sqrt(b))){
+    int i = _ * _;
+    int n = digit_count(i);
+    each(nr, 1, n - 1){
+      int _ = pow(10, nr);
+      int l = i / _;
+      int r = i % _;
+      // int r = i % pow(10, nr); // idk
+
+      if(l == 0 || r == 0){
+        continue;
+      }
+
+      if(is_square(l) && is_square(r)){
+        prn(i);
+        break;
+      }
+    }
   }
+
 }
