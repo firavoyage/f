@@ -3238,3 +3238,11 @@ no need to make it pi compatible. could import/export this way.
 pi is elegant. it's not really intuitive approach i would take and it considers irrelevant stuff.
 
 ---
+
+it is deviated but i guess they would get it.
+
+anyway just make progress
+and automate when you feel like it.
+
+---
+
