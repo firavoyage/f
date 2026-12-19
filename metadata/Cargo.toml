@@ -1,0 +1,15 @@
+[package]
+name = "metadata"
+version = "0.1.0"
+edition = "2021"
+description = "Write metadata.csv (path, btime, mtime, atime, ctime) for the files under a folder"
+
+[dependencies]
+# ripgrep's own walker: exact `rg --files` semantics (.gitignore, nested
+# ignores, hidden files, global excludes), in-process.
+ignore = "0.4"
+csv = "1.3"
+
+[profile.release]
+lto = true
+codegen-units = 1
