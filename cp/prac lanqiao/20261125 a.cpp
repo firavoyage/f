@@ -191,6 +191,15 @@ yeah, that's sum.
 
 */
 
+auto sum_seq(auto&& a, int l, int r) {
+  int sum = 0;
+  each(i, l, r) {
+    sum += a[i];
+  }
+
+  return sum;
+}
+
 void solve() {
   ri(n);
   rseq(a, n);
@@ -217,20 +226,24 @@ void solve() {
     nb[bi] = n - ci + 1;
   }
 
-  // number of c larger than each a
+  seq(suffix_sum_nb, n);
+  reveach(i, n, 1){
+    suffix_sum_nb[i] = nb[i] + suffix_sum_nb[i + 1];
+  }
+
+  // number of b c pair larger than each a
   seq(na, n);
   int bi = 1;
-  each(bi, 1, n){
-    if(b[bi] >= c[n]){
+  each(ai, 1, n){
+    if(a[ai] >= b[n]){
       break;
     }
 
-    // ci = first ci that c[ci] > b[bi]
-    // guranteed exist
-    while(b[bi] >= c[ci]){
-      ci += 1;
+    while(a[ai] >= b[bi]){
+      bi += 1;
     }
-    nb[bi] = n - ci + 1;
+    na[ai] = suffix_sum_nb[bi];
   }
 
+  prn(sum_seq(na, 1, n));
 }
