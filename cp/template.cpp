@@ -105,6 +105,7 @@ F(int, min_) {
   return _;
 }
 #define min min_
+#define atmost min
 
 F(int, max_) {
   int _ = -inf;
@@ -112,6 +113,7 @@ F(int, max_) {
   return _;
 }
 #define max max_
+#define atleast max
 
 auto min_seq(auto&& a, int l, int r) {
   auto _ = a[l];

@@ -105,6 +105,7 @@ F(int, min_) {
   return _;
 }
 #define min min_
+#define atmost min
 
 F(int, max_) {
   int _ = -inf;
@@ -186,7 +187,53 @@ you may go all the way to the right.
 or trade two right for one left
 or vice versa
 
+
+
+alternatively (more intuitively),
+bisearch.
+
+from 0 to >= nstep
+then you try to improve by taking a[-1], a[-2], ...
+until abs > nstep
+
+when you take abs v on leftmost,
+you either visit left or right part twice.
+that is,
+you can go far as
+max nstep - 2v, (nstep - v) / 2 # yeah, floor
+to the right
+
+
+
 */
+
+// max index satisfying value <= target in an ascending sequence
+// l - 1 if such index doesnt exist
+auto bisearch(auto&& a, int l, int r, int target) {
+  if (!(a[l] <= target)) {
+    return l - 1;
+  }
+
+  int mid, mid_value;
+
+  while (l < r) {
+    // ceil(avg(l, r))
+    mid = (l + r + 1) / 2;
+    assert(mid != l);
+
+    mid_value = a[mid];
+
+    if (mid_value <= target) {
+      l = mid;
+    }
+    if (mid_value > target) {
+      r = mid - 1;
+    }
+  }
+  assert(l == r);
+
+  return l;
+}
 
 void solve() {
   ri(nmine, nstep);
@@ -194,5 +241,13 @@ void solve() {
 
   sort(a, 1, nmine);
 
+  // first index of >= 0, or last
+  int start = atmost(bisearch(a, 1, nmine, -1) + 1, nmine);
 
+  int result = 0;
+  reveach(i, start, 1){
+    int lv = a[i];
+
+    if(abs(lv) ? i)
+  }
 }
