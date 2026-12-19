@@ -182,9 +182,74 @@ a, b in 1, e6
 
 
 
+wont be more than 1000010000
+
+wont be more than 25002500
+
+each 1 50,
+  each 1 50
+    concat via digit count
+
+
+
+doesnt feel such constant would work.
 
 */
 
+auto ln = [](auto a) { return log(a); };
+
+auto logab = [](auto a, auto b) { return ln(a) / ln(b); };
+
+// // check is square
+// bool check(int concat){
+//   each(i, sqrt(concat) - 5, sqrt(concat) + 5){
+//     if(i * i == concat){
+//       return true;
+//     }
+//   }
+
+//   return false;
+// }
+bool is_square(int n){
+  int l = floor(sqrt(n)), r = ceil(sqrt(n));
+  return l * l == n || r * r == n;
+}
+
+int digit_count(int n){
+  return ceil(logab(n + 1, 10));
+}
+
 void solve() {
+  // info(stoi("100" "100"));
+  // // info(stoi("100" + "100"));
+
+  // string a = "100";
+  // string b = "100";
+  // info(stoi(a + b));
+
+  // info(check(16, 9));
+  // info(check(100, 99));
   
+  // info(digit_count(99));
+  // info(digit_count(100));
+  // info(digit_count(101));
+
+  // vector<int> a;
+  // each(i, 1, 100000 - 1){
+  //   each(j, 1, pow(10, 6 - digit_count(i)) - 1){
+  //     int concat = stoi(to_string(i) + to_string(j));
+  //     if(check(concat)){
+  //       a.push_back(concat);
+  //     }
+  //   }
+  // }
+
+  // sort(a, 0, a.size() - 1);
+
+  // prn_seq(a, 0, a.size() - 1);
+
+  ri(a, b);
+  each(i, a, b){
+    
+  }
 }
