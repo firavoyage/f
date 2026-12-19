@@ -204,6 +204,12 @@ swap direction and make illness max of both
 
 1000 rounds would suffice i guess.
 
+
+
+read problem:
+first (not leftmost) ant is ill.
+it's just not initially sorted.
+
 */
 
 auto sum_seq(auto&& a, int l, int r) {
@@ -216,10 +222,22 @@ auto sum_seq(auto&& a, int l, int r) {
 }
 
 void solve() {
-  riseq(n, a);
+  // riseq(n, a);
 
+  // seq(illness, n);
+  // illness[1] = true;
+  riseq(n, a);
+  int ill_position = a[1];
+  
   seq(illness, n);
-  illness[1] = true;
+  sort(a, 1, n, [&](int a, int b){
+    return abs(a) < abs(b);
+  });
+  each(i, 1, n){
+    if(a[i] == ill_position){
+      illness[i] = true;
+    }
+  }
 
   int leftward = 0;
   int rightward = 1;
