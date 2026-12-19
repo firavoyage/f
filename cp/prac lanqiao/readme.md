@@ -84,6 +84,12 @@ global array is 0 initialized. but not fresh every run.
 local modern containers are 0 by default.
 local naive arrays, such as `a[n][m]`, are dirty by default.
 
+24 nov 2026 b
+
+use `sqrtl` instead of `sqrt` for large numbers (ll).
+otherwise, it may off by one when casted to the same double.
+if matters
+
 14 dec 2026 a
 
 why does comb need mod inv?!

@@ -29,6 +29,7 @@ int inf = LLONG_MAX;
 #define truediv(a, b) (float(a) / (b))
 #define floor(x) (int)floor(x)
 #define ceil(x) (int)ceil(x)
+#define sqrt sqrtl
 
 #define setprecision(p) write(fixed, setprecision(p));
 

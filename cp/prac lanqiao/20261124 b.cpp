@@ -207,6 +207,59 @@ greedy?!
 
 
 
+必须挑战一波最简单的写法。
+
+这题为什么不用 map 做呢？多方便啊。
+
+#include<bits/stdc++.h>
+using namespace std;
+const int N = 2e5+10;
+
+int n;
+unordered_map<long long, int> mp[2];
+long long x;
+int ans;
+
+int main() {
+    cin >> n;
+    for(int i = 1; i <= n; ++i) {
+        mp[i & 1].clear();
+        cin >> x;
+        while(x > 1) {
+            if(mp[i-1 & 1].count(x)==false) 
+            	ans++; 
+            mp[i & 1][x] = 1;
+            x = sqrtl(x/2 + 1);
+        }
+    }
+    cout << ans << endl;
+    return 0;
+}
+
+seems they really like the idea of "prev",
+if it's just about adjacents
+
+sqrtl?!
+
+well, bitwise.
+just why, there is no mem limit.
+clearly i would manually copy instead.
+
+
+
+非常明显，这题是个贪心。因为这题是求最小操作次数，而且每次操作都会变小，所以肯定要优先操作大的元素，这样它变小之后才可能和其它元素一起操作以减少操作次数。
+
+那么这个“大”的定义是什么呢？举个栗子，有三个元素，2,4,6，如果每个元素单独修改，2 可以修改成 1，只能修改一次。4 也可以修改成 1，也只能修改一次。而 6 可以修改成 2，再修改成 1，可以修改两次。如果只能修改一个，很明显，我们肯定会优先修改 6。为什么？因为 6 最大？并不是，因为 6 的还能操作的次数最大，操作后有可能和相邻的竹子能够一起砍，一起砍肯定比分开砍操作次数小。
+
+get it
+
+
+
+对于每段相同高度的竹子，可以用并查集去维护他们，不妨选取每段竹子最左边的竹子作为这个并查集的根，然后用堆维护这些并查集。堆的排序关键字是每段竹子的高度，和每段竹子左端点所在的位置，前者为排序第一关键字，后者为第二关键字。
+
+wtf
+
+
 
 */
 
