@@ -52,7 +52,7 @@ int inf = LLONG_MAX;
   read_seq(a, 1, n);
 #define riseq(n, a) \
   ri(n);            \
-  rseq(a, 1, n);
+  rseq(a, n);
 
 #define read_seq(a, l, r) \
   each(i, l, r) {         \
@@ -181,10 +181,90 @@ signed main() {
 n in 50,
 x in 1, 99, where neg means leftward
 
+the rightmost ant can turn left at most once,
+before turning right and no one could catch it any more
+(unless all leftward)
 
+sim 1000 secs, 50 ants.
+
+
+
+well, you only need the number of bad ants.
+
+
+
+the exact position doesnt matter.
+the status can be leftward, rightward, or gone.
+only leftmost or rightmost ones could be gone.
+
+every round,
+make all leftward on leftmost gone
+make all rightward on rightmost gone
+swap direction and make illness max of both
+
+1000 rounds would suffice i guess.
 
 */
 
+auto sum_seq(auto&& a, int l, int r) {
+  int sum = 0;
+  each(i, l, r) {
+    sum += a[i];
+  }
+
+  return sum;
+}
+
 void solve() {
-  
+  riseq(n, a);
+
+  seq(illness, n);
+  illness[1] = true;
+
+  int leftward = 0;
+  int rightward = 1;
+  int gone = 2;
+  seq(status, n);
+
+  each(i, 1, n) {
+    if (a[i] < 0) {
+      status[i] = leftward;
+    } else {
+      status[i] = rightward;
+    }
+  }
+
+  seq(prev_status, n);
+  repeat(1000) {
+    each(i, 1, n) {
+      prev_status[i] = status[i];
+    }
+
+    each(i, 1, n) {
+      if (prev_status[i] == leftward) {
+        status[i] = gone;
+      } else {
+        break;
+      }
+    }
+    reveach(i, n, 1) {
+      if (prev_status[i] == rightward) {
+        status[i] = gone;
+      } else {
+        break;
+      }
+    }
+
+    each(i, 1, n - 1) {
+      if (prev_status[i] == rightward && prev_status[i + 1] == leftward) {
+        status[i] = leftward;
+        status[i + 1] = rightward;
+
+        illness[i] = max(illness[i], illness[i + 1]);
+        illness[i + 1] = max(illness[i], illness[i + 1]);
+      }
+    }
+  }
+
+  prn(sum_seq(illness, 1, n));
 }

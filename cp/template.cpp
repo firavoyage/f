@@ -52,7 +52,7 @@ int inf = LLONG_MAX;
   read_seq(a, 1, n);
 #define riseq(n, a) \
   ri(n);            \
-  rseq(a, 1, n);
+  rseq(a, n);
 
 #define read_seq(a, l, r) \
   each(i, l, r) {         \
