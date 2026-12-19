@@ -3221,4 +3221,14 @@ and there are infinite ways of it on ux. like favlist, sec privacy, management, 
 
 ---
 
+interesting,
 
+last msg id isnt just another representation of focus.
+it does contain everything you need for focus path,
+but what if you shift a parent msg focus?
+all children below would be first.
+
+maybe doesnt matter.
+but just.
+
+---
