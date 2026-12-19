@@ -220,6 +220,12 @@ heuristics.
 you swap if doesnt work.
 you expect accidental optimal anyway.
 
+
+
+editorial
+
+> 对重要结论的证明：我们发现这道题中不该在相应位置的位置，刚好形成了一个环，而且恰好每个环使用了 s−1 次边，交换了 s−1 次。时间复杂度是 O(N)。
+
 */
 
 void solve() {
@@ -237,9 +243,12 @@ void solve() {
     int v = a[i];
 
     if(v != i){
-      int j = loc[v];
-      swap(loc[v], loc[a[j]]);
-      swap(a[i], a[j]);
+      int swapi = loc[i];
+      int swapv = a[swapi];
+      swap(a[i], a[swapi]);
+      swap(loc[v], loc[swapv]);
+      // info(i, v, swapi, swapv);
+
       count += 1;
     }
   }
