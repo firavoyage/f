@@ -213,5 +213,24 @@ i guess it's actually 0 for unreachable n, m.
 */
 
 void solve() {
-  
+  ri(n, m);
+  int a[n + 5][m + 5];
+  each(i, 0, n){
+    each(j, 0, m){
+      a[i][j] = 0;
+    }
+  }
+
+  a[0][1] = 1;
+  // a[1][1] = 1;
+  each(row, 1, n){
+    each(column, 1, m){
+      a[row][column] = a[row - 1][column] + a[row][column - 1];
+      if(row % 2 == 0 && column % 2 == 0){
+        a[row][column] = 0;
+      }
+    }
+  }
+
+  prn(a[n][m]);
 }

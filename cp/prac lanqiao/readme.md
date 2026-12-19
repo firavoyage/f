@@ -78,6 +78,12 @@ some math insights?
 read carefully.
 do not work at late night.
 
+20 nov 2026 b
+
+global array is 0 initialized. but not fresh every run.
+local modern containers are 0 by default.
+local naive arrays, such as `a[n][m]`, are dirty by default.
+
 14 dec 2026 a
 
 why does comb need mod inv?!
@@ -137,3 +143,7 @@ signed main(){
 wtf how they think
 
 reasonable though.
+
+# duplicates
+
+- `20261123 b` `20261116 b`

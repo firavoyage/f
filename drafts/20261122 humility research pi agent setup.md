@@ -3475,3 +3475,35 @@ Configuration Pi supports user-level and project configuration. Run /reload afte
 Pi.dev  
 pi-vim · Packages  
 ... Normal mode → pass to Pi (aborts the agent under default Pi keybindings). Enter, Submit the prompt through Pi from idle Normal...
+
+# . keybindings
+
+```
+
+ ▀▀█  v1.6.0
+ █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+ Press ctrl+o to show full startup help and loaded resources.
+
+ Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+
+[Extensions]
+  pi-bar:status-footer.ts, pi-better-edit:dist, pi-usage-widget, pi-web-access:dist
+
+[Extension issues]
+  npm:pi-usage-widget (user) index.ts
+    Extension shortcut conflict: 'alt+u' is built-in shortcut for tui.editor.deleteToLineStart and
+/home/fira/.pi/agent/npm/node_modules/pi-usage-widget/index.ts. Using /home/fira/.pi/agent/npm/node_modules/pi-usage-widget/index.ts.
+```
+
+```
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "tui.altScreen.halfPageDown": "ctrl+d",
+  "tui.altScreen.halfPageUp": "ctrl+u",
+  "tui.altScreen.lineDown": ["ctrl+j", "alt+j"],
+  "tui.altScreen.lineUp": ["ctrl+k", "alt+k"],
+  "tui.altScreen.top": ["ctrl+home", "alt+g"],
+  "tui.altScreen.bottom": ["ctrl+end", "alt+shift+g"],
+  "tui.editor.deleteCharForward": ["delete", "shift+delete"]
+}
+```
