@@ -416,6 +416,20 @@ auto prefix_sum(auto&& a, int l, int r) {
   return sum_a;
 }
 
+auto suffix_sum(auto&& a, int l, int r) {
+  seq(sum_a, r);
+
+  reveach(i, r, l) {
+    if (i == r) {
+      sum_a[i] = a[i];
+    } else {
+      sum_a[i] = a[i] + sum_a[i + 1];
+    }
+  }
+
+  return sum_a;
+}
+
 // max index satisfying value <= target in an ascending sequence
 // l - 1 if such index doesnt exist
 int bisearch(auto&& a, int l, int r, int target) {
