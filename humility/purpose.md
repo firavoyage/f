@@ -3232,3 +3232,9 @@ maybe doesnt matter.
 but just.
 
 ---
+
+no need to make it pi compatible. could import/export this way.
+
+pi is elegant. it's not really intuitive approach i would take and it considers irrelevant stuff.
+
+---

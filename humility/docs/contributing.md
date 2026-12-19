@@ -2,6 +2,7 @@
 
 for informational requests, answer wo tools.
 only do things on imperative instructions, never questions.
+never run commands or check project structure unless asked to impl sth.
 
 when discussing, infer choices from the context wo overthinking, give and compare options only when tradeoff matters a lot.
 
