@@ -188,10 +188,67 @@ maybe math insight.
 
 1
 10
+1001
+10010110
+1001011001101001
 
+1 1
+23 10 11
+4567 100 101 110 111
+89
+
+0
+12
+3456
+789
+
+so it's black initially.
+every 1 flips it.
+it's digit sum of bin % 2.
+
+about row k representation,
+n = 2^(row - 1) - 1 + k
 
 */
 
-void solve() {
+// digits rtl -> n, a
+auto convert_base(int n, int base){
+  seq(a, 1000);
+  int ndigit = 0;
   
+  while(n > 0){
+    ndigit += 1;
+    a[ndigit] = n % base;
+    n /= base;
+  }
+
+  return make_pair(ndigit, a);
+}
+
+auto sum_seq(auto&& a, int l, int r) {
+  int sum = 0;
+  each(i, l, r) {
+    sum += a[i];
+  }
+
+  return sum;
+}
+
+void solve() {
+  ri(row, k);
+
+  int n = pow(2, row - 1) - 1 + k;
+
+  // ri(n);
+  
+  auto [ndigit, a] = convert_base(n, 2);
+  
+  // prn_seq(a, 1, ndigit);
+
+  int sum = sum_seq(a, 1, ndigit);
+  if(sum % 2 == 0){
+    prn("BLACK");
+  } else {
+    prn("RED");
+  }
 }

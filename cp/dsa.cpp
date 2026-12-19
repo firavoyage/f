@@ -319,6 +319,20 @@ bool is_square(int n){
   return l * l == n || r * r == n;
 }
 
+// digits rtl -> n, a
+auto convert_base(int n, int base){
+  seq(a, 1000);
+  int ndigit = 0;
+  
+  while(n > 0){
+    ndigit += 1;
+    a[ndigit] = n % base;
+    n /= base;
+  }
+
+  return make_pair(ndigit, a);
+}
+
 // Combinatorics
 
 int comb(int n, int r, int mod = modulo) {
