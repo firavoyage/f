@@ -1335,6 +1335,7 @@ humility:
 - debian xfce remote control setup
 - agentic coding prd design doc spec
 - vimium keyboard shortcuts
+- web set state force rerender proxy mithriljs
 
 legacy:
 

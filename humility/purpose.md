@@ -3333,4 +3333,9 @@ similar, the latter may prevent human (awa llms) errors.
 
 better than libs. if perf irrelevant, all libs are just more boilerplate.
 
+yes, the idea is to set state anyway.
+but, via "controls", explicit state transitions.
+and you map w rerender.
+yeah, it can be better when paired w proxy. so you can even inject new controls.
+
 ---
