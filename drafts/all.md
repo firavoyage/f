@@ -1336,6 +1336,7 @@ humility:
 - agentic coding prd design doc spec
 - vimium keyboard shortcuts
 - web set state force rerender proxy mithriljs
+- tool call schema json yaml xml
 
 legacy:
 

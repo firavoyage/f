@@ -42,7 +42,7 @@ prefer functional programming, be modular and cohesive.
 
 when commenting, prefer self explanatory naming over commenting, use lowercase, no styling like hyphens.
 
-for named functions, use function statement and `{(async) fn(){}}` in objects.
+for named functions, use function statement. in objects, write `{foo(){}}` `{async foo(){}}` instead of `{foo: () => {}}`.
 
 use type, never interface.
 

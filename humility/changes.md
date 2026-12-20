@@ -344,4 +344,8 @@ impl websocket
 
 > 2.2
 
+impl web state like mithriljs
 
+even more implicit, and way more explicit
+
+> 2.3

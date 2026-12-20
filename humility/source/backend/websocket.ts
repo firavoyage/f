@@ -18,8 +18,17 @@ let remotes: Record<string, ws_client> = {}
 let processed_broadcasts: Set<string> = new Set()
 let broadcast_origins: Record<string, string> = {}
 
-export let actions: Record<string, action_handler> = {}
-export let broadcasts: Record<string, broadcast_handler> = {}
+export let actions: Record<string, action_handler> = {
+  ping(payload, broadcast_id) {
+    broadcast('log', 'hello', broadcast_id)
+    return 'pong'
+  },
+}
+export let broadcasts: Record<string, broadcast_handler> = {
+  log(payload) {
+    console.log(payload)
+  },
+}
 
 export function register_client(
   send: (data: string) => any,
@@ -61,7 +70,12 @@ export async function handle_message(raw: string, client?: ws_client) {
   }
 
   if (data.type == 'broadcast') {
-    receive_broadcast(data.action, data.payload, data.broadcast_id, client.machine_id)
+    receive_broadcast(
+      data.action,
+      data.payload,
+      data.broadcast_id,
+      client.machine_id,
+    )
     return
   }
 
@@ -74,18 +88,29 @@ export async function handle_message(raw: string, client?: ws_client) {
     payload = { error: String(error) }
   }
 
-  safe_send(client, stringify({ type: 'response', request: data.request, payload }))
+  safe_send(
+    client,
+    stringify({ type: 'response', request: data.request, payload }),
+  )
 }
 
 // generate a broadcast id, then run the action with it
 export function perform(action: string, payload: any) {
   let handler = actions[action]
-  if (!handler) return
+  if (!handler) {
+    console.warn(`handler for action ${action} should exist`)
+    return
+  }
   return handler(payload, randomUUID())
 }
 
 // apply locally first, then forward to clients and remotes except the origin
-export function broadcast(action: string, payload: any, broadcast_id: string, machine_id?: string) {
+export function broadcast(
+  action: string,
+  payload: any,
+  broadcast_id: string,
+  machine_id?: string,
+) {
   receive_broadcast(action, payload, broadcast_id, machine_id)
 
   let origin = broadcast_origins[broadcast_id]
@@ -126,13 +151,4 @@ function safe_send(client: ws_client, data: string) {
   try {
     client.send(data)
   } catch {}
-}
-
-actions.ping = (payload, broadcast_id) => {
-  broadcast('log', 'hello', broadcast_id)
-  return 'pong'
-}
-
-broadcasts.log = (payload) => {
-  console.log(payload)
 }

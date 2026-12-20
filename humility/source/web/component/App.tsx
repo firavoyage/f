@@ -8,19 +8,25 @@ let controls = {
   },
 }
 
+let broadcasts = {
+  log() {
+    console.log('hello world')
+  },
+}
+
 export function App() {
   let [, set_rerender] = useState(0)
   rerender = () => set_rerender((v) => v + 1)
 
-  // useEffect(() => {
-  //   connect({ log: () => console.log('hello world') })
+  useEffect(() => {
+    connect(broadcasts)
 
-  //   let timer = setInterval(async () => {
-  //     console.log(await perform('ping'))
-  //   }, 1000)
+    let timer = setInterval(async () => {
+      console.log(await perform('ping'))
+    }, 1000)
 
-  //   return () => clearInterval(timer)
-  // }, [])
+    return () => clearInterval(timer)
+  }, [])
 
   return (
     <>
