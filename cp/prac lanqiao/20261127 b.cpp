@@ -208,7 +208,32 @@ where l = last multiple of 2026 within
 what about n = 2000
 you would not drop 1. maybe you drop none prematurely.
 last multiple is 0.
-within the last part
+within rem, maybe you take lower instead.
+i.e. you take first 1013, and drop 1014..2000.
+
+n = 4000.
+within last = 2026
+drop 1..1012, take 1013..2025, and 2026.
+then you could not take 2027..4051 - 1012.
+messy
+
+what if you think in 3039?
+n = 4000.
+you try to drop 1..3038 and take 3040..4000.
+it's safe. it's not optimal.
+since 4001..6077 would not be paired anyway,
+you may take some dropped.
+
+n = 2000.
+try to drop 1..1012 and take 1014..2025
+you may say youve taken 1013..2025
+instead of 1013..2000 and 1..(some lower)
+
+n = 4000.
+try to drop 1..3038 and take 3039..6077.
+
+n = 2026. (expected 1014)
+
 
 */
 
