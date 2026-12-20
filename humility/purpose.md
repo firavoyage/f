@@ -3300,4 +3300,24 @@ mermaid
 ...
 ```
 
+---
 
+data structure.
+
+seems you may keep the array, or jsonl representation,
+until the last moment.
+
+and seems the single possible action is to append.
+
+on web, you build parent id and children of each node.
+no focus, maybe.
+you traverse from last message to root and reverse to render.
+when switching version, you traverse to the end from the selected version, last child (last edit) each. that's heuristics.
+
+---
+
+on state. maybe you dont even have a "set = mutate + rerender".
+you use proxy. every read or write counts. (both get and set).
+and you avoid rerender while rendering.
+
+---
