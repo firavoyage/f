@@ -224,6 +224,35 @@ priority_queue<Node>pq;
 
 
 
+struct node {
+    int val, v, cnt, idx;
+    bool operator<(const node& t)const {
+        return val < t.val;
+    }
+};
+
+
+
+interesting,
+they can bisearch v for npick
+achieving nlogv
+(standard approach: nlogn for maxq of n cards)
+(my approach: weird/volatile, npicklognpick + ntryn + nnitem?)
+CDSuperDuo
+新六蒟蒻||不相信有完不成的任务，不相信有克服不了的困难，不相信有战胜不了的敌人！||壶关和其他信息见主页
+关注279粉丝230排名3k等级分1152
+
+什么？堆？标签里面居然有堆？
+
+没听过，只好用二分了。
+
+简单吧！
+我这个五年级的蒟蒻都能 AC。
+
+
+
+
+
 */
 
 void solve() {
