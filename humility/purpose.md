@@ -3249,4 +3249,19 @@ and automate when you feel like it.
 env? nothing.
 unless you wanna make it write only.
 
+## 20
+
+declarative is ideal.
+
+not necessarily precise. not really modular.
+
+both work.
+
+if you would like to,
+imperative can deliver steady progress.
+
+<!-- in terms of modular. not in terms of back and forth. -->
+
+<!-- yeah, there are subagents. but you never actually manage them and you might not orchestrate the same way. and you read reports, wall of text, anyway. -->
+
 ---
