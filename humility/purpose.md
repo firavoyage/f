@@ -3320,4 +3320,17 @@ on state. maybe you dont even have a "set = mutate + rerender".
 you use proxy. every read or write counts. (both get and set).
 and you avoid rerender while rendering.
 
+proxy would be hacky. you might have to care mutative array methods. and set is cleanest. just dont know...
+
+```
+data.foo = bar
+render()
+
+set(() => data.foo = bar)
+```
+
+similar, the latter may prevent human (awa llms) errors.
+
+better than libs. if perf irrelevant, all libs are just more boilerplate.
+
 ---
