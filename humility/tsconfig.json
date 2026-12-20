@@ -15,6 +15,9 @@
 
     "strict": true,
     "noImplicitAny": false,
+    "strictNullChecks": false,
+    "strictFunctionTypes": false,
+    "useUnknownInCatchVariables": false,
 
     "skipLibCheck": true,
     "types": ["node"],

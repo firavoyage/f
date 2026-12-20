@@ -22,7 +22,12 @@ export function App() {
   //   return () => clearInterval(timer)
   // }, [])
 
-  return count
+  return (
+    <>
+      <button onClick={controls.increase}>increase</button>
+      <p>{count}</p>
+    </>
+  )
 }
 
 let rerender
@@ -32,3 +37,14 @@ for (let [name, fn] of Object.entries(controls)) {
     rerender?.()
   }
 }
+
+// inject rerender on set so injected controls rerender too
+controls = new Proxy(controls, {
+  set(target, name, control) {
+    target[name] = () => {
+      control()
+      rerender?.()
+    }
+    return true
+  },
+})

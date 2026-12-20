@@ -1803,3 +1803,272 @@ Dec 16, 2022 — The History Of Chess.com | Celebrating 100 Million Members! and
 01:25:26
 
 Show all
+
+# what will happen if you turn off noImplicitAny on tsconfig
+
+1:37 AM
+
+### what will happen if you turn off noImplicitAny on tsconfig
+
+When you set `"noImplicitAny": false` in your `tsconfig.json`,  \[Highlight start\] **TypeScript stops throwing errors when it cannot infer a type and silently assigns the**  \[Highlight end\] **`any` type instead.**
+
+#### What Changes in Your Code
+
+* **No Errors on Untyped Parameters:** Function parameters without explicit types will compile cleanly as `any`.  
+typescript  
+```  
+// With noImplicitAny: true -> Error: Parameter 'x' implicitly has an 'any' type.  
+// With noImplicitAny: false -> Compiles fine (x is treated as any).  
+function logValue(x) {  
+  console.log(x);  
+}  
+```  
+
+* **Variables Default to `any`:** Variables declared without an initial value or type annotation become `any` permanently, rather than evolving based on what you assign to them later.
+* **Object Indexing Loosens:** Accessing properties dynamically on objects without an index signature (e.g., `myObj[dynamicKey]`) will fall back to `any` instead of flagging a compiler error.
+
+#### The Practical Trade-offs
+
+| Benefit                                                                                                                                     | Drawback                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Faster JS-to-TS Migration:** Lets you rename .js files to .ts and get a green build immediately without typing every function right away. | **Loss of Type Safety:** Because any disables type checking, bugs like typos in property names (user.naem) or invalid method calls slip through to runtime. |
+| **Fewer Immediate Compiler Errors:** Reduces friction when working with poorly typed third-party libraries or legacy code.                  | **Degraded Autocomplete:** Your IDE loses IntelliSense and autocomplete suggestions wherever an implicit any is introduced.                                 |
+
+The Practical Trade-offs
+
+#### Note on `strict` Mode
+
+If you have `"strict": true` enabled in your `tsconfig.json`, `noImplicitAny` is turned on automatically. Setting `"noImplicitAny": false` explicitly overrides just that specific rule while keeping the other strict checks (like `strictNullChecks`) active.
+
+Are you trying to **migrate a JavaScript project to TypeScript**, or troubleshoot a **specific compiler error**? If you share your situation, I can suggest a safer way to handle it without losing type safety across your whole codebase.
+
+## what are the rules on strict, what does each flag
+
+what are the rules on strict, what does each flag
+
+1:38 AM
+
+### what are the rules on strict, what does each flag
+
+Setting `"strict": true` in your `tsconfig.json` is a shorthand that enables **9 individual type-checking flags** at once. You can override any of them individually if needed. [](https://www.typescriptlang.org/tsconfig/strict.html)
+
+#### The 9 Flags Enabled by `strict: true`
+
+* **`noImplicitAny`:** Throws an error when TypeScript cannot infer a type and would otherwise silently fall back to `any`.
+* **`strictNullChecks`:** Treats `null` and `undefined` as distinct types. You cannot assign them to normal variables (like `string` or `number`) unless you explicitly include them in a union type (e.g., `string | null`).
+* **`strictPropertyInitialization`:** Requires every class property to be initialized either inline or inside the `constructor`, unless explicitly marked optional (`?`) or definitely assigned (`!`).
+* **`strictFunctionTypes`:** Enforces stricter parameter type checking when assigning functions or callbacks. It prevents passing a function that expects a specific subtype where a function expecting a broader base type is required.
+* **`strictBindCallApply`:** Checks that the built-in JavaScript methods `.bind()`, `.call()`, and `.apply()` are invoked with the exact argument types the underlying function expects.
+* **`noImplicitThis`:** Raises an error whenever the `this` keyword is used in a context where its type cannot be inferred and defaults to `any`.
+* **`useUnknownInCatchVariables`:** Changes the default type of caught errors in `try { ... } catch (err)` blocks from `any` to `unknown`. This forces you to verify the error's type before accessing properties like `err.message`.
+* **`strictBuiltinIteratorReturn`:** Types the return value of built-in iterators (like `Array.prototype.values()`) as `undefined` instead of `any` when iteration finishes.
+* **`alwaysStrict`:** Parses all files in ECMAScript strict mode and emits `"use strict";` at the top of every compiled JavaScript file. _(Note: This flag is always enabled by default in modern TypeScript versions.)_ [](https://www.typescriptlang.org/tsconfig/)
+
+---
+
+#### Popular "Stricter Than Strict" Flags
+
+Because `strict: true` does not cover every safety check in the [TypeScript TSConfig Reference](https://www.typescriptlang.org/tsconfig/), many teams add these extra flags alongside it: [](https://gist.github.com/dilame/32709f16e3f8d4d64b596f5b19d812e1)
+
+| Flag                           | What It Does                                                                                                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **noUncheckedIndexedAccess**   | Adds undefined to the type of any array element or dictionary property accessed by index (e.g., arr\[0\] becomes T \| undefined).            |
+| **exactOptionalPropertyTypes** | Prevents assigning undefined explicitly to optional properties (e.g., { age?: number } allows omitting age, but rejects { age: undefined }). |
+| **noImplicitOverride**         | Requires the override keyword when a subclass overrides a method from its parent class, preventing accidental overrides.                     |
+| **noImplicitReturns**          | Ensures every code path inside a function explicitly returns a value if any path returns one.                                                |
+
+Popular "Stricter Than Strict" Flags
+
+Are you trying to **adopt strict mode in an existing project**, or configure a **new codebase**? If you share your setup, I can recommend the safest way to roll out these flags without getting overwhelmed by errors.
+
+AI responses may include mistakes. For legal advice, consult a professional. [Learn more](https://support.google.com/websearch?p=aimode&gl=us)
+
++7
+
+* [](https://www.typescriptlang.org/tsconfig/)  
+TypeScript  
+TSConfig Reference - Docs on every TSConfig option - TypeScript  
+alwaysStrict is deprecated as of TypeScript 7.0 and is always enabled. Ensures that your files are parsed in the ECMAScript strict...
+* [](https://www.typescriptlang.org/tsconfig/strict.html)  
+TypeScript  
+TSConfig Option: strict  
+The strict flag enables a wide range of type checking behavior … enabling all of the strict mode family options, You can then turn...
+* [](https://gist.github.com/dilame/32709f16e3f8d4d64b596f5b19d812e1)  
+GitHub  
+The most strict TypeScript tsconfig mode - GitHub Gist  
+The most strict TypeScript tsconfig mode tsconfig.json. Strict Checks | | | "alwaysStrict": true, | | | "noImplicitAny": true, | |
+
+Show all
+
+## code examples when you turn strict off
+
+code examples when you turn strict off
+
+1:42 AM
+
+### code examples when you turn strict off
+
+When you set `"strict": false` in your `tsconfig.json`, **TypeScript allows several risky patterns to compile without errors that would otherwise fail at runtime.**
+
+Here are concrete code examples showing what compiles cleanly when `strict` is turned off, compared to what `strict: true` catches.
+
+---
+
+#### 1\. `strictNullChecks: false` (Null & Undefined Crashes)
+
+With `strict` off, `null` and `undefined` can be assigned to any type, hiding common "Cannot read properties of undefined" runtime errors.
+
+typescript
+
+```
+function getUser(id: number): { name: string } | undefined {
+  return undefined; 
+}
+
+const user = getUser(1);
+
+// strict: false -> Compiles fine! Crashes at runtime with TypeError.
+// strict: true  -> Error: 'user' is possibly 'undefined'.
+console.log(user.name.toUpperCase());
+
+```
+
+
+
+---
+
+#### 2\. `noImplicitAny: false` (Silent `any` Fallback)
+
+Parameters and variables without type annotations silently become `any`, disabling autocomplete and typo checks.
+
+typescript
+
+```
+// strict: false -> 'item' silently becomes 'any'. Typos like 'item.pric' compile fine.
+// strict: true  -> Error: Parameter 'item' implicitly has an 'any' type.
+function calculateTotal(item) {
+  return item.pric * item.quantity; 
+}
+
+```
+
+
+
+---
+
+#### 3\. `strictPropertyInitialization: false` (Uninitialized Class Properties)
+
+Classes can leave properties completely `undefined` when instantiated, even if they are typed as required values.
+
+typescript
+
+```
+class Account {
+  owner: string; // Never assigned a value!
+
+  printOwner() {
+    // strict: false -> Compiles fine! Crashes at runtime when calling .toLowerCase() on undefined.
+    // strict: true  -> Error: Property 'owner' has no initializer and is not definitely assigned in the constructor.
+    console.log(this.owner.toLowerCase());
+  }
+}
+
+const acc = new Account();
+acc.printOwner();
+
+```
+
+
+
+---
+
+#### 4\. `useUnknownInCatchVariables: false` (Unsafe Error Handling)
+
+Caught errors default to `any` instead of `unknown`, letting you assume every thrown object is a standard `Error` instance.
+
+typescript
+
+```
+try {
+  throw "Something went wrong"; // Throwing a plain string, not an Error object
+} catch (err) {
+  // strict: false -> Compiles fine! Logs 'undefined' at runtime because strings don't have .message.
+  // strict: true  -> Error: 'err' is of type 'unknown'.
+  console.log(err.message);
+}
+
+```
+
+
+
+---
+
+#### 5\. `strictBindCallApply: false` (Wrong Arguments in `.call` / `.apply`)
+
+TypeScript stops checking whether the arguments passed to `.call()`, `.apply()`, or `.bind()` match the target function's signature.
+
+typescript
+
+```
+function greet(name: string, age: number) {
+  console.log(`Hello ${name}, you are ${age}`);
+}
+
+// strict: false -> Compiles fine despite passing a string instead of a number and missing an argument!
+// strict: true  -> Error: Argument of type 'string' is not assignable to parameter of type 'number'.
+greet.call(null, "Alice", "not-a-number");
+
+```
+
+
+
+---
+
+#### 6\. `noImplicitThis: false` (Lost `this` Context)
+
+Using `this` inside standalone functions or detached methods defaults to `any` instead of warning you that `this` might be `undefined` at runtime.
+
+typescript
+
+```
+const userObj = {
+  name: "Sam",
+  sayHi() {
+    return function () {
+      // strict: false -> Compiles fine! 'this' is 'any' (and undefined at runtime).
+      // strict: true  -> Error: 'this' implicitly has type 'any' because it does not have a type annotation.
+      console.log(this.name);
+    };
+  },
+};
+
+```
+
+
+
+---
+
+#### 7\. `strictFunctionTypes: false` (Unsafe Callback Assignments)
+
+Allows assigning a function that expects a specific subtype to a variable expecting a broader base type.
+
+typescript
+
+```
+interface Animal { name: string; }
+interface Dog extends Animal { bark(): void; }
+
+// strict: false -> Compiles fine!
+// strict: true  -> Error: Property 'bark' is missing in type 'Animal' but required in type 'Dog'.
+let handleAnimal: (a: Animal) => void = (d: Dog) => d.bark();
+
+// Crashes at runtime when passed a plain Animal without .bark()
+handleAnimal({ name: "Goldfish" });
+
+```
+
+
+
+Would you like to see **how to fix these examples** under `strict: true`, or learn how to **gradually enable strict mode** one flag at a time in an existing codebase?
+
+
