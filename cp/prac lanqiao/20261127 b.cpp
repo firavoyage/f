@@ -202,7 +202,7 @@ you would take the larger part.
 if you kill the lower part on the last one,
 no prev would pair (1012, 2025 < 3038)
 
-i think it's the last 
+i think it's the last
 where l = last multiple of 2026 within
 
 what about n = 2000
@@ -249,14 +249,14 @@ n = 3000.
 n = 4000
 
 1..1013, 2026..3039
-optimal. 
+optimal.
 (
-max half within 1..1013, 1013..2025, 
+max half within 1..1013, 1013..2025,
 max half within 1013..2026, 2026..3038,
 max half within 2026..3039, 3039..4000 (or 3039..4051)
 )
 (
-max half within 1..1013, 1013..2026, 
+max half within 1..1013, 1013..2026,
 max half within 1013..2026, 2026..3039,
 max half within 2026..3039, 3039..4052
 and youve made it all.
@@ -264,18 +264,18 @@ and youve made it all.
 
 it's clear now i think.
 
-(1 1013) 2026 
-1013 (2026 3039) 
-(2026 3039) 4052 
-3039 (4052 5065) 
-(4052 5065) 6078 
-5065 (6078 7091) 
-(6078 7091) 8104 
-7091 (8104 9117) 
+(1 1013) 2026
+1013 (2026 3039)
+(2026 3039) 4052
+3039 (4052 5065)
+(4052 5065) 6078
+5065 (6078 7091)
+(6078 7091) 8104
+7091 (8104 9117)
 
-(1 1013) 2026 
-(2026 3039) 4052 
-(4052 5065) 6078 
+(1 1013) 2026
+(2026 3039) 4052
+(4052 5065) 6078
 (6078 7091) 8104
 # (6078 7000) for 7000
 # (6078 7091) for 8000
@@ -295,17 +295,68 @@ wa 30pt, > expected
 2000 -> 1..1013
 3000 -> 1..1013, 2026..3000
 
+wait well you can absolutely pair
+farther than 1013 adjacent
+
+
+
+let's think in mod math.
+
+you always pair a smaller one w a larger one.
+for b in 1..1012, k in Z
+k * 2026 + b can pair n * 2026 - b for all n >= k
+for b = 1013, k in Z
+k * 2026 + b can pair n * 2026 - b for all n > k
+for b in 1014..2025 (or -b in 1..1012),
+k * 2026 + b can pair n * 2026 - b for all n > k
+
+-b is symmetric but awkward. let's say, wait...
+for mod = 1013, k in Z
+for b = 0,
+k * 2026 + b can pair n * 2026 - b for all n > k
+for b != 0, or b in 1..1012,
+k * 2026 + b can pair n * 2026 - b for all n >= k
+k * 2026 - b can pair n * 2026 + b for all n > k
+
+for example, for x = 2026,
+-1, 1, x - 1, x + 1, 2x - 1, 2x + 1...
+you can take either all -1 or 1 variations within the chain.
+since 0x -1 doesnt exist, seems always better to take 1.
+and that's true for all b in 1..1012
+(clearly 1014..2025 are included as neg in the chain)
+for b = 0, for y = x / 2, that is
+y, 2y, 3y, 4y, ... # 0 doesnt exist
+# you can take at most y and 2y.
+well, actually you may take all 2y, 4y, 6y onward since 0 doesnt...
+n. 2y and 4y can pair.
+so yes. you can take atmost y and 2y.
+
+so for any given n, you take, where z = y - 1,
+1..z, x + 1..z, 2x + 1..z, ..., (3x+1)...(3x + z atmost n)
+plus y and 2y if possible.
+
+# where q, r = (n - 1)//x
+where q = n//x
+i.e. q * z
+# + if r != 0, (qx + z atmost n - (qx + 1) + 1)
++ (qx + z atmost n) - (qx + 1) + 1
++ n//y atmost 2
+
 */
 
 void solve() {
-  // ri(n);
+  ri(n);
 
-  each(n, 1, 10000){
-    if(n % 1000 == 0){
-      info(n);
-      prn(1014 * (n / 2026) + atmost(n % 2026 + 1, 1013 + 1) - 1);
-    }
-  }
+  int x = 2026, y = x / 2, z = y - 1;
+  int q = n / x;
+  prn(q * z + (atmost(q * x + z, n) - (q * x + 1) + 1) + atmost(n / y, 2));
+
+  // each(n, 1, 10000){
+  //   if(n % 1000 == 0){
+  //     info(n);
+  //     prn(1014 * (n / 2026) + atmost(n % 2026 + 1, 1013 + 1) - 1);
+  //   }
+  // }
 }
 // void solve() {
 //   ri(n);
