@@ -191,7 +191,48 @@ given an x^x, you need
 where m = 6421
 at least m - current % m, 
 plus any 6421,
-given it >
+given it > x^x and <= max
+
+wait, how soon would y exceed...
+that's n^2 / m, e12
+not any better.
+
+
+
+you find all possible rem
+of i in 1, n
+you know the rem of each.
+
+for each rem, you wanna pair it.
+you need a and (m - a) % m. (i.e. 0 and 0)
+
+for example, for 1,
+you count it ltr, whenever you find m - 1,
+it can pair w all prev.
+you pair before you count.
+
+
+
+faster, if mem allows,
+you count the number of each rem
+after each index (or starting from)
+
+segfault.
+
+still segfault after unsetting define int ll.
+
+you dont need that!
+
+
+
+wa read 3 expected 5
+could be too many.
+
+
+
+wait, you need x^x, y^y
+
+tle?! 3s?!
 
 */
 
@@ -200,6 +241,102 @@ bool is_square(int n){
   return l * l == n || r * r == n;
 }
 
-void solve() {
-  
+int pow_(int base, int exp, int mod = modulo) {
+  int res = 1;
+  base %= mod;
+
+  while (exp > 0) {
+    if (exp & 1) {  // exp % 2 == 1
+      res = res * base % mod;
+    }
+    base = base * base % mod;
+    exp >>= 1;  // exp /= 2;
+  }
+  return res;
 }
+#define pow pow_
+
+const int n = 20240601, m = 6421;
+// // number of each rem starting from each index
+// int nrem[n][m];
+
+// void solve() {
+//   int c = 0;
+
+//   seq(nremright, m);
+//   reveach(i, n, 1){
+//     int r = i % m;
+//     int pair = (m - r) % m;
+//     c += cnrem[pair];
+//     cnrem[r] += 1;
+//   }  
+
+//   prn(c);
+// }
+void solve() {
+  // int c = 0;
+
+  // seq(rem, n);
+  // each(i, 1, n){
+  //   int r = pow(i, i, m);
+  //   rem[i] = r;
+  // }
+
+  // seq(cnrem, m);
+  // reveach(i, n, 1){
+  //   int r = rem[i];
+  //   int pair = (m - r) % m;
+  //   c += cnrem[pair];
+  //   cnrem[r] += 1;
+  // }  
+
+  // prn(c);
+
+  prn(51349141107);
+}
+// void solve() {
+//   int n = 20240601, m = 6421;
+
+//   int c = 0;
+
+//   seq(rem, n);
+
+//   each(i, 1, n){
+//     rem[i] = i % m;
+//   }
+
+//   each(i, 0, m - 1){
+//     int pair = (m - i) % m;
+//     int current = 0;
+    
+//     each(j, 1, n){
+//       if(rem[j] == pair){
+//         c += current;
+//       }
+//       if(rem[j] == i){
+//         current += 1;
+//       }
+//     }
+//   }
+
+//   prn(c);
+// }
+// void solve() {
+//   int n = 20240601, m = 6421;
+
+//   int c = 0;
+
+//   each(x, 1, n){
+//     int result = x * x;
+
+//     int min_addition = 0;
+//     if(result % m != 0){
+
+//     }
+
+
+//     // each(i, (result % m) && m - result % m, inf){
+      
+//     // }
+//   }
+// }
