@@ -95,6 +95,11 @@ if matters
 validate string index carefully
 esp when the index is arbitrarily moving
 
+be clearer. avoid complex if condition.
+no need to make it dry. make it self explanatory.
+
+create more test cases.
+
 14 dec 2026 a
 
 why does comb need mod inv?!

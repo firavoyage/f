@@ -199,6 +199,43 @@ still?!
 
 it seems it only works for ninject = 1
 
+i think the order doesnt matter
+if they are the same char
+
+idk, maybe some impl flaw.
+be clearer
+
+> i wanna inject, if im better then the current char
+
+
+
+interesting.
+it's exactly eq problem.
+
+> i prefer not to inject if im same
+
+i think it really doesnt matter.
+anyway.
+it just swaps, and it's identical on output.
+
+
+
+editorial
+
+这里要注意了，当两个指针指向的字符字典序相同，只能取字符串 S 中的，因为 M 个字符串的字典序只会递增，而 S 后面可能会出现更小的字符，举个例子，字符串 S 是 ba，而小写字母分别是 bb，答案应该是 babb，而当出现字典序相同的时候取了 M 个字符里面的一个，则答案变成了 bbba。
+
+wow, unconsciously i assumed sth.
+
+
+
+well, dont think i could really find it
+if you always think in presumption
+rather just rewrite or toggle,
+until you really find edge cases
+(yeah you have to know the expected result)
+
+anyway
+
 */
 
 void solve() {
@@ -218,22 +255,38 @@ void solve() {
 
   int si = 0, injecti = 0;
 
-  each(i, 1, n){
-    if(
-      injecti > ninject - 1 ||
-      injecti <= ninject - 1 && si <= ns - 1 && s[si] < inject[injecti]
-    ){
-      info(i, "si", si, s[si]);
-      result[i] = s[si];
-      si += 1;
-    } else {
-      info(i, "injecti", injecti, inject[injecti]);
+  each(i, 1, n) {
+    if (si > ns - 1) {
       result[i] = inject[injecti];
       injecti += 1;
+    } else if (injecti > ninject - 1) {
+      result[i] = s[si];
+      si += 1;
+    } else if (inject[injecti] < s[si]){
+      result[i] = inject[injecti];
+      injecti += 1;
+    } else {
+      result[i] = s[si];
+      si += 1;
     }
   }
+  // each(i, 1, n) {
+  //   if (si > ns - 1) {
+  //     result[i] = inject[injecti];
+  //     injecti += 1;
+  //   } else if (injecti > ninject - 1) {
+  //     result[i] = s[si];
+  //     si += 1;
+  //   } else if (inject[injecti] <= s[si]){
+  //     result[i] = inject[injecti];
+  //     injecti += 1;
+  //   } else {
+  //     result[i] = s[si];
+  //     si += 1;
+  //   }
+  // }
 
-  each(i, 1, n){
+  each(i, 1, n) {
     write(result[i]);
   }
 }
