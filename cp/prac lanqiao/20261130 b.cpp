@@ -234,6 +234,16 @@ wait, you need x^x, y^y
 
 tle?! 3s?!
 
+
+
+editorial
+
+idk, maybe constant issue.
+(fast) pow is logn.
+seems most dont do better than nlogn anyway.
+
+i will see.
+
 */
 
 bool is_square(int n){
