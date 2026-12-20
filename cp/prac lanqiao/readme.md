@@ -67,6 +67,10 @@ it's almost always better than observation based specific heuristics.
 to "add current count by f(value), and count value",
 you may alternatively try mul.
 
+01 dec 2026 a
+
+edge case: the prefix candidate of some s may be longer than s.
+
 10 dec 2026 b
 
 take samples and find properties (e.g. stability)

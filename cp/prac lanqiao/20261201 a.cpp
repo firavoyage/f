@@ -192,7 +192,12 @@ doesnt feel that.
 
 
 
+min(s[j].size(), sq[i].size()) - 1
+that's not prefix.
+it can only work when <= s[j].size()
 
+samples are just fine.
+interesting edge cases.
 
 */
 
@@ -205,27 +210,31 @@ void solve() {
   read_seq(s, 1, n);
   read_seq(sq, 1, nq);
 
-  each(i, 1, nq){
+  each(i, 1, nq) {
     int c = 0;
     string match;
 
-    each(j, 1, n){
+    each(j, 1, n) {
       bool ok = true;
-      each(k, 0, min(s[j].size(), sq[i].size()) - 1){
-        if(s[j][k] != sq[i][k]){
-          ok = false;
-          break;
+      if (sq[i].size() <= s[j].size()) {
+        each(k, 0, sq[i].size() - 1) {
+          if (s[j][k] != sq[i][k]) {
+            ok = false;
+            break;
+          }
         }
+      } else {
+        ok = false;
       }
-      if(ok){
+      if (ok) {
         match = s[j];
         c += 1;
       }
     }
 
-    if(c == 0){
+    if (c == 0) {
       prn("unknown");
-    } else if (c == 1){
+    } else if (c == 1) {
       prn(match);
     } else {
       prn("ambiguous");
