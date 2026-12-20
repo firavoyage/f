@@ -90,6 +90,11 @@ use `sqrtl` instead of `sqrt` for large numbers (ll).
 otherwise, it may off by one when casted to the same double.
 if matters
 
+26 nov 2026 b
+
+validate string index carefully
+esp when the index is arbitrarily moving
+
 14 dec 2026 a
 
 why does comb need mod inv?!

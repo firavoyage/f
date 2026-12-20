@@ -161,7 +161,7 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 // entry
 
 bool is_single_task = true;
-bool should_debug = true;
+bool should_debug = false;
 
 signed main() {
   ios_base::sync_with_stdio(false);
@@ -181,12 +181,155 @@ signed main() {
 
 /*
 
+wa 20pt
 
+
+
+still?
+
+
+
+be clearer
+
+
+
+still?!
+
+
+
+it seems it only works for ninject = 1
 
 */
 
 void solve() {
   ri(ns, ninject);
 
-  
+  rs(s, inject);
+
+  sort(inject, 0, ninject - 1);
+
+  info("s", s);
+  info("inject", inject);
+
+  int n = ns + ninject;
+
+  char result[n + 5];
+  // vector<char> result(n + 5);
+
+  int si = 0, injecti = 0;
+
+  each(i, 1, n){
+    if(
+      injecti > ninject - 1 ||
+      injecti <= ninject - 1 && si <= ns - 1 && s[si] < inject[injecti]
+    ){
+      info(i, "si", si, s[si]);
+      result[i] = s[si];
+      si += 1;
+    } else {
+      info(i, "injecti", injecti, inject[injecti]);
+      result[i] = inject[injecti];
+      injecti += 1;
+    }
+  }
+
+  each(i, 1, n){
+    write(result[i]);
+  }
 }
+// void solve() {
+//   ri(ns, ninject);
+
+//   rs(s, inject);
+
+//   sort(inject, 0, ninject - 1);
+
+//   info("s", s);
+//   info("inject", inject);
+
+//   int n = ns + ninject;
+
+//   char result[n + 5];
+//   // vector<char> result(n + 5);
+
+//   int si = 0, injecti = 0;
+
+//   each(i, 1, n){
+//     if(
+//       injecti > ninject - 1 ||
+//       injecti <= ninject - 1 && si <= ns - 1 && s[si] < inject[injecti]
+//     ){
+//       info(i, "si", si, s[si]);
+//       result[i] = s[si];
+//       si += 1;
+//     } else {
+//       info(i, "injecti", injecti, inject[injecti]);
+//       result[i] = inject[injecti];
+//       injecti += 1;
+//     }
+//   }
+
+//   each(i, 1, n){
+//     write(result[i]);
+//   }
+// }
+// void solve() {
+//   ri(ns, ninject);
+
+//   rs(s, inject);
+
+//   sort(inject, 0, ninject - 1);
+
+//   info("s", s);
+//   info("inject", inject);
+
+//   int n = ns + ninject;
+
+//   char result[n + 5];
+//   // vector<char> result(n + 5);
+
+//   int si = 0, injecti = 0;
+
+//   each(i, 1, n){
+//     if(injecti > ninject - 1 || si <= ns - 1 && s[si] < inject[injecti]){
+//       info(i, "si", si, s[si]);
+//       result[i] = s[si];
+//       si += 1;
+//     } else {
+//       info(i, "injecti", injecti, inject[injecti]);
+//       result[i] = inject[injecti];
+//       injecti += 1;
+//     }
+//   }
+
+//   each(i, 1, n){
+//     write(result[i]);
+//   }
+// }
+// void solve() {
+//   ri(ns, ninject);
+
+//   rs(s, inject);
+
+//   sort(inject, 0, ninject - 1);
+
+//   int n = ns + ninject;
+
+//   vector<char> result(n + 5);
+
+//   int si = 0, injecti = 0;
+
+//   each(i, 1, n){
+//     if(injecti > ninject - 1 || s[si] < inject[injecti]){
+//       result[i] = s[si];
+//       si += 1;
+//     } else {
+//       result[i] = inject[injecti];
+//       injecti += 1;
+//     }
+//   }
+
+//   each(i, 1, n){
+//     write(result[i]);
+//   }
+// }
