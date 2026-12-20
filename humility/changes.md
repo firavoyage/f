@@ -330,6 +330,8 @@ an incomplete impl.
 
 > 1.2.6
 
+> a modern vibe coded chatbot
+
 # 15
 
 scaffolding
