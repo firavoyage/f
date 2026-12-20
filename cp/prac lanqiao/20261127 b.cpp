@@ -185,6 +185,31 @@ quite awkward problem desc
 
 
 
+wa 25pt
+
+
+
+n in e18.
+max number of numbers you can take from seq 1 to n
+that no pair would add to muliple of 2026
+
+(1..1012) 1013 (1014..2025) -> 2026
+(1..2025) 2026 (2027..4051) -> 4052
+(1..3038) 3039 (3040..6077) -> 6078
+
+you would take the larger part.
+
+if you kill the lower part on the last one,
+no prev would pair (1012, 2025 < 3038)
+
+i think it's the last 
+where l = last multiple of 2026 within
+
+what about n = 2000
+you would not drop 1. maybe you drop none prematurely.
+last multiple is 0.
+within the last part
+
 */
 
 void solve() {
@@ -192,3 +217,8 @@ void solve() {
 
   prn(min(n, 1013));
 }
+// void solve() {
+//   ri(n);
+
+//   prn(min(n, 1013));
+// }
