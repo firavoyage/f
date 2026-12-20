@@ -62,6 +62,11 @@ create more test cases.
 think in modular math whenever relevant.
 it's almost always better than observation based specific heuristics.
 
+30 nov 2026 b
+
+to "add current count by f(value), and count value",
+you may alternatively try mul.
+
 10 dec 2026 b
 
 take samples and find properties (e.g. stability)

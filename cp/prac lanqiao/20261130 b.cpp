@@ -248,6 +248,101 @@ maybe looping prop of such i^i, or simpler caching some pow
 
 
 
+yeah, they say
+x^x = (x%m)^(x^(m - 1))
+idk, maybe prime?
+
+
+
+由于 6421 是一个质数，我们可以利用模运算的性质，φ(6421)=6420。
+
+因为 x 的周期是 6421，x 的周期是 6420，所以最大周期为 38943840，大于 20240601，所以直接遍历就行了。
+
+
+
+根据欧拉定理和费马小定理，可知 n 
+n
+ modm 的值为 nmodm 和 nmodφ(m) 共同商定。
+
+但因为 6421 是质数，所以
+
+
+即最大周期为
+
+lcm(6241,6240)=38943840
+这个数大于 20240601，所以可以愉快地遍历，因为它不会重复计算。
+
+
+
+因为 x 
+x
+  与 y 
+y
+  的值是固定的，并不会随着 x 与 y 的改变而所代表的值改变，于是我们可以求出 x 
+x
+  与 y 
+y
+  模 6421 的值，再使用标记数组 flag 在模的数位上加 1，因为 x<y，所以 i 要从 1 枚举到 6421 折半，也就是 3210，之后再加模 6421 为 0 的特判。
+
+综上所述，最后的答案即为 (∑ 
+i=1
+3210
+​
+ flag 
+i
+​
+ ×flag 
+n−i
+​
+ )+ 
+2
+flag 
+0
+​
+ ×(flag 
+0
+​
+ −1)
+​
+ 。
+
+#include<bits/stdc++.h>
+using namespace std;
+#define int long long//需要开long long 
+const int N=6425,mod=6421;
+int flag[N];
+int ksm(int x){
+	int y=x,ans=1;
+	while(x){
+		if (x&1)	ans*=y,ans%=mod;
+		y*=y;
+		x>>=1;
+		y%=mod;
+	}
+	return ans;
+}//快速幂 
+int ans;
+signed main(){
+	for (int i=1;i<=20240601;i++)	flag[ksm(i)]++;
+	for (int i=1;i<=3210;i++)	ans+=flag[i]*flag[mod-i];
+	cout<<ans+flag[0]*(flag[0]-1)/2<<"\n";
+	return 0;
+} 
+
+yeah, that's it.
+result = (sigma c[i] * c[m - i] for each i in [1, m - 1] + c[0] * (c[0] - 1)) / 2
+it's already guranteed x != y as m is odd, i != m - i
+and we are counting the presence of each rem
+for 0, we just omit the x = y case. that's single for each.
+and we disable swap (x > y). that's exactly half.
+
+well, it's still nlogn anyway.
+and it's a classic trick on such "add current n"
+
+it's really about x^x math prop for prime m.
+
+
+
 */
 
 bool is_square(int n){
