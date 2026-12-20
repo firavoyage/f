@@ -7,14 +7,17 @@ import { WebSocketServer } from 'ws'
 import { cors } from 'hono/cors'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { init_backend } from 'backend/init'
-import { handle_message, register_client, unregister_client } from 'backend/respond'
+import {
+  type ws_client,
+  handle_message,
+  register_client,
+  unregister_client,
+} from 'backend/websocket'
 
 let port = Number(process.env.PORT ?? 8192)
 // source/backend -> source/web/build
 let build_dir = join(import.meta.dirname, '../web/build')
 
-init_backend()
 mkdirSync(build_dir, { recursive: true })
 
 let app = new Hono()
