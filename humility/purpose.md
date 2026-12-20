@@ -3265,3 +3265,39 @@ imperative can deliver steady progress.
 <!-- yeah, there are subagents. but you never actually manage them and you might not orchestrate the same way. and you read reports, wall of text, anyway. -->
 
 ---
+
+some legacy todo/plan
+
+```
+pi agent doesnt auto reconnect well as you close laptop.
+
+you may config your laptop. you dont have to and it may just continue as if last tool exit 0 (well, what about generation?).
+
+---
+
+usage
+
+worked for 1m10s
+
+---
+
+code review simply
+
+---
+
+define web clearly and explicitly
+
+---
+
+research deps
+
+latex
+
+code hl
+
+mermaid
+
+...
+```
+
+
