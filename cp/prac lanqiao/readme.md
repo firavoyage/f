@@ -30,6 +30,33 @@ read problem statement carefully. check constraints first.
 
 consider complete search.
 
+16 nov 2026 b
+
+read carefully.
+do not work at late night.
+
+20 nov 2026 b
+
+global array is 0 initialized. but not fresh every run.
+local modern containers are 0 by default.
+local naive arrays, such as `a[n][m]`, are dirty by default.
+
+24 nov 2026 b
+
+use `sqrtl` instead of `sqrt` for large numbers (ll).
+otherwise, it may off by one when casted to the same double.
+if matters
+
+26 nov 2026 b
+
+validate string index carefully
+esp when the index is arbitrarily moving
+
+be clearer. avoid complex if condition.
+no need to make it dry. make it self explanatory.
+
+create more test cases.
+
 10 dec 2026 b
 
 take samples and find properties (e.g. stability)
@@ -73,32 +100,15 @@ the greedy approach
 
 some math insights?
 
-16 nov 2026 b
+27 nov 2026 a
 
-read carefully.
-do not work at late night.
+```
+c i = 1 + 2 + ... + i = (i+1)i/2
+s i = sigma c j for j in 1 to i
+= 1/2 * (1 * 2 + 2 * 3 + 3 * 4 + ... i * (i + 1))
+```
 
-20 nov 2026 b
-
-global array is 0 initialized. but not fresh every run.
-local modern containers are 0 by default.
-local naive arrays, such as `a[n][m]`, are dirty by default.
-
-24 nov 2026 b
-
-use `sqrtl` instead of `sqrt` for large numbers (ll).
-otherwise, it may off by one when casted to the same double.
-if matters
-
-26 nov 2026 b
-
-validate string index carefully
-esp when the index is arbitrarily moving
-
-be clearer. avoid complex if condition.
-no need to make it dry. make it self explanatory.
-
-create more test cases.
+math shortcut?
 
 14 dec 2026 a
 
