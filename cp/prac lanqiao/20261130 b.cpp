@@ -343,6 +343,26 @@ it's really about x^x math prop for prime m.
 
 
 
+flt:
+for prime m that doesnt divide a, a^(m - 1) % m = 1
+for prime m, a^m % m = a
+
+straightfwd proof.
+1x to (m-1)x yields m - 1 distinct rem.
+(proof: if two identical, sub them and it would be divided)
+prod 1..m-1 = prod 1x..(m-1)x = x^(m-1) prod ... (mod m)
+sub left and right and that's it.
+
+euler theorem: extended flt
+for coprime x, m, a^euler(m) = 1 mod m
+euler m = the number of positive coprimes <= m
+
+interesting,
+ex-et can solve all pow within log(euler(m))
+(instead of log(n))
+
+
+
 */
 
 bool is_square(int n){

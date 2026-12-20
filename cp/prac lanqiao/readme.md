@@ -130,6 +130,14 @@ how do you build a tree if it's not sorted initially
 
 (root on 1, ltr)
 
+---
+
+extended euler theorem
+
+maybe i would have it
+
+> stop learning useless algo
+
 # skipped
 
 # upsolved
