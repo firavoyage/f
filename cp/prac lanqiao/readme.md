@@ -57,6 +57,11 @@ no need to make it dry. make it self explanatory.
 
 create more test cases.
 
+27 nov 2026 b
+
+think in modular math whenever relevant.
+it's almost always better than observation based specific heuristics.
+
 10 dec 2026 b
 
 take samples and find properties (e.g. stability)

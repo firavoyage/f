@@ -342,6 +342,18 @@ i.e. q * z
 + (qx + z atmost n) - (qx + 1) + 1
 + n//y atmost 2
 
+
+
+editorial
+
+most use for loop wo knowing it's optimal to take first half
+they almost always intuitively write >= 1013, >= 2026
+wo atmost tricks
+
+x = int(input())
+print(x // 2026 * 1012 + min(1012, x % 2026) + (x >= 1013) + (x >= 2026))
+
+
 */
 
 void solve() {
