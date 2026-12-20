@@ -244,6 +244,10 @@ seems most dont do better than nlogn anyway.
 
 i will see.
 
+maybe looping prop of such i^i, or simpler caching some pow
+
+
+
 */
 
 bool is_square(int n){
