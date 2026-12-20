@@ -181,10 +181,90 @@ signed main() {
 
 /*
 
+n, nq in 100, len in 20
+
+
+
+wa?
+
+samples are too bad.
+doesnt feel that.
+
+
+
 
 
 */
 
 void solve() {
-  
+  ri(n, nq);
+
+  vector<string> s(n + 5);
+  vector<string> sq(nq + 5);
+
+  read_seq(s, 1, n);
+  read_seq(sq, 1, nq);
+
+  each(i, 1, nq){
+    int c = 0;
+    string match;
+
+    each(j, 1, n){
+      bool ok = true;
+      each(k, 0, min(s[j].size(), sq[i].size()) - 1){
+        if(s[j][k] != sq[i][k]){
+          ok = false;
+          break;
+        }
+      }
+      if(ok){
+        match = s[j];
+        c += 1;
+      }
+    }
+
+    if(c == 0){
+      prn("unknown");
+    } else if (c == 1){
+      prn(match);
+    } else {
+      prn("ambiguous");
+    }
+  }
 }
+// void solve() {
+//   ri(n, nq);
+
+//   vector<string> s(n + 5);
+//   vector<string> sq(nq + 5);
+
+//   read_seq(s, 1, n);
+//   read_seq(sq, 1, nq);
+
+//   each(i, 1, nq){
+//     int c = 0;
+//     string match;
+
+//     each(j, 1, n){
+//       bool ok = true;
+//       each(k, 0, min(s[j].size(), sq[i].size()) - 1){
+//         if(s[j][k] != sq[i][k]){
+//           ok = false;
+//           break;
+//         }
+//       }
+//       if(ok){
+//         match = s[j];
+//         c += 1;
+//       }
+//     }
+
+//     if(c == 0){
+//       prn("unknown");
+//     } else if (c == 1){
+//       prn(match);
+//     } else {
+//       prn("ambiguous");
+//     }
+//   }
+// }
