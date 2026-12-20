@@ -5,10 +5,14 @@ web/routing
 backend/file
 
 backend/storage
+path, mutations
 
-
+utility/chat
+build context
 
 ---
+
+"event sourcing"
 
 # todo
 

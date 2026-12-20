@@ -1334,6 +1334,7 @@ humility:
 - have tg userbot tdl
 - debian xfce remote control setup
 - agentic coding prd design doc spec
+- vimium keyboard shortcuts
 
 legacy:
 
