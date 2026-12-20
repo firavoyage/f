@@ -71,6 +71,12 @@ you may alternatively try mul.
 
 edge case: the prefix candidate of some s may be longer than s.
 
+02 dec 2026 b
+
+array out of bound, or **`queue.top()` when empty** will re segfault.
+
+dont forget to count after picking.
+
 10 dec 2026 b
 
 take samples and find properties (e.g. stability)

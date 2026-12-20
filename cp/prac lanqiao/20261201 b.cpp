@@ -195,6 +195,35 @@ you then yield all left for each, until <= min.
 
 
 
+wtf, 1 re.
+segfault invalid mem ref
+
+yeah, it's out of bound.
+
+
+
+maybe there is no top at all.
+
+npick == 0?!
+
+
+
+editorial
+
+no heuristics at all.
+you could only pick the next yield of certain card.
+so you simply maintain maxq of avail cards.
+
+struct Node{
+    int val,v,k,remain;
+    bool operator<(const Node& o)const{
+        return val<o.val;
+    }
+};
+priority_queue<Node>pq;
+
+
+
 */
 
 void solve() {
@@ -202,9 +231,18 @@ void solve() {
   rseq(a, n);
   rseq(nitem, n);
 
+  if(npick == 0){
+    prn(0);
+    return;
+  }
+
+  // prn(a[10000000000]);
+
   // 0..nitem
   seq(nyield, n);
   minq topk;
+
+  // prn(topk.top());
 
   // yield npick
   int c = 0;
@@ -268,3 +306,74 @@ void solve() {
 
   prn(sum);
 }
+// void solve() {
+//   ri(n, npick);
+//   rseq(a, n);
+//   rseq(nitem, n);
+
+//   // 0..nitem
+//   seq(nyield, n);
+//   minq topk;
+
+//   // yield npick
+//   int c = 0;
+//   each(i, 1, n) {
+//     if (c == npick) {
+//       break;
+//     }
+//     each(j, 1, nitem[i]) {
+//       if (c == npick) {
+//         break;
+//       }
+//       nyield[i] = j;
+//       topk.push(a[i] / j);
+//       c += 1;
+//       info(i, a[i], j, a[i] / j);
+//     }
+//   }
+
+//   info("yielded npick on topk");
+
+//   // yield ten for each as floor
+//   int ntry = 10;
+//   each(i, 1, n){
+//     each(j, nyield[i] + 1, atmost(ntry, nitem[i])){
+//       int v = a[i] / j;
+
+//       if(v <= topk.top()){
+//         break;
+//       } else {
+//         topk.pop();
+//         topk.push(v);
+//         nyield[i] += 1;
+//         info(i, a[i], j, a[i] / j);
+//       }
+//     }
+//   }
+
+//   info("yielded ten atmost");
+
+//   // yield all left
+//   each(i, 1, n){
+//     each(j, nyield[i] + 1, nitem[i]){
+//       int v = a[i] / j;
+
+//       if(v <= topk.top()){
+//         break;
+//       } else {
+//         topk.pop();
+//         topk.push(v);
+//         nyield[i] += 1;
+//         info(i, a[i], j, a[i] / j);
+//       }
+//     }
+//   }
+
+//   int sum = 0;
+//   repeat(npick){
+//     sum += topk.top();
+//     topk.pop();
+//   }
+
+//   prn(sum);
+// }
