@@ -161,7 +161,7 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 // entry
 
 bool is_single_task = true;
-bool should_debug = true;
+bool should_debug = false;
 
 signed main() {
   ios_base::sync_with_stdio(false);
@@ -181,12 +181,90 @@ signed main() {
 
 /*
 
- in 2e5, v in e9
+n in 2e5, npick, nitem in 0, 2e5, v in e9
+
+
+
+maybe some heuristics.
+
+maintain minq of npick.
+(get npick, then pop + push when > npick, skip otherwise)
+you try to yield value until npick.
+you then yield ten (atmost nitem) values for each, until <= min.
+you then yield all left for each, until <= min.
 
 
 
 */
 
 void solve() {
-  
+  ri(n, npick);
+  rseq(a, n);
+  rseq(nitem, n);
+
+  // 0..nitem
+  seq(nyield, n);
+  minq topk;
+
+  // yield npick
+  int c = 0;
+  each(i, 1, n) {
+    if (c == npick) {
+      break;
+    }
+    each(j, 1, nitem[i]) {
+      if (c == npick) {
+        break;
+      }
+      nyield[i] = j;
+      topk.push(a[i] / j);
+      c += 1;
+      info(i, a[i], j, a[i] / j);
+    }
+  }
+
+  info("yielded npick on topk");
+
+  // yield ten for each as floor
+  int ntry = 10;
+  each(i, 1, n){
+    each(j, nyield[i] + 1, atmost(ntry, nitem[i])){
+      int v = a[i] / j;
+
+      if(v <= topk.top()){
+        break;
+      } else {
+        topk.pop();
+        topk.push(v);
+        nyield[i] += 1;
+        info(i, a[i], j, a[i] / j);
+      }
+    }
+  }
+
+  info("yielded ten atmost");
+
+  // yield all left
+  each(i, 1, n){
+    each(j, nyield[i] + 1, nitem[i]){
+      int v = a[i] / j;
+
+      if(v <= topk.top()){
+        break;
+      } else {
+        topk.pop();
+        topk.push(v);
+        nyield[i] += 1;
+        info(i, a[i], j, a[i] / j);
+      }
+    }
+  }
+
+  int sum = 0;
+  repeat(npick){
+    sum += topk.top();
+    topk.pop();
+  }
+
+  prn(sum);
 }
