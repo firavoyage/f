@@ -3343,4 +3343,9 @@ yeah, it can be better when paired w proxy. so you can even inject new controls.
 llms never make type errors.
 any is noise.
 
+## 21
+
+clearly fn identity should not matter.
+
 ---
+

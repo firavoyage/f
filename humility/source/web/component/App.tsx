@@ -37,20 +37,19 @@ export function App() {
 }
 
 let rerender
-for (let [name, fn] of Object.entries(controls)) {
-  controls[name] = () => {
-    fn()
-    rerender?.()
-  }
-}
 
-// inject rerender on set so injected controls rerender too
+// inject rerender on get so injected controls rerender too
 controls = new Proxy(controls, {
-  set(target, name, control) {
-    target[name] = () => {
-      control()
+  get(target, name) {
+    let control = target[name]
+    if (typeof control != 'function') return control
+    return (...args) => {
+      let result = control(...args)
+      if (result instanceof Promise) {
+        result.then(() => rerender?.(), () => rerender?.())
+      }
       rerender?.()
+      return result
     }
-    return true
   },
 })

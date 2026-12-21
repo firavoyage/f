@@ -3507,3 +3507,83 @@ pi-vim · Packages
   "tui.editor.deleteCharForward": ["delete", "shift+delete"]
 }
 ```
+
+# . permissions
+
+```
+{
+  "version": 4,
+  "scope": "everywhere",
+  "extra_paths": [],
+  "sandboxes": {
+    "filesystem": "off",
+    "no_network": false
+  },
+  "toolsets": [
+    {
+      "name": "read",
+      "patterns": [
+        "^(read|ls|find|grep|tool_search)$",
+        "^hypa_(read|ls|find|grep)$",
+        "^(read|list|search|get)_",
+        "_(read|list|grep)$"
+      ],
+      "enabled": true,
+      "builtin": true
+    },
+    {
+      "name": "write",
+      "patterns": [
+        "^(write|edit)$",
+        "^hypa_(write|edit)$",
+        "^(write|edit|patch|apply)_",
+        "_(write|edit|patch)$"
+      ],
+      "enabled": true,
+      "builtin": true
+    },
+    {
+      "name": "execute",
+      "patterns": [
+        "^(bash|powershell|codemode)$",
+        "^hypa_(shell|bash|exec|run|powershell)$",
+        "^(bash|shell|exec|run|spawn)_",
+        "_(bash|shell|exec)$"
+      ],
+      "enabled": true,
+      "builtin": true
+    },
+    {
+      "name": "subagent",
+      "patterns": [
+        "^(Agent|subagent|agent|get_subagent_result|steer_subagent)$"
+      ],
+      "enabled": true,
+      "builtin": true
+    },
+    {
+      "name": "permissions",
+      "patterns": [
+        "^permissions$"
+      ],
+      "enabled": true,
+      "builtin": true
+    }
+  ],
+  "unsandboxed_tools": [],
+  "sandbox_mounts": []
+}
+```
+
+?
+
+```
+{
+  "permissions": {
+    "deny": [
+      "Read(*/*.private)",
+      "Read(.private/*)",
+    ]
+  }
+}
+```

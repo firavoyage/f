@@ -294,7 +294,7 @@ plan for a refactor, a more research based, intentional roadmap.
 
 > 0.17
 
-# 11
+## 11
 
 foundation
 
@@ -312,13 +312,13 @@ web w random fixes
 
 > 1.2.1
 
-# 13
+## 13
 
 remove tests
 
 > 1.2.2
 
-# 14
+## 14
 
 try to match spec (features) and impl.
 
@@ -334,11 +334,13 @@ an incomplete impl.
 
 > a modern vibe coded chatbot
 
-# 15
+## 15
 
 scaffolding
 
 > 2.0
+
+## 21
 
 impl websocket
 
@@ -349,3 +351,7 @@ impl web state like mithriljs
 even more implicit, and way more explicit
 
 > 2.3
+
+> 2.4
+
+
