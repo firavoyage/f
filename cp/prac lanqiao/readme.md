@@ -83,6 +83,10 @@ when matching consecutive chars in a string,
 index often has to jump on match.
 keep it in mind.
 
+07 dec 2026 b
+
+`next_permutation(a + l, a + r + 1)` mutates the seq to its next perm, and loop. you may exit if it becomes its initial state again after processing the last case.
+
 10 dec 2026 b
 
 take samples and find properties (e.g. stability)

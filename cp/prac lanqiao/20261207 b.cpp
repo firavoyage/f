@@ -217,14 +217,147 @@ n. you do not. it's (i * rem)/i, so i is atmost e4.
 
 just proceed.
 
+
+
+interesting, just 3 test cases.
+
+
+
+editorial
+
+algo tag: complete search
+
+如果这道题去枚举 a，再去一个一个枚举 b，算出 c，最后再验证，会极其的麻烦。
+
+我们不如这样想：将 a,b,c 中的所有数字连在一起，是不是就是一个 1 ~ 9 的全排列？
+
+我们以样例为例：对于 82+ 
+197
+3546
+​
+  而言，这个全排列就是 823546197。这样，我们去枚举 1 ~ 9 的全排列会轻松许多，时间上也会快很多。
+
+写代码时，可以选择手打深搜，也可以用一下 next_permutation 这个函数（非常的好用）。
+
+> 如果这道题去枚举 a，再去一个一个枚举 b，算出 c，最后再验证，会极其的麻烦。
+
+wait really?
+
+
+
+
+
 */
 
-int digit_count(int n){
+int digit_count(int n) {
   return floor(log10(n)) + 1;
 }
 
 void solve() {
   ri(n);
 
-  each()
+  int count = 0;
+
+  // a + b/c
+  each(a, 1, n - 1) {
+    int a_ok = true;
+
+    int t = a;
+    seq(has_seen, 10);
+    while (t > 0) {
+      if (t % 10 == 0) {
+        a_ok = false;
+        break;
+      }
+
+      if (has_seen[t % 10]) {
+        a_ok = false;
+        break;
+      }
+      has_seen[t % 10] = true;
+      t /= 10;
+    }
+
+    if (!a_ok) {
+      continue;
+    }
+
+    int rem = n - a;
+
+    each(factor, 1, inf) {
+      int b = rem * factor, c = factor;
+
+      int ndigit = digit_count(a) + digit_count(b) + digit_count(c);
+      if (ndigit > 9) {
+        break;
+      }
+
+      if (ndigit != 9) {
+        continue;
+      }
+
+      bool ok = true;
+
+      seq(has_seen, 10);
+
+      int t;
+
+      t = a;
+      while (t > 0) {
+        if (t % 10 == 0) {
+          ok = false;
+          break;
+        }
+
+        if (has_seen[t % 10]) {
+          ok = false;
+          break;
+        }
+        has_seen[t % 10] = true;
+        t /= 10;
+      }
+
+      t = b;
+      while (t > 0) {
+        if (t % 10 == 0) {
+          ok = false;
+          break;
+        }
+
+        if (has_seen[t % 10]) {
+          ok = false;
+          break;
+        }
+        has_seen[t % 10] = true;
+        t /= 10;
+      }
+
+      t = c;
+      while (t > 0) {
+        if (t % 10 == 0) {
+          ok = false;
+          break;
+        }
+
+        if (has_seen[t % 10]) {
+          ok = false;
+          break;
+        }
+        has_seen[t % 10] = true;
+        t /= 10;
+      }
+
+      if (ok) {
+        count += 1;
+      }
+    }
+  }
+
+  prn(count);
 }
+
+// for each i in 1, n - 1, rem = n - i.
+// if i already invalid break,
+// for factor in 1, inf, if digit count exceeds break.
+// otherwise check whether digit cound valid (exact 9 in total),
+// and check the presense of each digit
