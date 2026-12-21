@@ -201,6 +201,22 @@ and check the presense of each digit
 
 digit count is floor(log10(n)) + 1
 
+for time,
+you would fill 9 digits.
+for small i (e.g. e0), rem is large, and number of loops
+within 8 digits are negligible.
+for large i (e.g. e8), you only fill 1 digit.
+for medium i (e.g. e5), you fill 4 digits via step of rem.
+well it can be...
+
+rem might not be large for i = 1. like for n = 2, i = 1.
+you have to construct a/b = rem = 1;
+and you literally loop from rem * e7 to rem * (e8 - 1)
+e8 total. acceptable?
+n. you do not. it's (i * rem)/i, so i is atmost e4.
+
+just proceed.
+
 */
 
 int digit_count(int n){
@@ -208,5 +224,7 @@ int digit_count(int n){
 }
 
 void solve() {
-  
+  ri(n);
+
+  each()
 }
