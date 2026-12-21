@@ -1340,6 +1340,7 @@ humility:
 - context management tree focus path compaction approaches
 - web routing url push replace native details summary nav
 - research paseo coding agent
+- utility generation
 
 legacy:
 

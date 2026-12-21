@@ -20,8 +20,6 @@ listeners just include `stream_message(delta)` `update_message(message)`.
 
 abort signal is native.
 
-it returns 
-
 just export all types in the same file wo type file or declare global.
 
 it should support multi modalities such as image.
