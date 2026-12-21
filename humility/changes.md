@@ -1,31 +1,22 @@
 changes
 
-# nov 2026
-
-## 12
-
 - web: + mvp, finalize scaffolding and libs
   - new thread
   - send
   - delete thread
 - db/config: separate env from config
 
-## 16
-
 - web: - extensions, incl. emac like scrolling shortcuts, focus on (en) input
+
   - doesnt feel right to hardcode on app.ts
   - await import if needed
-
-## 20
 
 - log/thread: exclude non mutative thread history, such as sub, unsub
   - that's generally irrelevant
 
-> 0.0 ~ 0.3
-> 
+> 0.0 ~ 0.3 <!-- 2026-11-20 -->
+>
 > functional chat app
-
-## 22
 
 web/design: migrate to ~~tailwind css~~ native css
 
@@ -35,7 +26,7 @@ by trying to push dx, or just conciseness actually, to the extreme, it creates a
 
 clearly such abstraction leaks as you lose the full power of css.
 
-> 0.4.1
+> 0.4.1 <!-- 2026-11-22 -->
 
 ---
 
@@ -43,17 +34,17 @@ web/app: + `markdown` component, deprecate "dangerous html" prop
 
 text is not considered dangerous and you can inject directly. lol. (i wonder why there is html for innerhtml but not innertext)
 
-> 0.4.2
+> 0.4.2 <!-- 2026-11-22 -->
 
 web/app: document web libs on contributing, refactor codebase for coding agents
 
 llms can really handle this, even a simple and fast one wo reasoning, as long as you document a bit if you go the unconventional way.
 
-> 0.4.3
+> 0.4.3 <!-- 2026-11-22 -->
 
 web/utility/text: have localization
 
-> 0.4.4
+> 0.4.4 <!-- 2026-11-22 -->
 
 <!-- utility/generate: generate_mock_realistic, slower generate w more subtle steps -->
 
@@ -61,7 +52,7 @@ web/utility/text: have localization
 
 that's not what you should do right now...
 
-> 0.4
+> 0.4 <!-- 2026-11-22 -->
 >
 > refactoring for coding agents, localization
 
@@ -69,7 +60,7 @@ that's not what you should do right now...
 
 implement tool calls
 
-> 0.5
+> 0.5 <!-- 2026-11-22 -->
 
 refactor codebase
 
@@ -78,39 +69,31 @@ refactor codebase
   - generally better for current workflow, both for humans and agents
 - web/utility? utility.
 
-> 0.5.1
+> 0.5.1 <!-- 2026-11-22 -->
 
 ---
 
 web/modal: dismiss on outside click
 
-> 0.6
-
-## 23
+> 0.6 <!-- 2026-11-22 -->
 
 web/button: + component `button`
 
 have global hover/active style for such button.
 
-> 0.6.1
-
-## 24
+> 0.6.1 <!-- 2026-11-23 -->
 
 web: + utilitarian component library, storybook
 
-> 0.7.0
-
-## 25
+> 0.7.0 <!-- 2026-11-24 -->
 
 refactor code.
 
-> 0.8
-
-## 26
+> 0.8 <!-- 2026-11-25 -->
 
 edit feature.
 
-> 0.9
+> 0.9 <!-- 2026-11-26 -->
 
 for components wo hooks, you may define in closure and call directly.
 
@@ -120,15 +103,13 @@ for components wo hooks, you may define in closure and call directly.
 
 anyway. sure llms could read it.
 
-> 0.9.2
-
-## 27
+> 0.9.2 <!-- 2026-11-26 -->
 
 persist prompt drafts by thread id in browser
 
 ~~should disable prompt draft persistence.~~ just go the opinionated way.
 
-> 0.9.3
+> 0.9.3 <!-- 2026-11-27 -->
 
 branch feature
 
@@ -138,59 +119,49 @@ keyboard based editing.
 
 ~~copy on select~~
 
-## 28
-
 fix branching/editing state outsync quirks
 
-> 0.10
-
-# dec 2026
-
-## 01
+> 0.10 <!-- 2026-11-28 -->
 
 archive as a reference and prepare for base ui refactor
 
-> 0.11
+> 0.11 <!-- 2026-12-01 -->
 
-> 0.12 (stripped down)
+> 0.12 (stripped down) <!-- 2026-12-01 -->
 
 refactor to base ui and tsx
 
-> 0.13
+> 0.13 <!-- 2026-12-01 -->
 
 make vimium a plugin, remove react ref injection in favor of dom api
 
-> 0.14
+> 0.14 <!-- 2026-12-01 -->
 
 integrate w model catalog, provide useful metadata for model picker. show model picker on settings on web.
 
-> 0.15
+> 0.15 <!-- 2026-12-01 -->
 
 web: use index instead of id as key to preserve focus when switching edits, normalize entering edit as blurring current edit prompt, use flag properly
 
-> 0.15.2
+> 0.15.2 <!-- 2026-12-01 -->
 
 web: fix scroll to bottom
 
 yet another flag prop issue.
 
-> 0.15.3
-
-## 02
+> 0.15.3 <!-- 2026-12-01 -->
 
 web: support gfm and oai styled latex rendering
 
 use overflow clip instead of hidden. no more quirks!
 
-> 0.15.4
-
-## 03
+> 0.15.4 <!-- 2026-12-02 -->
 
 rename send to append_message on actions.
 
 remove call tool action.
 
-> 0.16
+> 0.16 <!-- 2026-12-03 -->
 
 web(ixd): support jump to message
 
@@ -204,7 +175,7 @@ you can just show buttons on hover and you do not (yeah, you should not) solely 
 
 on web modal search, support jump to message, of `@` prefix. bind to both ctrl g and ctrl k. fuzzy search all user messages on current thread. on select, focus its input. you may use dom query selector directly, like `#id .message_prose`.
 
-> 0.16.1
+> 0.16.1 <!-- 2026-12-03 -->
 
 impl tool calling
 
@@ -220,11 +191,11 @@ web search native tool calling payload. support tools on generate. make tool rol
 
 <!-- have extension/tool/read, write, bash. they look like any extensions. they are just builtin and auto loaded via config file. -->
 
-> 0.16.2
+> 0.16.2 <!-- 2026-12-03 -->
 
 polish tool calling and close the gaps w pi agent. fix quirks.
 
-> 0.16.3
+> 0.16.3 <!-- 2026-12-03 -->
 
 web/component/scroll: fix scrolltop jumping on resize.
 
@@ -246,9 +217,7 @@ web(ux): polish tool calling display, merge tool calling request and actual stre
 
 make ia human, rather a representation of the technical context.
 
-> 0.16.4
-
-## 04
+> 0.16.4 <!-- 2026-12-03 -->
 
 web: simplify scroll component (height hack), mindset?
 
@@ -264,7 +233,7 @@ what's the mindset when you include overflow clip to all elements on css reset o
 
 you do not have to wrap at all. and it's tricky to make a child exact same size as its parent in sync.
 
-> 0.16.5
+> 0.16.5 <!-- 2026-12-04 -->
 
 support move thread on backend. broadcast set thread index.
 
@@ -292,66 +261,56 @@ release the last version on 0. build.
 
 plan for a refactor, a more research based, intentional roadmap.
 
-> 0.17
-
-## 11
+> 0.17 <!-- 2026-12-04 -->
 
 foundation
 
-> 1.0
+> 1.0 <!-- 2026-12-11 -->
 
 backend
 
-> 1.1
+> 1.1 <!-- 2026-12-11 -->
 
 web (features 1.13)
 
-> 1.2
+> 1.2 <!-- 2026-12-11 -->
 
 web w random fixes
 
-> 1.2.1
-
-## 13
+> 1.2.1 <!-- 2026-12-11 -->
 
 remove tests
 
-> 1.2.2
-
-## 14
+> 1.2.2 <!-- 2026-12-13 -->
 
 try to match spec (features) and impl.
 
 an incomplete impl.
 
-> 1.2.4
+> 1.2.4 <!-- 2026-12-14 -->
 
-> 1.2.5
+> 1.2.5 <!-- 2026-12-14 -->
 
-> 1.2.6
+> 1.2.6 <!-- 2026-12-14 -->
 
-> 1.3
+> 1.3 <!-- 2026-12-14 -->
 
 > a modern vibe coded chatbot
 
-## 15
-
 scaffolding
 
-> 2.0
-
-## 21
+> 2.0 <!-- 2026-12-15 -->
 
 impl websocket
 
-> 2.2
+> 2.2 <!-- 2026-12-21 -->
 
 impl web state like mithriljs
 
 even more implicit, and way more explicit
 
-> 2.3
+> 2.3 <!-- 2026-12-21 -->
 
-> 2.4
+> 2.4 <!-- 2026-12-21 10:47 -->
 
 

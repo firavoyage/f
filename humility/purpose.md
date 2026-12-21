@@ -2,7 +2,7 @@ purpose
 
 # oct 2026
 
-25
+## 25
 
 archive the legacy humility project.
 
@@ -29,7 +29,7 @@ btw, in terms of the vision of humility, i can absolutely have an extensible mod
 
 # nov 2026
 
-07
+## 07
 
 doesnt feel i would create a util of merge.
 
@@ -66,7 +66,7 @@ ideally i could extend by appending (injecting actually) wo modifying/removing l
 - config
 - ...
 
-08
+## 08
 
 there is no right answer for visual design.
 
@@ -98,7 +98,7 @@ drafts are designs choices of devs
 
 docs are guides and references.
 
-09
+## 09
 
 actually i may consider the web only approach, if openrouter supports cors.
 
@@ -232,7 +232,7 @@ well doesnt feel these stats are quite helpful. would be better if i create a cl
 
 <!-- dont really know how "model" and "model-latest" differ on openrouter, if both do not pin an exact rel date. interesting. would be better if called stable/experimental instead guess. -->
 
-10
+## 10
 
 doesnt matter whether to incl yaml suffix i guess for machine readable files.
 
@@ -358,7 +358,7 @@ basically you could not style a component differently in different components.
 
 it could make things explicit when you enforce variants. it's not usually a good thing on dx, which is argubly the primary purpose of such yaml based approach.
 
-11
+## 11
 
 it doesnt really work to have factory fn ("wrappers") in snake case.
 
@@ -434,7 +434,7 @@ it's not guranteed. would be easy to solve though.
 
 i dont have to go that crazy.
 
-12
+## 12
 
 chances are it could not be fully declarative.
 
@@ -491,7 +491,7 @@ things changed!
 
 quite weird, some drafts/todo are in purpose
 
-13
+## 13
 
 ```
     900: oklch(11% 0 0)
@@ -620,7 +620,7 @@ you may await import xdg on nodejs backend behind if checks.
 
 and vite config aliases to zenfs will handle the heavy lifting it seems.
 
-14
+## 14
 
 focus on key
 
@@ -631,7 +631,7 @@ numbers and alphabets maybe
   // _you may handle cjk im._
 ```
 
-15
+## 15
 
 ~~tool calls...~~
 
@@ -676,7 +676,7 @@ doesnt feel very interesting.
 
 and i would not research memoh arkloop or lobehub for now. similar at its heart. generally akin to codex gui or codex tui (or dify).
 
-16
+## 16
 
 alternatively, you may consider the usage of websocket.
 
@@ -701,7 +701,7 @@ and (un)listen thread within ws.
 
 i.e. use effect thread
 
-17
+## 17
 
 you may assume reliable connection as long as it's connected.
 
@@ -982,7 +982,7 @@ async function send(action, payload, id) {
 
 to satisfy tsism, that's out of scope.
 
-18
+## 18
 
 to separate from "user actions", i may call it controls (as in mvc) or commands.
 
@@ -3349,6 +3349,14 @@ clearly fn identity should not matter.
 
 ---
 
+standardize and automate project history
+
+archives, changes, purpose
+
+formatting, scripts
+
+---
+
 i forgot to source zshrc actually.
 
 and no way for them to debug this.
@@ -3356,4 +3364,9 @@ and no way for them to debug this.
 it works for them.
 
 ---
+
+dont think when it starts matters.
+
+---
+
 
