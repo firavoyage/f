@@ -241,6 +241,25 @@ why so many "banned" on luogu?
 
 two pointers?!
 
+so they exactly think in reverse.
+> find max index on left that 2v <= a[r] for reveach r
+specifically, they move one by one.
+well, it's not any faster than bisearch.
+but since it decreases steadily, bounded, acceptable.
+
+and i think like
+> find min index on right that 2v <= a[r] for each v
+
+
+
+why so many orz on every ans?
+kids?
+
+
+
+interesting, a bisearch approach tries to search c
+where first and last c should work
+
 
 
 */
