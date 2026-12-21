@@ -1337,6 +1337,8 @@ humility:
 - vimium keyboard shortcuts
 - web set state force rerender proxy mithriljs
 - tool call schema json yaml xml
+- context management tree focus path compaction approaches
+- web routing url push replace native details summary nav
 
 legacy:
 
