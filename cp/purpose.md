@@ -2,7 +2,7 @@ purpose
 
 # oct 2026
 
-23
+## 23
 
 ```
 map arr i -> i * 2
@@ -111,7 +111,7 @@ and it wont save you if you go 2^n. really, like if you already exceed 1s by n^2
 
 you could not really assign nullptr to int i guess. esp when raw pointers are discouraged in cp.
 
-but you may use optional and nullopt. 
+but you may use optional and nullopt.
 
 that being said, still you have to unpack via .value or cmp.
 
@@ -133,7 +133,7 @@ decimal b = 2 # lightblue
 let ... # let becomes green
 ```
 
-24
+## 24
 
 "value" "items" feel like swe.
 
@@ -209,8 +209,8 @@ and you could not just blindly print it.
 
 ```
 2
-1 2 
-0 1 2 0 0 0 0 
+1 2
+0 1 2 0 0 0 0
 ```
 
 it's just too dangerous to optimize for non general cases, implicitly.
@@ -396,7 +396,7 @@ i guess for the vast majority there would be multiple test cases.
 
 and flags should be ideally false by default.
 
-26
+## 26
 
 ```cpp
 auto pow(int base, int exp, int mod = 1000000007) {
@@ -428,7 +428,7 @@ yk vectors can be 1 indexed, and padded at the end.
 
 i may not have to, esp considering the benefits of half open ranges.
 
-30
+## 30
 
 ```cpp
 void __print(auto&& scalar) {
@@ -446,11 +446,11 @@ void pr(auto&&... items) {
 }
 ```
 
-deprecate __print as a whole.
+deprecate \_\_print as a whole.
 
 finally.
 
-31
+## 31
 
 ```cpp
 #define readint(...) int __VA_ARGS__; read(__VA_ARGS__);
@@ -463,7 +463,7 @@ looks great.
 
 # nov 2026
 
-02
+## 02
 
 it's not really reasonable to jump to usaco guide gold math first, just to complete a specific training.
 
@@ -471,7 +471,7 @@ learn the fundamentals first.
 
 i love engineering. and i may create a simple llm interface.
 
-15
+## 15
 
 didnt prac for maybe a week. quite nostalgia.
 
@@ -528,7 +528,7 @@ ok, it's the same, cpp puts the element on the "start", which you assign as "rbe
 ```cpp
     for(int i=n-2;i>=0;i--){
         v[i]+=v[i+1];
-        
+
     }
 ```
 
@@ -623,4 +623,21 @@ how do you define or init vector of type vector?
 
 also, the syntax (`v a(n+5)` or `i a[n+5]`) is inconsistent.
 
+## 21
+
+```cpp
+int digit_count(int n){
+  return ceil(logab(n + 1, 10));
+}
+```
+
+```cpp
+int digit_count(int n){
+  return floor(log10(n)) + 1;
+}
+```
+
 ---
+
+
+

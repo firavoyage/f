@@ -311,7 +311,7 @@ auto digit_sum(int n) {
 }
 
 int digit_count(int n){
-  return ceil(logab(n + 1, 10));
+  return floor(log10(n)) + 1;
 }
 
 bool is_square(int n){

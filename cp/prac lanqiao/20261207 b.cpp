@@ -185,9 +185,27 @@ n in e6.
 
 n = a + b/c where a b c has exact 9 digits in total of 1 to 9
 
+9! is acceptable. it's less than e8.
+wait, you have to divide such perm into 3.
+it's 8 * 7 / 2, still acceptable maybe.
 
+but im not quite familiar w "next perm".
+
+
+
+for each i in 1, n - 1, rem = n - i.
+if i already invalid break,
+for factor in 1, inf, if digit count exceeds break.
+otherwise check whether digit cound valid (exact 9 in total),
+and check the presense of each digit
+
+digit count is floor(log10(n)) + 1
 
 */
+
+int digit_count(int n){
+  return floor(log10(n)) + 1;
+}
 
 void solve() {
   
