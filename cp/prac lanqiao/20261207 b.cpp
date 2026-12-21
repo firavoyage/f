@@ -243,9 +243,147 @@ algo tag: complete search
 
 wait really?
 
+how fast is it. maybe 9! * 8 * 7 / 2.
+
+and my approach takes n * e4?. maybe actually
+n 
++ valid n (= perm n out of 9, approxeq 9!)
+* sqrt(rem digits (= e(9 - digit(1 to n)) = ne(9-n) avg)
+/rem (approxeq 1, or sqrtn actually 
+since rem is smallest for most i in n*e-1, n)
+or maybe some 1/1 + 1/2 + 1/3... int?)
+= 9! * sqrt(ne(9 - n) / sqrt(n))
+
+just similar.
+
+bench:
+15ms mine
+182ms theirs
+
+so actually it's quite significant. idk.
+math proof of time complexity is hard!
+
+pxb0801
+爱过了，就不遗憾 || 我常常追忆过去 || 生活既可以朝九晚五，又可以浪迹天涯
+关注162粉丝352排名136等级分1836
+
+创建时间：2022-11-03 23:17
+
+pjr_freopen
+3 年前
+%%%初二六班pxb
 
 
 
+> 一看到这道题时限 3 秒，我们就可以枚举出 1~9 的全排列。
+really?
+well it _is_ 1s. 
+> 原题时限 3 秒, 64M。蓝桥杯 2013 年第四届省赛
+
+
+
+对于全排列，可以使用 STL 中的 next_permutation 函数，可以给出当前排列的下一个排列。如果已是最后一个排列，则返回 false。
+
+int main(){
+	cin>>N;
+	do{
+		for(int i=1;i<=7;i++){
+			for(int j=i+1;j<=8;j++){//拆分
+				int a=tonum(1,i);
+				int b=tonum(i+1,j);
+				int c=tonum(j+1,9);
+				if((N-a)*c==b) ans++;//因为是int类型，除法不方便，所以转换为等价的乘法
+			}
+		}
+	}while(next_permutation(num+1,num+10));//找下一个全排列函数
+	cout<<ans;
+	return 0;
+}
+
+
+
+递归
+每次在还没有使用过的数中选择一个，确认一下这个数有没有被用过，然后选择把它放在整数部分，分子还是分母。
+
+计算带分数的值的时候，用分子除以分母，加上整数部分，与原数比较。注意判断一下是否能够整除。
+
+结果TLE了（时间复杂度和给定的正整数无关，跑出来 1.05s 左右）
+
+话说本题时限不是3s吗
+
+思考一下有没有可以剪枝的地方？
+
+我们可以按照顺序，先枚举整数，再枚举分子，最后枚举分母。
+
+也就是说，如果在这一步选择把这个数放在了分子，就不能把下一步选择的数重新放在整数部分。
+
+我们知道，带分数三个部分都不能出现 0 ，这意味着如果把所有的数码全部枚举完毕之后，还没有数字出现在分母位置上，即：分母为 0 ，这种方案就必定挂了。
+
+往前推，如果第 8 个数码枚举完毕后还没有数字在分子位置上，那么第 9 个数码必定要摆在分子位置上，但是这样分母为 0 了。
+
+如果把它摆在分母位置上则分子为 0 。所以，检查第 8 个数码是否摆在整数部分，如果是，那么就可以舍弃这种状态。
+
+a bit messy idea.
+maybe same approach.
+
+dfs?
+
+void dfs(int step,int type){
+	if(step==9&&type==2)return;//剪枝 
+	if(step==8&&type==1)return;
+	if(step>9){
+		if(type!=3)return;//如果分母没有数字，肯定挂了 
+		if(mtype[9]!=3)return;
+		int sum=0,i=1,reg1=0,reg2=0;
+		while(mtype[i]==1)//整数部分 
+			sum=sum*10+mry[i++];
+		while(mtype[i]==2)//分子 
+			reg1=reg1*10+mry[i++];
+		while(mtype[i]==3)//分母 
+			reg2=reg2*10+mry[i++];
+		if(reg1%reg2!=0)return;//如果不是整数，必定不符合要求 
+		sum+=reg1/reg2;
+		if(sum==n)cnt++;
+		return;
+	}
+	for(int i=1;i<=9;i++){
+		if(used[i])continue;
+		used[i]=1;
+		mry[step]=i;
+		mtype[step]=type;
+		for(int j=type;j<=3;j++)//枚举不同位置 
+			dfs(step+1,j);
+		used[i]=0;
+		mry[step]=0;
+		mtype[step]=0;
+	}
+}
+
+
+
+#include<bits/stdc++.h>
+#define stoi(str,pos,len) atoi(str.substr(pos,len).c_str())//子串转整数
+using namespace std;
+int main()
+{
+	string s="123456789";
+	int n,t=0,a,b,c,i,j;
+	cin>>n;
+	while(next_permutation(s.begin(),s.end()))//枚举全排列
+	for(i=1;i<=7;i++)
+	{
+		a=stoi(s,0,i);
+		if(a>=n) break;
+		for(j=1;j<=8-i;j++)
+		{
+			b=stoi(s,i,j);
+			c=stoi(s,i+j,9-i-j);
+			if(b%c==0&&a+b/c==n) t++;
+		}
+	}
+	printf("%d\n",t);  
+	return 0;
+}
 
 */
 

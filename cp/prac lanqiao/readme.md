@@ -87,6 +87,8 @@ keep it in mind.
 
 `next_permutation(a + l, a + r + 1)` mutates the seq to its next perm, and loop. you may exit if it becomes its initial state again after processing the last case.
 
+actually, it returns false for "last perm". they use `do while next perm`, where initial perm is 0 to n (or increasing).
+
 10 dec 2026 b
 
 take samples and find properties (e.g. stability)
