@@ -237,7 +237,12 @@ int main()
     return 0;
 }
 
+unnecessary complexity.
 
+
+
+well, no one uses my approach.
+interesting.
 
 */
 
