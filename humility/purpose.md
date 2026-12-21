@@ -3349,3 +3349,11 @@ clearly fn identity should not matter.
 
 ---
 
+i forgot to source zshrc actually.
+
+and no way for them to debug this.
+
+it works for them.
+
+---
+

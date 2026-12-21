@@ -3508,6 +3508,393 @@ pi-vim · Packages
 }
 ```
 
+# how to block some files from pi agent to read
+
+10:54 AM
+
+### how to block some files from pi agent to read
+
+Because Pi gives its built-in tools unrestricted filesystem access by default, you can block it from reading specific files  \[Highlight start\] using **a permission extension, a custom `tool_call` hook, or `.gitignore` sandboxing** \[Highlight end\] . [](https://docs.pi.dev/latest/extensions)
+
+---
+
+#### Option 1: Install a Permission Extension (Recommended)
+
+The fastest way to block files via glob patterns without writing code is installing an extension like [pi-permissions](https://github.com/NicoAvanzDev/pi-permissions/blob/main/README.md) or [pi-file-permissions](https://pi.dev/packages/pi-file-permissions).
+
+1. **Install the package:**  
+bash  
+```  
+pi install npm:pi-permissions  
+```  
+
+2. **Create a rules file** at `.pi/permissions.json` (for one project) or `~/.pi/agent/permissions.json` (for all projects):  
+json  
+```  
+{  
+  "permissions": {  
+    "deny": [  
+      "Read(.env)",  
+      "Read(.env.*)",  
+      "Read(secrets/**)",  
+      "Read(*.pem)"  
+    ]  
+  }  
+}  
+```  
+
+3. **Reload Pi** by typing `/reload` in your session. [](https://github.com/NicoAvanzDev/pi-permissions/blob/main/README.md)
+
+_Note: If you also want to block `grep`, `find`, `ls`, or `bash` commands (like `cat .env`), add `Bash(cat .env*)` rules or use pi-file-permissions, which enforces path rules across `read`, `write`, `edit`, `find`, `grep`, and `ls`._ [](https://pi.dev/packages/pi-file-permissions)
+
+---
+
+#### Option 2: Write a Custom Local Extension (Zero Dependencies)
+
+Pi loads TypeScript files automatically from `~/.pi/agent/extensions/` (global) or `.pi/extensions/` (project-local). You can intercept `read` tool calls directly: [](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/tool-override.ts)
+
+Create `~/.pi/agent/extensions/block-reads.ts`: 
+
+typescript
+
+```
+import { type ExtensionAPI, isToolCallEventType } from "@earendil-works/pi-coding-agent";
+
+const BLOCKED_PATTERNS = [
+  /\.env(\..+)?$/,
+  /secrets\//,
+  /\.pem$/,
+];
+
+export default function (pi: ExtensionAPI) {
+  pi.on("tool_call", async (event) => {
+    if (isToolCallEventType("read", event)) {
+      const filePath = event.input.path;
+      if (BLOCKED_PATTERNS.some((pattern) => pattern.test(filePath))) {
+        return {
+          block: true,
+          reason: `Access denied: ${filePath} is restricted.`,
+        };
+      }
+    }
+  });
+}
+
+```
+
+
+
+Run `/reload` in Pi to activate it. 
+
+---
+
+#### Option 3: Hide All `.gitignore` Files Automatically
+
+If you want Pi to automatically ignore everything in your `.gitignore` (such as `.env`, `node_modules`, or local keys), install [pi-gitbox](https://pi.dev/packages/pi-gitbox): [](https://pi.dev/packages/pi-gitbox)
+
+bash
+
+```
+pi install npm:pi-gitbox
+
+```
+
+
+
+`pi-gitbox` creates an isolated mirror of your repository where all gitignored files appear empty (`{}` for JSON, blank space for text) to the agent. 
+
+---
+
+#### Important Caveat: `bash` Tool Access
+
+Blocking the `read` tool does **not** automatically stop the agent from running `cat .env` or `rg` through the `bash` tool. 
+
+* **Soft prevention:** Add a rule to `~/.pi/agent/AGENTS.md` instructing the agent not to access those paths via shell commands.
+* **Hard security boundary:** Because Pi's `bash` tool executes arbitrary shell commands, true isolation against reading sensitive host files requires running Pi inside a Docker container or VM. [](https://github.com/earendil-works/pi/issues/3504)
+
+If you tell me **which specific files or folders** you want to protect and whether you also need to **block `bash` commands** from accessing them, I can write the exact configuration or extension code for your setup.
+
++7
+
+* [](https://www.reddit.com/r/PiCodingAgent/comments/1w0oxcw/what%5Fare%5Fyou%5Fusing%5Fto%5Fmake%5Fpi%5Fignore/)  
+Reddit·r/PiCodingAgent  
+What are you using to make Pi ignore files/directories ... - Reddit  
+If installing the tools alone is insufficient, the user recommended adding an environmental rule to the global \`\~/.pi/agent/AGENTS...
+* [](https://docs.pi.dev/latest/extensions)  
+Pi.dev  
+Extensions - Pi Documentation  
+An extension exports a default factory function that receives ExtensionAPI . The factory can be synchronous or asynchronous: Regis...
+* [](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/tool-override.ts)  
+GitHub  
+pi/packages/coding-agent/examples/extensions/tool-override.ts at ...  
+import { type ExtensionAPI, getAgentDir, withFileMutationQueue … import { constants, readFileSync } Paths that are blocked from re...
+
+Show all
+
+## how to make pi-permissions yolo like pi default besides
+
+how to make pi-permissions yolo like pi default besides
+
+10:56 AM
+
+### how to make pi-permissions yolo like pi default besides
+
+`pi-permissions` is **already YOLO by default** for anything not listed in your `deny` rules. You do not need to add wildcard allow rules for standard behavior. [](https://github.com/NicoAvanzDev/pi-permissions)
+
+---
+
+#### How `pi-permissions` Evaluates Rules
+
+In [pi-permissions](https://github.com/NicoAvanzDev/pi-permissions), **any tool call that does not match a `deny` rule passes through automatically without prompting**: 
+
+* **Leave `allow` empty or omit it:** If your config only contains a `deny` list, Pi behaves just like its default unrestricted mode—except for the specific files/commands you explicitly block.
+* **When `allow` is used:** Adding rules to `allow` does not block other tools; `deny` always takes precedence over `allow`.
+
+#### Minimal "YOLO + Blocklist" Config
+
+Put only your `deny` rules in `.pi/permissions.json` or `~/.pi/agent/permissions.json`: 
+
+json
+
+```
+{
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(secrets/**)",
+      "Read(*.pem)"
+    ]
+  }
+}
+
+```
+
+
+
+Run `/reload` in Pi—everything else (`bash`, `write`, `edit`, and reading other files) will execute immediately without prompts. 
+
+---
+
+#### If You Installed a Different Permission Package
+
+Several Pi extensions have similar names and **do** block or prompt by default unless configured:
+
+* **`pi-permission-system`:** Set `"defaultPolicy"` to `"allow"` in `~/.pi/agent/pi-permissions.jsonc`, or enable `"yoloMode": true` in `~/.pi/agent/extensions/pi-permission-system/config.json` (which auto-approves `ask` prompts while still enforcing `deny` rules).
+* **`pi-permission-modes`:** Switch modes using `alt+m` or `/perm yolo` (note: built-in YOLO mode in this package disables protected-path backstops, so keep custom `deny` rules in your policy if using it).
+* **`auto-permission-system`:** Keep it in `default` mode rather than `yolo` (since `yolo` disables all guards) and rely on its `sandbox.json` deny list. [](https://pi.dev/packages/pi-permission-modes)
+
+If Pi is currently **prompting or blocking other tools**, let me know **which package name** shows up in `/reload` or your `settings.json` so I can give you the exact override config.
+
++3
+
+* [](https://github.com/NicoAvanzDev/pi-permissions)  
+GitHub  
+Configurable allow/deny permission rules for pi tool calls · GitHub  
+A pi extension that provides configurable allow/deny permission rules for tool calls — control which bash commands, file reads, wr...
+* [](https://pi.dev/packages/pi-permission-modes)  
+Pi.dev  
+pi-permission-modes · Packages  
+Switchable, user-definable permission modes for the pi coding agent. Default, Plan Mode, Build and YOLO ship; retune … alt+m , /pe...
+* [](https://pi.dev/packages/pi-permission-system)  
+Pi.dev  
+pi-permission-system · Packages  
+It controls extension-local debug logging behavior and yolo mode defaults: { "enabled": true, "debug": false, "yoloMode": false }
+
+Show all
+
+## how does it evaluate path, like parent dir or child
+
+how does it evaluate path, like parent dir or child
+
+10:58 AM
+
+### how does it evaluate path, like parent dir or child
+
+In [pi-permissions](https://github.com/NicoAvanzDev/pi-permissions/blob/main/README.md), paths are evaluated  \[Highlight start\] using **simple string glob matching against the exact path string passed into the tool call** \[Highlight end\] —it does **not** normalize paths, resolve symlinks, or automatically inherit rules across parent/child directories. [](https://github.com/NicoAvanzDev/pi-permissions/blob/main/README.md)
+
+#### 1\. How `*` Wildcards Match Strings
+
+Per the [pi-permissions documentation](https://github.com/NicoAvanzDev/pi-permissions/blob/main/README.md), `*` matches **any sequence of characters** (including `/` slashes): 
+
+* **Child files & subdirectories:** Because `*` spans across `/`, `Read(secrets/*)` matches both `secrets/key.pem` and `secrets/prod/db.json`.
+* **Nested folders anywhere in the tree:** A leading `*` matches parent directories, so `Read(*secrets/*)` or `Read(*/.env)` matches `apps/api/secrets/key.pem` and `packages/web/.env`.
+* **Parent directories (`../`):** If the agent passes a relative parent path like `../.env`, a rule like `Read(.env)` will **not** match unless you also include `Read(*/.env)` or `Read(*.env)`.
+
+#### 2\. Config File Precedence (Project vs. Global)
+
+`pi-permissions` checks config locations in order and **does not merge them**: 
+
+1. **Project-local (`.pi/permissions.json`):** Checked first. If this file exists, it is used exclusively.
+2. **Global (`~/.pi/agent/permissions.json`):** Used only as a fallback when no project-local `.pi/permissions.json` exists.
+
+#### 3\. Caveat with Path Traversal / Absolute Paths
+
+Because `pi-permissions` matches raw strings rather than resolving filesystem paths:
+
+* `Read(.env)` blocks `read(".env")`, **but will not block** `read("./.env")` or `read("/Users/you/project/.env")`.
+* To reliably block a file regardless of how the agent formats the path, use a leading wildcard:  
+json  
+```  
+{  
+  "permissions": {  
+    "deny": [  
+      "Read(*.env)",  
+      "Read(*.env.*)",  
+      "Read(*secrets/*)"  
+    ]  
+  }  
+}  
+```  
+
+
+_(Note: If you need strict filesystem path resolution that normalizes `./`, `../`, and absolute paths before checking parent/child containment, [pi-file-permissions](https://pi.dev/packages/pi-file-permissions) evaluates resolved directory trees where more specific child paths override parent paths.)_ [](https://pi.dev/packages/pi-file-permissions)
+
+If you share **the exact directory structure** you want to lock down (e.g., blocking a parent folder while allowing a child folder, or protecting nested files), I can write the exact pattern rules for it.
+
+* [](https://github.com/NicoAvanzDev/pi-permissions/blob/main/README.md)  
+GitHub  
+pi-permissions/README.md at main · NicoAvanzDev/pi ... - GitHub  
+A pi extension that provides configurable allow/deny permission rules for tool calls — control which bash commands, file reads, wr...
+* [](https://pi.dev/packages/pi-file-permissions)  
+Pi.dev  
+pi-file-permissions · Packages  
+You can embed file permissions directly in that file using a domain key, eliminating the need for a separate file-permissions.yaml
+
+## doesnt work
+
+doesnt work
+
+11:02 AM
+
+### doesnt work
+
+When `pi-permissions` fails to block a file, it is almost always due to one of **four common causes**. Check these in order:
+
+#### 1\. The Agent Read the File via `bash` (Not `read`)
+
+`Read(...)` rules in [pi-permissions](https://github.com/NicoAvanzDev/pi-permissions) **only block Pi's built-in `read` tool**. They do **not** stop the agent from running `cat`, `head`, `tail`, `grep`, or `rg` through the `bash` tool, nor do they block Pi's `grep` or `find` tools.
+
+* **Fix:** Add `Bash` deny rules for common read commands, or test specifically by asking Pi: _"Use the read tool on \[file\]"_ to verify if the rule itself works.
+
+#### 2\. Extension Wasn't Loaded or Reloaded
+
+On startup or `/reload`, `pi-permissions` prints a status line showing how many rules it loaded (e.g., `Permissions loaded: 0 allow, 4 deny rules`). [](https://github.com/NicoAvanzDev/pi-permissions)
+
+* **If you don't see that message:** The extension isn't active. Run `pi install npm:pi-permissions` and restart Pi.
+* **If it says `0 deny rules`:** Your JSON file has a syntax error or is in the wrong folder.
+
+#### 3\. Config File Location or Precedence Override
+
+* **Project file overrides global file:** If `.pi/permissions.json` exists in your current directory, `pi-permissions` **completely ignores** `~/.pi/agent/permissions.json`.
+* **Wrong directory:** Verify the global file is at `~/.pi/agent/permissions.json` (not `~/.pi/permissions.json`) and the project file is at `.pi/permissions.json` (not `.pi/agent/permissions.json`).
+* **Case-sensitive tool name:** The tool name in the rule must be capitalized: `Read(...)`, not `read(...)`.
+
+#### 4\. Path String Mismatch (`./` or Absolute Paths)
+
+Because `pi-permissions` matches raw text strings, `Read(.env)` will fail if Pi passes `./.env` or `/full/path/to/.env`.
+
+* **Fix:** Always prefix your path pattern with `*`:
+
+json
+
+```
+{
+  "permissions": {
+    "deny": [
+      "Read(*.env*)",
+      "Read(*secrets/*)",
+      "Bash(cat *.env*)",
+      "Bash(cat *secrets/*)"
+    ]
+  }
+}
+
+```
+
+
+
+Then run `/reload`. 
+
+Could you share **what output Pi shows on startup / `/reload`**, **your `permissions.json` contents**, and **which tool call** bypassed the rule so I can pinpoint the exact issue?
+
+* [](https://github.com/NicoAvanzDev/pi-permissions)  
+GitHub  
+Configurable allow/deny permission rules for pi tool calls · GitHub  
+On session start, the extension loads your rules and reports how many were found. pi Permissions loaded: 6 allow, 4 deny rules … t...
+* [](https://pi.dev/packages/pi-file-permissions)  
+Pi.dev  
+pi-file-permissions · Packages  
+pi-file-permissions. A pi extension that enforces path-based file permissions for pi's built-in tools using a simple YAML config. ...
+
+## i have pi better edit installed
+
+i have pi better edit installed
+
+11:03 AM
+
+### i have pi better edit installed
+
+[pi-better-edit](https://pi.dev/packages/pi-better-edit) **overrides Pi's built-in `read` and `edit` tools** with custom tools (and intercepts `bash` file views), which is why `pi-permissions` isn't catching them. [](https://pi.dev/packages/pi-better-edit)
+
+#### Why `pi-permissions` Gets Bypassed
+
+* **Tool name/parameter mismatch:** `pi-better-edit` replaces the native `read` and `edit` tools with its own anchor-based implementations (which may use different tool names or input parameter structures than `pi-permissions` expects for `Read(...)`).
+* **Bash View interception:** `pi-better-edit` also has a **Bash View** feature that intercepts file-reading commands inside `bash` (`cat`, `sed`, `head`, etc.) and converts them into anchored reads.
+
+---
+
+#### How to Block Files Alongside `pi-better-edit`
+
+##### Option 1: Use a Custom `tool_call` Hook (Works With Any Tool)
+
+Write a small local extension that inspects **all** tool calls—regardless of what `pi-better-edit` names the tool or its path parameter—and blocks any matching path string.
+
+Create `~/.pi/agent/extensions/block-files.ts`:
+
+typescript
+
+```
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+
+const BLOCKED_PATTERNS = [
+  /\.env(\..+)?$/,
+  /secrets\//,
+  /\.pem$/,
+];
+
+export default function (pi: ExtensionAPI) {
+  pi.on("tool_call", async (event) => {
+    const rawInput = JSON.stringify(event.input ?? {});
+    if (BLOCKED_PATTERNS.some((pattern) => pattern.test(rawInput))) {
+      return {
+        block: true,
+        reason: `Blocked by security policy: matched restricted file pattern.`,
+      };
+    }
+  });
+}
+
+```
+
+
+
+Run `/reload` in Pi. Because this checks the serialized `event.input` across **every** tool (`read`, `edit`, `write`, `grep`, `bash`, and `pi-better-edit`'s custom tools), it catches the file path no matter which tool or parameter name is used.
+
+##### Option 2: Check Tool Names for `pi-permissions`
+
+If you want to keep using `pi-permissions`, check the exact tool name shown in Pi's TUI when the agent reads a file (for example, `better_read` or `read` with `file` instead of `path`):
+
+* If `pi-better-edit` registers a differently named tool (e.g., `better_read`), `pi-permissions` ignores it unless the rule matches that exact tool name.
+* You can also turn off `pi-better-edit`'s bash interception via `/pi-better-edit bash-view off` so shell reads go through standard `Bash(...)` rules.
+
+If you share **the exact tool call name and arguments** shown in Pi's TUI when it reads your blocked file, I can give you the exact `permissions.json` rule or tighten the regex for your setup.
+
+* [](https://pi.dev/packages/pi-better-edit)  
+Pi.dev  
+pi-better-edit · Packages  
+Interactive overlay inspecting active effective settings across env, project, and global rungs. both file values, and the env over...
+
 # . permissions
 
 ```
@@ -3587,3 +3974,21 @@ pi-vim · Packages
   }
 }
 ```
+
+?!
+
+# . thinking
+
+fine. i dont really care leaks.
+
+move it to some .private, wont be usually read, 
+and that's it.
+
+i mean the or keys that would be auto revoked.
+
+exa just uses simple uuid, i guess it would be recognized.
+
+same for vps.
+
+---
+
