@@ -1339,6 +1339,7 @@ humility:
 - tool call schema json yaml xml
 - context management tree focus path compaction approaches
 - web routing url push replace native details summary nav
+- research paseo coding agent
 
 legacy:
 

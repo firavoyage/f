@@ -3,8 +3,8 @@ using namespace std;
 #define int long long
 #define float double
 
-int modulo = LLONG_MAX;
-// int modulo = 1e9 + 7;
+// int modulo = LLONG_MAX;
+int modulo = 1e9 + 7;
 int nil = -1;
 int inf = LLONG_MAX;
 
@@ -185,8 +185,46 @@ n in e7.
 
 
 
+only three cases
+
+.
+.
+
+. .
+.
+
+.
+. .
+
+for 3, 1, it must take a "two" block to fill.
+
+for each index, consider fit, top (overflow), bottom (overflow).
+for fit, it's fit[i - 1] + top[i - 2] + bottom[i - 2]
+for top, it's fit[i - 1] + bottom[i - 1]
+for bottom, it's fit[i - 1] + top[i - 1]
+
+addition is mod safe.
+
 */
 
 void solve() {
-  
+  ri(n);
+
+  seq(fit, n);
+  seq(top, n);
+  seq(bottom, n);
+
+  fit[0] = 1;
+
+  each(i, 1, n){
+    if(i == 1){
+      fit[i] = fit[i - 1];
+    } else {
+      fit[i] = fit[i - 1] + top[i - 2] + bottom[i - 2];
+    }
+    top[i] = fit[i - 1] + bottom[i - 1];
+    bottom[i] = fit[i - 1] + top[i - 1];
+  }
+
+  prn(fit[n]);
 }
