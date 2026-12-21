@@ -188,9 +188,19 @@ or 0
 
 always try to match the left
 
-*/
 
-int undefined = 2;
+
+yeah, wa.
+less.
+
+it's not wrong to be greedy rightward i guess.
+i forgot to update nil when i jumps.
+
+simpler, if either is nil on the candidate adjacent,
+just count.
+and just leave it nil. it's irrelevant from now on.
+
+*/
 
 void solve() {
   // info(log10(1000000))
@@ -205,7 +215,68 @@ void solve() {
     int c = s[i - 1];
     
     if(c == '?'){
-      a[i] = undefined;
+      a[i] = nil;
+    } else {
+      a[i] = c - '0';
     }
   }
+
+  int c = 0;
+
+  each(i, 2, n){
+    // if(a[i - 1] == nil && a[])
+
+    // if(a[i] == nil){
+    //   a[i] = a[i - 1];
+    // }
+
+    if(a[i - 1] == nil || a[i] == nil || a[i] == a[i - 1]){
+      c += 1;
+      i += 1;
+    }
+  }
+
+  prn(c);
 }
+// void solve() {
+//   // info(log10(1000000))
+
+//   rs(s);
+
+//   seq(a, s.size());
+
+//   int n = s.size();
+
+//   each(i, 1, n){
+//     int c = s[i - 1];
+    
+//     if(c == '?'){
+//       a[i] = nil;
+//     } else {
+//       a[i] = c - '0';
+//     }
+//   }
+
+//   if(a[1] == nil){
+//     if(a[2] == nil) {
+//       a[1] = 0;
+//     } else {
+//       a[1] = a[2];
+//     }
+//   }
+
+//   int c = 0;
+
+//   each(i, 2, n){
+//     if(a[i] == nil){
+//       a[i] = a[i - 1];
+//     }
+
+//     if(a[i] == a[i - 1]){
+//       c += 1;
+//       i += 1;
+//     }
+//   }
+
+//   prn(c);
+// }

@@ -77,6 +77,12 @@ array out of bound, or **`queue.top()` when empty** will re segfault.
 
 dont forget to count after picking.
 
+07 dec 2026 a
+
+when matching consecutive chars in a string,
+index often has to jump on match.
+keep it in mind.
+
 10 dec 2026 b
 
 take samples and find properties (e.g. stability)
