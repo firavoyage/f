@@ -262,6 +262,10 @@ where first and last c should work
 
 
 
+lots of java editorials on lq problems...
+
+
+
 */
 
 void solve() {
