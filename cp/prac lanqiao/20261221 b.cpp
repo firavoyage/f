@@ -188,6 +188,28 @@ n in e5, v in 0, e8.
 all must be grouped.
 2gmin <= gmax
 
+min and max are symmetric. let's think in max for min.
+as humans.
+
+let's say it can form at least one group.
+every number must exist in some group.
+to separate some number as min in a group,
+at least 2min must exist in the group.
+
+only numbers in the strict frist half
+could be min in optimal eventual groups.
+it's much easier to group as (1, 16), (2, 32)
+than (1, 2), (16, 32)
+
+7, 8, 9, 16 must be grouped together.
+
+it's also easier to group as (1, 16), (2, 32)
+than (1, 32), (2, 16).
+
+a b c | e f g h
+
+for each, you bisearch the min index on the right >= 2i
+pairing a c is always bad.
 
 
 */
