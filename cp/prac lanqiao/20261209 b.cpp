@@ -190,8 +190,74 @@ why sigma v in e5?
 
 
 
+wa
+off by 1
+
+so it excludes 0
+
 */
 
 void solve() {
-  
+  int zero_index = 1e6, max_sigma_n = 1e5;
+
+  seq(c, 2e6);
+  seq(pc, 2e6);
+
+  riseq(n, a);
+  each(i, 1, n) {
+    each(j, zero_index - max_sigma_n, zero_index + max_sigma_n) {
+      pc[j] = c[j];
+    }
+
+    each(j, zero_index - max_sigma_n, zero_index + max_sigma_n) {
+      if (pc[j]) {
+        c[j - a[i]] = true;
+        c[j + a[i]] = true;
+      }
+    }
+    c[zero_index + a[i]] = true;
+    c[zero_index - a[i]] = true;
+  }
+
+  int result = 0;
+
+  each(j, zero_index + 1, zero_index + max_sigma_n) {
+    if (c[j]) {
+      result += 1;
+    }
+  }
+
+  prn(result);
 }
+// void solve() {
+//   int zero_index = 1e6, max_sigma_n = 1e5;
+
+//   seq(c, 2e6);
+//   seq(pc, 2e6);
+
+//   riseq(n, a);
+//   each(i, 1, n) {
+//     each(j, zero_index - max_sigma_n, zero_index + max_sigma_n) {
+//       pc[j] = c[j];
+//     }
+
+//     each(j, zero_index - max_sigma_n, zero_index + max_sigma_n) {
+//       if (pc[j]) {
+//         c[j - a[i]] = true;
+//         c[j + a[i]] = true;
+//       }
+//     }
+//     c[zero_index + a[i]] = true;
+//     c[zero_index - a[i]] = true;
+//   }
+
+//   int result = 0;
+
+//   each(j, zero_index, zero_index + max_sigma_n) {
+//     if (c[j]) {
+//       result += 1;
+//     }
+//   }
+
+//   prn(result);
+// }
