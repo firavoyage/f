@@ -1341,6 +1341,7 @@ humility:
 - web routing url push replace native details summary nav
 - research paseo coding agent
 - utility generation
+- browser patchright chromium
 
 legacy:
 
