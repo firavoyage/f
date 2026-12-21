@@ -1,11 +1,5 @@
-def g():
-  return f()
-
-def f():
-  return 1
-  return 2
-
-print(g())
-
-# print(tuple(1))
-# print(list(1))
+f = open("test.txt", "w+")
+print(f.read())
+f.write("Hello World")
+f.seek(0)
+print(f.read())

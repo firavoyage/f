@@ -161,7 +161,7 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 // entry
 
 bool is_single_task = true;
-bool should_debug = true;
+bool should_debug = false;
 
 signed main() {
   ios_base::sync_with_stdio(false);
@@ -205,26 +205,93 @@ for bottom, it's fit[i - 1] + top[i - 1]
 
 addition is mod safe.
 
+for fit, it's
+fit[i - 2] + fit[i - 1] + top[i - 2] + bottom[i - 2]
+you can actually inject two flat.
+
+
+
+wa mle
+
+yeah you have to mod
+
+idk if there are some data structure 
+to just keep last k in a vector
+
+
+
+editorial
+
+counter intuitive
+
+#include <stdio.h>
+const int mod = 1e9+7,N = 1e7;
+int main()
+{
+    int f[N]={0,1,2,5};
+    int n;
+    scanf("%d",&n);
+    for(int i=4;i<=n;++i)
+        f[i] = (2*f[i-1]%mod+f[i-3]%mod)%mod;
+    printf("%d",f[n]);
+    return 0;
+}
+
+
+
 */
 
 void solve() {
   ri(n);
 
-  seq(fit, n);
-  seq(top, n);
-  seq(bottom, n);
-
-  fit[0] = 1;
-
+  // state on i = 0
+  int ppfit = 0, pptop = 0, ppbottom = 0, 
+  pfit = 0, ptop = 0, pbottom = 0, 
+  fit = 1, top = 0, bottom = 0;
+  
   each(i, 1, n){
-    if(i == 1){
-      fit[i] = fit[i - 1];
-    } else {
-      fit[i] = fit[i - 1] + top[i - 2] + bottom[i - 2];
-    }
-    top[i] = fit[i - 1] + bottom[i - 1];
-    bottom[i] = fit[i - 1] + top[i - 1];
+    ppfit = pfit;
+    pptop = ptop;
+    ppbottom = pbottom;
+    pfit = fit;
+    ptop = top;
+    pbottom = bottom;
+
+    fit = pfit + ppfit + pptop + ppbottom;
+    top = pfit + pbottom;
+    bottom = pfit + ptop;
+
+    fit %= modulo;
+    top %= modulo;
+    bottom %= modulo;
+
+    info(i, fit, top, bottom);
   }
 
-  prn(fit[n]);
+  prn(fit);
 }
+// void solve() {
+//   ri(n);
+
+//   seq(fit, n);
+//   seq(top, n);
+//   seq(bottom, n);
+
+//   fit[0] = 1;
+
+//   each(i, 1, n){
+//     if(i == 1){
+//       fit[i] = fit[i - 1];
+//     } else {
+//       fit[i] = fit[i - 1] + fit[i - 2] + top[i - 2] + bottom[i - 2];
+//     }
+//     top[i] = fit[i - 1] + bottom[i - 1];
+//     bottom[i] = fit[i - 1] + top[i - 1];
+//   }
+
+//   each(i, 0, n){
+//     info(i, fit[i], top[i], bottom[i]);
+//   }
+
+//   prn(fit[n]);
+// }

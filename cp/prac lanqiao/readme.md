@@ -89,6 +89,10 @@ keep it in mind.
 
 actually, it returns false for "last perm". they use `do while next perm`, where initial perm is 0 to n (or increasing).
 
+08 dec 2026 b
+
+int seq e7 mle.
+
 10 dec 2026 b
 
 take samples and find properties (e.g. stability)
@@ -159,6 +163,13 @@ extended euler theorem
 maybe i would have it
 
 > stop learning useless algo
+
+---
+
+idk if there are some data structure 
+to just keep last k in a vector
+
+(20261208 b)
 
 # skipped
 
