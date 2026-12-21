@@ -3369,9 +3369,11 @@ dont think when it starts matters.
 
 ---
 
-2026-12-21 20:11
+you know you would have it.
 
-catch up on lq daily
+but you really dont have to do it all at once.
+
+it can be imperative, if you feel drifting writing declarative stuff.
 
 ---
 
