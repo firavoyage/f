@@ -207,17 +207,77 @@ it's also easier to group as (1, 16), (2, 32)
 than (1, 32), (2, 16).
 
 a b c | e f g h
+(a b c | e f g)
 
-for each, you bisearch the min index on the right >= 2i
-pairing a c is always bad.
+for each, you bisearch the min index on the right >= 2v
+pair a b is always bad.
+bcfgh can form better than cefgh.
+
+you can always push into some formed group.
+pushing wouldnt change min as you process a <= b <= c in order
+and it would only increase max.
+
+if a pairs g, bc could never pair ef.
+i.e. f < 2a <= g, 2a <= 2b <= 2c
+
+so,
+for each, 
+if h doesnt work (or if last pick = h),
+you output the current count.
+a is not special.
+you bisearch in
+l = last pick + 1 ?? e, r = h for min >= 2v
+you simply update lastpick and inc count.
+
+ls le rs re work for n >= 2
+
+if it doesnt work l inc. rightward, floor.
+
+
+
+editorial
+
+why so many "banned" on luogu?
+
+two pointers?!
+
 
 
 */
 
 void solve() {
   riseq(n, a);
-
   sort(a, 1, n);
 
+  if(n <= 1){
+    prn(0);
+    return;
+  }
 
+  int c = 0;
+  int ls = 1, le = n/2, rs = n/2 + 1, re = n;
+  
+  int last = le;
+  each(i, ls, le){
+    int v = a[i];
+    if(!(2 * v <= a[re]) || last == re){
+      prn(c);
+      return;
+    }
+
+    int l = last + 1, r = re;
+    while(l != r){
+      int m = (l + r) / 2;
+      if(!(2 * v <= a[m])){
+        l = m + 1;
+      } else {
+        r = m;
+      }
+    }
+    last = l;
+
+    c += 1;
+  }
+
+  prn(c);
 }
