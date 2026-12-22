@@ -6,9 +6,6 @@ let controls = {
   increase_count() {
     count += 1
   },
-}
-
-let broadcasts = {
   log() {
     console.log('hello world')
   },
@@ -19,7 +16,7 @@ export function App() {
   rerender = () => set_rerender((v) => v + 1)
 
   useEffect(() => {
-    connect(broadcasts)
+    connect(controls)
 
     let timer = setInterval(async () => {
       console.log(await perform('ping'))

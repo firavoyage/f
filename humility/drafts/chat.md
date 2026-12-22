@@ -83,14 +83,15 @@ list chats
 
 create chat chat_item # time = now
 
-read chat -> chat item & messages (in one object)
+read chat -> chat
+chat = chat item & events (in one object)
 
 update chat partial chat item # patch (for json info, for each key in patch assign as well)
 
 delete chat
 
 # jsonl append only
-append chat
+append chat # an arbitrary line of json
 ```
 
 on sqlite, use node sqlite.
@@ -105,19 +106,57 @@ chat_item
   created_at: number ms
   updated_at: number ms # only reflects jsonl update
   status = '' | 'deleted' | arbitrary string
-  info: string arbitrary json
+  info: string arbitrary json # for now unused
 ```
 
 jsonl
 
 ```
-message
-  type
+event
+  type: 'update_message' # for now only one type
   id
   parent id
   created at
   finished at
-  data
+  data: message
 ```
 
+---
 
+write `utility/generation_mock.ts`
+
+behave similar to generation. output message count, current formatted time, and some lorem ipsum.
+
+use `generate_openrouter_mock` here.
+
+---
+
+write `utility/chat.ts`
+
+```
+build event map: events -> {(id): event}
+
+traverse events: chat -> events
+# for now just return messages as is and ignore chat info
+
+build context: chat -> "messages" on oai compatible api
+```
+
+---
+
+chat
+
+```
+.message id
+  .message_prose
+    (message content as plain text)
+.prompt
+  .prompt_field
+    textarea
+  .prompt_send
+    Send
+```
+
+---
+
+for now write preferences as empty fn
