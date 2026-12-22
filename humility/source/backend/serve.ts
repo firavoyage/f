@@ -13,12 +13,16 @@ import {
   register_client,
   unregister_client,
 } from 'backend/websocket'
+import 'backend/chat'
+import { init_database } from 'backend/chat_storage'
 
 let port = Number(process.env.PORT ?? 8192)
 // source/backend -> source/web/build
 let build_dir = join(import.meta.dirname, '../web/build')
 
 mkdirSync(build_dir, { recursive: true })
+
+await init_database()
 
 let app = new Hono()
 
