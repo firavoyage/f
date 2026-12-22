@@ -127,17 +127,16 @@ write `utility/generation_mock.ts`
 
 behave similar to generation. output message count, current formatted time, and some lorem ipsum.
 
-use `generate_openrouter_mock` here.
+use `generate_mock` here.
 
 ---
 
 write `utility/chat.ts`
 
 ```
-build event map: events -> {(id): event}
-
+# a path on the event tree
+# for now just return events as is and ignore chat info
 traverse events: chat -> events
-# for now just return messages as is and ignore chat info
 
 build context: chat -> "messages" on oai compatible api
 ```
@@ -147,6 +146,11 @@ build context: chat -> "messages" on oai compatible api
 chat
 
 ```
+.sidebar
+  details
+    summary
+      Sidebar
+    (title) -> /chat/(id)
 .message id
   .message_prose
     (message content as plain text)
@@ -155,6 +159,40 @@ chat
     textarea
   .prompt_send
     Send
+```
+
+controls.chat_send
+
+```
+on new chat,
+generate id title, create chat, replace url, and send.
+
+on any chat,
+use effect by chat id
+  controls.chat_read
+    chat = read chat
+
+traverse events and render as is
+```
+
+backend actions chat_send
+
+```
+maintain in memory chats
+load the chat (from memory, or read jsonl and sqlite)
+
+last event id = traverse events, last id
+
+broadcast update message (the user message)
+
+broadcast create message (the empty reply, like id, created_at)
+
+build context, call generate mock, forward stream and update as broadcasts
+
+on web, handle these broadcasts as simple controls
+
+on backend, handle these broadcasts in memory
+only update has impact on jsonl and sqlite
 ```
 
 ---

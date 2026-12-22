@@ -319,8 +319,16 @@ utility/file, utility/generation
 
 utility/time
 
+utility/text
+
 web/routing
 
-App.tsx: `Chat`
+backend/chat_storage
+
+chat
+
+utility/chat
+
+utility/generate mock
 
 
