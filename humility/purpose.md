@@ -3405,3 +3405,17 @@ doesnt matter. just have chats to match intent.
 "iterables and records are plural."
 
 ---
+
+clearly you never reverse the sort.
+
+z to a? first activity? well maybe.
+
+---
+
+practically it would not be two of
+
+- pinned
+- archived
+- deleted
+
+---

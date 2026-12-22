@@ -37,6 +37,10 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 utility/generation: richer output, such as finish reason, cached/reasoning tokens
 
+---
+
+utility/time: localizated timeago, polished by empirical ux
+
 ## use cases
 
 export math paper, analyze, correct, and explain

@@ -68,4 +68,56 @@ data
       (chat id).jsonl
 ```
 
+```
+define paths
+
+init database
+
+list chats
+  # a to z, earlier first
+  sort: title created at updated at = created at
+  reverse?
+  include_status? # means to exclude all others (doesnt gurantee final inclusion)
+  exclude_status?
+  top_k = inf
+
+create chat chat_item # time = now
+
+read chat -> chat item & messages (in one object)
+
+update chat partial chat item # patch (for json info, for each key in patch assign as well)
+
+delete chat
+
+# jsonl append only
+append chat
+```
+
+on sqlite, use node sqlite.
+
+db
+
+```
+chat_item
+  id: string uuid
+  title: string = first message slice max title length
+  folder = ''
+  created_at: number ms
+  updated_at: number ms # only reflects jsonl update
+  status = '' | 'deleted' | arbitrary string
+  info: string arbitrary json
+```
+
+jsonl
+
+```
+message
+  type
+  id
+  parent id
+  created at
+  finished at
+  data
+```
+
 
