@@ -159,6 +159,7 @@ life:
 - shanghai metro card batch scanning
 - pencil holding writer bump inward curved index finger
 - game lichess computer strength elo
+- chinese scholl eye exercises
 
 create something:
 
