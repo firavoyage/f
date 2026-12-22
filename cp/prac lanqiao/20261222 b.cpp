@@ -189,5 +189,24 @@ if it doesnt work now, 1 or 0
 */
 
 void solve() {
-  
+  ri(n);
+  seq(a, n);
+  each(i, 1, n){
+    rc(c);
+    a[i] = c - 'a';
+  }
+
+  int c = 0;
+  each(i, 1, n){
+    int next = i % n + 1;
+    if(a[i] == a[next]){
+      c += 1;
+    }
+  }
+
+  if(c == 0){
+    prn(n);
+  } else {
+    prn(c == 1);
+  }
 }
