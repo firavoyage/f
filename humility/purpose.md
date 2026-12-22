@@ -3375,5 +3375,16 @@ but you really dont have to do it all at once.
 
 it can be imperative, if you feel drifting writing declarative stuff.
 
+## 22
+
+pi sessions are stored by absolute path.
+
+i may work on `source` instead of repo root.
+
+idk if matters, i may reference docs.
+for docs i always prefix `docs/`. for source i assume it's default.
+
+maybe trivial.
+
 ---
 

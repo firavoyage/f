@@ -3,7 +3,7 @@ import { connect, perform } from 'web/websocket'
 
 let count = 0
 let controls = {
-  increase() {
+  increase_count() {
     count += 1
   },
 }
@@ -27,13 +27,6 @@ export function App() {
 
     return () => clearInterval(timer)
   }, [])
-
-  return (
-    <>
-      <button onClick={controls.increase}>increase</button>
-      <p>{count}</p>
-    </>
-  )
 }
 
 let rerender

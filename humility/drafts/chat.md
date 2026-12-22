@@ -1,6 +1,6 @@
 chat
 
-# web
+write web/routing.ts
 
 write no css.
 
