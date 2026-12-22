@@ -3388,3 +3388,20 @@ maybe trivial.
 
 ---
 
+```
+data
+  chat
+    index.sqlite
+    chat # chats
+      (chat id).jsonl
+```
+
+i say consistent singular on file structure, if you would ever reference in code. `script`.
+well you have `drafts`. yeah you dont ref in code.
+
+idk.
+
+doesnt matter. just have chats to match intent.
+"iterables and records are plural."
+
+---
