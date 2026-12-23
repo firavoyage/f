@@ -270,8 +270,126 @@ signed main()
 }
 
 > 转移方程是错的，只是因为同余系的原因阴错阳差能过数据，正确应该是dp[i][j]=dp[i-1][j-(n-i+1)]+dp[i-1][j+(n-i+1)*b]，指的是第i个位置+a或-b对s产生的影响
+not really i think. could not be hacked.
 
 
+
+坑点：
+注意模数是 10 
+8
+ +7。
+
+注意转移方程里面的加减，别搞混了。
+
+
+
+another idea
+
+#include <stdio.h>
+#define MOD 100000007
+#define maxn 1000010
+int dp[maxn];
+int main()
+{
+    long long n,s,a,b;
+    scanf("%I64d%I64d%I64d%I64d",&n,&s,&a,&b);
+    int temp = n*(n-1)/2;
+    dp[0] = 1;
+    int i,j;
+    for (i=1;i<n;i++)
+    {
+        for (j=i*(i+1)/2;j>=i;j--)
+        {
+            dp[j] = (dp[j] + dp[j-i])%MOD;
+        }
+    }
+    // 设x为序列第一个数，a的个数为y，0=<y<=n(n-1)/2
+    // 求方程 s+b*n*(n-1)/2=nx + (a+b)y的整数解个数
+    int ans = 0;
+    for (int y=0; y<=temp; y++)
+    {
+        long long tt =s+b*temp-(a+b)*y;
+        if (tt%n==0)
+        {
+            ans = (ans + dp[y])%MOD;
+        }
+    }
+    printf("%d", ans);
+    return 0;
+}
+
+
+
+> 通过观察数据发现这道题 n≤1000 所以推测这个题是一道 dp （一般数学题 n 的范围不会这么小）。
+
+> 一般像这种范围，要么是 dp，要么是算术。
+
+> 计数问题（蓝桥杯第二爱考的），要么找规律要么动规。
+> 然后看数据直接确定动规。
+
+
+
+wtf
+
+#include<bits/stdc++.h>
+using namespace std;
+long long a,b,c,d,ret,f[1000005];
+int main(){
+    cin>>a>>b>>c>>d;
+    f[0]=1;
+    for(int i=1;i<a;i++)
+    {
+        for(int j=i*(i+1)/2;j>=i;j--)f[j]=(f[j]+f[j-i])%100000007;//状态转移方程
+    }
+    for(int i=0;i<=a*(a-1)/2;i++)
+    {
+        if((b+d*a*(a-1)/2-(c+d)*i)%a==0)ret=(ret+f[i])%100000007;
+    }
+    cout<<ret;
+    return 0;
+}
+
+#include<bits/stdc++.h>
+using namespace std;
+#define M(x) (x%n+n)%n//避免mod出负数 
+#define int long long//CCF好闪拜谢CCF 
+const int N=1e3+3,mod=1e8+7;
+int n,dp[N][N];
+int s,a,b; 
+signed main(){
+	cin>>n>>s>>a>>b;
+	dp[0][0]=1;//初始化 
+	for(int i=1;i<n;i++){
+		for(int j=0;j<n;j++){
+			dp[i][j]=(dp[i-1][M(j-a*i)]+dp[i-1][M(j+b*i)])%mod;
+		}
+	}
+	cout<<dp[n-1][M(s)];
+	return 0;
+}
+
+#include<bits/stdc++.h>
+using namespace std;
+
+const int N=1e3+3,mod=1e8+7;
+int n,dp[N][N];
+
+int Mod(int x){return (x%n+n)%n;}
+
+int main(){
+	int s,a,b; scanf("%d%d%d%d",&n,&s,&a,&b);
+	dp[0][0]=1;
+	for(int i=1;i<n;i++)
+		for(int j=0;j<n;j++)
+			dp[i][j]=(dp[i-1][Mod(j-a*i)]+dp[i-1][Mod(j+b*i)])%mod;
+	printf("%d",dp[n-1][Mod(s)]);
+}
+
+
+
+坑点：模数为 10 
+8
+ +7！
 
 */
 
