@@ -242,18 +242,38 @@ what about reserve. you can turn if off! -> 386mb.
 maybe it 3x (or 2x) reserved long before it could run out.
 and maybe i would never have to reserve in cp.
 
-no define float double -> random wa.
+no define int ll or define float double -> random wa.
+no define int ll -> random wa. (why?)
+
+maybe irrelevant.
 
 
 
 submissions
 
 it's not filtered by myself.
+(even more, i have to manually fill in my username/id)
+
 interesting, some use rust. and they can go w 1mb.
+
+
 
 editorial
 
+"min tree"?
+same idea of dsu + sort.
 
+ll isnt needed. but my template implicitly rely on ll somewhere.
+e.g. inf = LL max, though i dont see it
+
+seems there are a few ways to do "min tree"
+
+"prim". "kruskal".
+
+
+
+well seems it's just some graph optimization.
+(drop some irrelevant edges)
 
 */
 
