@@ -3445,4 +3445,27 @@ nothing wrong though.
 the next step would be to keep it minimal and add some real utility.
 simple things can make a lot. additional features like ten appearance toggles, complex sorting/filtering, might not.
 
+## 23
+
+it's passive way of thinking on scratch pad, esp w pencils.
+
+reserve it for graphics (prototypes) only.
+
 ---
+
+sync
+
+sync is really optional.
+maybe i could have a full sync every minute online (since connection), rather than listening.
+it's simpler to impl than the casework approach.
+
+about proxy, you 
+
+---
+
+server could auto restart if you tell them to tmux.
+
+---
+
+notes from hn and cf.
+
