@@ -3483,3 +3483,20 @@ server could auto restart if you tell them to tmux.
 
 notes from hn and cf.
 
+simple thing.
+
+i think i could just have a "is sidebar open" global state. i just show a toggle on nav. (hn)
+
+they can take it if they like.
+
+let me see how cf does. seems it shows both hamburger menu and more.
+cf shows nav on menu and misc info on more. it's cf specific. and they have desktop/mobile version.
+
+it can be plain (classic scroll to top issue, but small one). sticky. or dynamic, like firefox android tab bar ("dvh").
+
+the sidebar, whether pushed or overlayed, doesnt have to cover the left of the screen mimicing apps nowadays.
+utilitarian. plain.
+
+---
+
+
