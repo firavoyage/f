@@ -3486,6 +3486,10 @@ notes from hn and cf.
 simple thing.
 
 i think i could just have a "is sidebar open" global state. i just show a toggle on nav. (hn)
+nothing wrong to have too many apps wo progressive disclosure inside "more".
+as an idea in visual design, you could, reserve space below the sidebar toggle, or hamburger menu. like two column flex.
+and you can absolutely make sidebar toggle favicon. (chatgpt, gemini)
+or reserve double line height. like, icon, before a line of title and a line of nav. (hn)
 
 they can take it if they like.
 
@@ -3496,6 +3500,9 @@ it can be plain (classic scroll to top issue, but small one). sticky. or dynamic
 
 the sidebar, whether pushed or overlayed, doesnt have to cover the left of the screen mimicing apps nowadays. (nextcloud)
 utilitarian. plain.
+
+you can almost always support gesture. (cf)
+side panel is nice to have. but there are alternative ways. (chatgpt/codex, claude, dsh, memoh) (pi)
 
 ---
 
