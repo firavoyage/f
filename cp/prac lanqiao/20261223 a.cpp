@@ -231,6 +231,30 @@ that's 25e6. quite close.
 and it's deliberately 512 instead of 256.
 
 
+what if you toggle
+- define int ll (define float double)
+- reserve
+- i j deduplicate
+
+all on -> 288mb
+clearly #3 must on.
+what about reserve. you can turn if off! -> 386mb.
+maybe it 3x (or 2x) reserved long before it could run out.
+and maybe i would never have to reserve in cp.
+
+no define float double -> random wa.
+
+
+
+submissions
+
+it's not filtered by myself.
+interesting, some use rust. and they can go w 1mb.
+
+editorial
+
+
+
 */
 
 struct edge {

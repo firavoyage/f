@@ -4,7 +4,8 @@ using namespace std;
 #define float double
 
 // int modulo = LLONG_MAX;
-int modulo = 1e9 + 7;
+int modulo = 100000007;
+// int modulo = 1e9 + 7;
 int nil = -1;
 int inf = LLONG_MAX;
 
@@ -161,7 +162,7 @@ auto sort_vec(auto&& a, auto l, auto r, auto cmp) {
 // entry
 
 bool is_single_task = true;
-bool should_debug = true;
+bool should_debug = false;
 
 signed main() {
   ios_base::sync_with_stdio(false);
@@ -209,8 +210,29 @@ count % modulo.
 
 after n, you get count[0].
 
-for 4 10 1 3
+for 4 10 2 3
+initial rem 10 + 4 * 3 / 2 = 16 = 0
+delta = 1
+0: 1 0 0 0 (0 1 2 3)
+1: 1 1 0 0 dr = 1
+2: 1 1 1 1
+3: 2 2 2 2
 
+no. delta = dadd - (-dsub) = 5 = 1.
+initial 0.
+0: 1 0 0 0
+5 (1): (same)
+
+wa 30pt
+
+
+
+damn it's 100000007, 1e8 + 7?!
+
+i thought of it but i think it would not go that far.
+damn problem giver.
+
+yes it _is_ prime?!
 
 */
 
@@ -218,10 +240,29 @@ int rem(int a, int b) {
   return (a % b + b) % b;
 }
 
+bool is_prime(int n) {
+  if (n <= 2) {
+    return n == 2;
+  }
+
+  int upperbound = ceil(sqrt(n)) + 1;
+
+  each(i, 2, upperbound) {
+    if (n % i == 0 && i != 1 && i != n) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
 void solve() {
+  info(is_prime(modulo));
+
   ri(n, s, dadd, dsub);
 
-  int delta = rem(dadd - dsub, n);
+  int delta = rem(dadd - (-dsub), n);
+  // int delta = rem(dadd - dsub, n);
 
   // count of each possible rem
   seq(count, n);
@@ -239,13 +280,98 @@ void solve() {
     int delta_rem = rem(i * delta, n);
 
     each(j, 0, n - 1){
-      count[rem(pcount[j] + delta_rem, n)] += 1;
+      count[rem(j + delta_rem, n)] += pcount[j];
+      // count[rem(pcount[j] + delta_rem, n)] += pcount[j];
+      // count[rem(pcount[j] + delta_rem, n)] += 1;
     }
 
     each(j, 0, n - 1){
-      count[j] %= n;
+      count[j] %= modulo;
+      // count[j] %= n;
+    }
+
+    each(j, 0, n - 1){
+      info(i, j, pcount[j]);
     }
   }
 
   prn(count[0]);
 }
+// void solve() {
+//   ri(n, s, dadd, dsub);
+
+//   int delta = rem(dadd - (-dsub), n);
+//   // int delta = rem(dadd - dsub, n);
+
+//   // count of each possible rem
+//   seq(count, n);
+
+//   int initial_rem = rem(s + n * (n - 1) / 2, n);
+
+//   count[initial_rem] = 1;
+
+//   seq(pcount, n);
+//   each(i, 1, n - 1){
+//     each(j, 0, n - 1){
+//       pcount[j] = count[j];
+//     }
+
+//     int delta_rem = rem(i * delta, n);
+
+//     each(j, 0, n - 1){
+//       count[rem(j + delta_rem, n)] += pcount[j];
+//       // count[rem(pcount[j] + delta_rem, n)] += pcount[j];
+//       // count[rem(pcount[j] + delta_rem, n)] += 1;
+//     }
+
+//     each(j, 0, n - 1){
+//       count[j] %= modulo;
+//       // count[j] %= n;
+//     }
+
+//     each(j, 0, n - 1){
+//       info(i, j, pcount[j]);
+//     }
+//   }
+
+//   prn(count[0]);
+// }
+// void solve() {
+//   ri(n, s, dadd, dsub);
+
+//   int delta = rem(dadd - (-dsub), n);
+//   // int delta = rem(dadd - dsub, n);
+
+//   // count of each possible rem
+//   seq(count, n);
+
+//   int initial_rem = rem(s + n * (n - 1) / 2, n);
+
+//   count[initial_rem] = 1;
+
+//   seq(pcount, n);
+//   each(i, 1, n - 1){
+//     each(j, 0, n - 1){
+//       pcount[j] = count[j];
+//     }
+
+//     int delta_rem = rem(i * delta, n);
+
+//     each(j, 0, n - 1){
+//       count[rem(j + delta_rem, n)] += pcount[j];
+//       // count[rem(pcount[j] + delta_rem, n)] += pcount[j];
+//       // count[rem(pcount[j] + delta_rem, n)] += 1;
+//     }
+
+//     each(j, 0, n - 1){
+//       count[j] %= modulo;
+//       // count[j] %= n;
+//     }
+
+//     each(j, 0, n - 1){
+//       info(i, j, pcount[j]);
+//     }
+//   }
+
+//   prn(count[0]);
+// }
