@@ -3494,9 +3494,14 @@ cf shows nav on menu and misc info on more. it's cf specific. and they have desk
 
 it can be plain (classic scroll to top issue, but small one). sticky. or dynamic, like firefox android tab bar ("dvh").
 
-the sidebar, whether pushed or overlayed, doesnt have to cover the left of the screen mimicing apps nowadays.
+the sidebar, whether pushed or overlayed, doesnt have to cover the left of the screen mimicing apps nowadays. (nextcloud)
 utilitarian. plain.
 
 ---
 
+interesting, memoh really ships in a week,
+to catch up w grok bot.
+w fixes on misc issues,
+
+---
 
