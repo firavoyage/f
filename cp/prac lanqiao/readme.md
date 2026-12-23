@@ -124,6 +124,11 @@ be aware of `i` or `v[i]`.
 some repetitive cycling string can cause tle.
 try some heuristics to defeat them.
 
+20261223 a
+
+you can safely declare e7 ll.
+but make sure they are global (avoid platform quirks).
+
 # wonderings
 
 11 nov 2026 b
@@ -170,6 +175,12 @@ idk if there are some data structure
 to just keep last k in a vector
 
 (20261208 b)
+
+---
+
+how much does it take to mle, practically?
+
+(20261223 a)
 
 # skipped
 

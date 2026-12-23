@@ -205,7 +205,78 @@ until only one part.
 
 
 
+yeah, dsu.
+to connect you assign parrent
+to find root you traverse and flatten parent
+
+you sort all distance between two.
+and connect if not already.
+
+e6 would not mle i think. idk.
+
+
+
+a variable declared with an auto type specifier cannot appear in its own initializerC/C++(1586)
+long long find(long long i)
+
+
+
+mle?!
+
+fine. you need n - 1 edge atmost.
+wait, what if n - 1 points are interconnected of d 0
+and the n point is of high d.
+
+that's 25e6. quite close.
+and it's deliberately 512 instead of 256.
+
+
 */
+
+struct edge {
+  int i;
+  int j;
+  float d;
+};
+
+struct dsu {
+  vector<int> parent;
+  vector<int> size;
+
+  dsu(int n) : parent(n + 5), size(n + 5) {
+    each(i, 1, n) {
+      parent[i] = i;
+      size[i] = 1;
+    }
+  }
+
+  // find root of i, compact path alongside if needed
+  auto find(int i) {
+    if (parent[i] == i) {
+      return i;
+    }
+
+    parent[i] = find(parent[i]);
+    return parent[i];
+  }
+
+  // move elements of set of b to set of a
+  auto unite(int a, int b) {
+    int parent_a = find(a);
+    int parent_b = find(b);
+
+    if (size[parent_a] < size[parent_b]) {
+      swap(parent_a, parent_b);
+    }
+
+    parent[parent_b] = parent_a;
+
+    size[parent_a] += size[parent_b];
+    size[parent_b] = 0;
+  }
+
+  auto is_united(int a, int b) { return find(a) == find(b); }
+};
 
 void solve() {
   setprecision(2);
@@ -216,36 +287,148 @@ void solve() {
   vector<float> y(n + 5);
   vector<float> r(n + 5);
 
-  float sum = 0;
-
   each(i, 1, n){
     read(x[i], y[i], r[i]);
   }
 
+  vector<edge> e;
+  e.reserve((n + 5) * (n + 5));
+
   each(i, 1, n){
-    // min distance - r1 - r2
-    float md = 1e5;
-
-    each(j, 1, n){
-      if(i == j){
-        continue;
-      }
-
+    each(j, i + 1, n){
       float dx = x[i] - x[j];
       float dy = y[i] - y[j];
       
       float d = atleast(sqrt(dx * dx + dy * dy) - r[i] - r[j], 0);
 
-      info(i, j, d);
+      edge ce;
+      ce.i = i;
+      ce.j = j;
+      ce.d = d;
 
-      md = min(md, d);
+      e.push_back(ce);
     }
+  }
 
-    info(i, md);
+  sort(e, 0, e.size() - 1, [&](edge a, edge b){
+    return a.d < b.d;
+  });
 
-    sum += md;
+  dsu points(n);
+
+  float sum = 0;
+  each(ei, 0, e.size() - 1){
+    auto [i, j, d] = e[ei];
+
+    if(!points.is_united(i, j)){
+      points.unite(i, j);
+      
+      sum += d;
+    }
   }
 
   prn(sum);
-  // prn(sum / 2);
 }
+// void solve() {
+//   // vector<int> a(5);
+//   // a.push_back(1);
+//   // a.push_back(2);
+//   // prn_seq(a, 1, 5);
+
+//   setprecision(2);
+
+//   ri(n);
+  
+//   vector<float> x(n + 5);
+//   vector<float> y(n + 5);
+//   vector<float> r(n + 5);
+
+//   each(i, 1, n){
+//     read(x[i], y[i], r[i]);
+//   }
+
+//   vector<edge> e;
+//   // vector<edge> e(n * n);
+//   // edge e[n + 5][n + 5];
+
+//   each(i, 1, n){
+//     each(j, 1, n){
+//       if(i == j){
+//         continue;
+//       }
+
+//       float dx = x[i] - x[j];
+//       float dy = y[i] - y[j];
+      
+//       float d = atleast(sqrt(dx * dx + dy * dy) - r[i] - r[j], 0);
+
+//       edge ce;
+//       ce.i = i;
+//       ce.j = j;
+//       ce.d = d;
+
+//       e.push_back(ce);
+//     }
+//   }
+
+//   sort(e, 0, e.size() - 1, [&](edge a, edge b){
+//     return a.d < b.d;
+//   });
+
+//   dsu points(n);
+
+//   float sum = 0;
+//   each(ei, 0, e.size() - 1){
+//     auto [i, j, d] = e[ei];
+
+//     if(!points.is_united(i, j)){
+//       points.unite(i, j);
+      
+//       sum += d;
+//     }
+//   }
+
+//   prn(sum);
+// }
+// void solve() {
+//   setprecision(2);
+
+//   ri(n);
+  
+//   vector<float> x(n + 5);
+//   vector<float> y(n + 5);
+//   vector<float> r(n + 5);
+
+//   float sum = 0;
+
+//   each(i, 1, n){
+//     read(x[i], y[i], r[i]);
+//   }
+
+//   each(i, 1, n){
+//     // min distance - r1 - r2
+//     float md = 1e5;
+
+//     each(j, 1, n){
+//       if(i == j){
+//         continue;
+//       }
+
+//       float dx = x[i] - x[j];
+//       float dy = y[i] - y[j];
+      
+//       float d = atleast(sqrt(dx * dx + dy * dy) - r[i] - r[j], 0);
+
+//       info(i, j, d);
+
+//       md = min(md, d);
+//     }
+
+//     info(i, md);
+
+//     sum += md;
+//   }
+
+//   prn(sum);
+//   // prn(sum / 2);
+// }
