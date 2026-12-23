@@ -55587,6 +55587,16 @@ https://nyaa.si/view/2130518
 
 <!-- a bit rate limit after 12mb/s for like 10min, some dormmates could no longer play mobile games. lol. -->
 
+23
+
+19 40 read v2ex a bit.
+
+在 AI 写代码的空档，你们会做什么？
+
+https://v2ex.com/t/1266958#reply10
+
+https://feeder.co/reader
+
 
 
 <!-- be explicit and organized. focus and timebox. -->

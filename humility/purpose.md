@@ -3504,6 +3504,8 @@ utilitarian. plain.
 you can almost always support gesture. (cf)
 side panel is nice to have. but there are alternative ways. (chatgpt/codex, claude, dsh, memoh) (pi)
 
+for v2ex, i appreciate the the clean, slightly vintage, and pleasant visual design. i may adopt it, naming like "soft". not really relevant though and i dont think there should be some persistent search bar (like latest nextcloud). specifically, it's low contrast, of soft shadows, w polished aesthetic icons and progressive disclosure everywhere. logo, search, account/more. "floating" panels (two colun on desktop). bottom.
+
 ---
 
 interesting, memoh really ships in a week,
@@ -3511,4 +3513,5 @@ to catch up w grok bot.
 w fixes on misc issues,
 
 ---
+
 
