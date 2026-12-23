@@ -1,3 +1,5 @@
+import 'sakura.css/css/sakura.css';
+
 import { useEffect, useRef, useState } from 'react'
 import { connect, perform } from 'web/websocket'
 import { current_url, intercept_navigation, parse, push, replace } from 'web/routing'
@@ -175,9 +177,9 @@ function Prompt() {
       <div className="prompt_field">
         <textarea ref={field} />
       </div>
-      <div className="prompt_send" onClick={send}>
+      <button className="prompt_send" onClick={send}>
         {text('send')}
-      </div>
+      </button>
     </div>
   )
 }

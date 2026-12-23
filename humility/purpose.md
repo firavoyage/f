@@ -3419,3 +3419,30 @@ practically it would not be two of
 - deleted
 
 ---
+
+worked as expected generally.
+
+for small changes, one prompt, a few secs, done. that's pleasure.
+
+a little bit weird. some are human xy problem.
+maybe better than random though.
+for example, on draft, explicitly wanted new chat to "replace". i would like to just push maybe.
+made some mistakes on exact impl algo order. and it's really in details so it's followed wo overthinking.
+and pref is really empty fn. so it doesnt even sync url, lol.
+
+and they are unaware that any rerender inside controls are unnecessary.
+well not really. what if it await and await? it does nothing in between.
+and it takes really mental work to think in controls. it might help, but sometimes you just wanna call one set state.
+
+still i believe it might help to think in mithriljs way. state mutations are always by listeners. user action. time. server broadcast.
+and they are functions. preferrably named.
+
+tsc really doesnt report implicit any now. but they typed it anyway as i didnt ban.
+
+maybe the scope is a little bit too much as i wanted to see sth.
+nothing wrong though.
+
+the next step would be to keep it minimal and add some real utility.
+simple things can make a lot. additional features like ten appearance toggles, complex sorting/filtering, might not.
+
+---
