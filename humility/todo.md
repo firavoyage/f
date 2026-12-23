@@ -1,21 +1,6 @@
 # plan
 
-web/routing
 
-backend/storage
-path, mutations
-
-utility/chat
-chat = chat events
-chat index item = id, ... chat info
-chat event: type, payload
-message: ...
-list message nodes
-list message nodes on path
-build context: chat, chat info -> messages
-
-utility/generation
-generate openrouter options listeners abort
 
 ---
 
