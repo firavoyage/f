@@ -3518,4 +3518,56 @@ w fixes on misc issues,
 
 ---
 
+multi tenant
+
+y
+
+there are ways to do it. even me myself doesnt know how to do.
+they would not know as well.
+
+fundamentally, you create accounts for individuals, share things, and build structure.
+
+scope.
+you do not try to make it bulletproof. you do not rate limit anything.
+you do not try to make it secure or prevent any human errors. on sec, they can always login if they know their password. like on linux desktop. knowing adults. like, if you paste arbitrary console or run deliberate extensions, they could not only impersonate session. they could take over as a whole. if server leaks it may just leak plain text password. you could, but it yields no value here, just be aware.
+you make it conventional. there is no convention. it's the way you yourself feel natural. there exist non conventional ways like one key instead of username and password, combination of reg and login, etc.
+you do not try to make it easy to use or ux oriented like modern mobile apps. that is, you may just have an account nav, not username or avatar. you do not show login fields directly to streamline pm metrics.
+
+so you have an account page.
+
+you see your name. or guest.
+
+manage account, if logged in. where you can change password. only new password is required. what about prev sessions? they should be dropped. they dont have to.
+
+login. create account.
+
+there three blocks look like details summary. and none open by default.
+
+i think it's better to have the idea of session.
+
+formally,
+
+you connect to server (= current url) to do anything. no login.
+
+by default it tries to login via admin admin, if a session (e.g. localstorage `humility:session`) doesnt exist. it will leads to account if failed.
+
+...
+
+you would see a server tab to fill in your endpoint if allowed. you are always allowed.
+
+well i have the idea of it.
+i may think about details.
+
+---
+
+chat
+
+i think the features are there.
+just a few.
+
+questions are
+
+ux tricks? e.g. retry/edit. 
+
+power users? first class copy, or in more?
 
