@@ -129,6 +129,10 @@ try some heuristics to defeat them.
 you can safely declare e7 ll.
 but make sure they are global (avoid platform quirks).
 
+when it's close, reserve vector space, and avoid duplicate i j j i.
+
+local vector is safe as global.
+
 # wonderings
 
 11 nov 2026 b

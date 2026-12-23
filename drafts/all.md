@@ -159,7 +159,7 @@ life:
 - shanghai metro card batch scanning
 - pencil holding writer bump inward curved index finger
 - game lichess computer strength elo
-- chinese scholl eye exercises
+- chinese school eye exercises
 
 create something:
 
@@ -590,6 +590,7 @@ cp: <!-- algorithms -->
 - segtree block decomposition
 - player sister qingchu
 - cpp syntax sort rbegin rend
+- vector mle
 
 pm:
 

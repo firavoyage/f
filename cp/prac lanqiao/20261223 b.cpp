@@ -3,8 +3,8 @@ using namespace std;
 #define int long long
 #define float double
 
-int modulo = LLONG_MAX;
-// int modulo = 1e9 + 7;
+// int modulo = LLONG_MAX;
+int modulo = 1e9 + 7;
 int nil = -1;
 int inf = LLONG_MAX;
 
@@ -194,10 +194,58 @@ so 2^(n-1) as long as dividable by n
 n | s - d[1] * (n - 1) - d[2] * (n - 2) - ... - d[n - 1] * 1
 = s + 0d[0] + 1d[1] + 2d[2] + 3d[3] + (n-1)d[n-1]
 
+you start w the smaller one. obviously -dsub.
+well, simpler, you may make -dsub positive... doesnt matter.
+regardless of its value 0 to (n-1) yields n distinct rem
+that is ((0) + (n - 1)) * n / 2.
+you start w (s + n(n-1)/2) % n. one case.
+i.e count (s + n(n-1)/2) % n = 1.
+(you only need adjacents)
+
+then you compute delta of dadd - dsub.
+when you replace w delta...
+
+count % modulo.
+
+after n, you get count[0].
+
+for 4 10 1 3
 
 
 */
 
+int rem(int a, int b) {
+  return (a % b + b) % b;
+}
+
 void solve() {
-  
+  ri(n, s, dadd, dsub);
+
+  int delta = rem(dadd - dsub, n);
+
+  // count of each possible rem
+  seq(count, n);
+
+  int initial_rem = rem(s + n * (n - 1) / 2, n);
+
+  count[initial_rem] = 1;
+
+  seq(pcount, n);
+  each(i, 1, n - 1){
+    each(j, 0, n - 1){
+      pcount[j] = count[j];
+    }
+
+    int delta_rem = rem(i * delta, n);
+
+    each(j, 0, n - 1){
+      count[rem(pcount[j] + delta_rem, n)] += 1;
+    }
+
+    each(j, 0, n - 1){
+      count[j] %= n;
+    }
+  }
+
+  prn(count[0]);
 }
