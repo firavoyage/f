@@ -189,6 +189,22 @@ distance - r1 - r2 atleast 0
 
 maybe connect two way / 2
 
+
+
+that's not correct. all must be connected.
+and it might connect just 1 2 and 3 4.
+certainly you dont have to connect rightward.
+you may connect 1 2, 1 3, and 1 4.
+
+
+
+dsu?
+you iterate parts npart^2 and 
+connect min.
+until only one part.
+
+
+
 */
 
 void solve() {

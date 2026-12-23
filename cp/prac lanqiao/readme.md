@@ -173,6 +173,12 @@ to just keep last k in a vector
 
 # skipped
 
+20261223 a
+
+dont quite familiar w dsu, work on b first.
+
+
+
 # upsolved
 
 11 nov 2026 b
