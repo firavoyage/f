@@ -3459,7 +3459,21 @@ sync is really optional.
 maybe i could have a full sync every minute online (since connection), rather than listening.
 it's simpler to impl than the casework approach.
 
-about proxy, you 
+about proxy, you just proxy tool calls in the simplest way.
+you broadcast install extension.
+
+---
+
+multi tenant
+
+nothing wrong to keep it single user.
+not even "trusted friends". (default per user chat list or team view, etc.)
+
+and no docker/gvisor isolation for public reg... as in cost engineering?
+i dont think i could do a lot on vps fundamentals. or overselling (idle time) via some acceptable use policy.
+
+what about guests?
+i think it's easy to add later if they dont reg.
 
 ---
 
