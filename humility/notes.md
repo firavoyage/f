@@ -211,3 +211,10 @@ you dont need to know where they are from and the exact precise numbers.
 
 ---
 
+ixd: honor user intent over automatic behavior (pi)
+
+it auto scrolls to last token by default,
+until you manually stops at any non last position.
+
+---
+
