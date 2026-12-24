@@ -3571,3 +3571,25 @@ ux tricks? e.g. retry/edit.
 
 power users? first class copy, or in more?
 
+centered on new chat?
+
+visuals. personal agent (im app). message bubbles. or like article (classic!).
+
+iconless?
+
+things matter less.
+
+yeah they are secondary. and it would be all tailored to me, first.
+just, went too far on version 0 maybe.
+
+---
+
+shared workspace
+
+yeah you may host docs publicly.
+
+files are powerful. way more fundamental and easy to use than some artifact tools. simple and predictable.
+
+imagine it's on a public server.
+
+---
