@@ -204,10 +204,70 @@ intersections of intersections matter. and it would explode.
 upsolve.
 algo tags: segtree, scanning lines, "差分".
 
+so they really think in pixels.
+but, they only apply at last.
+only care whether it's covered at least once.
+rather than how many times.
 
+specifically, they mark top left +1 and top right, bottom left -1.
+(and bottom right -1)
+and they chain top to bottom, ltr,
+taking prev values of left, up, and left up, and itself.
+
+> 此题为二维差分的模板
+
+and seems it's guranteed x1 < x2, y1 < y2
+
+
+
+<p><img src="https://oi-wiki.org/geometry/images/scanning.svg" alt="1"></p>
+
+and you can really divide rects.
+and you think in rows.
+that's a bit complicated.
+
+
+
+and you can really use 1d.
+as long as you think in +1 -1.
+
+
+
+yeah line scanning is more powerful and can work for x, y in e9.
+
+
+
+前置
+「二维前缀和」是什么？
+其实就是前缀和放在了二维数组上（废话），也就是说，假设前缀和数组是 p，原数组是 a，那么有：
+
+p 
+i,j
+​
+ = 
+x=1
+∑
+i
+​
+  
+y=1
+∑
+j
+​
+ a 
+x,y
+​
+ 
+思路
+~~明显扫描线。~~
+我们不需要用到大炮打蚊子的做法，其实就是二维前缀和，然后把它差分看看格子是不是被涂色了。
 
 */
 
+int maxn = 1e5;
+
 void solve() {
+  vector<vector<short>> a(maxn + 5, vector<short>(maxn + 5, 0));
+
   
 }

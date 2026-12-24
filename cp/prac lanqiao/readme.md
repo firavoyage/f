@@ -245,3 +245,13 @@ reasonable though.
 # duplicates
 
 - `20261123 b` `20261116 b`
+
+# todo
+
+https://www.luogu.com.cn/problem/P8648
+
+P5490 【模板】扫描线 & 矩形面积并
+
+https://www.luogu.com.cn/problem/P5490
+
+---
