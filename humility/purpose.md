@@ -3666,6 +3666,7 @@ and like project all, "funshiki index".
 letterboxd. (well i may still prefer a line of markdown. focus on those of more value first.)
 webpages. telegram groups.
 btw, i dont think it's specific. maybe it's just fs, cas for blobs, plus index in db. that makes possible to integrate w everything. like public hosting.
+dict. etc.
 
 write and host docs. public.
 (i wonder if you have to use different models. maybe you do, if you automate everything.)
