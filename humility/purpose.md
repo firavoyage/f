@@ -3593,3 +3593,16 @@ files are powerful. way more fundamental and easy to use than some artifact tool
 imagine it's on a public server.
 
 ---
+
+sitting for 20min and coming up w no ideas.
+y, timebox. and clearly the pattern is i would get sleepy soon.
+
+> how to control pi agent on debian vps via phone browser <!-- wo tailscale -->
+
+solid. but not ideal. i mean "general agent" is a meta tool, it doesnt provide immediate value. and until you settle w sth useful, it makes no sense.
+
+why not ideal. pi is flawed on ux.
+
+i also wanna challenge its impl, though you may argue impl doesnt matter. like naming and data structure. not just that, multi tenant? sharing? it's really just a local agent. first party extensions? pi has to be customized. and its ecosystem isnt as polished as pi itself.
+
+
