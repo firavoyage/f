@@ -3616,7 +3616,7 @@ in terms of must have, maybe web search tool? local file editing is much more si
 
 ---
 
-must haves
+must/should haves
 
 web interface. cross platform.
 i.e. vps for reliability.
@@ -3636,13 +3636,21 @@ global search. command palette.
 challenges
 
 sync.
-if you use it instead of pi agent on laptop, you tradeoff
+local first two way? or routine local backup. latter is much simpler but you tradeoff some latency if you use it instead of pi agent on laptop. it's the more general approach. though practically you rarely use
+
+yeah, sync. again.
+what if you just close your laptop? do you work on laptop or treat vps as any machine via git?
+
+file editing.
+you use vscode on laptop. monaco is fine but it's not the same customized experience. maybe you would not edit files at all on phone. you prompt it. the idiomatic way. simpler and more predictable?
 
 ---
 
-should haves.
+could haves.
 
 ...
+
+fuse? e.g. when you dont know what model to choose.
 
 ---
 
