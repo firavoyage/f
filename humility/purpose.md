@@ -3601,8 +3601,30 @@ y, timebox. and clearly the pattern is i would get sleepy soon.
 
 solid. but not ideal. i mean "general agent" is a meta tool, it doesnt provide immediate value. and until you settle w sth useful, it makes no sense.
 
-why not ideal. pi is flawed on ux.
+why not ideal. pi is flawed on ux. it's tui. pi web, regardless of impl, is messy.
+for example you may have ctrl shift p command palette. you really have it. but you can only trigger it via slash, and slash must be first char in prompt. you can export it to share, but it's really geeky (like matrix terminal) aesthetics on default html, and yes you can diy or find an extension but.
 
 i also wanna challenge its impl, though you may argue impl doesnt matter. like naming and data structure. not just that, multi tenant? sharing? it's really just a local agent. first party extensions? pi has to be customized. and its ecosystem isnt as polished as pi itself.
+
+i dont like their impl.
+
+claude and notion offer dedicated editing widget. i dont think i could impl them. they are complicated and even occasionally quirky themselves.
+
+i may think must haves to make it sufficient for you to switch and use cases.
+
+in terms of must have, maybe web search tool? local file editing is much more simpler when you can.
+
+---
+
+must haves
+
+---
+
+use cases
+
+create tools. create anything.
+project have. research zhihu and berryberry api. routinely backup favlist, at least. local. local itself makes a lot of sense. it makes possible. fast search. reference. ai native. "caching".
+
+---
 
 
