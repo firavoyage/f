@@ -3640,6 +3640,10 @@ local first two way? or routine local backup. latter is much simpler but you tra
 
 yeah, sync. again.
 what if you just close your laptop? do you work on laptop or treat vps as any machine via git?
+that's valid. but it's irrelevant here. it's user choice.
+
+tools.
+empirical engineering.
 
 file editing.
 you use vscode on laptop. monaco is fine but it's not the same customized experience. maybe you would not edit files at all on phone. you prompt it. the idiomatic way. simpler and more predictable?
