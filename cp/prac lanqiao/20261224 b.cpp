@@ -187,6 +187,25 @@ x1 y1 x2 y2 in 1, 10000
 
 
 
+ive thought about rows, columns, or pixels.
+i dont think it's feasible.
+for example, a straight line on every odd column
+when you think in rows.
+
+ive thought about dividing into non overlapping rects
+any given time. that's too complex to impl.
+
+im thinking about intersections.
+like inclusion exclusion.
+
+i wonder if it's feasible.
+intersections of intersections matter. and it would explode.
+
+upsolve.
+algo tags: segtree, scanning lines, "差分".
+
+
+
 */
 
 void solve() {

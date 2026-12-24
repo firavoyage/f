@@ -643,7 +643,12 @@ int digit_count(int n){
 
 catch up on lq daily
 
+## 24
+
+maybe you dont maintain a catalog of upsolved problems
+in prac
+
+it's common, and maybe more efficient, even if you would work it out eventually.
+
 ---
-
-
 
