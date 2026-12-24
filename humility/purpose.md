@@ -3618,13 +3618,45 @@ in terms of must have, maybe web search tool? local file editing is much more si
 
 must haves
 
+web interface. cross platform.
+i.e. vps for reliability.
+
+local fs and shell access wherever avail.
+
+web access.
+
+visual design.
+plain, customizable.
+
+ixd.
+global search. command palette.
+
+---
+
+challenges
+
+sync.
+if you use it instead of pi agent on laptop, you tradeoff
+
+---
+
+should haves.
+
+...
+
 ---
 
 use cases
 
 create tools. create anything.
-project have. research zhihu and berryberry api. routinely backup favlist, at least. local. local itself makes a lot of sense. it makes possible. fast search. reference. ai native. "caching".
+project have. research zhihu and berryberry api. routinely backup favlist, at least. local. local itself makes a lot of sense. it makes possible. fast search. reference. ai native. the idea of "caching".
+and like project all, "funshiki index".
+letterboxd. (well i may still prefer a line of markdown. focus on those of more value first.)
+webpages. telegram groups.
+btw, i dont think it's specific. maybe it's just fs, cas for blobs, plus index in db. that makes possible to integrate w everything. like public hosting.
+
+write and host docs. public.
+(i wonder if you have to use different models. maybe you do, if you automate everything.)
+various. lyrics. math. cp.
 
 ---
-
-
