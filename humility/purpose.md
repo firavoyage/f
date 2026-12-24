@@ -3673,3 +3673,14 @@ write and host docs. public.
 various. lyrics. math. cp.
 
 ---
+
+yc hn or codeforces could be a bit vintage.
+while aesthetically classic, it's not to be taken thoughtlessly.
+
+---
+
+think about structure of the draft.
+structure dictates purpose.
+
+---
+
