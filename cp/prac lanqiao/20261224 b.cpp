@@ -239,35 +239,73 @@ yeah line scanning is more powerful and can work for x, y in e9.
 
 前置
 「二维前缀和」是什么？
-其实就是前缀和放在了二维数组上（废话），也就是说，假设前缀和数组是 p，原数组是 a，那么有：
+其实就是前缀和放在了二维数组上（废话），也就是说，假设前缀和数组是 p，原数组是
+a，那么有：
 
-p 
+p
 i,j
 ​
- = 
+ =
 x=1
 ∑
 i
 ​
-  
+
 y=1
 ∑
 j
 ​
- a 
+ a
 x,y
 ​
- 
+
 思路
 ~~明显扫描线。~~
 我们不需要用到大炮打蚊子的做法，其实就是二维前缀和，然后把它差分看看格子是不是被涂色了。
 
+
+
+terminated?
+
+ah it's 1e4
+
 */
 
-int maxn = 1e5;
+const int maxn = 1e4;
+// const int maxn = 1e5;
+
+// short a[maxn + 5][maxn + 5];
 
 void solve() {
+  // [y][x]
   vector<vector<short>> a(maxn + 5, vector<short>(maxn + 5, 0));
 
+  ri(n);
+  repeat(n) {
+    ri(x1, y1, x2, y2);
+
+    // count area
+    x2 -= 1;
+    y2 -= 1;
+
+    each(y, y1, y2) {
+      a[y][x1] += 1;
+      a[y][x2 + 1] -= 1;
+      // a[y][x2] -= 1;
+    }
+  }
+
+  int sum = 0;
+  each(y, 0, maxn) {
+    each(x, 0, maxn) {
+      a[y][x] += x ? a[y][x - 1] : 0;
+      // a[y][x] += x && a[y][x - 1];
+
+      if(a[y][x]){
+        sum += 1;
+      }
+    }
+  }
   
+  prn(sum);
 }

@@ -652,3 +652,10 @@ it's common, and maybe more efficient, even if you would work it out eventually.
 
 ---
 
+```cpp
+  vector<vector<short>> a(maxn + 5, vector<short>(maxn + 5, 0));
+```
+
+---
+
+

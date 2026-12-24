@@ -133,6 +133,10 @@ when it's close, reserve vector space, and avoid duplicate i j j i.
 
 local vector is safe as global.
 
+20261224 b
+
+unlike js or py, cpp doesnt eval `a && b` to `b`.
+
 # wonderings
 
 11 nov 2026 b
