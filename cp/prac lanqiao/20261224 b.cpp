@@ -269,16 +269,22 @@ terminated?
 
 ah it's 1e4
 
+
+
+tle?
+
+wtf.
+
 */
 
 const int maxn = 1e4;
 // const int maxn = 1e5;
 
-// short a[maxn + 5][maxn + 5];
+short a[maxn + 5][maxn + 5];
 
 void solve() {
   // [y][x]
-  vector<vector<short>> a(maxn + 5, vector<short>(maxn + 5, 0));
+  // vector<vector<short>> a(maxn + 5, vector<short>(maxn + 5, 0));
 
   ri(n);
   repeat(n) {
@@ -309,3 +315,36 @@ void solve() {
   
   prn(sum);
 }
+// void solve() {
+//   // [y][x]
+//   vector<vector<short>> a(maxn + 5, vector<short>(maxn + 5, 0));
+
+//   ri(n);
+//   repeat(n) {
+//     ri(x1, y1, x2, y2);
+
+//     // count area
+//     x2 -= 1;
+//     y2 -= 1;
+
+//     each(y, y1, y2) {
+//       a[y][x1] += 1;
+//       a[y][x2 + 1] -= 1;
+//       // a[y][x2] -= 1;
+//     }
+//   }
+
+//   int sum = 0;
+//   each(y, 0, maxn) {
+//     each(x, 0, maxn) {
+//       a[y][x] += x ? a[y][x - 1] : 0;
+//       // a[y][x] += x && a[y][x - 1];
+
+//       if(a[y][x]){
+//         sum += 1;
+//       }
+//     }
+//   }
+  
+//   prn(sum);
+// }

@@ -137,6 +137,9 @@ local vector is safe as global.
 
 unlike js or py, cpp doesnt eval `a && b` to `b`.
 
+global array is vastly faster than local vector.
+seems it doesnt loop to initialize.
+
 # wonderings
 
 11 nov 2026 b
