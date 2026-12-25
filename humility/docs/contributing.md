@@ -65,20 +65,12 @@ do the foo thing
 
 only for component filenames, use pascal case.
 
-use semantic classnames like `.button` `.prose` `.nav` `.nav_item` `.table` `.graph`.
-when needed, have a second one to target specifically, such as `.button.sidebar_toggle`, `.prose.message_content`.
+classnames are static. attrs can be dynamic.
 
-classnames are static.
+use semantic classes like `.button` `.prose` `.nav` `.nav_item` `.table` `.graph`.
+when needed to target specifically, write like `.button.sidebar_toggle` `.prose.message_content`.
 
-for custom attrs, no `data-` prefix even if conflicting.
+no `data-` prefix on custom attrs.
 for boolean, write `foo={foo ? '' : null}`.
 
-never write aria attrs.
-
-# Localization
-
-`import { text } from 'utility/text'; text('search_files')`
-
-take current lang (default to `en.json`) on `source/localization/`.
-
-never support other langs during active dev.
+never write anything of no effect on intended users, like aria attrs.

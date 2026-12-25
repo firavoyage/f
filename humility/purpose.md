@@ -3703,3 +3703,10 @@ for menus like chat config, they may just overlay the whole chat.
 or like select, via traditional relative positioning.
 
 ---
+
+maybe docs should be written in sentence case.
+
+lowercase is valid and comfortable. perhaps lowercase works. it reminds you not to be trapped in its own words.
+
+---
+

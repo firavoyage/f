@@ -69,4 +69,3 @@ write `docs/pi tools.md`. research the exact impl of pi agent builtin tools and 
 write `docs/pi extensions.md`. research the extension archi of pi agent, such as the impl of how and where they inject, capabilities and ux customizations, and limitations, and why it designs this way. use web search and do not read local files.
 
 
-

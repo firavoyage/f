@@ -37,6 +37,7 @@ text only.
 sentence case.
 
 use `utility/text`.
+for now no localization files.
 
 # web archi
 
