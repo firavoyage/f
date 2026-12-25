@@ -3800,4 +3800,11 @@ you want to have them. but you dont need them right now. when you really want to
 
 <!-- i mean things are done when they feel easy, effortless. im saying prior knowledge, realization. -->
 
+## 26
+
+you may display favorites on sidebar.
+instead of folder tree.
+
+files are links. so you can open on new tab.
+
 ---
