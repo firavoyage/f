@@ -62,4 +62,11 @@ read drafts/features.md. implement the full plan. do not read any archive or leg
 
 give me some options for quick decisions. no law or license or wcag. use '@vscode/codicons' (assume it mit). support both oai style bracket math and gfm dollar symbol latex. no file editing for now, no code mirror. just use role='user' (no role/aria means ignore compliance, you can absolutely use it, data- are awful and i dictate everything not web standards). no custom fonts for now. no special handling for delete, it's in thread info and updated at takes both thread content and thread info.
 
+---
+
+write `docs/pi tools.md`. research the exact impl of pi agent builtin tools and why it works this way. use web search and do not read local files.
+
+write `docs/pi extensions.md`. research the extension archi of pi agent, such as the impl of how and where they inject, capabilities and ux customizations, and limitations, and why it designs this way. use web search and do not read local files.
+
+
 

@@ -3692,4 +3692,14 @@ purpose, ia, visual design, web archi, backend archi, extensions
 
 ---
 
+humans are messy.
 
+it can be simple, if you just have public/team/unlisted/private.
+and you store lists separately in db.
+
+---
+
+for menus like chat config, they may just overlay the whole chat.
+or like select, via traditional relative positioning.
+
+---

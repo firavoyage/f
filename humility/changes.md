@@ -337,4 +337,10 @@ sakura css, random fixes
 
 > 2.7 <!-- 2026-12-23 00:41 -->
 
+revert to 2.5.
+
+utility/time
+
+utility/text
+
 

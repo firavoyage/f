@@ -1,13 +1,14 @@
 features and ux
 
-# visual design
+# purpose
 
-themes are swappable.
-it primarily supports plain.css currently.
+foss, customizable, polished out of box.
 
-plain
-like hacker news or codeforces.
-text only.
+cross platform, either local first or cloud first, synced
+
+multi user, shared workspace
+
+# ia
 
 app
 
@@ -21,19 +22,27 @@ chat
 
 files
 
+# visual design
+
+themes are swappable.
+for now only one builtin theme, plain.css.
+
+plain
+like hacker news or codeforces,
+w a few changes to make it easier to use like an app (e.g. sticky and overlay elements, css flex)
+text only.
+
 # text and labels
 
-lowercase
+sentence case.
 
-# preferences
+use `utility/text`.
+
+# web archi
+
+# backend archi
 
 
-# storage
-
-data, config, cache.
-
-data for everything. config for static server config. cache unused.
-
-# sync
+# extensions
 
 
