@@ -3710,3 +3710,8 @@ lowercase is valid and comfortable. perhaps lowercase works. it reminds you not 
 
 ---
 
+local first or cloud first
+
+local first generally wont cause problems. and is more predictable.
+
+cloud first adds latency and fixes edge cases.
