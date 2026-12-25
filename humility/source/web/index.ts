@@ -1,5 +1,6 @@
 import 'the-new-css-reset/css/reset.css'
 import 'web/design/reset.css'
+import 'web/design/plain.css'
 
 import { createElement } from 'react'
 import { createRoot } from 'react-dom/client'

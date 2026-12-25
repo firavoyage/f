@@ -1,6 +1,9 @@
 // backend websocket state, actions, and broadcasts.
 
 import { randomUUID } from 'node:crypto'
+import { actions } from 'backend/action'
+
+export { actions }
 
 let { parse, stringify } = JSON
 
@@ -10,7 +13,6 @@ export type ws_client = {
   send: (data: string) => any
 }
 
-type action_handler = (payload: any, broadcast_id: string) => any
 type broadcast_handler = (payload: any) => any
 
 let clients: Set<ws_client> = new Set()
@@ -18,17 +20,7 @@ let remotes: Record<string, ws_client> = {}
 let processed_broadcasts: Set<string> = new Set()
 let broadcast_origins: Record<string, string> = {}
 
-export let actions: Record<string, action_handler> = {
-  ping(payload, broadcast_id) {
-    broadcast('log', 'hello', broadcast_id)
-    return 'pong'
-  },
-}
-export let broadcasts: Record<string, broadcast_handler> = {
-  log(payload) {
-    console.log(payload)
-  },
-}
+export let broadcasts: Record<string, broadcast_handler> = {}
 
 export function register_client(
   send: (data: string) => any,

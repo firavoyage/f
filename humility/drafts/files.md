@@ -66,6 +66,10 @@ on focus, show inset outline via box shadow.
 
 nav low contrast. toc semilow contrast. prose normal contrast.
 
+---
+
+have some normal styling for html tags inside `.prose`
+
 # text and labels
 
 sentence case.
@@ -99,12 +103,17 @@ routing
 `web/routing.ts`
 
 ```
+parse url: url -> path params hash
+
+push url
+  ignore identical url or only hash changed
+  push url
+
 intercept navigation (navigate)
-  when link triggered wo modifier keys,
+  when non hash link triggered wo modifier keys,
   call navigate
   # it will set states, and the specific app would push url
-
-  # does nothing when there is any modifier key
+  otherwise doesnt intercept
 ```
 
 `App.tsx`

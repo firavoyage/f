@@ -74,3 +74,7 @@ no `data-` prefix on custom attrs.
 for boolean, write `foo={foo ? '' : null}`.
 
 never write anything of no effect on intended users, like aria attrs.
+
+# Backend
+
+restart the server on tmux session named serve when finish

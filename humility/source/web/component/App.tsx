@@ -1,42 +1,57 @@
+// app shell, routing states, and nav.
+
 import { useEffect, useState } from 'react'
 import { auto_rerender } from 'web/render'
-import { connect, perform } from 'web/websocket'
+import { connect } from 'web/websocket'
+import { intercept_navigation, parse_url } from 'web/routing'
+import { Files } from 'web/component/Files'
+import { enable_vimium } from 'web/vimium'
+import { text } from 'utility/text'
 
-let count = 0
-let controls = {
-  increase() {
-    count += 1
-  },
+export let states = {
+  page: '',
+  path: '',
 }
 
-let broadcasts = {
-  log() {
-    console.log('hello world')
+export let controls = {
+  // url -> states
+  navigate(url = location.href) {
+    let route = parse_url(url)
+    states.page = route.path
+    states.path = route.params.path ?? ''
   },
 }
 
 controls = auto_rerender(controls)
-broadcasts = auto_rerender(broadcasts)
+
+// init states on load
+controls.navigate()
+
+intercept_navigation(controls.navigate)
 
 export function App() {
   let [, set_rerender] = useState(0)
-  globalThis.rerender = () => set_rerender((v) => v + 1)
+  globalThis.rerender = () => set_rerender((value) => value + 1)
 
   useEffect(() => {
-    connect(broadcasts)
+    connect({})
 
-    let timer = setInterval(async () => {
-      console.log(await perform('ping'))
-    }, 1000)
-
-    return () => clearInterval(timer)
+    return enable_vimium()
   }, [])
 
   return (
     <>
-      <button onClick={controls.increase}>increase</button>
-      <p>{count}</p>
+      <nav className="nav">
+        <a className="nav_item" href="/">
+          {text('home')}
+        </a>
+        <a className="nav_item" href="/files">
+          {text('files')}
+        </a>
+      </nav>
+      <main className="main">
+        {states.page == '/files' ? <Files /> : null}
+      </main>
     </>
   )
 }
-
