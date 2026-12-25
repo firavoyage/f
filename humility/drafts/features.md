@@ -1,6 +1,14 @@
 intent
 
-# features and ux
+# purpose
+
+foss, customizable, polished out of box.
+
+cross platform, cloud first, synced
+
+single tenant, multi trusted user, shared workspace.
+
+# features
 
 <!-- italic means as (builtin) extension or separate downstream utility. -->
 
@@ -10,15 +18,13 @@ intent
 
 
 
-# purpose
+# ux
 
-foss, customizable, polished out of box.
+<!-- i want to... -->
 
-cross platform, cloud first, synced
+# ia and ixd
 
-single tenant, multi trusted user, shared workspace.
-
-# ia
+<!-- what you see. what you see after some interactions. -->
 
 app
 
