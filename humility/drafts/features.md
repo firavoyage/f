@@ -33,7 +33,6 @@ manage sessions
 alternative login methods or mfa
 
 chat
-
 per user access control, invitation, request/approval
 
 teamspace

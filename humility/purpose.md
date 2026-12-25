@@ -3754,3 +3754,22 @@ partial trust? why.
 assuming good faith, i guess it's more about preventing human errors or management stuff. it's could have.
 
 ---
+
+idk how much it matters, to cluster home folder, for casual users.
+
+i may just point to a chat specific cwd (e.g. `data/chat/workspace/(chat id)`), if they are not already working inside one.
+
+layering would be a bit hacky and make it harder to share files across threads.
+
+on oai they decouple storage and runtime.
+and points to some virtual `/data` (or `/mnt`) folder every time.
+you could, though, explicitly attach from library.
+
+---
+
+rather no share control.
+if you share w sth, via some unlisted link,
+they can always export readonly copy, at least.
+technically.
+
+---
