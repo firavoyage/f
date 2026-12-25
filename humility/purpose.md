@@ -3807,4 +3807,7 @@ instead of folder tree.
 
 files are links. so you can open on new tab.
 
+wait, maybe blog ssg is easier for this use case.
+anyway
+
 ---
