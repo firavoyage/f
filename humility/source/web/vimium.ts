@@ -1,7 +1,8 @@
 // hardcoded vim style scrolling.
 
 let line_height = 48
-let page_ratio = 0.9
+let page_ratio = 0.5
+// let page_ratio = 0.9
 
 function is_editable(target: EventTarget | null) {
   let element = target as HTMLElement | null

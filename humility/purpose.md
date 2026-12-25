@@ -3811,3 +3811,23 @@ wait, maybe blog ssg is easier for this use case.
 anyway
 
 ---
+
+it's too common to be interesting. and it might not be first time seeing it.
+yet i feel mind blowing.
+
+within one sec, it rg, and read ten files at once.
+crazy.
+that's cheating!
+
+and they think a bit.
+
+and they dump everything out. correct.
+
+---
+
+it doesnt use native css nesting by default.
+
+not bad! i mean.
+it's clear and intuitive.
+
+---
