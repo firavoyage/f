@@ -3736,3 +3736,19 @@ generally, it's machine id to machine id. it's devices, not local/remote.
 for no doubt when a sync from b, b must sync to a. it's trivial to simplify on ux.
 
 ---
+
+i dont yet know. i mean as in user research.
+
+like teamspace.
+
+and i wont pretend i could.
+
+i have no knowledge on cost engineering or sandboxing, and i dont believe their approach works.
+i mean, i may just end up providing easy to use vps instead.
+yeah, compute resources management. could be proven i mean.
+
+as in multi user... i trust the users.
+if they are really internet randoms, i have way more to do. how would i add prompt length limit, for example?! and yet they could technically inject 2gb of text.
+partial trust? why.
+
+---

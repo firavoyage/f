@@ -49,7 +49,7 @@ foss, customizable, polished out of box.
 
 cross platform, cloud first, synced
 
-multi user, shared workspace
+single tenant, multi user, shared workspace of admin ~~trusted~~ users
 
 # ia
 
