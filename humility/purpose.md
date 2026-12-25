@@ -3746,9 +3746,11 @@ and i wont pretend i could.
 i have no knowledge on cost engineering or sandboxing, and i dont believe their approach works.
 i mean, i may just end up providing easy to use vps instead.
 yeah, compute resources management. could be proven i mean.
+<!-- that might be simpler approach. and they can extend or modify freely. not just the desktop vm of fs/shell tools. the whole backend. everything included. -->
 
 as in multi user... i trust the users.
 if they are really internet randoms, i have way more to do. how would i add prompt length limit, for example?! and yet they could technically inject 2gb of text.
 partial trust? why.
+assuming good faith, i guess it's more about preventing human errors or management stuff. it's could have.
 
 ---
