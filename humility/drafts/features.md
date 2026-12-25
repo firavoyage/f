@@ -4,7 +4,7 @@ features and ux
 
 foss, customizable, polished out of box.
 
-cross platform, local first (or cloud first if you like), synced
+cross platform, cloud first, synced
 
 multi user, shared workspace
 

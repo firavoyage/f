@@ -3715,3 +3715,24 @@ local first or cloud first
 local first generally wont cause problems. and is more predictable.
 
 cloud first adds latency and fixes edge cases.
+it's simpler to impl.
+
+maybe it's not about local or cloud.
+<!-- laptop and vps are identical when online. -->
+
+it's syncing archi. two way implies possible conflicts.
+let me see...
+
+n. cloud first.
+it could not work if you dont sync active state. and it would be very prone if you do.
+
+well, you could keep it local if you self host on just localhost.
+and, you may config both to sync w each other. lww.
+yeah, problem is you could not remocon an active thread this way. that's expected. i decide not to proxy actions.
+
+pref is ofc synced and the same graph would work consistently.
+generally, it's machine id to machine id. it's devices, not local/remote.
+
+for no doubt when a sync from b, b must sync to a. it's trivial to simplify on ux.
+
+---
