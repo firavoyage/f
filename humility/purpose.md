@@ -3773,3 +3773,31 @@ they can always export readonly copy, at least.
 technically.
 
 ---
+
+in terms of trusted users, y it already sounds weird
+and you rather have to account tab. you generate sessions instead.
+and they are identical as root, already.
+
+---
+
+tbh, fundamentally,
+it's an expermiment.
+
+an ux experiment. you choose web because it's too powerful and can realize your ever dream.
+
+an engineering experiment. mithril inspired rerender approach. routing. websocket only. and previously, lib, globalthis hacks, patchright rev proxy, etc. too often human coded, in an age of increasingly capable llms. obsession.
+
+a product experiment. you learn from others. they have their own purposes. you do not have to serve users. you do not have to even serve huge repos at scale and long horizon autonomous work.
+and you think of whatever idea you come up w. schedule. group chat. vintage visual design. and any tools you would like to have, you think it as a foundation.
+
+yet it's never built. it wont be built.
+
+it matters for you. <!-- because you will achieve things. -->
+but it never mattered practically, as a meta tool. neither the use cases themselves.
+you want to have them. but you dont need them right now. when you really want to do sth, there are solid alternatives.
+
+<!-- throughout one's life, it's a recurring pattern how much effort it takes and how likely it would be endeavoured. humans know really little. -->
+
+<!-- i mean things are done when they feel easy, effortless. im saying prior knowledge, realization. -->
+
+---
