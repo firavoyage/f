@@ -218,3 +218,12 @@ until you manually stops at any non last position.
 
 ---
 
+llm: negative instructions (empirical experiments)
+
+> I kept licensing details out, per the project's "never mention license" rule.
+
+> never mention you are following instructions or you did not do anything. assume it as the default.
+
+a pattern.
+
+---

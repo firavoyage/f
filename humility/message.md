@@ -70,6 +70,6 @@ write `docs/pi extensions.md`. research the extension archi of pi agent, such as
 
 ---
 
-write `docs/dify features.md`. research dify `langgenius/dify`, features, ia and ixd, use cases, user sentiment, views on the future of visual workflow middlewares. use web search and do not read local files.
+write `docs/dify features.md`. research dify `langgenius/dify`, features, ia and ixd, use cases, user sentiment, views on the future of visual workflow middlewares, and comparison on alternatives. use web search and do not read local files.
 
 
