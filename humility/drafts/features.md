@@ -2,25 +2,29 @@ intent
 
 # features and ux
 
+<!-- italic means as (builtin) extension or separate downstream utility. -->
+
 setup
 run locally on laptop
 or selfhost on vps/homelab and access everywhere through web
-import/export, or sync data across backend instances
+_import/export, or sync data across backend instances_
 
 account
 login (auto login as username admin password admin)
 create account
 change password (does not log out sessions)
+manage users (list users, enable/disable/delete each or all, view/set username/password)
+<!-- users have full access. disabled by default. -->
 
 preferences
 connect providers, openrouter primarily
 connect devices
 
 chat
-
+share public/unlisted/private
 
 share 
-export readonly snapshot
+_export readonly snapshot_
 
 files
 
@@ -33,12 +37,14 @@ manage sessions
 alternative login methods or mfa
 
 chat
-per user access control, invitation, request/approval
+advanced share control, period, invitation, request/approval, etc.
 
 teamspace
-shared or controlled preferences, such as providers
-granular feature access control or usage limit
-sandboxed shell for non admin users
+forced controlled preferences
+granular access control or usage/rate limit
+sandbox or isolation
+
+---
 
 platform native apps
 
