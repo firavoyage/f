@@ -14,9 +14,12 @@ let broadcasts = {
   },
 }
 
+controls = auto_rerender(controls)
+broadcasts = auto_rerender(broadcasts)
+
 export function App() {
   let [, set_rerender] = useState(0)
-  rerender = () => set_rerender((v) => v + 1)
+  globalThis.rerender = () => set_rerender((v) => v + 1)
 
   useEffect(() => {
     connect(broadcasts)
@@ -36,20 +39,22 @@ export function App() {
   )
 }
 
-let rerender
-
-// inject rerender on get so injected controls rerender too
-controls = new Proxy(controls, {
-  get(target, name) {
-    let control = target[name]
-    if (typeof control != 'function') return control
-    return (...args) => {
-      let result = control(...args)
-      if (result instanceof Promise) {
-        result.then(() => rerender?.(), () => rerender?.())
+export function auto_rerender(controls: any) {
+  return new Proxy(controls, {
+    get(target, name) {
+      let control = target[name]
+      if (typeof control != 'function') return control
+      return (...args) => {
+        let result = control(...args)
+        if (result instanceof Promise) {
+          result.then(
+            () => globalThis.rerender?.(),
+            () => globalThis.rerender?.(),
+          )
+        }
+        globalThis.rerender?.()
+        return result
       }
-      rerender?.()
-      return result
-    }
-  },
-})
+    },
+  })
+}
