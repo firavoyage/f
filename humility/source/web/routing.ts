@@ -1,5 +1,7 @@
 // url parsing and navigation history.
 
+import { remember_focus } from 'web/focus'
+
 export type route = {
   path: string
   params: Record<string, string>
@@ -41,14 +43,22 @@ export function intercept_navigation(navigate: (url: string) => void) {
 
     let anchor = (event.target as Element | null)?.closest('a')
     if (!anchor) return
-
     let href = anchor.getAttribute('href')
-    if (!href || href.startsWith('#')) return
+    if (!href) return
+
+    // fragment links scroll natively, refocus the link so focus is not lost
+    if (href.startsWith('#')) {
+      let link = anchor
+      requestAnimationFrame(() => link.focus({ preventScroll: true }))
+      return
+    }
 
     let url = new URL(anchor.href)
     if (url.origin != location.origin) return
 
     event.preventDefault()
+    anchor.focus()
+    remember_focus(href)
     navigate(url.href)
   })
 

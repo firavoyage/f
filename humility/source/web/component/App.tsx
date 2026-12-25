@@ -49,7 +49,7 @@ export function App() {
           {text('files')}
         </a>
       </nav>
-      <main className="main">
+      <main className="main" tabIndex={-1}>
         {states.page == '/files' ? <Files /> : null}
       </main>
     </>

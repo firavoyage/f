@@ -370,3 +370,9 @@ respect `.hidden` and dotfiles. hide them by default.
 for now offer no toggle to show.
 
 > 2.10 <!-- 2026-12-26 02:19 -->
+
+> 2.11 <!-- 2026-12-26 02:43 -->
+
+preserve focus after you click a link or focus a link and enter.
+
+

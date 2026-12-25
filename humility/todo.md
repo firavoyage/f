@@ -18,10 +18,6 @@ the specific app may take is sidebar open global state.
 
 search may belong to sidebar, if relevant.
 
----
-
-
-
 # todo
 
 m: usable. s: efficient/complete. c: polished. w: unopinionated.

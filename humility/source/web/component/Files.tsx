@@ -6,6 +6,7 @@ import { perform } from 'web/websocket'
 import { push_url } from 'web/routing'
 import { states } from 'web/component/App'
 import { Markdown, extract_headings } from 'web/component/Markdown'
+import { restore_focus } from 'web/focus'
 
 export type folder_entry = {
   name: string
@@ -68,6 +69,11 @@ export function Files() {
   useEffect(() => {
     push_url(files_url(states.path))
   }, [states.path])
+
+  // view -> focus
+  useEffect(() => {
+    restore_focus()
+  }, [view])
 
   if (view.kind == 'markdown') return <MarkdownPage />
   if (view.kind == 'file') return <div className="page">{file_name(view.path)}</div>

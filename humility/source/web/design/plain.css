@@ -75,6 +75,8 @@ button:focus {
   overflow: auto;
   flex-shrink: 0;
   color: var(--semi);
+
+  padding-top: 1rem;
 }
 
 .toc_item {
