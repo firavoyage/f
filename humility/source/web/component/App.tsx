@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { auto_rerender } from 'web/render'
 import { connect, perform } from 'web/websocket'
 
 let count = 0
@@ -39,22 +40,3 @@ export function App() {
   )
 }
 
-export function auto_rerender(controls: any) {
-  return new Proxy(controls, {
-    get(target, name) {
-      let control = target[name]
-      if (typeof control != 'function') return control
-      return (...args) => {
-        let result = control(...args)
-        if (result instanceof Promise) {
-          result.then(
-            () => globalThis.rerender?.(),
-            () => globalThis.rerender?.(),
-          )
-        }
-        globalThis.rerender?.()
-        return result
-      }
-    },
-  })
-}
