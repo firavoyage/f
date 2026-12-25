@@ -3686,5 +3686,10 @@ structure dictates purpose.
 
 when you intentionally take storage structure, exact method names, classnames into account... it can be xy problem.
 
+## 25
+
+purpose, ia, visual design, web archi, backend archi, extensions
+
 ---
+
 
