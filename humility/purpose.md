@@ -3684,3 +3684,7 @@ structure dictates purpose.
 
 ---
 
+when you intentionally take storage structure, exact method names, classnames into account... it can be xy problem.
+
+---
+
