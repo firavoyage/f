@@ -22,14 +22,17 @@ export function enable_vimium() {
     if (event.metaKey || event.ctrlKey || event.altKey) return
     if (is_editable(event.target)) return
 
-    if (event.key == 'j') return scroll(line_height)
-    if (event.key == 'k') return scroll(-line_height)
+    let delta: number
 
-    if (event.key == 'd') return scroll(page())
-    if (event.key == 'u') return scroll(-page())
+    if (event.key == 'j') delta = line_height
+    else if (event.key == 'k') delta = -line_height
+    else if (event.key == 'd') delta = page()
+    else if (event.key == 'u') delta = -page()
+    else if (event.key == ' ') delta = event.shiftKey ? -page() : page()
+    else return
 
-    if (event.key == ' ' && !event.shiftKey) return scroll(page())
-    if (event.key == ' ' && event.shiftKey) return scroll(-page())
+    event.preventDefault()
+    scroll(delta)
   }
 
   window.addEventListener('keydown', handler)

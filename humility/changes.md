@@ -353,4 +353,20 @@ markdown preview
 
 > 2.9 <!-- 2026-12-26 01:51 -->
 
+handle (shift) space as intended as du.
+use discrete scrolling.
+maybe prevent default issue.
 
+center page (prose + toc) inside main.
+
+make toc sticky.
+limit its max width height, overflow auto.
+
+remove .prose pre outline.
+
+on routing, handle alt left right as well, same as links. handle the event instead of the specific keys.
+
+respect `.hidden` and dotfiles. hide them by default.
+for now offer no toggle to show.
+
+> 2.10 <!-- 2026-12-26 02:19 -->

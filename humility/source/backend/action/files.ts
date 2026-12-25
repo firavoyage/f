@@ -1,7 +1,7 @@
 // file app actions, list a folder and read a file.
 
 import { readdir } from 'node:fs/promises'
-import { home, join, read } from 'backend/file'
+import { does_exist, home, join, read } from 'backend/file'
 
 export type folder_entry = {
   name: string
@@ -9,11 +9,40 @@ export type folder_entry = {
   is_directory: boolean
 }
 
+async function hidden_patterns(folder: string) {
+  let file = join(folder, '.hidden')
+  if (!(await does_exist(file))) return []
+
+  return (await read(file))
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'))
+}
+
+function matches_pattern(name: string, pattern: string) {
+  if (name == pattern) return true
+  if (!pattern.includes('*') && !pattern.includes('?')) return false
+
+  let regex = new RegExp(
+    '^' +
+      pattern
+        .replace(/[.+^${}()|[\]\\]/g, '\\$&')
+        .replace(/\*/g, '.*')
+        .replace(/\?/g, '.') +
+      '$',
+  )
+
+  return regex.test(name)
+}
+
 export async function list_folder(path?: string): Promise<folder_entry[]> {
   let target = path || home()
   let dirents = await readdir(target, { withFileTypes: true })
+  let patterns = await hidden_patterns(target)
 
   return dirents
+    .filter((dirent) => !dirent.name.startsWith('.'))
+    .filter((dirent) => !patterns.some((pattern) => matches_pattern(dirent.name, pattern)))
     .map((dirent) => ({
       name: dirent.name,
       path: join(target, dirent.name),

@@ -50,7 +50,8 @@ button:focus {
 }
 
 .page {
-  max-width: 72rem;
+  max-width: 62rem;
+  margin: 0 auto;
 }
 
 .page_body {
@@ -65,7 +66,13 @@ button:focus {
 }
 
 .toc {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
   width: 16rem;
+  max-width: 16rem;
+  max-height: 100vh;
+  overflow: auto;
   flex-shrink: 0;
   color: var(--semi);
 }
@@ -147,7 +154,6 @@ button:focus {
   margin: 0.5em 0;
   padding: 8px;
   overflow-x: auto;
-  border: 1px solid var(--rule);
 }
 
 .prose pre code {
