@@ -3965,4 +3965,13 @@ you import from phone. you expect an ever growing db, but it has limits. it's mo
 physically, you can have a folder on laptop like `Documents/phone`, or `.humility/data/files/phone`, which all points to `.humility/data/object/fo/ba/fobaabcd1234`. wo sec concerns, a centralized cas is better.
 it's same for desktop.
 
-physically, you may have a sqlite, and map it to anything informatically identical, such as jsonl or fs of symlinks (handling path restrictions).
+physically, you may have a sqlite db, which stores everything the hash cant represent (metadata, source, imported at, etc.), and map it to anything informatically identical, such as jsonl or fs of symlinks (handling os path restrictions).
+
+for ux, it's another problem, and it's well explored. research existing apps and take your approach, rather than inventing.
+
+websites are messy. text based. they can change fast or dont change at all.
+if you can serve it, consider storing the original and block some js links or uncached ones. you can strip out script tag as well. and you dont have to
+
+it can also be home for your quotes and notes.
+
+
