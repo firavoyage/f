@@ -1,22 +1,5 @@
 # plan
 
-separate controls and broadcasts.
-both auto rerender.
-generally, it's either user action or server broadcast.
-for requests, it's async user action.
-broadcasts take a single obj param of payload.
-
----
-
-define plain design prototype
-
-nav: toggle sidebar, chat, files, terminal, preferences, account
-just render as is. ideas are, make sidebar toggle a flex column and apps wrap within another, (customizable) more apps progressive disclosure, icons.
-
-main
-the specific app may take is sidebar open global state.
-
-search may belong to sidebar, if relevant.
 
 # todo
 

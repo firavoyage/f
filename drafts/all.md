@@ -1347,6 +1347,7 @@ humility:
 - browser patchright chromium
 - research chinese consumer market llm apps
 - research dify
+- visual design hacker news
 
 legacy:
 
