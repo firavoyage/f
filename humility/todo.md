@@ -26,6 +26,10 @@ really
 
 ---
 
+files/markdown (perf): memoize by content
+
+---
+
 utility/generation: richer output, such as finish reason, cached/reasoning tokens
 
 ---

@@ -3917,3 +3917,16 @@ i think classic ("scroll to top"), sticky (or flex), or dynamic, are of their ow
 i would use keyboard anyway.
 
 ---
+
+> simple by default, powerful when needed
+
+it's a slogan.
+in prac, you really just design some progressive disclosure in ia, most of the time.
+
+---
+
+what about other projects. you may integrate them.
+
+have? dict?
+
+---

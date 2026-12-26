@@ -2,6 +2,10 @@ intent
 
 # purpose
 
+opinionated for power users
+
+flexible on functionality
+
 foss, customizable, polished out of box.
 
 cross platform, cloud first, synced
@@ -80,5 +84,7 @@ routing
 
 # extensions
 
+extensible via mutative object references and decorators,
+but not in terms of meta programming (swap any variable and hot inject any code), which is the limitation. code
 
-
+two extension compatibility is out of scope.
