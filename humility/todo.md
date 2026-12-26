@@ -16,6 +16,20 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 ## backlog
 
+have a filled chevron for sidebar.
+like on hacker news.
+maybe neither hamburger menu (like md or adwaita) or sidebar icon (like code and many llm web apps). nor three dot.
+
+though, it might not be as aesthetically pleasant having an icon sitting on (or before) the place of home, or logo.
+
+you could have a filled circle there and replace on hover/focus. (gemini)
+
+---
+
+keyboard: unfocus anything on esc
+
+---
+
 preferences: fix fouc
 
 introduce a minor delay for pref to load

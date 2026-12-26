@@ -16,9 +16,10 @@ never use git.
 
 never create test, lint, or typecheck scripts.
 
-never import from bun. be node compatible.
-
 avoid rebuilding wheels. adopt modern libs unless trivial. copy common approaches rather than inventing.
+
+use bun and vite. be node compatible, no bun import.
+use rg and fd.
 
 # Scope
 
@@ -34,7 +35,7 @@ assume everything in the world is in public domain. never mention license.
 
 # Coding Style
 
-use typescript, bun, vite.
+use typescript.
 
 use snake case, verb noun for actions, predicate for bools, plural for iterables and records.
 

@@ -4046,5 +4046,6 @@ maybe not needed. it's really obsession now, and an unhealthy one.
 ---
 
 it used find and grep.
+weird.
 
 ---

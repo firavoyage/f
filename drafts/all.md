@@ -1349,6 +1349,7 @@ humility:
 - research dify
 - visual design hacker news
 - learn from foss repos
+- coding agent setup rg fd
 
 legacy:
 
