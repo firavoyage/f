@@ -226,4 +226,6 @@ llm: negative instructions (empirical experiments)
 
 a pattern.
 
+> No backend change, so serve didn't need a restart.
+
 ---

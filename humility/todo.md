@@ -1,7 +1,5 @@
 # plan
 
-add routing and state instructions on contributing
-
 
 
 # todo

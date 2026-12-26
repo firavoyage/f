@@ -3952,3 +3952,17 @@ how do oai dev codex cli?
 (dsh, pi, ...)
 
 ---
+
+> how to convert a foss app into a spec and reproduce everything
+
+---
+
+about project have
+
+there are sources.
+
+you import from phone. you expect an ever growing db, but it has limits. it's mostly binaries, so it's easy.
+physically, you can have a folder on laptop like `Documents/phone`, or `.humility/data/files/phone`, which all points to `.humility/data/object/fo/ba/fobaabcd1234`. wo sec concerns, a centralized cas is better.
+it's same for desktop.
+
+physically, you may have a sqlite, and map it to anything informatically identical, such as jsonl or fs of symlinks (handling path restrictions).
