@@ -1,21 +1,94 @@
 /* plain grayscale text theme, hacker news like. */
 
+/* primitive tokens */
 :root {
+  --gray-50: oklch(98% 0 0);
+  --gray-100: oklch(95% 0 0);
+  --gray-150: oklch(91% 0 0);
+  --gray-200: oklch(88% 0 0);
+  --gray-250: oklch(84% 0 0);
+  --gray-300: oklch(80% 0 0);
+  --gray-350: oklch(76% 0 0);
+  --gray-400: oklch(71% 0 0);
+  --gray-450: oklch(66% 0 0);
+  --gray-500: oklch(60% 0 0);
+  --gray-550: oklch(55% 0 0);
+  --gray-600: oklch(49% 0 0);
+  --gray-650: oklch(44% 0 0);
+  --gray-700: oklch(39% 0 0);
+  --gray-750: oklch(34% 0 0);
+  --gray-800: oklch(29% 0 0);
+  --gray-850: oklch(25% 0 0);
+  --gray-900: oklch(21% 0 0);
+  --gray-950: oklch(15% 0 0);
+}
+
+/* semantic tokens */
+:root,
+[color-mode=light] {
   color-scheme: light;
 
-  --low: oklch(62% 0 0);
-  --semi: oklch(48% 0 0);
-  --normal: oklch(22% 0 0);
-  --bg-low: oklch(97% 0 0);
-  --bg: oklch(92% 0 0);
-  --outline: oklch(55% 0 0);
-  --rule: oklch(82% 0 0);
+  --low: var(--gray-500);
+  --semi: var(--gray-600);
+  --normal: var(--gray-900);
+  --bg-low: var(--gray-100);
+  --bg: var(--gray-150);
+  --outline: var(--gray-550);
+  --rule: var(--gray-300);
+}
+
+[color-mode=dark] {
+  color-scheme: dark;
+
+  --low: var(--gray-500);
+  --semi: var(--gray-400);
+  --normal: var(--gray-100);
+  --bg-low: var(--gray-800);
+  --bg: var(--gray-750);
+  --outline: var(--gray-500);
+  --rule: var(--gray-700);
+}
+
+/* font size, size and leading pairs */
+:root,
+[font-size=md] {
+  --text-size: 15px;
+  --leading: 1.5;
+}
+
+[font-size=sm] {
+  --text-size: 13px;
+  --leading: 1.45;
+}
+
+[font-size=lg] {
+  --text-size: 17px;
+  --leading: 1.55;
+}
+
+[font-size=xl] {
+  --text-size: 19px;
+  --leading: 1.6;
+}
+
+/* density, item padding */
+:root,
+[density=compact] {
+  --nav-item-padding: 0 4px;
+  --list-item-padding: 0;
+  --toc-item-padding: 0;
+}
+
+[density=comfortable] {
+  --nav-item-padding: 4px 8px;
+  --list-item-padding: 4px 8px;
+  --toc-item-padding: 4px 8px;
 }
 
 body {
   font-family: system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: var(--text-size);
+  line-height: var(--leading);
   color: var(--normal);
   padding: 0;
   margin: 0;
@@ -38,7 +111,7 @@ button:focus {
 }
 
 .nav_item {
-  padding: 0 4px;
+  padding: var(--nav-item-padding);
 }
 
 .nav_item:hover,
@@ -84,6 +157,7 @@ button:focus {
 .toc_item {
   display: block;
   line-height: 1.4;
+  padding: var(--toc-item-padding);
 }
 
 .toc_item:hover,
@@ -94,10 +168,49 @@ button:focus {
 .list_item {
   display: block;
   line-height: 1.4;
+  padding: var(--list-item-padding);
 }
 
 .list_item:hover,
 .list_item:active {
+  background: var(--bg);
+}
+
+/* preferences, label and value controller. */
+
+.preferences {
+  margin: 0.5em 0;
+}
+
+.preference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.35em 0;
+}
+
+.preference_label {
+  color: var(--semi);
+}
+
+.preference_value {
+  text-align: right;
+}
+
+.tab_group {
+  display: flex;
+  gap: 2px;
+}
+
+.tab {
+  padding: 0 8px;
+  color: var(--low);
+  cursor: pointer;
+}
+
+.tab[selected] {
+  color: var(--normal);
   background: var(--bg);
 }
 

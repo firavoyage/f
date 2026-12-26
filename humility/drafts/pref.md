@@ -13,8 +13,6 @@ auto save and persisted on backend
 
 in the future it can be synced
 
-for now only one theme
-
 # ux
 
 i want to toggle common options to tailor the appearance for me
@@ -66,7 +64,7 @@ density
 reduce-motion
 ```
 
-there are attr on `<html>`
+these are attr on `<html>`
 
 the theme can take it. a specific theme might ignore it.
 
@@ -114,7 +112,7 @@ but the pairs are consistent. (leadings for a given size are identical)
 
 on density, it will be extended as more elements come.
 
-for now, a comfortable density gives more padding to nav, article, and toc.
+for now, a comfortable density gives more padding to nav item, file item, and toc item.
 
 # backend
 
@@ -167,4 +165,3 @@ controls and broadcasts are the two ways to mutate states.
 on backend `backend/broadcast/preferences.ts`, when handling it, it applies to the in memory pref object (used by read) and persists.
 
 on backend/websocket, it takes all reexported broadcast handlers on `backend/broadcast/index.ts`.
-

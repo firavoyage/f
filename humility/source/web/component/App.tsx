@@ -5,6 +5,11 @@ import { auto_rerender } from 'web/render'
 import { connect } from 'web/websocket'
 import { intercept_navigation, parse_url } from 'web/routing'
 import { Files } from 'web/component/Files'
+import {
+  Preferences,
+  controls as preference_controls,
+} from 'web/component/Preferences'
+import { broadcasts } from 'web/broadcast'
 import { enable_vimium } from 'web/vimium'
 import { text } from 'utility/text'
 
@@ -34,7 +39,8 @@ export function App() {
   globalThis.rerender = () => set_rerender((value) => value + 1)
 
   useEffect(() => {
-    connect({})
+    connect(broadcasts)
+    preference_controls.read()
 
     return enable_vimium()
   }, [])
@@ -48,9 +54,13 @@ export function App() {
         <a className="nav_item" href="/files">
           {text('files')}
         </a>
+        <a className="nav_item" href="/preferences">
+          {text('preferences')}
+        </a>
       </nav>
       <main className="main" tabIndex={-1}>
         {states.page == '/files' ? <Files /> : null}
+        {states.page == '/preferences' ? <Preferences /> : null}
       </main>
     </>
   )

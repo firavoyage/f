@@ -413,10 +413,6 @@ files/markdown: generalize toc hash (headings id), fix edge cases like special c
 
 > 2.14 <!-- 2026-12-26 18:08 -->
 
-web/sync_color_mode
-
-web/sync_reduce_motion
-
 preferences
 
 ```
@@ -432,5 +428,9 @@ reduce motion = off
 theme: plain # fixed
 code theme: solarized light # fixed
 ```
+
+web/sync_color_mode
+
+web/sync_reduce_motion
 
 
