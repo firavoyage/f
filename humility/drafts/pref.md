@@ -70,7 +70,9 @@ density
 reduce-motion
 ```
 
-there are attr on `html`
+there are attr on `<html>`
+
+the theme can take it. a specific theme might ignore it.
 
 ---
 
@@ -81,6 +83,34 @@ sync system value.
 `web/sync_reduce_motion`
 
 ---
+
+overhaul `plain.css`
+
+current style should stay the same.
+
+```
+# primitive tokens
+:root {
+  generate a oklch grayscale color ramp from gray-50 to gray-950 by 50
+
+  for now only colors here
+}
+
+# semantic tokens
+:root, [color-mode=light] {
+
+}
+[color-mode=dark] {
+
+}
+font size ...
+
+density ...
+
+for now ignore reduce motion, since everything is instant on plain
+```
+
+primitives dont change. semantics change.
 
 
 
