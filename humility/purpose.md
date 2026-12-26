@@ -3931,4 +3931,24 @@ have? dict?
 
 ---
 
-i think it's of no difference than os level apps.
+research first.
+
+they dont use nextcloud. they use the best of each category.
+and the assumption is llms do change things. it matters if you can dev in a week or over months.
+
+if ppl dont use them, it wont work, even if it may last longer than expectation.
+
+---
+
+i think it's of no difference than desktop apps.
+
+it's basically just ui.
+and all classic ideas apply. file and text are the universal lang. do one thing well. unix.
+
+---
+
+how do oai dev codex cli?
+
+(dsh, pi, ...)
+
+---
