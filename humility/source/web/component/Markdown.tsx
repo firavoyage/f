@@ -18,10 +18,40 @@ function slug(text: string) {
     .replace(/^-+|-+$/g, '')
 }
 
+function each_token(tokens: any[], visit: (token: any) => void) {
+  for (let token of tokens) {
+    visit(token)
+    if (token.tokens) each_token(token.tokens, visit)
+    if (token.items) each_token(token.items, visit)
+  }
+}
+
+function assign_ids(tokens: any[]) {
+  let counts = new Map<string, number>()
+
+  each_token(tokens, (token) => {
+    if (token.type != 'heading') return
+
+    let base = slug(token.text) || 'section'
+    let count = counts.get(base) ?? 0
+    counts.set(base, count + 1)
+    token.id = count == 0 ? base : `${base}-${count}`
+  })
+
+  return tokens
+}
+
+marked.use({
+  hooks: {
+    processAllTokens(tokens: any) {
+      return assign_ids(tokens)
+    },
+  },
+})
+
 let renderer: any = {
-  heading({ tokens, depth }: any) {
+  heading({ tokens, depth, id }: any) {
     let inner = this.parser.parseInline(tokens)
-    let id = slug(inner)
 
     return `<h${depth} id="${id}">${inner}</h${depth}>`
   },
@@ -42,14 +72,14 @@ export type heading = {
 }
 
 export function extract_headings(markdown: string): heading[] {
-  let tokens = marked.lexer(markdown)
+  let tokens = assign_ids(marked.lexer(markdown))
 
   return tokens
     .filter((token: any) => token.type == 'heading')
     .map((token: any) => ({
       depth: token.depth,
       text: token.text,
-      id: slug(token.text),
+      id: token.id,
     }))
 }
 

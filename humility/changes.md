@@ -409,8 +409,8 @@ plain.css: support comprehensive gfm html tags in prose.
 
 plain.css: polish colors and spacing.
 
-files/markdown: fix incorrect toc id.
+files/markdown: generalize toc hash (headings id), fix edge cases like special characters (e.g. "amp" on html id, but not hash.), empty, or duplicates.
 
-"amp" on html id, but not hash.
+> 2.14 <!-- 2026-12-26 18:08 -->
 
----
+
