@@ -31,7 +31,13 @@ Appearances
 
 language: en # fixed, for now unused
 
-color mode: 
+color mode: system | light | dark = system
+font size: sm | md | lg | xl = md
+density: compact | comfortable = compact
+reduce motion: system | on | off = system
+
+theme: plain # fixed
+code theme: solarized light # fixed
 ```
 
 # text and labels
@@ -40,15 +46,41 @@ sentence case
 
 use `utility/text`.
 
-no `:`.
+no `:` `|` `=`.
 
 # visual design
 
-right align the values.
+right align the values (value controller component).
 
+fixed: raw text
 
+union: `TabGroup(value: id, set_value, options: {id: string, label: string | any react child}[])`.
+render some buttons in a row. the current selected one receives `selected` attr and have bg.
+
+boolean: `Switch`
+a outlined non rounded rectangle, filled when on. a filled square of contrast color.
+(for now no boolean value is used)
 
 # web
+
+```
+color-mode
+font-size
+density
+reduce-motion
+```
+
+there are attr on `html`
+
+---
+
+sync system value.
+
+`web/sync_color_mode`
+
+`web/sync_reduce_motion`
+
+---
 
 
 
