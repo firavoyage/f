@@ -3836,3 +3836,32 @@ seems it often edit w no effect
 
 ---
 
+was a bit sleepy. so i came up w some ideas.
+i dont think things matter a lot now.
+it matters and i would make some progress though. i know. well maybe i dont. but i know sth to do.
+
+complete prose styling.
+
+preferences.
+
+plain.css
+preferences/appearance
+
+files: support more file types
+
+markdown: support oai style bracket latex.
+
+files: sidebar
+sidebar can display favorites or a hierarchy of folders.
+it can also be a hierarchy of favorites. (vscode)
+on nautilus, you are expected to open everything externally.
+nautilus is not everything though. i may also ref kde and xfce solution.
+there are tradeoffs. progressive disclosure trades efficiency a little bit. equivalence make it more complicated.
+for example, on files, you rely on right click and double click. and on chat they often show three dots explicitly.
+some web apps create their own context menu, though quirky or inconsistent. (notion, figma)
+favoring power users and plain web visual, i may display nothing. no dragging reording deleting. adding might be a command/shortcut.
+a text config when it gets too complicated. for now textarea.
+
+i think chat is simple. think about the flow in details (e.g. personally i may name chats myself).
+
+
