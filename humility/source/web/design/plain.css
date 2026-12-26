@@ -60,7 +60,7 @@ button:focus {
   align-items: flex-start;
 }
 
-.prose {
+.article {
   flex: 1;
   min-width: 0;
   max-width: 46rem;

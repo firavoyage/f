@@ -87,7 +87,7 @@ export function Markdown({ content }: { content: string }) {
   let html = marked.parse(content) as string
 
   return (
-    <article
+    <div
       className="prose"
       dangerouslySetInnerHTML={{ __html: html }}
     />

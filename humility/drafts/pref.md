@@ -55,11 +55,7 @@ right align the values (value controller component).
 fixed: raw text
 
 union: `TabGroup(value: id, set_value, options: {id: string, label: string | any react child}[])`.
-render some buttons in a row. the current selected one receives `selected` attr and have bg.
-
-boolean: `Switch`
-a outlined non rounded rectangle, filled when on. a filled square of contrast color.
-(for now no boolean value is used)
+render some buttons in a row. the current selected one receives `selected` attr and have low contrast bg.
 
 # web
 
@@ -110,9 +106,15 @@ density ...
 for now ignore reduce motion, since everything is instant on plain
 ```
 
-primitives dont change. semantics change.
+for font size, size and leading should be paired. (tailwind)
+different font size define different size and leading for each heading and normal text.
+but the pairs are consistent. (leadings for a given size are identical)
 
+---
 
+on density, it will be extended as more elements come.
+
+for now, a comfortable density gives more padding to nav, article, and toc.
 
 # backend
 

@@ -76,7 +76,8 @@ export function Files() {
   }, [view])
 
   if (view.kind == 'markdown') return <MarkdownPage />
-  if (view.kind == 'file') return <div className="page">{file_name(view.path)}</div>
+  if (view.kind == 'file')
+    return <div className="page">{file_name(view.path)}</div>
 
   return <FolderListing />
 }
@@ -103,7 +104,9 @@ function MarkdownPage() {
   return (
     <div className="page">
       <div className="page_body">
-        <Markdown content={view.content} />
+        <article className="article">
+          <Markdown content={view.content} />
+        </article>
         <aside className="toc">
           {headings.map((heading, index) => (
             <a
