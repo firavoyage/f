@@ -3983,3 +3983,16 @@ i.e. generally if you can do it manually, you can go this way.
 
 ---
 
+chat
+
+on chat, i dont wanna think about it any more.
+
+i wont be too obsessed about "everything wo arbitrary text input doesnt go into jsonl".
+if you know what you need, define a few common ways to plugin (even just to the extent of codex cli), modify modular code when needed, and dont go too far on future proofing, you can have it, and perhaps you can make it.
+
+ive bought some apples and oranges today. eating apples makes you think fast and feel happy.
+it's late night now. im alone in the laundry room.
+
+
+
+---

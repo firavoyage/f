@@ -1348,6 +1348,7 @@ humility:
 - research chinese consumer market llm apps
 - research dify
 - visual design hacker news
+- learn from foss repos
 
 legacy:
 
