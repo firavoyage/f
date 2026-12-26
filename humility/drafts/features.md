@@ -2,6 +2,12 @@ intent
 
 # purpose
 
+feels off...
+
+chat apps? foss apps? nextcloud?
+
+---
+
 opinionated for power users
 
 flexible on functionality
