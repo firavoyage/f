@@ -3970,8 +3970,16 @@ physically, you may have a sqlite db, which stores everything the hash cant repr
 for ux, it's another problem, and it's well explored. research existing apps and take your approach, rather than inventing.
 
 websites are messy. text based. they can change fast or dont change at all.
-if you can serve it, consider storing the original and block some js links or uncached ones. you can strip out script tag as well. and you dont have to
+if you can serve it, consider storing the original and block some js links or uncached ones. you can strip out script tag as well. and you dont have to care the specific html spec, such as css url, imgset, though it's trivial anyway.
+i think it's still solved problem, a compressed text dict of redundancy. git is predictable. you can absolutely you your way.
 
 it can also be home for your quotes and notes.
+that is, everything is file.
+they dont have to. they can, absolutely. it doesnt have to be better than avg case.
 
+for scraping, use the minimal approach that works.
+use patchright plus virtual display if you have time and compute.
+i.e. generally if you can do it manually, you can go this way.
+
+---
 
