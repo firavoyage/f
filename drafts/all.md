@@ -500,6 +500,7 @@ desktop:
 - gnome crashing after sleep standby
 - ghostty system color theme
 - wifi portal login
+- firefox fix fullscreen hover navbar trigger
 
 android:
 
