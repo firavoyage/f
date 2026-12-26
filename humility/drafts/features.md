@@ -37,6 +37,9 @@ works better than negative prompts.
 
 i want to fuse.
 
+i want to have commands like /answer.
+just strip out tools for this turn.
+
 # ia and ixd
 
 <!-- what you see. what you see after some interactions. -->

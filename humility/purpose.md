@@ -3993,6 +3993,58 @@ if you know what you need, define a few common ways to plugin (even just to the 
 ive bought some apples and oranges today. eating apples makes you think fast and feel happy.
 it's late night now. im alone in the laundry room.
 
+---
 
+interesting, looking at the css code,
+
+they do use px instead of rem. though, i like that.
+
+but they did not map headings one by one, and i did not visually catch it as well.
+idk. it can be to be fixed.
+
+```css
+/* font size, size and leading pairs */
+:root,
+[font-size=md] {
+  --text-size: 15px;
+  --leading: 1.5;
+}
+
+[font-size=sm] {
+  --text-size: 13px;
+  --leading: 1.45;
+}
+
+[font-size=lg] {
+  --text-size: 17px;
+  --leading: 1.55;
+}
+
+[font-size=xl] {
+  --text-size: 19px;
+  --leading: 1.6;
+}
+```
+
+the prompt is ambiguous enough.
+
+```
+for font size, size and leading should be paired. (tailwind)
+different font size define different size and leading for each heading and normal text.
+but the pairs are consistent. (leadings for a given size are identical)
+```
+
+the css variables, as expected, is concise
+and did not follow the `--palette-gray-500` `--color-on-surface-semihigh-variant` hierarchy.
+and somehow i dont really need them now.
+
+edit plain.css. for each font size, have size and leading for h1 to h6 and base text. the leading for each size value should be consistent. apply to prose.
+
+web search tailwindcss. take their values for text and leading.
+maybe not needed. it's really obsession now, and an unhealthy one.
+
+---
+
+it used find and grep.
 
 ---
