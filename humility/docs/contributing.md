@@ -75,6 +75,10 @@ for boolean, write `foo={foo ? '' : null}`.
 
 never write anything of no effect on intended users, like aria attrs.
 
+states are global variables. state only changes inside actions and broadcasts, which auto rerender.
+
+routing can be intercepted as spa state change. the specific app should construct url by state and push url in use effect.
+
 # Backend
 
 restart the server on tmux session named serve when finish

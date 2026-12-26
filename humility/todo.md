@@ -1,5 +1,8 @@
 # plan
 
+add routing and state instructions on contributing
+
+
 
 # todo
 
@@ -14,6 +17,16 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 ## w
 
 ## backlog
+
+preferences: fix fouc
+
+introduce a minor delay for pref to load
+
+---
+
+preferences: group related options
+
+---
 
 aggregate benches
 
