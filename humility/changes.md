@@ -405,4 +405,12 @@ preserve focus after you click a link or focus a link and enter.
 
 plain.css: support comprehensive gfm html tags in prose.
 
+> 2.13 <!-- 2026-12-26 17:40 -->
 
+plain.css: polish colors and spacing.
+
+files/markdown: fix incorrect toc id.
+
+"amp" on html id, but not hash.
+
+---

@@ -3912,3 +3912,8 @@ idk. but doesnt matter. it looks fine wo nesting.
 <!-- yeah, it's trivial for llms. that's the point. -->
 
 ---
+
+i think classic ("scroll to top"), sticky (or flex), or dynamic, are of their own tradeoffs.
+i would use keyboard anyway.
+
+---

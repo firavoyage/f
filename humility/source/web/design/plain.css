@@ -6,6 +6,7 @@
   --low: oklch(62% 0 0);
   --semi: oklch(48% 0 0);
   --normal: oklch(22% 0 0);
+  --bg-low: oklch(97% 0 0);
   --bg: oklch(92% 0 0);
   --outline: oklch(55% 0 0);
   --rule: oklch(82% 0 0);
@@ -71,12 +72,13 @@ button:focus {
   align-self: flex-start;
   width: 16rem;
   max-width: 16rem;
-  max-height: 100vh;
+  max-height: 100dvh;
   overflow: auto;
   flex-shrink: 0;
   color: var(--semi);
 
   padding-top: 1rem;
+  padding-bottom: 4rem;
 }
 
 .toc_item {
@@ -109,6 +111,8 @@ button:focus {
 .prose h6 {
   margin: 0.8em 0 0.3em;
   line-height: 1.3;
+
+  font-weight: 500;
 }
 
 .prose h1 {
@@ -148,11 +152,15 @@ button:focus {
 .prose ol {
   margin: 0.5em 0;
   padding-left: 1.6em;
+
+  list-style: disc;
 }
 
 .prose li {
   margin: 0.1em 0;
 }
+
+
 .prose li > p {
   margin: 0;
 }
@@ -161,7 +169,6 @@ button:focus {
 .prose li > ol {
   margin: 0;
 }
-
 .prose blockquote {
   margin: 0.5em 0;
   padding-left: 8px;
@@ -169,11 +176,11 @@ button:focus {
   color: var(--semi);
 }
 
-.prose code {
+.prose code:not(pre code) {
   font-family: monospace;
   font-size: 0.9em;
   padding: 1px 4px;
-  background: var(--bg);
+  background: var(--bg-low);
 }
 
 .prose pre {
@@ -184,7 +191,6 @@ button:focus {
 
 .prose pre code {
   padding: 0;
-  background: none;
 }
 
 .prose table {
