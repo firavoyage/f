@@ -3930,3 +3930,5 @@ what about other projects. you may integrate them.
 have? dict?
 
 ---
+
+i think it's of no difference than os level apps.
