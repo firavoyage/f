@@ -3864,4 +3864,51 @@ a text config when it gets too complicated. for now textarea.
 
 i think chat is simple. think about the flow in details (e.g. personally i may name chats myself).
 
+i already have the idea of "chat menu".
 
+about devices, you have some devices. one is the current server. each can sync routinely or broadcast to each other.
+
+---
+
+yeah, i agree css nesting can be unnecessary.
+
+```
+foo {
+  some styles
+
+  foo_bar {
+    some styles
+  }
+}
+
+foo {
+  some styles
+}
+
+foo_bar {
+  some styles
+}
+```
+
+while in practice bar is always within foo, it's not clearer and both have same effect.
+
+```
+.prose {
+  h1, h2 {
+
+  }
+
+  p {
+
+  }
+}
+
+.prose h1,
+.prose h2,
+...
+```
+
+idk. but doesnt matter. it looks fine wo nesting.
+<!-- yeah, it's trivial for llms. that's the point. -->
+
+---

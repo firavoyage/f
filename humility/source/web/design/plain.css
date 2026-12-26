@@ -123,6 +123,19 @@ button:focus {
   font-size: 1.15em;
 }
 
+.prose h4 {
+  font-size: 1em;
+}
+
+.prose h5 {
+  font-size: 0.9em;
+}
+
+.prose h6 {
+  font-size: 0.85em;
+  color: var(--semi);
+}
+
 .prose p {
   margin: 0.5em 0;
 }
@@ -140,6 +153,14 @@ button:focus {
 .prose li {
   margin: 0.1em 0;
 }
+.prose li > p {
+  margin: 0;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin: 0;
+}
 
 .prose blockquote {
   margin: 0.5em 0;
@@ -150,6 +171,9 @@ button:focus {
 
 .prose code {
   font-family: monospace;
+  font-size: 0.9em;
+  padding: 1px 4px;
+  background: var(--bg);
 }
 
 .prose pre {
@@ -160,6 +184,7 @@ button:focus {
 
 .prose pre code {
   padding: 0;
+  background: none;
 }
 
 .prose table {
@@ -167,10 +192,23 @@ button:focus {
   margin: 0.5em 0;
 }
 
+.prose caption {
+  padding: 2px 6px;
+  color: var(--semi);
+}
+
+.prose thead th {
+  background: var(--bg);
+}
+
 .prose th,
 .prose td {
   border: 1px solid var(--rule);
   padding: 2px 6px;
+}
+
+.prose th {
+  text-align: left;
 }
 
 .prose img {
@@ -181,4 +219,100 @@ button:focus {
   border: none;
   border-top: 1px solid var(--rule);
   margin: 1em 0;
+}
+
+.prose strong,
+.prose b {
+  font-weight: 600;
+}
+
+.prose em,
+.prose i {
+  font-style: italic;
+}
+
+.prose del,
+.prose s,
+.prose strike {
+  text-decoration: line-through;
+}
+
+.prose ins,
+.prose u {
+  text-decoration: underline;
+}
+
+.prose mark {
+  background: var(--bg);
+  color: inherit;
+}
+
+.prose small {
+  font-size: 0.85em;
+  color: var(--semi);
+}
+
+.prose sub,
+.prose sup {
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.prose sup {
+  top: -0.5em;
+}
+
+.prose sub {
+  bottom: -0.25em;
+}
+
+.prose kbd,
+.prose samp,
+.prose var {
+  font-family: monospace;
+}
+
+.prose kbd {
+  border: 1px solid var(--rule);
+  padding: 0 4px;
+}
+
+.prose abbr {
+  text-decoration: underline dotted;
+}
+
+.prose dl {
+  margin: 0.5em 0;
+}
+
+.prose dt {
+  font-weight: 600;
+}
+
+.prose dd {
+  margin: 0 0 0.3em 1.6em;
+  color: var(--semi);
+}
+
+.prose figure {
+  margin: 0.5em 0;
+}
+
+.prose figcaption {
+  font-size: 0.9em;
+  color: var(--semi);
+}
+
+.prose details {
+  margin: 0.5em 0;
+}
+
+.prose summary {
+  cursor: pointer;
+}
+
+.prose input[type="checkbox"] {
+  margin-right: 4px;
 }
