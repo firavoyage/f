@@ -8,19 +8,24 @@ cross platform, cloud first, synced
 
 single tenant, multi trusted user, shared workspace.
 
-# features
+# features and scope
 
 <!-- italic means as (builtin) extension or separate downstream utility. -->
-
-
-
-# out of scope
 
 
 
 # ux
 
 <!-- i want to... -->
+
+i want to chat...
+
+i want general and powerful extensions.
+
+i want to polish before display.
+works better than negative prompts.
+
+i want to fuse.
 
 # ia and ixd
 

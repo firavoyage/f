@@ -32,6 +32,17 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 ## backlog
 
+aggregate benches
+
+bundle them for out of box polish.
+modular code are inherently customizable.
+
+i wonder the intelligence of current open model compared w
+prev sota ones
+really
+
+---
+
 utility/generation: richer output, such as finish reason, cached/reasoning tokens
 
 ---
