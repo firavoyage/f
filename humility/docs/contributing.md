@@ -19,7 +19,7 @@ never create test, lint, or typecheck scripts.
 
 avoid rebuilding wheels. adopt modern libs unless trivial. copy common approaches rather than inventing.
 
-use bun and vite. be node compatible, no bun import.
+use bun and vite. be node compatible.
 use rg and fd.
 
 # Scope
@@ -77,7 +77,10 @@ for boolean, write `foo={foo ? '' : null}`.
 
 never write anything of no effect on intended users, like aria attrs.
 
-states are global variables. state only changes inside actions and broadcasts, which auto rerender.
+states are global variables.
+mutations only happen in controls and broadcasts, which auto rerender.
+actions and broadcasts, sent over network, take obj param.
+controls take any params.
 
 routing can be intercepted as spa state change. the specific app should construct url by state and push url in use effect.
 

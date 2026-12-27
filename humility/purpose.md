@@ -4081,3 +4081,16 @@ esp when rendered.
 
 ---
 
+> controls take any params.
+
+they know structure better than me, sometimes.
+and taxonomy doesnt matter.
+
+it's fine if they pass afn instead of a control as event handler, though heuristically i would almost always prefer consistency eventually.
+
+---
+
+yeah, i dont know if it's even real need to remocon.
+it's slow to type on phone and i dont like to speak.
+and crucially agents dont really work 24/7 progressively on my tasks. they can be considered instant or periodic instead.
+
