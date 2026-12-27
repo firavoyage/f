@@ -4151,4 +4151,24 @@ on ux, you could streamline this.
 
 ---
 
+actually for drive, it works pretty well to just merge, the default merge and skip duplicates on nautilus.
+i wanted static archives every export, so they bloat.
 
+sometimes things inherently work this way, such as tg archives.
+that's the default behavior of export fn on tg desktop. but you can use tdl. and yes since it's not web based (at least not cleanly restful, the web app speaks binaries over socket), the specific platform would be a little bit quirky anyway. i can solve it.
+well, i think it's meaningful to save things.
+and it's an integration that should come last.
+
+what's the priority.
+
+i mostly work on laptop and pi agent works well.
+you may argue there are uni projects but they are already non sensical and it's fine if you just ignore. and those works online are either entertainments or academics (e.g. math).
+there are interesting projects somewhere.
+and, they wont be urgent anyway. if you dont have them, you dont have them.
+a few quick searches on phone can be disposable. it's a workaround to "copy to markdown", but it's not much.
+
+i wonder about ux. files. drive (have). have is a vfs this way.
+
+i may have them all.
+
+---
