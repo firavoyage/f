@@ -4092,5 +4092,14 @@ it's fine if they pass afn instead of a control as event handler, though heurist
 
 yeah, i dont know if it's even real need to remocon.
 it's slow to type on phone and i dont like to speak.
-and crucially agents dont really work 24/7 progressively on my tasks. they can be considered instant or periodic instead.
+and crucially agents dont really work 24/7 progressively on my tasks. they can be considered instant or at most periodic instead.
 
+it's an easy feature of no doubt though.
+
+and actually i may consider proxying actions.
+too often do i try to converge prematurely.
+
+well too many ways.
+i may draw on scratch pad and see. for now continue docs reading.
+
+---

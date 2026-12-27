@@ -229,3 +229,12 @@ a pattern.
 > No backend change, so serve didn't need a restart.
 
 ---
+
+agent: empirical tools (pi)
+
+tools can be hof that takes cwd and options.
+e.g. read can take whatever deps, local disk, ssh, or container (operators), and wrap the same guardrails like length limit.
+
+parallel tools. mutations on the same file queue.
+
+
