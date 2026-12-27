@@ -260,4 +260,17 @@ reasonable to solve edge cases where a round trip can be avoided.
 seems ops are global rather than per tool.
 reasonable. though taxonomy doesnt matter.
 
+extensions
+
+quite awkward. nouns, factories. "generation".
+
+extensions do not have to do arbitrary things themselves.
+on ux, they may typically draw standard widgets, such as choices (confirmation) or dialog (like pref), and take slash commands.
+
+yeah, prompt templates.
+
+> agent_end is not final-idle; agent_before_settle is the last actionable boundary (can append entries and request one continuation) and agent_settled is notification-only.
+
+really complicated. maybe necessary here.
+
 

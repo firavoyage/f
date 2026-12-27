@@ -36,6 +36,19 @@ keyboard: unfocus anything on esc
 
 ---
 
+keyboard: no focus outline on mouse click
+
+after some specific handling of default quirks,
+(browser doesnt preserve focus on toc navigation)
+it always draws outline.
+
+not always bad though.
+
+ux is of tradeoffs and you could not really obsess.
+it would be simply just more opinionated and specific eventually.
+
+---
+
 preferences: fix fouc
 
 introduce a minor delay for pref to load

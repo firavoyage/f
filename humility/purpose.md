@@ -4115,3 +4115,22 @@ not good ux. but reasonable technically.
 it seems it takes 0.6%/1m upfront (1000 tokens from pi, 0.1, plus agent md, about 100 lines of my own pref). they say claude code would take 10k upfront.
 
 ---
+
+clearly changing password should drop sessions.
+that's the intent, actually.
+
+---
+
+clear naming.
+
+update message and stream message can really confuse them.
+it's rather stream delta and finish message.
+
+yeah you think in crud. human habit.
+
+---
+
+> if it only changes view or options for next call, save it in info.
+
+---
+
