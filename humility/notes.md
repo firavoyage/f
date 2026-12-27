@@ -275,8 +275,27 @@ yeah, prompt templates.
 
 really complicated. maybe necessary here.
 
+```
+minimal core, maximal extension. pi refuses to dictate a workflow. the kernel does the least (tools + TUI) so plan mode, permissions, MCP, and subagents can be built without touching core code.
+clear ownership. registration mutates extension-local data; actions need the shared session backend. nothing is shared across extensions at the registration layer.
+pure load phase. delayed binding via throwing stubs means importing an extension has no side effects and providers need not be ready at load time.
+lazy context. getters instead of snapshots avoid the classic "used after replace" bug across session switches and reloads.
+serial, predictable dispatch. load order plus per-handler try/catch keeps behavior deterministic and isolates failures; pi survives a bad extension.
+dispatch modes match event meaning. fire-and-forget for observation, first-cancel-wins for gates, chain for transforms.
+fail-safe gates. tool-call errors block the tool rather than letting a call through, and a blocked call still emits tool_execution_end so every finalized call is observable.
+cache-aware prompt injection. structured systemPromptOptions are diffed into a single patch so prompt edits usually keep the provider's cached prefix.
+```
+
 > dispatch modes match event meaning. fire-and-forget for observation, first-cancel-wins for gates, chain for transforms.
 
 in swe all currying are syntactic.
+
+gate is not special. it's a decorator.
+yeah, it should be decorated at last and be the first layer called.
+in case some other decorators simply perform ops themselves.
+
+i think they may transform md to arbitrary html since md/mdx can be superset of html.
+i dont need gates.
+and, crucially, cli is needed. it's the shared lang for composition. you can export ts modules alongside.
 
 
