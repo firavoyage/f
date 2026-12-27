@@ -1350,6 +1350,7 @@ humility:
 - visual design hacker news
 - learn from foss repos
 - coding agent setup rg fd
+- research agent time
 
 legacy:
 
