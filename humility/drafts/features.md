@@ -2,9 +2,11 @@ intent
 
 # purpose
 
-feels off...
+too broad
 
 chat apps? foss apps? nextcloud?
+
+... feels off
 
 ---
 

@@ -2,11 +2,18 @@ chat
 
 # purpose
 
+companies create polished ux. they suffer from vendor lock in and are often hard to customize.
+despite workarounds, they are fundamentally bounded by laws and optimized for profits.
+
+companies may contribute foss. it does not imply a healthy community for individual users.
 
 
-feels off...
 
-chat apps? foss apps? nextcloud?
+foss are often less polished.
+
+
+
+pi is not minimal.
 
 ---
 

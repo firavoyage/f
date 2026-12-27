@@ -67,6 +67,12 @@ introduce a minor delay for pref to load
 
 ---
 
+preferences: apply directly before action for ui states
+
+such as color mode
+
+---
+
 preferences: group related options
 
 ---

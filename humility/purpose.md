@@ -4193,3 +4193,10 @@ idk if sources are relevant. but they are better separated.
 a toggle to simply hide all citation (footnote) links and the "sources" heading might be magically sufficient.
 
 ---
+
+why does sidebar state have to be shared across apps.
+
+ux second.
+
+---
+

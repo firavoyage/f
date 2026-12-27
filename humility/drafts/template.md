@@ -6,11 +6,11 @@ intent of some feature
 
 # features and scope
 
-<!-- omit if irrelevant (i.e. already covered by ux, unlikely to bloat by default) -->
+<!-- omit if irrelevant -->
+
+verbs
 
 for now...
-
-out of scope...
 
 # ux
 
