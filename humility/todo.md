@@ -26,6 +26,12 @@ you could have a filled circle there and replace on hover/focus. (gemini)
 
 ---
 
+create a md theme of solarized.
+
+like pi tui.
+
+---
+
 keyboard: unfocus anything on esc
 
 ---
