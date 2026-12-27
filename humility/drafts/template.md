@@ -1,4 +1,4 @@
-some feature
+intent of some feature
 
 # purpose
 
