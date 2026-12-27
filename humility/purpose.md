@@ -4060,6 +4060,10 @@ it has "double esc action w empty editor", which can be tree or fork.
 
 y, pi is modular. all well designed apps are modular.
 
+> Successfully wrote to ...
+
+were i them i would be very likely to feel awkward on "Successfully".
+
 ---
 
 i may read some docs first.
@@ -4101,5 +4105,15 @@ too often do i try to converge prematurely.
 
 well too many ways.
 i may draw on scratch pad and see. for now continue docs reading.
+
+---
+
+> A coding agent spends roughly **75% to 90% of its total wall-clock time waiting on the AI model to think and generate tokens**, and only  \[Highlight start\] **10% to 25% actually executing tools** \[Highlight end\]  like reading files, editing code, or running tests. [](https://www.digitalocean.com/community/conceptual-articles/tool-calling-agent-latency)
+> 
+> While reading and editing files make up the vast majority of an agent's _actions_, they are nearly instantaneous on modern hardware—meaning slow runs are almost always bottlenecked by LLM reasoning or long build/test suites.
+
+not wrong. but could be over engineering on the file queue. also, what if there are many instances or other apps ignorant to the queue.
+
+i remember pi better edit fails on parallel instances.
 
 ---

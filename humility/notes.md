@@ -240,5 +240,6 @@ parallel tools. mutations on the same file queue.
 tools may stream raw output and suddenly replace w failure on throw. bash is the exception, which just marks non zero exit.
 
 they hardcode 2000 max lines and 50kb default.
+it slices from start or end contextually.
 
 
