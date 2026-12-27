@@ -4107,3 +4107,11 @@ well too many ways.
 i may draw on scratch pad and see. for now continue docs reading.
 
 ---
+
+interesting, it doesnt count context window before sending first msg.
+not good ux. but reasonable technically.
+<!-- alternatively, you can create some empty files. (notion) and on tencent hy web it's just classic zhcn weirdness, you can create empty threads, you may also get "already on latest thread" toast after some ux update. -->
+
+it seems it takes 0.6%/1m upfront (1000 tokens from pi, 0.1, plus agent md, about 100 lines of my own pref). they say claude code would take 10k upfront.
+
+---
