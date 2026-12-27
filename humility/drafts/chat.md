@@ -4,19 +4,11 @@ chat
 
 companies create uncustomizable ux, vendor lock in, and quirky features from corp tech debts.
 despite workarounds and possible changes, they are fundamentally bounded by laws and optimized for profits.
-they can publish technically as foss and still dictate upstream the same way.
+they can technically publish as foss and dictate upstream the same way.
 
+few community foss apps achieve polish.
 
-
-companies may contribute foss. it does not imply a healthy community for individual users.
-
-
-
-foss are often less polished.
-
-
-
-pi is not minimal.
+pi is a minimal extensible coding agent. it's not minimal in terms of purity.
 
 ---
 
