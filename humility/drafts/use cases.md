@@ -31,3 +31,8 @@ convert markdown, or latex, to images.
 
 and submit them via patchright.
 
+# misc
+
+project have
+
+https://stv.pm/blog/
