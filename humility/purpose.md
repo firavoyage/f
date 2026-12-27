@@ -4048,4 +4048,16 @@ maybe not needed. it's really obsession now, and an unhealthy one.
 it used find and grep.
 weird.
 
+## 27
+
+pi is minimal. pi is not minimal.
+out of box, it can render rich md on tui, toggle each thinking block or all at once, connect to all providers via hardcoded index.
+it carries builtin prompts for tool schema and even auto compaction. all text are opinionated.
+tools are empirical. and there are specific settings for images.
+it's minimal in terms of what you need. not purity or elegance.
+and if it's not of purity or elegance, it's opinionated anyway.
+
+y, pi is modular. all well designed apps are modular.
+
 ---
+
