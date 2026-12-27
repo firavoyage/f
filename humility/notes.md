@@ -242,4 +242,22 @@ tools may stream raw output and suddenly replace w failure on throw. bash is the
 they hardcode 2000 max lines and 50kb default.
 it slices from start or end contextually.
 
+> A coding agent spends roughly **75% to 90% of its total wall-clock time waiting on the AI model to think and generate tokens**, and only  \[Highlight start\] **10% to 25% actually executing tools** \[Highlight end\]  like reading files, editing code, or running tests. [](https://www.digitalocean.com/community/conceptual-articles/tool-calling-agent-latency)
+> 
+> While reading and editing files make up the vast majority of an agent's _actions_, they are nearly instantaneous on modern hardware—meaning slow runs are almost always bottlenecked by LLM reasoning or long build/test suites.
+
+not wrong. but could be over engineering on the file queue. also, what if there are many instances or other apps ignorant to the queue.
+
+i remember pi better edit fails on parallel instances.
+
+well, it could be tie breaker on benches.
+
+fuzzy match?
+maybe there are empirical results backing.
+my files are almost always wo special chars. i dont feel llms are likely to output special spaces.
+reasonable to solve edge cases where a round trip can be avoided.
+
+seems ops are global rather than per tool.
+reasonable. though taxonomy doesnt matter.
+
 
