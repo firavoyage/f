@@ -9,6 +9,7 @@ when discussing, infer choices from the context wo overthinking, give and compar
 when writing code, only work inside source, never explore archives or markdowns.
 
 when writing docs, never read other docs.
+use sentence case for docs.
 
 tsconfig base url is source.
 

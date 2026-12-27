@@ -4056,8 +4056,28 @@ it carries builtin prompts for tool schema and even auto compaction. all text ar
 tools are empirical. and there are specific settings for images.
 it's minimal in terms of what you need. not purity or elegance.
 and if it's not of purity or elegance, it's opinionated anyway.
+it has "double esc action w empty editor", which can be tree or fork.
 
 y, pi is modular. all well designed apps are modular.
+
+---
+
+i may read some docs first.
+
+i would like to have some system prompts, and oai "tone".
+
+---
+
+there are a few classic books of various fields in the school lib.
+
+such as, thinking fast/slowly, econ basics.
+
+the workflow is simple and general, though. setup deps, gather input, analyze via general intelligence, and tailor output via pref.
+
+---
+
+i agree sentence case is slightly better and more standard for docs.
+esp when rendered.
 
 ---
 
