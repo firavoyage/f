@@ -298,4 +298,10 @@ i think they may transform md to arbitrary html since md/mdx can be superset of 
 i dont need gates.
 and, crucially, cli is needed. it's the shared lang for composition. you can export ts modules alongside.
 
+---
 
+sec: write only api keys (memoh)
+
+it really works this way now.
+
+---

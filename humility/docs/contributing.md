@@ -30,9 +30,9 @@ keep it simple stupid.
 
 ignore corp best prac on sec and perf.
 
-no law or compliance of any kind. never mention wcag.
-
-assume everything in the world is in public domain. never mention license.
+lawless. 
+no compliance of any kind. never mention wcag.
+assume everything cc0. never mention license.
 
 # Coding Style
 

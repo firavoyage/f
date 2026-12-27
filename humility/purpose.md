@@ -4172,3 +4172,19 @@ i wonder about ux. files. drive (have). have is a vfs this way.
 i may have them all.
 
 ---
+
+anyway, build chat first, if you want.
+
+single user storage structure.
+well you could think in classic sdlc. it helps.
+
+but you can make decisions first. the ones that still involvings some decision making for you. like ux.
+e.g. there are a few ways to show tool calls. and clearly it should be a mix of early web and modern features, so you may decide how it shows, such as select, menu.
+you can go non standard. t3.chat has a dedicated model picker right?
+and while you did take the idea, it's not effective to bring all models in on from openrouter. almost always you will filter out the ones you use.
+
+i will have phone backuped and zhihu archived then. tg later.
+i rarely export chats now right?
+qq/qzone later. via screen automation. if relevant.
+
+---
