@@ -2,8 +2,11 @@ chat
 
 # purpose
 
-companies create polished ux. they suffer from vendor lock in and are often hard to customize.
-despite workarounds, they are fundamentally bounded by laws and optimized for profits.
+companies create uncustomizable ux, vendor lock in, and quirky features from corp tech debts.
+despite workarounds and possible changes, they are fundamentally bounded by laws and optimized for profits.
+they can publish technically as foss and still dictate upstream the same way.
+
+
 
 companies may contribute foss. it does not imply a healthy community for individual users.
 
