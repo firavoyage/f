@@ -16,6 +16,12 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 ## backlog
 
+files: have preferences, learn from desktop apps like gnome kde xfce android
+
+also think about drive, in case it's overhauled.
+
+---
+
 ux: make all scrolling work after end
 
 article. toc. lists. messages.
