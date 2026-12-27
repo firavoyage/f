@@ -264,6 +264,8 @@ extensions
 
 quite awkward. nouns, factories. "generation".
 
+> ctx.ui covers dialogs (select, confirm, input, editor, with timeout/signal and blockedKind), notifications (notify), and a large set of tui customizations:
+
 extensions do not have to do arbitrary things themselves.
 on ux, they may typically draw standard widgets, such as choices (confirmation) or dialog (like pref), and take slash commands.
 

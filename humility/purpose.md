@@ -4134,3 +4134,21 @@ yeah you think in crud. human habit.
 
 ---
 
+sync
+
+single centralized cloud server is the simplest approach.
+you proxy just tools.
+
+you could run locally if you make sync two way. it will generally work as long as you do not mutate everywhere. (otherwise it will have messy state and converge lww overtime.)
+
+on ux, you could streamline this.
+
+- a hardcoded (default) cloud server
+- you install locally and login
+- that's it. it auto sync and auto broadcast by default.
+- under the hood, when you add the remote, it automatically switches, connects there, and performs actions there, after setting up sync.
+- alternatively, you may just proxy actions. cleaner.
+
+---
+
+
