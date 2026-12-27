@@ -275,4 +275,8 @@ yeah, prompt templates.
 
 really complicated. maybe necessary here.
 
+> dispatch modes match event meaning. fire-and-forget for observation, first-cancel-wins for gates, chain for transforms.
+
+in swe all currying are syntactic.
+
 
