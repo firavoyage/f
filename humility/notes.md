@@ -305,3 +305,22 @@ sec: write only api keys (memoh)
 it really works this way now.
 
 ---
+
+sec: sign in (dsh)
+
+on dsh web command it auto gen token and open webpage.
+
+it takes the token and replaces url.
+that's a login.
+
+when you just copy the url, it 
+
+> Enter a login token or link
+> 
+> On a signed-in device, copy the link from Settings → Remote connection and paste it here.
+
+well, you may need password. signed in devices works but it's awkward.
+
+---
+
+

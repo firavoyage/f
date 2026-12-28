@@ -4234,4 +4234,10 @@ and it feels incomplete.
 
 i saw dsh plugin market. let's check out.
 
+it's messy. really uncomfortable. overwhelming.
+
+https://dshmarket.com/
+
+maybe dsh.fish.
+
 ---
