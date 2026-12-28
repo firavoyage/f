@@ -41,6 +41,18 @@ models
         retry: = default transient set | some in hardcoded transient set | all
           backoff
     apply # edit has to be applied. key write only.
+  add model
+    3p
+      provider
+      fields (key)
+      models
+      advanced settings
+    custom
+      id
+      name
+      protocol: oai | oai new | ant | g
+      base url
+      key
   aux models
     default aux model: auto default
       # auto = primary model i guess
@@ -82,3 +94,5 @@ Timeout
 
 Network error
 ```
+
+it uses html native select in settings.
