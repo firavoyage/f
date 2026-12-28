@@ -2,8 +2,8 @@ chat
 
 # purpose
 
-companies create uncustomizable ux, vendor lock in, limitations due to politics and compliance, and quirky features from corp tech debts.
-despite workarounds and possible changes, they are fundamentally bounded by laws, trapped by politics, constrained by corp structure, and optimized for profits.
+companies create uncustomizable ux, vendor lock in, limitations due to compliance and sometimes politics, and quirky fast shipped features alongside stalled issues from corp structure and tech debts.
+it will never change, as they are fundamentally law compliant and for profit, despite specific workarounds.
 they can technically publish as foss and dictate upstream the same way.
 
 few community foss apps achieve polish. and polished apps are often incomplete before installing unpolished plugins from a messy ecosystem.
