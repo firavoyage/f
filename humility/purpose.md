@@ -4266,3 +4266,8 @@ you could not dictate how it feels.
 they are claims.
 
 ---
+
+make and fix decisions.
+dont revert them.
+
+---

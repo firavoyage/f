@@ -323,4 +323,11 @@ well, you may need password. signed in devices works but it's awkward.
 
 ---
 
+ux: chevron details summary (dsh)
+
+the standard pattern: right when collapsed, down when expanded
+
+the dsh pattern: down when collapsed, up when expanded.
+<!-- consistent across dsh web -->
+
 
