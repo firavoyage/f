@@ -2,7 +2,8 @@ chat
 
 # purpose
 
-companies create uncustomizable ux.
+companies create uncustomizable ux and often impose limitations or impl unwanted features due to compliance, profit, or politics. they can publish as foss and dictate upstream the same way.
+
 
 
 
