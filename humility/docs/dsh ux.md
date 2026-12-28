@@ -55,6 +55,8 @@ agent presets
 remocon
   just a login link
   pairing requests
+  device management
+    could not load # none existing actually, maybe
 ```
 
 transient errors
