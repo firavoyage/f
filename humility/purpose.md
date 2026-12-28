@@ -4204,4 +4204,11 @@ pi hardcodes a strict json parser.
 
 ---
 
+fundamentally you just need to fill an api key for now.
 
+a provider needs a text label. you can have a list of them.
+each provide models.
+
+you need to know openrouter models api.
+
+---
