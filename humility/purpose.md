@@ -4198,5 +4198,10 @@ why does sidebar state have to be shared across apps.
 
 ux second.
 
+## 28
+
+pi hardcodes a strict json parser.
+
 ---
+
 
