@@ -9,19 +9,7 @@ not necessarily flawed, different opinions.
 
 ---
 
-pi is a minimal extensible coding agent. it's not minimal in terms of purity.
-
----
-
-opinionated for power users
-
-flexible on functionality
-
-foss, customizable, polished out of box.
-
-cross platform, cloud first, synced
-
-single tenant, multi trusted user, shared workspace.
+pi is a widely praised minimal coding agent. it's not minimal in terms of purity.
 
 ---
 

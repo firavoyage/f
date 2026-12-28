@@ -4259,3 +4259,10 @@ even if llms offer inf capabilities at zero cost.
 yeah, and what's the focus. what's the point.
 
 ---
+
+you can describe the problem. you can declare what you would have, and how it should be.
+
+you could not dictate how it feels.
+they are claims.
+
+---
