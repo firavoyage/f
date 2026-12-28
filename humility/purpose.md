@@ -4211,4 +4211,7 @@ each provide models.
 
 you need to know openrouter models api.
 
+you cant have everything.
+pragmatically, a popularity index for sorting is enough.
+
 ---
