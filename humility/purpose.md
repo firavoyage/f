@@ -4256,5 +4256,6 @@ how do i avoid that?
 "build what i want" isnt any special.
 even if llms offer inf capabilities at zero cost.
 
----
+yeah, and what's the focus. what's the point.
 
+---
