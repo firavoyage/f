@@ -2,19 +2,10 @@ chat
 
 # purpose
 
-companies create uncustomizable ux and often impose limitations or impl unwanted features due to compliance, profit, or politics. they can publish as foss and dictate upstream the same way.
+companies create uncustomizable ux and often impose limitations or impl unwanted features due to compliance, profits, or politics. sometimes quirky corp tech debt and stalled issues. they can publish as foss and dictate upstream the same way.
 
-
-
-
-
-might not be bad, different opinions.
-
-companies create uncustomizable ux, vendor lock in, limitations due to compliance and sometimes politics, and quirky fast shipped features alongside stalled issues from corp structure and tech debts.
-it will never change, as they are fundamentally law compliant and for profit, despite specific workarounds.
-they can technically publish as foss and dictate upstream the same way.
-
-few community foss apps achieve polish. and polished apps are often incomplete before installing unpolished plugins from a messy ecosystem.
+community foss apps are scattered and often unpolished.
+not necessarily flawed, different opinions.
 
 ---
 
@@ -31,6 +22,10 @@ foss, customizable, polished out of box.
 cross platform, cloud first, synced
 
 single tenant, multi trusted user, shared workspace.
+
+---
+
+sometimes it's easier to replace than to override.
 
 # features and scope
 
