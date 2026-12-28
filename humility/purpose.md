@@ -4240,4 +4240,21 @@ https://dshmarket.com/
 
 maybe dsh.fish.
 
+maybe google ai mode for what you need.
+
 ---
+
+> companies create uncustomizable ux, vendor lock in, limitations due to compliance and sometimes politics, and quirky fast shipped features alongside stalled issues from corp structure and tech debts.
+> it will never change, as they are fundamentally law compliant and for profit, despite specific workarounds.
+> they can technically publish as foss and dictate upstream the same way.
+> 
+> few community foss apps achieve polish. and polished apps are often incomplete before installing unpolished plugins from a messy ecosystem.
+
+that's too much.
+
+how do i avoid that?
+"build what i want" isnt any special.
+even if llms offer inf capabilities at zero cost.
+
+---
+

@@ -1352,6 +1352,7 @@ humility:
 - coding agent setup rg fd
 - research agent time
 - research openrouter models api pi usage widget
+- research dsh plugins web search
 
 legacy:
 
