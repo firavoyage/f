@@ -4288,3 +4288,23 @@ nothing wrong to have a better pi ui. know that it's not feature parity at all i
 
 ---
 
+an hour of heavy thinking.
+
+the holy grail.
+
+---
+
+sync.
+
+correctness over perf. networking cost (e.g. payload size) is not a concern.
+reliable connection is expected. otherwise, it could not work anyway, though you can branch or force continue.
+
+the jsonl dictates everything. the sqlite is just a representation for fast indexing.
+events are order independent. it's a tree. and when uncertain, timestamp will solve it.
+every state is valid state. 
+we do not obsess clean jsonl. everything can go into it. ofc you dont have to, if you want it to be ui state or separate config. dont expect it to be synced and persisted properly then.
+you may batch broadcast.
+
+specifically, when you send a msg,
+it can send directly and generate on partial content.
+it can send directly and 
