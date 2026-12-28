@@ -4225,3 +4225,13 @@ you can just read all messages from all sessions on call wo any perf engineering
 cost. latency. throughput.
 
 ---
+
+i think it's trivial to be functional or achieve feature parity.
+what's left for me is still a blank powerful intelligence w boring use cases.
+
+ive already built it via manual coding.
+and it feels incomplete.
+
+i saw dsh plugin market. let's check out.
+
+---

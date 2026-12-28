@@ -1351,6 +1351,7 @@ humility:
 - learn from foss repos
 - coding agent setup rg fd
 - research agent time
+- research openrouter models api pi usage widget
 
 legacy:
 
