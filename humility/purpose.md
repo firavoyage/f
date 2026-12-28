@@ -4214,4 +4214,14 @@ you need to know openrouter models api.
 you cant have everything.
 pragmatically, a popularity index for sorting is enough.
 
+yeah it's an obsession.
+ttft and tps are or specific.
+
+you can calc locally though.
+observability.
+
+yeah, it's instantaneous.
+you can just read all messages from all sessions on call wo any perf engineering and derive everything.
+cost. latency. throughput.
+
 ---
