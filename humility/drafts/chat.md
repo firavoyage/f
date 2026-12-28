@@ -9,10 +9,6 @@ not necessarily flawed, different opinions.
 
 ---
 
-pi is a widely praised minimal coding agent. it's not minimal in terms of purity.
-
----
-
 sometimes it's easier to replace than to override.
 
 # features and scope
