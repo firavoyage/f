@@ -13,7 +13,34 @@ sometimes it's easier to replace than to override.
 
 # features and scope
 
-<!-- italic means as (builtin) extension or separate downstream utility. -->
+an agentic chatbot prototype.
+
+
+
+new chat.
+send.
+
+---
+
+message is text.
+to reference stuff, you point somewhere, upload/sync if needed.
+ofc on context they can be multimodal and on ui you can render freely.
+
+---
+
+on ux customization, there are many approaches.
+for now, no options. either a hardcoded default, or do nothing at all.
+
+for example,
+on human centric ux,
+you may design it like an im app, w message bubbles, reactions, and dates above messages.
+or alternatively you may make it more utilitarian and show no decorations, or a datetime or timeago on the right of message actions (copy, edit, etc.).
+
+on progressive disclosure,
+you may hide internals
+on auto scrolling, 
+there are many ways on ux.
+for scrolling, you may 
 
 
 
