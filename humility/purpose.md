@@ -4271,3 +4271,17 @@ make and fix decisions.
 dont revert them.
 
 ---
+
+> - Enthusiasm matters!
+>   - It's much easier to work on things that are exciting to you
+>   - It might be easier to do big things than small things for this reason
+>   - Energy is a necessary input for progress
+
+they say it might be easier to do big things than small things.
+
+and moreover, if you feel you can hand code it, too often it's too simple.
+
+the problems are not gone.
+just, you can be more active.
+
+nothing wrong. know that it's not feature parity at all if you dont have web-access.
