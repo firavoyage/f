@@ -441,4 +441,14 @@ chat prototype
 
 > 2.17 <!-- 2026-12-29 21:38 -->
 
+fix
+
+nav: home before chat
+
+ia: new chat to /chat. show the same, not "pick a chat". no empty chats.
+
+tools: default cwd to home at least.
+
+tools: render result in a plain text code block. reasoning in md prose. render reasoning like a tool "Thinking".
+
 
