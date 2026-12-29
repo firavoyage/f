@@ -4324,4 +4324,20 @@ if the one actively in loop hears before finishing, after it update msg, it will
 if the steered msg isnt consumed, i will send it, effectively queueing.
 when you queue, you listen for finish loop and do it.
 
+## 29
+
+i will try voice input.
+the recommended approach.
+
+i could go to classrooms instead of school lib. maybe even dorm, sometimes.
+
+the single most significant one today.
+
+many ideas after sleep.
+some are just ideas rather than decisions.
+and voice input paired w fast models could accelerate everything.
+researching. validating.
+
+assume there are good transcribing vscode ext.
+
 ---
