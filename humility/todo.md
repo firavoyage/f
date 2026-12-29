@@ -16,6 +16,20 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 ## backlog
 
+web: simplify routing
+
+> routing can be intercepted as spa state change. the specific app should construct url by state and push url in use effect.
+
+it's a little prone.
+
+url -> states can be sufficient.
+when intercepted, it may push url normally.
+
+states -> url via useeffect only when you change state programmatically.
+it's common. it might not be relevant here.
+
+---
+
 files: have preferences, learn from desktop apps like gnome kde xfce android
 
 also think about drive, in case it's overhauled.

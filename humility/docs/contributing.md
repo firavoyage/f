@@ -26,13 +26,9 @@ use rg and fd.
 
 personal project.
 
+avoid over engineering.
 
-
-ignore corp best prac on sec and perf.
-
-lawless. 
-no compliance of any kind. never mention wcag.
-assume everything cc0. never mention license.
+no compliance of any kind. never mention licensing, tos, or wcag.
 
 # Coding Style
 
@@ -42,7 +38,7 @@ use snake case, verb noun for actions, predicate for bools, plural for iterables
 
 prefer functional programming, be modular and cohesive.
 
-when commenting, prefer self explanatory naming over commenting, use lowercase, no styling like hyphens.
+when commenting, use lowercase, no styling like hyphens. prefer self explanatory naming over commenting.
 
 for named functions, use function statement. in objects, write `{foo(){}}` `{async foo(){}}` instead of `{foo: () => {}}`.
 
@@ -73,17 +69,14 @@ use semantic classes like `.button` `.prose` `.nav` `.nav_item` `.table` `.graph
 when needed to target specifically, write like `.button.sidebar_toggle` `.prose.message_content`.
 
 no `data-` prefix on custom attrs.
-for boolean, write `foo={foo ? '' : null}`.
+for flags, write `foo={foo ? '' : null}`.
 
 never write anything of no effect on intended users, like aria attrs.
 
 states are global variables.
 mutations only happen in controls and broadcasts, which auto rerender.
-actions and broadcasts, sent over network, take obj param.
-controls take any params.
-
-routing can be intercepted as spa state change. the specific app should construct url by state and push url in use effect.
+payloads are objects.
 
 # Backend
 
-restart the server on tmux session named serve when finish
+restart the server on tmux session named serve when finish if changed
