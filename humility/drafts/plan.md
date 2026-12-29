@@ -71,7 +71,7 @@ rendered md
 Ive done!
 ```
 
-actually there are still a few ways, for each user msg, whether text non reasoning content counts, or collapsed as internals before the last reply. for now you may treat any content as a division to release all prev captured internals into a summary.
+actually there are still a few ways, for each user msg, whether text non reasoning content counts, or collapsed as internals before the last reply. for now you may treat any content as a division to release all prev captured internals into a detials summary.
 
 the jsonl (array in memory) may look like
 
@@ -87,6 +87,7 @@ set config
   tools read write bash # interesting they disabled the edit tool, effective next turn when you build context
 start generation
 maybe you dont need create message if you just wanna know if it's active (no hidden server specific in memory states)
+create message # you can create one. i found some use cases. could be wrong.
 append message
   created at
   finished at
@@ -95,6 +96,37 @@ append message
 streams dont persist
 append message
   role tool
+append message
+  role assi
+  here's what ive done. no more tools.
+finish generation.
+
+actually active state primarily serves steer and queue. it's relevant because you will have them.
+fine if you just send brutally, it basically works like an edit on tree if desync.
 ```
 
+letme see what's left.
+yeah those that doesnt go into jsonl, and actions other than send.
+
+as you generate you listen for the stream event. then you broadcast.
+on web you append delta to such message. on backend you append to the in memory chats (load from disk if first time interacting). you do not persist it.
+
+and read.
+when you open a chat, you use effect read it by chat id.
+specifically, you await the read action and immediately set chat id (or set sth. like loaded).
+js is sync. ws payloads preserve order.
+that is, all prev broadcasts are ignored as either irrelevant chat or not loaded. it reads and set the up to date chat events from server memory. and all later broadcasts will work.
+im saying if it's active. if it's inactive it's simple.
+
+edit and retry
+same. a parent id. maybe a shift of view on "last message".
+specifically if you really decide to memorize view you can really store arbitrary types into jsonl, and the extension overriden conversation renderer will take it. for example you could store the focus below each parent, so it would feel everything is memorized if you shift view back and forth (weird), and it wont be reset to last (i guess you like your last edit better) child if you switch a parent back.
+specifically, you may just resend a different msg or same on the parent. yeah you can attach metadata (all goes into payload) like it's a retry so i can render smartly (maybe retries below the generation. yeah on ux you can have equivalence, i.e. same retry, both on msg and on reply. that's ux ideas.)
+
+steer. queue.
+feels ive covered briefly.
+let you cook.
+
+abort.
+let you cook.
 
