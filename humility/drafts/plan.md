@@ -1,5 +1,11 @@
 plan
 
+# thoughts
+
+i have some ideas initially, and after reading your 
+
+
+
 # purpose
 
 features.md is an inventory. this is the shape and the order, written as concrete flows so it can be judged, annotated, or thrown out line by line.
