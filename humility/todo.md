@@ -16,6 +16,15 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 ## backlog
 
+generation: log every generation.
+
+easier to derive perf and usage.
+
+more stable than chats, which might just store what to display and what's needed for the future.
+some workflows hide things. like group chat, title gen, translation ext, or any dynamic context builders in general.
+
+---
+
 web: simplify routing
 
 > routing can be intercepted as spa state change. the specific app should construct url by state and push url in use effect.

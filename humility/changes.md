@@ -454,4 +454,6 @@ tools: render result in a plain text code block. reasoning in md prose. render r
 
 pref/providers: persist model catalog. create `<Icon>` component. map check to unicode check character. render each in catalog as `.button`, a check if selected, and (un)select all button.
 
+> 2.18 <!-- 2026-12-29 22:41 -->
+
 
