@@ -4305,6 +4305,23 @@ every state is valid state.
 we do not obsess clean jsonl. everything can go into it. ofc you dont have to, if you want it to be ui state or separate config. dont expect it to be synced and persisted properly then.
 you may batch broadcast.
 
+all user actions can go into jsonl.
+
 specifically, when you send a msg,
+it can send directly and generate normally, branching/editing when desync.
 it can send directly and generate on partial content.
-it can send directly and 
+it can send directly and generate when the last msg finishes, effectively steering.
+it can listen for finish loop and then send and start loop, effectively queueing.
+
+specifically,
+when you send a msg, it appends the msg and create an empty reply.
+it's fine whether or not you have the create reply on jsonl.
+when you send a msg and your parent isnt finish loop,
+(you could generate on partial content or effectively broken tool calls)
+maybe you steer or queue.
+when you steer, it's a real event rather than some in memory state, it broadcasts, and it listens for finish loop.
+if the one actively in loop hears before finishing, after it update msg, it will send. or effectively, it's already sent, if it has parent of create msg. 
+if the steered msg isnt consumed, i will send it, effectively queueing.
+when you queue, you listen for finish loop and do it.
+
+---
