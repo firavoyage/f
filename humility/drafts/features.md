@@ -138,14 +138,29 @@ i know what it should be but i dont know what it should really look like.
 it feels im avoiding complexities. sometimes i like tab group. but likely it should be some select. yeah html native select is ugly though. and i really did not think much or properly on switch or checkbox. i thought it's non rounded visual design and non rounded switch is awkward and done. aside from these irrelevance details,
 yeah search, browser has native ctrl f if you show them properly there could argue no fuzzysort, and besides sorting and filtering.
 i mean it's not just minimal or feature parity when it's too plain. and if it's not plain it's much harder to decide the exact set.
-list chats. some links. perhaps you can search show more to dedicated page, recents, progressive loading. you can sort by creation time last activity name. you can group by folder or project or date. maybe you can nest folders. maybe you map folders to some cwd on machines maybe remote. maybe you have a dedicate projects page for custom instructions etc., or just a config menu, or integrate w agentmd since you have simple fs access.
-config chat. maybe via a menu. model. reasoning effort. toolset.
-send. steer. queue. sophisticated.
-edit. branch. copy. edit ui. there are approaches. in place. move to bottom field. and about images, they can be file links or first .
-some rich components in md.
 like files of only list and view methods. no expandable folders in list view. no file/folder op.
+list chats. some links. perhaps you can search show more to dedicated page, recents, progressive loading. you can sort by creation time last activity name. you can group by folder or project or date. maybe you can nest folders. maybe you map folders to some cwd on machines maybe remote. maybe you have a dedicate projects page for custom instructions etc., or just a config menu, or integrate w agentmd since you have simple fs access.
+config chat. maybe via a menu. model. reasoning effort. toolset. context.
+send. steer. queue. sophisticated.
+edit. branch. copy. edit ui. there are approaches. in place. move to bottom field. and about images, they can be text file links or attachments esp for the commercial ones w no real fs ("library"). cas.
+and you can do a lot more. you can modify some content in place wo resending its children. absolutely expressible via event sourcing. everything is expressible. just declare it, no need to think in tree or graph. undo modification or versions as well. you can also retry for each generation actually, in the agent loop.
+some rich components in md.
+view state. like switch prev edits. maybe it syncs so it's predictable when you open elsewhere then. and maybe it's more sophisticated that you keep the current view state on already open tabs.
+there are web specific behaviors you will absolutely need.
+like auto scrolling. many ways. off. make your msg on top (add 1dvh minh plus mb to make scrolling work maybe). make you msg on top, and then auto scroll as it streams until the reply scrolls to top, your msg exactly cutoff. always scroll to bottom, classic, creating some fatigue. auto scrolling to bottom until it's not at bottom if they intercepted a bit.
+progressive disclosure of internals. for each user msg, you may consider everything before the last reply internals. you can hide it, collapse it, auto collapse only after finish, expand it. and you show a summary. could be three dots, worked for 10s, completed, or read 3 files and searched, or read foo bar searched query.
+for each tool call, you pair the tool call request and tool result msg.
+you can render it rich. and you have to render plainly like args and result for unknown tools. rich renderer might omit details, for example only q in search, but not the filters. you can use past or present tense.
 
+well overwhelming.
+often llms tend to make things more mediocre. sometimes i do specify things, if taken literally. and llms thought it's to be interpreted conventionally. the intent.
+sometimes i realize it doesnt have to go that far that queer.
 
+maybe llms would be better. like plan and revision.
+some conventions can be generated and i dont just get them by being concise.
+the way to know where to be general and where to be specific.
+
+i will see.
 
 # ux
 
