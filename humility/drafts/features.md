@@ -76,14 +76,64 @@ when you queue, you listen for finish loop and do it.
 for example, when you send, you may attach a metadata that resolves the id of some steered or queued msgs.
 ```
 
-pi is a widely praised minimal coding agent. it's tui first, which implies constraints. and they really build what they need, so it's subjective. for example, it's absolutely not minimal in terms of purity. 
+pi is a widely praised minimal coding agent. it's tui first, which implies constraints. and they really build what they need, so it's subjective. for example, it's absolutely not minimal in terms of purity. It handles fender quirks, it tries to fix common mistakes. It aggressively parallels. File operations. With some queuing. But fire operations are practically instant. So it could be over engineering. About implementation, there are many nouns factories. wrappers.It might be reasonable, but it's definitely weird for me and clearly unnecessary. 
 
+About road map. I think we'll have a CLI first. Maybe no commander or chalk. Maybe yargs or nodejs native. 
+CLI without terminal UI that is viewstates. Could be. Copy. Awkward. I don't know. For example to. View different sessions on different terminal windows I guess it's solvable. For example, maybe you can export some. Variables. Only valid in this specific. 
 
-**cross platform**, cloud first, synced
+And about the. Actual comments. Maybe like
 
-verbs
+```
+humility chat list
+humility chat send 'something' # new chat, streams output
+set current chat...
+--flags
+```
 
-for now...
+Well, I feel a cli is not easy to use. You can just input a line of text. Maybe just a web. If you keep it plain. And you won't get into rabbit holes. Like some browser quirks like. ui Details. 
+
+let's be practical and specific.
+
+on pref, add chat.
+
+```
+chat
+providers
+openrouter >
+  # use a hidden id instead of name
+  name Openrouter
+  base url .../api/v1
+  key
+  models
+    [check] select all
+    [check] model name
+    [check] model name
+  disable delete
+add provider >
+  provider: openrouter # a preset that fills some of the fields on change
+  name
+  type: openai completion
+  base url
+  key # password field, no view button
+  models # fetch from openrouter models api, sorted by popularity
+    [check] select all
+    [check] model name
+    [check] model name
+```
+
+`>` is summary details. you may have a custom component, and render via `<Icon>`. you may map such intent to a unicode filled triangle to the right or bottom.
+
+chat
+
+```
+= # sidebar toggle chat files preferences
+sidebar
+  list all chats
+```
+
+well i feel weird. it's hard for me to do it.
+first you will match feature parity.
+and it's not hard. but 
 
 # ux
 
@@ -97,7 +147,29 @@ i can ... to see...
 
 # visual design
 
+for now just one theme, web/design/plain.css
+
+like hacker news or codeforces.
+
+text only.
+
+for now light mode only.
+all colors grayscale oklch.
+
+by default, no bg, border, or shadow.
+only text, text color, and compact spacing.
+
+no rounded. no inset or gap between elements.
+
+on hover, click, show bg.
+on focus, show inset outline via box shadow.
+
 # text and labels
+
+sentence case.
+
+use `utility/text`.
+for now no localization files.
 
 # web
 

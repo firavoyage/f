@@ -4347,3 +4347,13 @@ assume there are good transcribing vscode ext.
 many free rooms. lock one and own one.
 
 ---
+
+voice input does have its tradeoffs.
+i see it now. even when alone.
+
+it's just a way of thinking.
+to speak freely. stress free.
+
+think aloud.
+
+---
