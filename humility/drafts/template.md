@@ -6,8 +6,6 @@ intent of some feature
 
 # features and scope
 
-<!-- omit if irrelevant -->
-
 verbs
 
 for now...
