@@ -4357,3 +4357,16 @@ to speak freely. stress free.
 think aloud.
 
 ---
+
+so i went to the school lib.
+
+there are choices that matter and differences that dont matter.
+
+---
+
+> - type: noun verb, e.g. `message create`, `message update`, `generation start`, `generation finish`, `chat update`
+
+wow.
+
+---
+

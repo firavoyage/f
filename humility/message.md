@@ -81,3 +81,9 @@ what can you do
 what tools do you have
 
 ---
+
+read drafts/features.md. write drafts/plan.md first and discuss w me.
+
+what do you need to know from me
+
+
