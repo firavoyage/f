@@ -20,6 +20,7 @@ Customization supports diversity. As you compare existing products. There are fe
 We all want to be minimal, extensible, orthogonal. Elegant at core. And unopinionated, yet all code is opinionated and all abstraction leaks. Maybe it will be opinionated for power users anyway. Because how it's built. 
 
 The Unix philosophy dictates do one thing and do it well. Besides the vim verses emacs holy war, It's challenged by modern apps. vscode is the most popular ide. Many consumer chat interfaces integrate with library that is files, scheduled tasks that is cron job maybe, and remote access that is ssh.
+conversely, many ppl prefer the best apps of each category over nextcloud, jack of all trades master of none. but maybe it's just nextcloud that is intentionally too focused on eu orgs.
 Maybe it's just easier to extend than to compose on web, at least on the application layer. And web is the unique ubiquitous interface.
 
 they say
@@ -34,9 +35,48 @@ And it's also trivial to keep them extensions. Extensions that can be turned off
 
 # features and scope
 
+There are infinite possibilities. And it's reasonable to add anything from Google workspace. Or desktop utilities such as calculators, calendars. Whatever. Though some might not be very useful practically. For example, you might expect opening a code editor when you click file. But on desktop you have IDE installed and you can just call some XDG open. On web. Then on mobile, often you won't leverage the full power of a Monaco editor if bundled. It might be somehow necessary when you work on some platforms without the code, such as some Android pads maybe. Really. 
 
+Chat is the interface of this era and is primarily a chat app. Many widely praised chat apps don't primarily support web interface at all. And none of them can satisfy your every very obsession on ux.
 
-pi
+About functionalities, multi devices is one of the core features. It's a classic problem for open source or commercial apps. Because hosting is cheap but not free. And commercial apps with at scale can handle it. Easily. There are hacky solutions and simple solutions. hacky ones include sycning via github, which is not we are gonna primarily support. And we will primarily support multi devices. Through a reliable Virtual Private server. 
+syncing can be simple but we wanna do it the hard way.You can absolutely go for a cloud first approach. It's valid and maybe it works well. It imposes constraints and we don't like it. Could be wrong.For example. here is a weird idea.
+
+```
+sync.
+
+correctness over perf. networking cost (e.g. payload size) is not a concern.
+reliable connection is expected. otherwise, it could not work anyway, though you can branch or force continue.
+
+the jsonl dictates everything. the sqlite is just a representation for fast indexing.
+events are order independent. it's a tree. and when uncertain, timestamp will solve it.
+every state is valid state. 
+we do not obsess clean jsonl. everything can go into it. ofc you dont have to, if you want it to be ui state or separate config. dont expect it to be synced and persisted properly then.
+you may batch broadcast.
+
+all user actions can go into jsonl.
+
+specifically, when you send a msg,
+it can send directly and generate normally, branching/editing when desync.
+it can send directly and generate on partial content.
+it can send directly and generate when the last msg finishes, effectively steering.
+it can listen for finish loop and then send and start loop, effectively queueing.
+
+specifically,
+when you send a msg, it appends the msg and create an empty reply.
+it's fine whether or not you have the create reply on jsonl.
+when you send a msg and your parent isnt finish loop,
+(you could generate on partial content or effectively broken tool calls)
+maybe you steer or queue.
+when you steer, it's a real event rather than some in memory state, it broadcasts, and it listens for finish loop.
+if the one actively in loop hears before finishing, after it update msg, it will send. or effectively, it's already sent, if it has parent of create msg. 
+if the steered msg isnt consumed, i will send it, effectively queueing.
+when you queue, you listen for finish loop and do it.
+
+for example, when you send, you may attach a metadata that resolves the id of some steered or queued msgs.
+```
+
+pi is a widely praised minimal coding agent. it's tui first, which implies constraints. and they really build what they need, so it's subjective. for example, it's absolutely not minimal in terms of purity. 
 
 
 **cross platform**, cloud first, synced
@@ -60,6 +100,10 @@ i can ... to see...
 # text and labels
 
 # web
+
+# cli
+
+# tui
 
 # backend
 
