@@ -18,7 +18,7 @@ async function run_bash(args: any) {
   let command = String(args?.command ?? '')
 
   return new Promise<string>((resolve) => {
-    let child = spawn('bash', ['-lc', command], { cwd: args?.cwd || file.cwd() })
+    let child = spawn('bash', ['-lc', command], { cwd: args?.cwd || file.home() })
     let output = ''
 
     child.stdout.on('data', (chunk) => (output += chunk))

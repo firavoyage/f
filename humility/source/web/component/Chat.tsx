@@ -62,10 +62,16 @@ export let controls = {
     chat_state.items = (await perform('chat.list')).items ?? []
   },
 
-  async create() {
-    let id = crypto.randomUUID()
-    await perform('chat.create', { id, config: default_config() })
-    states.chat = id
+  async read(id: string) {
+    if (id) return controls.open(id)
+
+    chat_state.loaded = false
+    chat_state.id = ''
+    chat_state.item = undefined
+    chat_state.events = []
+    chat_state.live = undefined
+    chat_state.generating = false
+    chat_state.versions = {}
   },
 
   async open(id: string) {
@@ -88,9 +94,23 @@ export let controls = {
 
   send() {
     let content = chat_state.prompt.trim()
-    if (!content || !chat_state.id) return
+    if (!content) return
 
-    perform('message.send', { chat: chat_state.id, content, mode: 'steer' })
+    let chat = chat_state.id
+    let config
+
+    if (!chat) {
+      chat = crypto.randomUUID()
+      config = default_config()
+      chat_state.id = chat
+      chat_state.item = undefined
+      chat_state.events = []
+      chat_state.live = undefined
+      chat_state.generating = false
+      chat_state.versions = {}
+    }
+
+    perform('message.send', { chat, content, mode: 'steer', config })
     chat_state.prompt = ''
   },
 
@@ -180,17 +200,17 @@ export function Chat() {
   }, [])
 
   useEffect(() => {
-    if (states.chat) controls.open(states.chat)
+    controls.read(states.chat)
   }, [states.chat])
 
   useEffect(() => {
-    push_url(chat_url(states.chat))
-  }, [states.chat])
+    push_url(chat_url(chat_state.id))
+  }, [chat_state.id])
 
   return (
     <div className="chat">
       <ChatList />
-      {states.chat ? <ChatThread /> : <div className="chat_thread chat_empty">{text('pick a chat')}</div>}
+      <ChatThread />
     </div>
   )
 }
@@ -198,9 +218,9 @@ export function Chat() {
 function ChatList() {
   return (
     <aside className="chat_list">
-      <button className="button chat_new" onClick={() => controls.create()}>
+      <a className="button chat_new" href="/chat">
         {text('new chat')}
-      </button>
+      </a>
       {chat_state.items.map((item) => (
         <a
           className="chat_list_item"
@@ -216,10 +236,10 @@ function ChatList() {
 }
 
 function ChatThread() {
-  if (!chat_state.item) return <div className="chat_thread" />
-
-  let state = fold_events(chat_state.item, chat_state.events)
-  let path = active_path(state, chat_state.versions)
+  let state = chat_state.item
+    ? fold_events(chat_state.item, chat_state.events)
+    : undefined
+  let path = state ? active_path(state, chat_state.versions) : []
   let results: Record<string, message> = {}
 
   for (let message of path) {
@@ -231,16 +251,18 @@ function ChatThread() {
   return (
     <section className="chat_thread">
       <div className="chat_messages">
-        {path.map((message) => (
-          <MessageView
-            key={message.id}
-            message={message}
-            state={state}
-            results={results}
-          />
-        ))}
+        {state
+          ? path.map((message) => (
+              <MessageView
+                key={message.id}
+                message={message}
+                state={state}
+                results={results}
+              />
+            ))
+          : null}
       </div>
-      <Composer config={state.config} />
+      <Composer config={state?.config ?? default_config()} />
     </section>
   )
 }
@@ -261,6 +283,7 @@ function MessageView({
   let live = chat_state.live
   let is_live = live?.message == message.id
   let content = is_live && live?.content ? live.content : message.content
+  let reasoning = is_live && live?.reasoning ? live.reasoning : message.reasoning
 
   return (
     <div className={`message ${message.role}`}>
@@ -286,6 +309,14 @@ function MessageView({
         </div>
       ) : null}
 
+      {reasoning ? (
+        <details className="tool thinking">
+          <summary className="tool_name">{text('thinking')}</summary>
+          <div className="tool_output prose">
+            <Markdown content={reasoning} />
+          </div>
+        </details>
+      ) : null}
       {message.tool_calls?.map((call) => (
         <ToolView key={call.id} call={call} result={results[call.id]} />
       ))}
@@ -307,9 +338,7 @@ function ToolView({ call, result }: { call: tool_call; result?: message }) {
       <summary className="tool_name">{text(call.name)}</summary>
       <pre className="tool_args">{format_args(call.args)}</pre>
       {result ? (
-        <div className="tool_output prose">
-          <Markdown content={result.content} />
-        </div>
+        <pre className="tool_result">{result.content}</pre>
       ) : (
         <div className="tool_output">{text('running')}</div>
       )}

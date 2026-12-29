@@ -1,6 +1,8 @@
-// provider actions, fetch model lists from an openai compatible endpoint.
+// provider actions, fetch and persist model catalogs from openai compatible endpoints.
 
-import { preferences } from 'backend/action/preferences'
+import { randomUUID } from 'node:crypto'
+import { broadcast } from 'backend/websocket'
+import { preferences, save_preferences } from 'backend/action/preferences'
 
 export let actions: Record<string, (payload: any, broadcast_id: string) => any> =
   {
@@ -19,6 +21,10 @@ export let actions: Record<string, (payload: any, broadcast_id: string) => any> 
         id: model.id,
         name: model.name ?? model.id,
       }))
+
+      provider.catalog = models.map((model) => model.id)
+      await save_preferences()
+      broadcast('preferences.update', { providers: preferences.providers }, randomUUID())
 
       return { models }
     },

@@ -676,3 +676,25 @@ button:focus {
   gap: 4px;
   line-height: 1.4;
 }
+
+.tool_result {
+  margin: 0.25rem 0;
+  padding: 4px 8px;
+  background: var(--bg-low);
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 0.9em;
+  white-space: pre-wrap;
+}
+
+.icon {
+  display: inline-block;
+  width: 1em;
+  color: var(--normal);
+}
+
+.button.model {
+  display: block;
+  width: 100%;
+  text-align: left;
+}

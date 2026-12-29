@@ -35,6 +35,7 @@ export type provider = {
   base_url: string
   key: string
   models: string[]
+  catalog?: string[]
 }
 
 export type chat_item = {

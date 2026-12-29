@@ -8,6 +8,7 @@ import { sync_reduce_motion, type reduce_motion } from 'web/sync_reduce_motion'
 import { text } from 'utility/text'
 import { push_url } from 'web/routing'
 import type { provider } from 'shared/chat'
+import { Icon } from 'web/component/Icon'
 
 export type preferences = {
   language: string
@@ -42,8 +43,6 @@ export function apply_preferences() {
   sync_reduce_motion(preferences.reduce_motion)
 }
 
-export let provider_models: Record<string, { id: string; name: string }[]> = {}
-
 export let controls = {
   async read() {
     preferences = await perform('preferences.read')
@@ -71,8 +70,7 @@ export let controls = {
   async fetch_models(index: number) {
     let entry = preferences.providers[index]
     if (!entry) return
-    let response = await perform('provider.models', { provider: entry.id })
-    provider_models = { ...provider_models, [entry.id]: response.models ?? [] }
+    await perform('provider.models', { provider: entry.id })
   },
   toggle_model(index: number, id: string) {
     let entry = preferences.providers[index]
@@ -80,6 +78,16 @@ export let controls = {
     entry.models = models.includes(id)
       ? models.filter((model) => model != id)
       : [...models, id]
+    controls.update({ providers: [...preferences.providers] })
+  },
+  select_all(index: number) {
+    let entry = preferences.providers[index]
+    entry.models = [...(entry.catalog ?? [])]
+    controls.update({ providers: [...preferences.providers] })
+  },
+  deselect_all(index: number) {
+    let entry = preferences.providers[index]
+    entry.models = []
     controls.update({ providers: [...preferences.providers] })
   },
 
@@ -209,8 +217,9 @@ export function Preferences() {
   )
 }
 
-function models_for(entry: provider) {
-  return provider_models[entry.id] ?? (entry.models ?? []).map((id) => ({ id, name: id }))
+function all_selected(entry: provider) {
+  let catalog = entry.catalog ?? []
+  return catalog.length > 0 && catalog.every((id) => (entry.models ?? []).includes(id))
 }
 
 function ProvidersSection() {
@@ -262,21 +271,29 @@ function ProvidersSection() {
             <button className="button" onClick={() => controls.fetch_models(index)}>
               {text('fetch models')}
             </button>
+            <button
+              className="button"
+              onClick={() =>
+                all_selected(entry) ? controls.deselect_all(index) : controls.select_all(index)
+              }
+            >
+              {text(all_selected(entry) ? 'deselect all' : 'select all')}
+            </button>
             <button className="button" onClick={() => controls.remove_provider(index)}>
               {text('remove provider')}
             </button>
           </div>
 
           <div className="models">
-            {models_for(entry).map((model) => (
-              <label className="model" key={model.id}>
-                <input
-                  type="checkbox"
-                  checked={(entry.models ?? []).includes(model.id)}
-                  onChange={() => controls.toggle_model(index, model.id)}
-                />
-                {model.name}
-              </label>
+            {(entry.catalog ?? []).map((id) => (
+              <button
+                className="button model"
+                key={id}
+                onClick={() => controls.toggle_model(index, id)}
+              >
+                {(entry.models ?? []).includes(id) ? <Icon name="check" /> : null}
+                {id}
+              </button>
             ))}
           </div>
         </div>

@@ -446,9 +446,12 @@ fix
 nav: home before chat
 
 ia: new chat to /chat. show the same, not "pick a chat". no empty chats.
+it should be reset chat id on navigate. make it a control to read chat so it should auto rerender.
 
 tools: default cwd to home at least.
 
 tools: render result in a plain text code block. reasoning in md prose. render reasoning like a tool "Thinking".
+
+pref/providers: persist model catalog. create `<Icon>` component. map check to unicode check character. render each in catalog as `.button`, a check if selected, and (un)select all button.
 
 

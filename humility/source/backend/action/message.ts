@@ -20,6 +20,12 @@ export let actions: Record<string, (payload: any, broadcast_id: string) => any> 
       let content = String(payload?.content ?? '')
       if (!chat || !content.trim()) return {}
 
+
+      if (!storage.get_chat(chat)) {
+        let item = storage.create_chat({ id: chat, folder: payload?.folder })
+        await append_event(chat, { type: 'create chat', data: payload?.config ?? {} })
+        push('chat.item', item)
+      }
       let run = runs[chat]
 
       if (run) {

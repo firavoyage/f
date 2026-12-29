@@ -51,11 +51,11 @@ export function App() {
   return (
     <>
       <nav className="nav">
-        <a className="nav_item" href="/chat">
-          {text('chat')}
-        </a>
         <a className="nav_item" href="/">
           {text('home')}
+        </a>
+        <a className="nav_item" href="/chat">
+          {text('chat')}
         </a>
         <a className="nav_item" href="/files">
           {text('files')}
