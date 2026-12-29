@@ -1353,6 +1353,7 @@ humility:
 - research agent time
 - research openrouter models api pi usage widget
 - research dsh plugins web search
+- agentic coding workflow voice input vscode speech
 
 legacy:
 

@@ -4340,4 +4340,10 @@ researching. validating.
 
 assume there are good transcribing vscode ext.
 
+> I will try both input the recommended approach. I could go to classrooms instead of school, maybe even dorm, sometimes the single most significant one today. Many ideas after sleep. Some are just ideas rather than decisions and voice input paired with fast models could accelerate everything. Researching, validating. Assume there are good transcribing vehicle extensions. 
+
+---
+
+many free rooms. lock one and own one.
+
 ---

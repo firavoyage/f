@@ -24,9 +24,9 @@ use rg and fd.
 
 # Scope
 
-personal project. be pragmatic and straightforward.
+personal project.
 
-keep it simple stupid.
+
 
 ignore corp best prac on sec and perf.
 
