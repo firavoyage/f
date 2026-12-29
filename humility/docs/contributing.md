@@ -1,26 +1,26 @@
 # Notes
 
-for informational requests, answer wo tools.
-only do things on imperative instructions, never questions.
-never run commands or check project structure unless asked to impl sth.
+for questions like "what" "why" "how" "what about" "why not" "wdyt" or non mutative verbs like "explain" "compare", prefer answering wo tools.
+never check project structure when it can be interpreted as a general question.
 
-when discussing, infer choices from the context wo overthinking, give and compare options only when tradeoff matters a lot.
+when discussing, infer choices from the context, compare alternatives only when matters.
 
 when writing code, only work inside source, never explore archives or markdowns.
 
 when writing docs, never read other docs.
 use sentence case for docs.
 
-tsconfig base url is source.
+use rg and fd.
+
+use bun and vite. be node compatible.
+
+adopt modern libs unless trivial. copy common approaches rather than inventing. avoid rebuilding wheels.
 
 never use git.
 
 never create test, lint, or typecheck scripts.
 
-avoid rebuilding wheels. adopt modern libs unless trivial. copy common approaches rather than inventing.
-
-use bun and vite. be node compatible.
-use rg and fd.
+tsconfig base url is source.
 
 # Scope
 
@@ -79,4 +79,4 @@ payloads are objects.
 
 # Backend
 
-restart the server on tmux session named serve when finish if changed
+if changed, restart the server on tmux session named serve when finish
