@@ -116,6 +116,14 @@ export function broadcast(
   }
 }
 
+// server originated push, sent to every client and remote.
+export function push(action: string, payload: any) {
+  let data = stringify({ type: 'broadcast', action, payload })
+
+  for (let remote of Object.values(remotes)) safe_send(remote, data)
+  for (let client of clients) safe_send(client, data)
+}
+
 export function receive_broadcast(
   action: string,
   payload: any,

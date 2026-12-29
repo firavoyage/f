@@ -5,6 +5,7 @@ import { auto_rerender } from 'web/render'
 import { connect } from 'web/websocket'
 import { intercept_navigation, parse_url } from 'web/routing'
 import { Files } from 'web/component/Files'
+import { Chat } from 'web/component/Chat'
 import {
   Preferences,
   controls as preference_controls,
@@ -16,6 +17,7 @@ import { text } from 'utility/text'
 export let states = {
   page: '',
   path: '',
+  chat: '',
 }
 
 export let controls = {
@@ -24,6 +26,7 @@ export let controls = {
     let route = parse_url(url)
     states.page = route.path
     states.path = route.params.path ?? ''
+    states.chat = route.params.id ?? ''
   },
 }
 
@@ -48,6 +51,9 @@ export function App() {
   return (
     <>
       <nav className="nav">
+        <a className="nav_item" href="/chat">
+          {text('chat')}
+        </a>
         <a className="nav_item" href="/">
           {text('home')}
         </a>
@@ -59,6 +65,7 @@ export function App() {
         </a>
       </nav>
       <main className="main" tabIndex={-1}>
+        {states.page == '/chat' ? <Chat /> : null}
         {states.page == '/files' ? <Files /> : null}
         {states.page == '/preferences' ? <Preferences /> : null}
       </main>

@@ -1,5 +1,6 @@
 // preferences app actions, read and update global preferences.
 
+import type { provider } from 'shared/chat'
 import { parse, stringify } from 'yaml'
 import { config, does_exist, read, write } from 'backend/file'
 import { broadcast } from 'backend/websocket'
@@ -12,6 +13,8 @@ export type preferences = {
   reduce_motion: 'system' | 'on' | 'off'
   theme: string
   code_theme: string
+  providers: provider[]
+  tool_output_limit: number
 }
 
 export let preferences: preferences = {
@@ -22,6 +25,8 @@ export let preferences: preferences = {
   reduce_motion: 'system',
   theme: 'plain',
   code_theme: 'solarized light',
+  providers: [],
+  tool_output_limit: 20000,
 }
 
 let preferences_file = config('preferences.yaml')

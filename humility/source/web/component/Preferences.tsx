@@ -7,6 +7,7 @@ import { sync_color_mode, type color_mode } from 'web/sync_color_mode'
 import { sync_reduce_motion, type reduce_motion } from 'web/sync_reduce_motion'
 import { text } from 'utility/text'
 import { push_url } from 'web/routing'
+import type { provider } from 'shared/chat'
 
 export type preferences = {
   language: string
@@ -16,6 +17,8 @@ export type preferences = {
   reduce_motion: reduce_motion
   theme: string
   code_theme: string
+  providers: provider[]
+  tool_output_limit: number
 }
 
 export let preferences: preferences = {
@@ -26,6 +29,8 @@ export let preferences: preferences = {
   reduce_motion: 'system',
   theme: 'plain',
   code_theme: 'solarized light',
+  providers: [],
+  tool_output_limit: 20000,
 }
 
 export function apply_preferences() {
@@ -37,6 +42,8 @@ export function apply_preferences() {
   sync_reduce_motion(preferences.reduce_motion)
 }
 
+export let provider_models: Record<string, { id: string; name: string }[]> = {}
+
 export let controls = {
   async read() {
     preferences = await perform('preferences.read')
@@ -45,6 +52,37 @@ export let controls = {
   update(patch: Partial<preferences>) {
     perform('preferences.update', patch)
   },
+  add_provider() {
+    let id = crypto.randomUUID()
+    preferences.providers = [
+      ...(preferences.providers ?? []),
+      { id, name: 'provider', base_url: '', key: '', models: [] },
+    ]
+    controls.update({ providers: preferences.providers })
+  },
+  update_provider(index: number, patch: Partial<provider>) {
+    preferences.providers[index] = { ...preferences.providers[index], ...patch }
+    controls.update({ providers: [...preferences.providers] })
+  },
+  remove_provider(index: number) {
+    preferences.providers = preferences.providers.filter((_, entry_index) => entry_index != index)
+    controls.update({ providers: preferences.providers })
+  },
+  async fetch_models(index: number) {
+    let entry = preferences.providers[index]
+    if (!entry) return
+    let response = await perform('provider.models', { provider: entry.id })
+    provider_models = { ...provider_models, [entry.id]: response.models ?? [] }
+  },
+  toggle_model(index: number, id: string) {
+    let entry = preferences.providers[index]
+    let models = entry.models ?? []
+    entry.models = models.includes(id)
+      ? models.filter((model) => model != id)
+      : [...models, id]
+    controls.update({ providers: [...preferences.providers] })
+  },
+
 }
 
 controls = auto_rerender(controls)
@@ -156,13 +194,97 @@ export function Preferences() {
               {preferences.code_theme}
             </Preference>
           </div>
+          <ProvidersSection />
         </article>
         <aside className="toc">
           <a className="toc_item" href="#appearances">
             {text('appearances')}
           </a>
+          <a className="toc_item" href="#chat">
+            {text('chat')}
+          </a>
         </aside>
       </div>
     </div>
+  )
+}
+
+function models_for(entry: provider) {
+  return provider_models[entry.id] ?? (entry.models ?? []).map((id) => ({ id, name: id }))
+}
+
+function ProvidersSection() {
+  return (
+    <>
+      <h1 id="chat">{text('chat')}</h1>
+      <div className="preferences">
+        <Preference label={text('tool output limit')}>
+          <input
+            className="input"
+            value={preferences.tool_output_limit ?? 0}
+            onChange={(event) =>
+              controls.update({ tool_output_limit: Number(event.target.value) || 0 })
+            }
+          />
+        </Preference>
+      </div>
+
+      {(preferences.providers ?? []).map((entry, index) => (
+        <div className="provider" key={entry.id}>
+          <div className="preferences">
+            <Preference label={text('name')}>
+              <input
+                className="input"
+                value={entry.name}
+                onChange={(event) => controls.update_provider(index, { name: event.target.value })}
+              />
+            </Preference>
+            <Preference label={text('base url')}>
+              <input
+                className="input"
+                value={entry.base_url}
+                onChange={(event) =>
+                  controls.update_provider(index, { base_url: event.target.value })
+                }
+              />
+            </Preference>
+            <Preference label={text('key')}>
+              <input
+                className="input"
+                type="password"
+                value={entry.key}
+                onChange={(event) => controls.update_provider(index, { key: event.target.value })}
+              />
+            </Preference>
+          </div>
+
+          <div className="provider_actions">
+            <button className="button" onClick={() => controls.fetch_models(index)}>
+              {text('fetch models')}
+            </button>
+            <button className="button" onClick={() => controls.remove_provider(index)}>
+              {text('remove provider')}
+            </button>
+          </div>
+
+          <div className="models">
+            {models_for(entry).map((model) => (
+              <label className="model" key={model.id}>
+                <input
+                  type="checkbox"
+                  checked={(entry.models ?? []).includes(model.id)}
+                  onChange={() => controls.toggle_model(index, model.id)}
+                />
+                {model.name}
+              </label>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <button className="button" onClick={() => controls.add_provider()}>
+        {text('add provider')}
+      </button>
+    </>
   )
 }
