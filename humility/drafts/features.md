@@ -133,7 +133,19 @@ sidebar
 
 well i feel weird. it's hard for me to do it.
 first you will match feature parity.
-and it's not hard. but 
+and it's not hard. but im uncertain about my design.
+i know what it should be but i dont know what it should really look like.
+it feels im avoiding complexities. sometimes i like tab group. but likely it should be some select. yeah html native select is ugly though. and i really did not think much or properly on switch or checkbox. i thought it's non rounded visual design and non rounded switch is awkward and done. aside from these irrelevance details,
+yeah search, browser has native ctrl f if you show them properly there could argue no fuzzysort, and besides sorting and filtering.
+i mean it's not just minimal or feature parity when it's too plain. and if it's not plain it's much harder to decide the exact set.
+list chats. some links. perhaps you can search show more to dedicated page, recents, progressive loading. you can sort by creation time last activity name. you can group by folder or project or date. maybe you can nest folders. maybe you map folders to some cwd on machines maybe remote. maybe you have a dedicate projects page for custom instructions etc., or just a config menu, or integrate w agentmd since you have simple fs access.
+config chat. maybe via a menu. model. reasoning effort. toolset.
+send. steer. queue. sophisticated.
+edit. branch. copy. edit ui. there are approaches. in place. move to bottom field. and about images, they can be file links or first .
+some rich components in md.
+like files of only list and view methods. no expandable folders in list view. no file/folder op.
+
+
 
 # ux
 
