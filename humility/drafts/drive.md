@@ -124,19 +124,32 @@ let's have the idea of fetcher.
 well it doesnt care it really just store files and inject db rows.
 but you have some builtin fetchers.
 
+let's talk about web.
 simpler approaches exist, but patchright is often the way, if you can view it manually.
 there is an impl on `/home/fira/Documents/f/have/source`.
 some ideas:
-you should have a consistent automated browser. so you take 
+you should have a consistent automated browser. so you take `/home/fira/.browser/data/profile/default`. and you may use the patchright cli. the global `patchright` command. you dont have to use subprocess though, just go whatever way. i just mean i like chromium (though it seems to be chrome for testing essentially) instead of chrome. i have it installed globally via patchright cli. take it, no need to copy in project node modules.
+
+and zhihu. it can be web but it doesnt have to. it has permissive rate limit and it seems even a userscript works well (despite occasional oom and need to open the browser, instead of xvfb).
+`/home/fira/Documents/blogging/config/userscripts/Export Zhihu Collection.js`
+`/home/fira/Documents/blogging/config/userscripts/Export Zhihu Following.js`
+
+there is a files app already here. but it's a simple prototype for local fs and md preview. there could be better ways on ux, but let's just have a drive app here.
+
+i dont quite know what i want to see on ui.
 
 
 # ux
 
 things you want to do, or to achieve.
 
+
+
 # ia and ixd
 
 what you see on each screen and how you navigate through
+
+
 
 # visual design
 
