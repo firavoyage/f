@@ -70,7 +70,34 @@ for text, let's say the html payload (assume ssg, or we will pull from specific 
 but if it shows some server time (or within main article via timeago if you preprocess via mozilla readability, though it's better idea to save original and process later since you have a server), or adds one comment every time, that's the problem. or if it redesigns wo meaningful change.
 it's a solved problem on internet archive. usually you have a block hash, and you decide blocks smartly.
 it's already a bit complicated and have tradeoffs. you can no longer point to a physical file. and rg will not work out of box (meaningfully) if it doesnt know where it belongs to.
-and what if you dont actually have a wayback machine. or you dont have the wayback machine like how they wayback machine. 
+and what if you dont actually have a wayback machine. or you dont have the wayback machine like how they impl wayback machine. maybe you dont have a storage constraint. maybe you just wanna save the last version sometimes, or every meaningful version. and you can tailor for specific sites you wanna backup.
+i dont quite know, let's think about the actual use cases.
+
+well, on ux, there are a lot of approaches and a lot of apps. but as a general efficient solution, i would see it as a file tree of symlinks. a file can be a folder, like `post/foo` can contain `post/foo/comment/bar`.
+there are atoms, the objects. atoms have relationship. let's tailor for how humans actually think and manage stuff. they have tags. tags can be favlists. they can have properties. but generally you will only sort by time. well, as conclusion, i think they have path (url, if it's not on public internet it may have a protocol, such as `phone` or `twitter`, twitter is on public internet if you consider it public, but you can make it a protocol if you have different sitemap/routing idea or you dont like `x.com`.), they have time (maybe just `created_at`, or maybe you can record more than the time you inject into db. well i think standard fs metadata like ctime mtime utime. time matters because maybe only time can be sorted. labels can.).
+well let's be more practical and create some example input output rather than abstract ideas. it can be specific.
+
+i mean there are Aristotelian vs. Prototype Theory. type/kind.
+but if all files are symlinks you can really put the same file everywhere you want, which is intended.
+
+---
+
+you backup stuff.
+typically, you copy the folder onto your laptop if not local.
+you declare what it is and import the folder.
+you scan the folder and try to import to db. ts is fast enough. if not enough, you create some deps in rust and call the cli.
+empty folders are meaningless, though you could create an entry since we are capable of holding everything.
+let's say now we have a list of files. maybe like
+
+```
+id
+path: phone:DCIM/Camera/IMG_20260520_131723R.jpg # maybe phone: instead of phone://
+imported_at # when injected into db
+created_at # yeah, there might be some file metadata already available. idk, maybe file metadata are in seconds. i think ms are just more capable.
+updated_at
+
+hash: sha256
+```
 
 
 
