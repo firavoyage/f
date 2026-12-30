@@ -1,4 +1,4 @@
-intent of some feature
+some feature
 
 # purpose
 
@@ -10,7 +10,7 @@ your idea.
 
 # features and scope
 
-your raw thoughts. features. ux. archi. impl. whatever.
+your raw thoughts. features. ux. archi. intent and sometimes spec.
 your use cases.
 your questions and assumptions.
 your opinions and intentional constraints.

@@ -137,7 +137,27 @@ and zhihu. it can be web but it doesnt have to. it has permissive rate limit and
 there is a files app already here. but it's a simple prototype for local fs and md preview. there could be better ways on ux, but let's just have a drive app here.
 
 i dont quite know what i want to see on ui.
+let's make the scope intentionally large if it's common approach. common features cant go wrong. like all file apps can view as list or blocks, sort in common ways, hidden files... well it's not all file apps, some minimal apps are widely praised among unix purists.
+and it's easy to edit the visual design.
 
+fine let's think in specific and general.
+specifically, for pictures, for now, you display... well idk, a simple approach might not be an ideal ux. you know how google photos show. copy it. and specify it. like, headings are time, pictures below.
+what if you just wanna view photos specifically?
+i think tags might have relationship. maybe you declare a parent and you take its renderer.
+for webpages, show all webpages in a list of title and url. since i dont know.
+
+generally, you show like files.
+
+it seems the browser have a bunch of builtins. like if you dont force a download, it will preview videos audios images if possible and download zips blobs.
+
+well, i feel webpages may share structure and have meaningful content as well, and i wanna preserve it rather than via reader view. anyway just let it bloat a bit for now.
+and it can save both original and rendered.
+
+well, then maybe you have some ways to crawl.
+and there are a lot of approaches.
+like, what links to traverse or not.
+
+idk, try your best, i will see.
 
 # ux
 
