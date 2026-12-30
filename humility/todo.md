@@ -18,9 +18,13 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 preferences/keyboard shortcuts
 
-"when"
+"when" "options"
 
-ux
+patches or list?
+
+reset (all) default. duplicate. change. delete.
+
+editing ux.
 
 ---
 
