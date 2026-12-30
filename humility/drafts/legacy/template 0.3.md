@@ -1,0 +1,38 @@
+intent of some feature
+
+# purpose
+
+problems.
+
+existing solutions.
+
+your idea.
+
+# features and scope
+
+your raw thoughts. features. ux. archi. impl. whatever.
+your use cases.
+your questions and assumptions.
+your opinions and intentional constraints.
+
+# ux
+
+things you want to do, or to achieve.
+
+# ia and ixd
+
+what you see on each screen and how you navigate through
+
+# visual design
+
+web/design/plain.css
+
+# text and labels
+
+sentence case.
+
+# web and backend
+
+actions and broadcasts
+
+# extensions

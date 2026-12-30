@@ -4674,6 +4674,19 @@ interesting to read though.
 
 > A four-month release cadence, app-compatibility lag on major upgrades, and update steps that occasionally need a manual .step file deletion are fine for a team with one sysadmin. For one person who wanted a photo backup, it is a bad trade.
 
-it's fine for a team of admin and bad for individuals.
+> 21-ish
+
+---
+
+it seems the nextcloud alternatives are really non technical.
+
+i may chat w docs later.
+
+github? vscode? obsidian?
+it's everything. already.
+
+well, about ux...
+
+linear. cal.
 
 ---

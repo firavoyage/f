@@ -2,15 +2,16 @@ intent of some feature
 
 # purpose
 
-existing approaches.
 problems.
 
-your solution or idea.
+existing solutions.
+
+your idea.
 
 # features and scope
 
-your raw thoughts.
-your use cases, real world problems, or backgrounds.
+your raw thoughts. features. ux. archi. impl. whatever.
+your use cases.
 your questions and assumptions.
 your opinions and intentional constraints.
 
