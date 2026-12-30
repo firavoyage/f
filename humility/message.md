@@ -92,4 +92,4 @@ write `docs/nextcloud.md`. focus on individuals. research features ux user senti
 
 ---
 
-
+read `drafts/drive.md` explore where relevant and discuss w me
