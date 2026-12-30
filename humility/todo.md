@@ -30,11 +30,30 @@ log are the raw requests (everything except key) and responses. useful for usage
 
 ---
 
+agent: tailor ux for use cases
+
+files and coding agent can do everything.
+but it may render specifically,
+like chat w docs, inline revision notes, lots of ideas.
+
+---
+
 terminal
 
 vscode has terminal history.
 agents absolutely have them, but humans dont.
 or sometimes only the inputs.
+
+---
+
+web/design: custom scrollbar
+
+no chevron. that's it.
+
+maybe no `.scroll` and apply everywhere.
+sometimes it's scrollable wo scrollbar (commonly horizontal).
+
+so, remove chevron on webkit, and have no both/horizontal/vertical scrollbar toggle.
 
 ---
 

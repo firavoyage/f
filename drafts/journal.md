@@ -55597,6 +55597,10 @@ https://v2ex.com/t/1266958#reply10
 
 https://feeder.co/reader
 
+30
+
+16 00 watch `AI, THIS HAS TO STOP🤯 - Mohamed Light`
+
 
 
 <!-- be explicit and organized. focus and timebox. -->
