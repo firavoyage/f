@@ -4666,3 +4666,14 @@ and dont drift.
 
 ---
 
+they really use a lot of english!
+
+interesting to read though.
+
+> best of class versus best of breed
+
+> A four-month release cadence, app-compatibility lag on major upgrades, and update steps that occasionally need a manual .step file deletion are fine for a team with one sysadmin. For one person who wanted a photo backup, it is a bad trade.
+
+it's fine for a team of admin and bad for individuals.
+
+---

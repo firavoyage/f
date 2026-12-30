@@ -1357,6 +1357,7 @@ humility:
 - agentic coding workflow voice input vscode speech
 - research drive wayback machine storage
 - research persona psychological assistance
+- research nextcloud photos memories
 
 legacy:
 
