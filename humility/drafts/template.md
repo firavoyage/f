@@ -8,16 +8,16 @@ existing solutions.
 
 your idea.
 
+# ux
+
+things you want to do, or to achieve.
+
 # features and scope
 
 your raw thoughts. features. ux. archi. intent and sometimes spec.
 your use cases.
 your questions and assumptions.
 your opinions and intentional constraints.
-
-# ux
-
-things you want to do, or to achieve.
 
 # ia and ixd
 

@@ -4703,3 +4703,20 @@ philosophical.
 be specific and get it done.
 
 ---
+
+for ds flash low specifically,
+
+clearly they wont get it if you dump your raw thoughts.
+if you want to ask, ask clearly.
+
+"discuss" isnt very useful.
+
+writing has structure. remember how you write summaries. examples are details. rationales are details.
+it also follows progressive disclosure. abstract first. explanations later. not vice versa.
+
+---
+
+thoughts.
+
+- maybe you need a better file view before drive. maybe you need a file picker.
+- think about the ia. like actions and views. it's not complex.
