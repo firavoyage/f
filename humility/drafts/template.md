@@ -28,8 +28,11 @@ what you see on each screen and how you navigate through.
 
 # features and scope
 
-things you want to specify as you think through the user flow,
-and things you are not sure so you ask clear questions.
+things you want to specify as you think through the user flow.
+you apply heuristics.
+you expect constraints and give opinions to define scope.
+you think, you guess, you assume, you ask clear questions.
+you compare and decide.
 
 
 
