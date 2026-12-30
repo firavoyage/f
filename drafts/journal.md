@@ -55601,6 +55601,12 @@ https://feeder.co/reader
 
 16 00 watch `AI, THIS HAS TO STOP🤯 - Mohamed Light`
 
+> Why is the title about ai if the only guy he loses in this video is tarik which is a real player
+> 
+> He talking to the Ai, we need to nerf Tarik
+> 
+> Yes it’s misleading but it doesn’t stop the validity of the statement, ai is the problem, but yes it’s clickbait
+
 
 
 <!-- be explicit and organized. focus and timebox. -->
