@@ -31,6 +31,8 @@ web/design/plain.css
 
 sentence case.
 
+use `utility/text`.
+
 # web and backend
 
 actions and broadcasts

@@ -4718,5 +4718,18 @@ it also follows progressive disclosure. abstract first. explanations later. not 
 
 thoughts.
 
+- writing structure.
 - maybe you need a better file view before drive. maybe you need a file picker.
-- think about the ia. like actions and views. it's not complex.
+- think about the ia. like actions and views. it's not hard. you can use html native elements.
+
+---
+
+llms are not as messy are humans.
+they can be explanable. decisions are less considerate and more derived from some instructions.
+
+---
+
+if they were real ppl, they may tell me how they feel and how i could coop better.
+
+---
+
