@@ -330,4 +330,5 @@ the standard pattern: right when collapsed, down when expanded
 the dsh pattern: down when collapsed, up when expanded.
 <!-- consistent across dsh web -->
 
+---
 

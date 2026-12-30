@@ -4444,3 +4444,62 @@ seems it does real work.
 though sometimes it really find and replace the same text, esp on long sessions (e.g. > 10% for 1m ds flash).
 
 ---
+
+> Note: several SEO/comparison pages carried future dates and AI-summary styling, so I leaned on the Hacker News threads,
+> GNU/Linux.ch, G2/Capterra, and official docs for the sentiment claims — worth a skim if you want me to trim or tighten any section.
+
+---
+
+```
+ Build ok. Now restart server (backend changed: message.ts, provider.ts, tool.ts, shared, preferences backend).
+
+ Then run a smoke test for new-chat-on-send flow: message.send with a non-existent chat id creates the chat + create chat event +
+ user/placeholder/generation start, and title set. Let me test via a script (like before) by calling the action directly. Import
+ action/index → but that starts? No, serve.ts starts the server; action/index just defines. Importing backend/action triggers
+ websocket module which is fine.
+
+ But calling actions['message.send'] will try generation with provider → no provider → loop errors and appends finish. That's fine; I
+ just check chat created + user title.
+
+ Actually easier: test message.send with content and a fresh id, then check storage.get_chat exists and title set, and events include
+ create chat + message. But generation starts and resolve_provider throws → catch finalizes. Harmless in isolated HOME.
+
+ Let me smoke test.
+
+ Then restart server.
+
+ Let me write smoke4.
+```
+
+maybe smoke tests dont matter.
+idk if they ever fail.
+
+but doesnt matter to disable aw maybe.
+
+---
+
+```
+ $ cat >> /home/fira/Documents/f/humility/source/web/design/plain.css <<'EOF'
+```
+
+fine to append this way.
+
+write read edit (find replace/rpall) are basically abstractions for common bash.
+
+and i need more empirical data backing for "better edit".
+
+---
+
+```
+ [drafts/files.md (verbatim, lines 1-185 of 186 total)]
+```
+
+---
+
+it's fine if you dont know how to write and just dump your ideas.
+
+it implies a bad structure on the template.
+
+like feature drafts or thoughts.
+
+---
