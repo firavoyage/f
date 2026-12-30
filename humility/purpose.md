@@ -4659,3 +4659,10 @@ cal. jellyfin navidrome feishin.
 research ia wbm
 
 ---
+
+read docs first. be progressive. dont rush.
+
+and dont drift.
+
+---
+

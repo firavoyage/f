@@ -4,6 +4,10 @@ message/paste · todo · tabs/things · scratch pad · weekly/projects · notes
 
 ---
 
+http://localhost:4096/files?path=%2Fhome%2Ffira%2FDocuments%2Ff%2Fhumility%2Fdocs%2Fcodex%20cli%20features.md#3-interactive-terminal-ui-tui
+
+---
+
 https://usaco.guide/bronze
 
 https://codeforces.com/group/t0XHpzFt15/contests
@@ -43,8 +47,6 @@ https://github.com/moeru-ai/xsai
 github 3p ui
 
 https://github.com/ohmygit-hub/ohmygithub
-
-https://oh-my-github.app/
 
 https://github.com/ohmygit-hub/ohmygithub/graphs/contributors
 
@@ -146,8 +148,6 @@ shelf:
 
 the great gatsby
 
-the stranger
-
 freedom of money
 
 ---
@@ -171,23 +171,13 @@ Puella Magi Madoka Magica Part III - Rebellion (2013)
 
 Weathering with You (2019)
 
-Suzume no Tojimari (2022)
-
 ---
 
 chess
 
-https://chess.com/
-
 https://lichess.org/
 
-https://lichess.org/training
-
-https://lichess.org/practice
-
-https://lichess.org/study
-
-https://lichess.org/opening
+https://chess.com/
 
 ---
 
@@ -232,82 +222,6 @@ cyan nyan https://www.youtube.com/@cyannyan6/streams
 hoshino lina https://www.youtube.com/@HoshinoLina/streams
 
 saba https://www.youtube.com/@SamekoSaba
-
----
-
-component libraries
-
-https://ionicframework.com/docs/components
-
-https://mui.com/material-ui/react-alert/
-
-https://chakra-ui.com/docs/components/concepts/overview
-
-https://en.wikipedia.org/wiki/Design_language
-
-https://www.9ui.dev/docs/components/button
-
-https://coss.com/ui/docs/components/button
-
-...
-
-https://base-ui.com/react/components/slider
-
-https://chakra-ui.com/docs/components/slider
-
-https://coss.com/ui/docs/components/slider
-
-https://mui.com/material-ui/react-slider/
-
----
-
-adwaita
-
-https://github.com/romgrk/web-toolkit <!-- https://github.com/ncpa0cpl/adwaita-web -->
-
-https://romgrk.github.io/web-toolkit/demo/
-
-https://github.com/ncpa0/ADWaveCSS
-
-https://adwave.qzz.io/example-page/input.html
-
-https://developer.gnome.org/hig/patterns/feedback.html
-
-https://www.figma.com/community/file/1467967362512102193
-
-https://developer.gnome.org/hig/guidelines/typography.html
-
----
-
-breeze
-
-https://develop.kde.org/hig/
-
-https://kde.org/plasma-desktop/
-
-https://github.com/KDE/kirigami
-
-https://github.com/baroxyton/webKDE
-
-https://baroxyton.github.io/webKDE/
-
----
-
-design system (?):
-
-https://chatgpt.com/c/698392b1-3e98-83aa-acc4-c5458d65ec01
-
-https://mui.com/material-ui/react-button/#contained-buttons
-
-https://m2.material.io/components/buttons
-
-https://m3.material.io/components/buttons/overview
-
-https://chakra-ui.com/docs/components/button#loading
-
-pictures/design
-
-(maybe just adwaita now. i really love that. other themes come later.)
 
 ---
 
@@ -402,12 +316,6 @@ https://os.ryo.lu/
 float
 
 file:///home/fira/Music/_/[FULL] Mahou Shoujo Madoka★Magica ED 『Magia』 Romaji ⧸ English [D2oLSuongkY].webm
-
----
-
-menci memoh cahciua
-
-https://github.com/Menci/Cahciua/blob/main/AGENTS.md
 
 ---
 
