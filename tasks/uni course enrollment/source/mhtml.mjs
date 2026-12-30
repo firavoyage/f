@@ -1,0 +1,13 @@
+import { chromium } from '/home/fira/.bun/install/global/node_modules/patchright/index.mjs';
+import fs from 'fs';
+const OUT = process.env.OUT || '/home/fira/.browser/data/docs/current-page.mhtml';
+const browser = await chromium.connectOverCDP('http://127.0.0.1:9222');
+const ctx = browser.contexts()[0];
+const page = ctx.pages().find(p => !p.url().startsWith('chrome://'));
+const cdp = await ctx.newCDPSession(page);
+const { data } = await cdp.send('Page.captureSnapshot', { format: 'mhtml' });
+fs.writeFileSync(OUT, data, 'utf8');
+console.log('wrote', OUT, Buffer.byteLength(data, 'utf8'), 'bytes');
+console.log('url', page.url());
+await cdp.detach().catch(()=>{});
+await browser.close();

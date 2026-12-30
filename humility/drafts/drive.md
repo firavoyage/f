@@ -92,13 +92,42 @@ let's say now we have a list of files. maybe like
 ```
 id
 path: phone:DCIM/Camera/IMG_20260520_131723R.jpg # maybe phone: instead of phone://
-imported_at # when injected into db
-created_at # yeah, there might be some file metadata already available. idk, maybe file metadata are in seconds. i think ms are just more capable.
-updated_at
-
+imported_at # when injected into db, let's rather separate db time since there are file metadata
+# yeah, there might be some file metadata already available. idk, maybe file metadata are in seconds. i think ms are just more capable.
+created_at # ctime
+updated_at # mtime
+atime? # maybe you record as much as possible, since it would be otherwise lost. but maybe the db is append only (if you dont hard delete), and you dont update atime.
+alternatively you may not have to make it a db field at all. well you do have to as you sort. and maybe you just make it consistent (e.g. files use ctime, some platforms show a text of "last updated" in html). i could appreciate the ruby convention (created_at).
 hash: sha256
+
+well, i dont quite care. you just record everything. and make the operations you actually need fast. the set of ops can change and you can just migrate.
+file permission, ofc, doesnt matter. though you could.
+
+you could have an info of arbitrary json text
 ```
 
+because how you config, you know what path means on phone.
+you say DCIM and Pictures are `picture` (you may call it `image`, i just see `Pictures` on xdg desktop). you may attach `photo` tag to dcim, and `screenshot` tag to screenshots.
+
+now you store everything. you may take first `ab/cd` in hash as folder in object to be more scalable on os constraints.
+
+symlinks are so powerful that you dont even have to create a web ui, but you do.
+let's say, on ia, you have some favorites. they are filters rather than folders, as the former is bascically strictly more powerful.
+you click Pictures, and you see everything. it's a list primarily.
+you may view it better for each format, but that's a ux problem. for example you can preview images, maybe you dont wanna see file name at all, you can render as waterfall or squares, you can group (that is, you linebreak earlier) by dates or just months or not at all.
+and for webpages clearly it's different. and it's ideally site specific.
+but, fundamentally, you just have efficient storage and access (and listing w sorting filtering), and you may create specific views for stuff under some path. path prefix is already so powerful as we have symlinks we have arbitrary grouping.
+files can not be folders. that's not a good idea. but it's easy to solve.
+
+and you fetch the internet.
+let's have the idea of fetcher.
+well it doesnt care it really just store files and inject db rows.
+but you have some builtin fetchers.
+
+simpler approaches exist, but patchright is often the way, if you can view it manually.
+there is an impl on `/home/fira/Documents/f/have/source`.
+some ideas:
+you should have a consistent automated browser. so you take 
 
 
 # ux
