@@ -8,6 +8,19 @@ existing solutions.
 
 your idea.
 
+---
+
+things fade. things get scattered.
+most links you click are not permalinks. sometimes they are in app.
+they change. politics. author's opinion. business situation. whatever.
+here you are the ultimate law. what you can have now, it will never fade.
+whatever approach you use. no tos. scraping. screenshoting and ocr. automation. syncing. though simpler is better, for example if wikipedia 
+
+things need to be stored, accessed, and viewed efficiently.
+
+
+
+
 # features and scope
 
 your raw thoughts. features. ux. archi. impl. whatever.

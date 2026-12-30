@@ -4678,6 +4678,8 @@ interesting to read though.
 
 ---
 
+reading docs/nextcloud.
+
 it seems the nextcloud alternatives are really non technical.
 
 i may chat w docs later.
@@ -4688,5 +4690,16 @@ it's everything. already.
 well, about ux...
 
 linear. cal.
+
+and, seems they thought im evaluating nextcloud for me.
+well, doesnt matter if im analyzing it i think.
+
+---
+
+the company verse community debate is a general one.
+also, vim/emacs, kde/gnome, etc.
+philosophical.
+
+be specific and get it done.
 
 ---
