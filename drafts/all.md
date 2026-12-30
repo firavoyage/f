@@ -1074,6 +1074,7 @@ rhetoric:
 - compare quotation and italic
 - moology three things a small amount of work
 - rhetoric xianxue
+- walk away rule for happy ppl
 
 poetry:
 
@@ -1354,6 +1355,8 @@ humility:
 - research openrouter models api pi usage widget
 - research dsh plugins web search
 - agentic coding workflow voice input vscode speech
+- research drive wayback machine storage
+- research persona psychological assistance
 
 legacy:
 
