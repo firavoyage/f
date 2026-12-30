@@ -86,4 +86,7 @@ read drafts/features.md. write drafts/plan.md first and discuss w me.
 
 what do you need to know from me
 
+---
+
+write `docs/nextcloud.md`. focus on individuals. research features ux user sentiment of nextcloud, compare w alternatives, and why ppl often choose best alternative for each use case, like where and why they do better. use web search and do not read local files.
 

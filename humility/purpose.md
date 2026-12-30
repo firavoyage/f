@@ -4403,5 +4403,44 @@ interesting
 
 ---
 
+```
+ $ cd /home/fira/Documents/f/humility && bun x tsc --noEmit -p tsconfig.json --ignoreDeprecations 6.0 2>&1 | grep -v 'Cannot find
+ module or type declarations for side-effect import' | head -30; bun run build 2>&1 | tail -5; ls source/web/build/assets/*.js
+```
 
+yesterday.
 
+well maybe it could self improve.
+doesnt matter. i would like to know how it works.
+
+---
+
+```
+ +KEKb│
+  krvS│  async open(id: string) {
+ -7VmQ│    chat_state.loaded = false
+ +iEh5│    chat_state.loaded = false
+  m60z│    chat_state.id = id
+ -SpQS│    chat_state.events = []
+ -pI8C│    chat_state.live = undefined
+ -nBsp│    chat_state.generating = false
+ -KDJa│    chat_state.versions = {}
+ -KEKb│
+ +iFi6│    chat_state.events = []
+ +iGj7│    chat_state.live = undefined
+ +iHk8│    chat_state.generating = false
+ +iIl9│    chat_state.versions = {}
+ +ysw6│
+  z6vt│    let response = await perform('chat.read', { id })
+  07sa│    if (chat_state.id != id) return
+ -08tb│
+ +d8Gr│
+  VtFE│    chat_state.item = response.item
+```
+
+the diffing view of pi better edit is weird.
+
+seems it does real work.
+though sometimes it really find and replace the same text, esp on long sessions (e.g. > 10% for 1m ds flash).
+
+---
