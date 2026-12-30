@@ -4378,4 +4378,30 @@ quite weird they create "shared" folder when utility is there.
 
 anyway. self explanatory isnt it.
 
+## 30
+
+```
+ $ cd /home/fira/Documents/f/humility && rg -l "push_url|pushUrl|intercept" source web src 2>/dev/null; echo ---; fd -t f . --glob
+ '*rout*' (timeout 20s)
+
+ source/web/component/Preferences.tsx
+ source/web/component/App.tsx
+ source/web/component/Chat.tsx
+ source/web/component/Files.tsx
+ source/web/routing.ts
+ ---
+ [fd error]: Search path '*rout*' is not a directory.
+ [fd error]: No valid search paths given.
+
+
+ Command exited with code 1
+
+ Took 0.0s
+```
+
+interesting
+
 ---
+
+
+

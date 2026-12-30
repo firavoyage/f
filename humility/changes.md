@@ -456,4 +456,19 @@ pref/providers: persist model catalog. create `<Icon>` component. map check to u
 
 > 2.18 <!-- 2026-12-29 22:41 -->
 
+web: simplify routing.
+after intercepting navigation, push_url directly. remove push_url use effect elsewhere. there is no use case of constructing url from state or replacing url currently.
+
+> routing can be intercepted as spa state change. the specific app should construct url by state and push url in use effect.
+
+it's a little prone.
+
+url -> states can be sufficient.
+when intercepted, it may push url normally.
+
+states -> url via useeffect only when you change state programmatically.
+it's common. it might not be relevant here.
+
+> 2.19 <!-- 2026-12-30 13:29 -->
+
 

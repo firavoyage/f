@@ -59,6 +59,7 @@ export function intercept_navigation(navigate: (url: string) => void) {
     event.preventDefault()
     anchor.focus()
     remember_focus(href)
+    push_url(url.href)
     navigate(url.href)
   })
 

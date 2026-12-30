@@ -1,12 +1,10 @@
 // preferences app, appearance settings.
 
-import { useEffect } from 'react'
 import { auto_rerender } from 'web/render'
 import { perform } from 'web/websocket'
 import { sync_color_mode, type color_mode } from 'web/sync_color_mode'
 import { sync_reduce_motion, type reduce_motion } from 'web/sync_reduce_motion'
 import { text } from 'utility/text'
-import { push_url } from 'web/routing'
 import type { provider } from 'shared/chat'
 import { Icon } from 'web/component/Icon'
 
@@ -148,9 +146,6 @@ function Preference({ label, children }: { label: string; children: any }) {
 }
 
 export function Preferences() {
-  useEffect(() => {
-    push_url('/preferences')
-  }, [])
 
   return (
     <div className="page">

@@ -3,7 +3,6 @@
 import { useEffect } from 'react'
 import { auto_rerender } from 'web/render'
 import { perform } from 'web/websocket'
-import { push_url } from 'web/routing'
 import { states } from 'web/component/App'
 import { Markdown, extract_headings } from 'web/component/Markdown'
 import { restore_focus } from 'web/focus'
@@ -63,11 +62,6 @@ export function Files() {
   // states -> content
   useEffect(() => {
     controls.open(states.path)
-  }, [states.path])
-
-  // states -> url
-  useEffect(() => {
-    push_url(files_url(states.path))
   }, [states.path])
 
   // view -> focus

@@ -3,7 +3,6 @@
 import { useEffect, type KeyboardEvent } from 'react'
 import { auto_rerender } from 'web/render'
 import { perform } from 'web/websocket'
-import { push_url } from 'web/routing'
 import { states } from 'web/component/App'
 import { Markdown } from 'web/component/Markdown'
 import { preferences } from 'web/component/Preferences'
@@ -202,10 +201,6 @@ export function Chat() {
   useEffect(() => {
     controls.read(states.chat)
   }, [states.chat])
-
-  useEffect(() => {
-    push_url(chat_url(chat_state.id))
-  }, [chat_state.id])
 
   return (
     <div className="chat">
