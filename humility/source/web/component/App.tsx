@@ -6,6 +6,7 @@ import { connect } from 'web/websocket'
 import { intercept_navigation, parse_url } from 'web/routing'
 import { Files } from 'web/component/Files'
 import { Chat } from 'web/component/Chat'
+import { Drive } from 'web/component/Drive'
 import {
   Preferences,
   controls as preference_controls,
@@ -19,6 +20,9 @@ export let states = {
   page: '',
   path: '',
   chat: '',
+  tag: '',
+  kind: '',
+  query: '',
 }
 
 export let controls = {
@@ -28,6 +32,9 @@ export let controls = {
     states.page = route.path
     states.path = route.params.path ?? ''
     states.chat = route.params.id ?? ''
+    states.tag = route.params.tag ?? ''
+    states.kind = route.params.kind ?? ''
+    states.query = route.params.q ?? ''
   },
 }
 
@@ -66,6 +73,9 @@ export function App() {
         <a className="nav_item" href="/files">
           {text('files')}
         </a>
+        <a className="nav_item" href="/drive">
+          {text('drive')}
+        </a>
         <a className="nav_item" href="/preferences">
           {text('preferences')}
         </a>
@@ -73,6 +83,7 @@ export function App() {
       <main className="main" tabIndex={-1}>
         {states.page == '/chat' ? <Chat /> : null}
         {states.page == '/files' ? <Files /> : null}
+        {states.page == '/drive' ? <Drive /> : null}
         {states.page == '/preferences' ? <Preferences /> : null}
       </main>
     </>
