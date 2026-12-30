@@ -16,6 +16,28 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 ## backlog
 
+agent: conversation, trajectory, log.
+
+clearly you need observability, at least for debugging right now.
+im a little bit confused whether they are instructed or just feel like to do sth.
+
+it just says all chat specific data into jsonl, every request into log (maybe chat specific for efficiency, since really you never generate outside of sessions), and trajectory maybe.
+index is a representation of all jsonl for fast query.
+
+conversation renders. you may render a conversation, you may render a chess board, you may render only report from the manager agent, you may render how well each performs on bench, or you just render their word distribution when you bench ten models ten requests each.
+trajectory are the events. system prompt doesnt render, and they impact the chat. useful to be clear. also, there are links. like paths or names of instructions, tool names. you may expand them.
+log are the raw requests (everything except key) and responses. useful for usage and perf i think. you can inspect raw when abstraction leaks. you could log stream deltas, usually you dont need.
+
+---
+
+terminal
+
+vscode has terminal history.
+agents absolutely have them, but humans dont.
+or sometimes only the inputs.
+
+---
+
 preferences/keyboard shortcuts
 
 "when" "options"

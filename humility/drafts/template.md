@@ -2,17 +2,20 @@ intent of some feature
 
 # purpose
 
-... feels off
+existing approaches.
+problems.
+
+your solution or idea.
 
 # features and scope
 
-verbs
-
-for now...
+your raw thoughts.
+your questions and assumptions.
+your opinions and intentional constraints.
 
 # ux
 
-i want to...
+things you want to do.
 
 # ia and ixd
 
