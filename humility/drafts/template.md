@@ -4,28 +4,38 @@ some feature
 
 problems.
 
+
+
 existing solutions.
 
+
+
 your idea.
+
+
 
 # ux
 
 things you want to do, or to achieve.
 
-# features and scope
 
-your raw thoughts. features. ux. archi. intent and sometimes spec.
-your use cases.
-your questions and assumptions.
-your opinions and intentional constraints.
 
 # ia and ixd
 
-what you see on each screen and how you navigate through
+what you see on each screen and how you navigate through.
+
+
+
+# features and scope
+
+things you want to specify as you think through the user flow,
+and things you are not sure so you ask clear questions.
+
+
 
 # visual design
 
-web/design/plain.css
+`web/design/plain.css`.
 
 # text and labels
 
@@ -35,6 +45,8 @@ use `utility/text`.
 
 # web and backend
 
-actions and broadcasts
+storage.
+
+actions and broadcasts.
 
 # extensions
