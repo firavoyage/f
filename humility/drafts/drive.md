@@ -56,6 +56,18 @@ your use cases.
 your questions and assumptions.
 your opinions and intentional constraints.
 
+---
+
+you want a home for all information you can access. if you can access you can own and share, as we assume everything in the world is cc0.
+though sharing is messy. humans are messy. they might desire public/unlisted/private, expiration, password, granular control, tracking metrics. but you might not need it. you might not have auth at all if running locally.
+
+so, to store things efficiently,
+(let's say you have a folder of objects, maybe `object/fo/ba/fobaabcd1234`, and an index, `id: uuid, hash, created_at: ms` at least.)
+fundamentally there are objects.
+blobs and text.
+a sha256 cas can be sufficient for blobs.
+
+
 # ux
 
 things you want to do, or to achieve.
