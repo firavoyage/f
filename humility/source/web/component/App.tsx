@@ -11,6 +11,7 @@ import {
   controls as preference_controls,
 } from 'web/component/Preferences'
 import { broadcasts } from 'web/broadcast'
+import { enable_keyboard } from 'web/keyboard'
 import { enable_vimium } from 'web/vimium'
 import { text } from 'utility/text'
 
@@ -44,8 +45,13 @@ export function App() {
   useEffect(() => {
     connect(broadcasts)
     preference_controls.read()
+    let disable_keyboard = enable_keyboard()
+    let disable_vimium = enable_vimium()
 
-    return enable_vimium()
+    return () => {
+      disable_keyboard()
+      disable_vimium()
+    }
   }, [])
 
   return (

@@ -1,10 +1,11 @@
 // chat app, list chats and stream replies.
 
-import { useEffect, type KeyboardEvent } from 'react'
+import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { auto_rerender } from 'web/render'
 import { perform } from 'web/websocket'
 import { states } from 'web/component/App'
 import { Markdown } from 'web/component/Markdown'
+import { register_commands } from 'web/keyboard'
 import { preferences } from 'web/component/Preferences'
 import { text } from 'utility/text'
 import {
@@ -350,6 +351,16 @@ function format_args(raw: string) {
 }
 
 function Composer({ config }: { config: chat_config }) {
+  let input = useRef<HTMLTextAreaElement>(null)
+
+  useEffect(() => {
+    return register_commands({
+      'focus input'() {
+        input.current?.focus()
+      },
+    })
+  }, [])
+
   let keydown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key == 'Enter' && !event.shiftKey) {
       event.preventDefault()
@@ -361,6 +372,7 @@ function Composer({ config }: { config: chat_config }) {
     <div className="composer">
       <textarea
         className="composer_input"
+        ref={input}
         value={chat_state.prompt}
         placeholder={text('send a message')}
         onChange={(event) => controls.set_prompt(event.target.value)}

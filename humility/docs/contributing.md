@@ -14,6 +14,8 @@ use rg and fd.
 
 use bun and vite. be node compatible.
 
+use tsc as a global command.
+
 adopt modern libs unless trivial. copy common approaches rather than inventing. avoid rebuilding wheels.
 
 never use git.

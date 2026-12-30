@@ -16,6 +16,23 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 ## backlog
 
+preferences/keyboard shortcuts
+
+"when"
+
+ux
+
+---
+
+agent: handle network issues
+
+retry. non retryable. force continue.
+
+or like pi, just tree and resend it.
+(idk, seems it prompts me to no summary/summarize branch/summarize w custom prompt)
+
+---
+
 generation: log every generation.
 
 easier to derive perf and usage.
