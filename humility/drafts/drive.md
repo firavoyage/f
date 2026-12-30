@@ -65,7 +65,13 @@ so, to store things efficiently,
 (let's say you have a folder of objects, maybe `object/fo/ba/fobaabcd1234`, and an index, `id: uuid, hash, created_at: ms` at least.)
 fundamentally there are objects.
 blobs and text.
-a sha256 cas can be sufficient for blobs.
+a sha256 cas can be sufficient for blobs. practically.
+for text, let's say the html payload (assume ssg, or we will pull from specific rev engineered api and build our own routing to make it effectively a traditional content site). let's say we are monitoring it every minute for some reasons. if it doesnt update, it's not problem, just a row in db if we want, if it updates, that's what we want. maybe a takedown or a new article. and if it dumps garbage, we can purge it (e.g. via path prefix in db), or fix the specific fetcher.
+but if it shows some server time (or within main article via timeago if you preprocess via mozilla readability, though it's better idea to save original and process later since you have a server), or adds one comment every time, that's the problem. or if it redesigns wo meaningful change.
+it's a solved problem on internet archive. usually you have a block hash, and you decide blocks smartly.
+it's already a bit complicated and have tradeoffs. you can no longer point to a physical file. and rg will not work out of box (meaningfully) if it doesnt know where it belongs to.
+and what if you dont actually have a wayback machine. or you dont have the wayback machine like how they wayback machine. 
+
 
 
 # ux
