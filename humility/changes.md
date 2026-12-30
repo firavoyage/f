@@ -471,4 +471,12 @@ it's common. it might not be relevant here.
 
 > 2.19 <!-- 2026-12-30 13:29 -->
 
+web/keyboard
+
+write `web/keyboard.ts`. it maintains commands and keyboard shortcuts.
+commands are dynamic and auto rerender. keyboard shortcuts are append only.
+a keyboard shortcut declares command, key, optional when, and optional options. when is a bool function, when given, it only runs when true. options include like prevent default stop propagation. options default to true.
+commands are dynamic. for example, when you open some global search (like vscode ctrl p) or select component, they may define their list up list down. and you may bind to arrow keys or vimium. when a shortcut triggers, it tries to fire all binded commands, though they might not have intended effect in all scenarios.
+specifically, currently, vimium declares a few commands to scroll, and bind to their keys when not typing. it also binds i to focus input when not typing and esc to blur. and on chat it can really focus the prompt, where on a markdown preview i has no effect.
+
 
