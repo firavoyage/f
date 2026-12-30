@@ -4503,3 +4503,159 @@ it implies a bad structure on the template.
 like feature drafts or thoughts.
 
 ---
+
+```
+ ...Documents/f/humility % typos
+error: `appliable` should be `applicable`
+   ╭▸ ./purpose.md:13:19
+   │
+13 │ serverless is not appliable.
+   ╰╴                  ━━━━━━━━━
+error: `belows` should be `below`, `bellows`
+    ╭▸ ./notes.md:162:73
+    │
+162 │ <!-- retries look like edits of same prompt. maybe you could move retry belows into more. ... nil, version are below reply righ…
+    ╰╴                                                                        ━━━━━━
+error: `argubly` should be `arguably`
+    ╭▸ ./purpose.md:359:104
+    │
+359 │ it could make things explicit when you enforce variants. it's not usually a good thing on dx, which is argubly the primary purp…
+    ╰╴                                                                                                       ━━━━━━━
+error: `guranteed` should be `guaranteed`
+    ╭▸ ./purpose.md:427:10
+    │
+427 │ it's not guranteed. would be easy to solve though.
+    ╰╴         ━━━━━━━━━
+error: `recipent` should be `recipient`
+    ╭▸ ./docs/meta muse ux.md:225:24
+    │
+225 │ - allow, allow for its recipent (dedicated!), deny
+    ╰╴                       ━━━━━━━━
+error: `sycning` should be `syncing`
+   ╭▸ ./drafts/features.md:42:289
+   │
+42 │ …re hacky solutions and simple solutions. hacky ones include sycning via github, which is not we are gonna primarily support. An…
+   ╰╴                                                             ━━━━━━━
+error: `overriden` should be `overridden`
+     ╭▸ ./purpose.md:1130:9
+     │
+1130 │ list is overriden!
+     ╰╴        ━━━━━━━━━
+error: `occassionally` should be `occasionally`
+     ╭▸ ./purpose.md:1525:25
+     │
+1525 │ you group iff you would occassionally define/extract as a whole.
+     ╰╴                        ━━━━━━━━━━━━━
+error: `togglable` should be `toggleable`
+    ╭▸ ./docs/gnome hig.md:426:6
+    │
+426 │ - If togglable, assign **F9**.
+    ╰╴     ━━━━━━━━━
+error: `tommorrow` should be `tomorrow`
+     ╭▸ ./purpose.md:1646:26
+     │
+1646 │ maybe not now. maybe not tommorrow. but one day.
+     ╰╴                         ━━━━━━━━━
+error: `probablistic` should be `probabilistic`
+     ╭▸ ./purpose.md:1750:86
+     │
+1750 │ you can see them as already there, already abstracted away in the extremely general (probablistic) form of human languages.
+     ╰╴                                                                                     ━━━━━━━━━━━━
+error: `mulitple` should be `multiple`
+     ╭▸ ./purpose.md:2091:13
+     │
+2091 │ to generate mulitple visible responses for one prompt,
+     ╰╴            ━━━━━━━━
+error: `appliable` should be `applicable`
+     ╭▸ ./purpose.md:2093:59
+     │
+2093 │ a codex user may simply have some custom instructions, if appliable, such as "check my grammar", or "teach me how to ask".
+     ╰╴                                                          ━━━━━━━━━
+error: `benificial` should be `beneficial`
+     ╭▸ ./purpose.md:2299:237
+     │
+2299 │ …euristic job. there are almost always tradeoffs, even if benificial on surface.
+     ╰╴                                                          ━━━━━━━━━━
+error: `techinically` should be `technically`
+     ╭▸ ./purpose.md:2307:22
+     │
+2307 │ privacy... admin can techinically inspect anyway. so it's about normal users each other.
+     ╰╴                     ━━━━━━━━━━━━
+error: `occassionally` should be `occasionally`
+     ╭▸ ./purpose.md:2311:144
+     │
+2311 │ …hreads are owned by root. for separate users (yeah, and occassionally you share), you may have permission files like user -> …
+     ╰╴                                                         ━━━━━━━━━━━━━
+error: `advanved` should be `advanced`
+     ╭▸ ./purpose.md:2493:4
+     │
+2493 │ no advanved select dropdowns or modals or intermediate states for progressive disclosure.
+     ╰╴   ━━━━━━━━
+error: `attachs` should be `attaches`
+     ╭▸ ./purpose.md:2533:15
+     │
+2533 │ generally `@` attachs, and `/` commands.
+     ╰╴              ━━━━━━━
+error: `argubly` should be `arguably`
+     ╭▸ ./purpose.md:2990:30
+     │
+2990 │ you can use data attrs. it's argubly ugly. it's not wrong. and it's consistent and explicit.
+     ╰╴                             ━━━━━━━
+error: `preferrably` should be `preferably`
+     ╭▸ ./purpose.md:3438:25
+     │
+3438 │ and they are functions. preferrably named.
+     ╰╴                        ━━━━━━━━━━━
+error: `overlayed` should be `overlaid`
+     ╭▸ ./purpose.md:3501:32
+     │
+3501 │ the sidebar, whether pushed or overlayed, doesnt have to cover the left of the screen mimicing apps nowadays. (nextcloud)
+     ╰╴                               ━━━━━━━━━
+error: `mimicing` should be `mimicking`
+     ╭▸ ./purpose.md:3501:87
+     │
+3501 │ the sidebar, whether pushed or overlayed, doesnt have to cover the left of the screen mimicing apps nowadays. (nextcloud)
+     ╰╴                                                                                      ━━━━━━━━
+error: `expermiment` should be `experiment`
+     ╭▸ ./purpose.md:3784:9
+     │
+3784 │ it's an expermiment.
+     ╰╴        ━━━━━━━━━━━
+error: `reording` should be `recording`, `reordering`, `rewording`
+     ╭▸ ./purpose.md:3862:79
+     │
+3862 │ favoring power users and plain web visual, i may display nothing. no dragging reording deleting. adding might be a command/sho…
+     ╰╴                                                                              ━━━━━━━━
+```
+
+typos are too common to be interesting.
+
+> yc hn welcome / guidelines
+
+---
+
+clients are same.
+
+web/rpc/cli/tui.
+
+at most you just bypass network to call directly.
+well it's not better way for ipc. and it imposes unnecessary constraints to workaround single instance memory.
+
+---
+
+you may consider standard http for actions (req/resp) and ws for broadcasts.
+
+well that's accidental complexity and it doesnt change code much.
+at least it doesnt matter now.
+
+---
+
+research nextcloud
+
+research nextcloud alternatives
+google drive/dropbox/icloud, google photos, notion, etc.
+cal. jellyfin navidrome feishin.
+
+research ia wbm
+
+---
