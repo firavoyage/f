@@ -1,0 +1,108 @@
+files drive
+
+# purpose
+
+problems.
+
+things fade.
+links rot. pages change. accounts close.
+
+things scatter.
+devices change. apps create inconsistent file structure.
+
+things should be stored and accessed efficiently.
+backups duplicate. webpages share structure.
+
+things should be viewed naturally.
+files can be listed. specific files can be viewed in dedicated ways. images are viewed. media are played. books are read. code are diffed. figures are rendered.
+
+existing solutions.
+commercial apps 
+nextcloud is a common non techincal solution. it plays the eu game and put orgs instead of individuals first. it's business funding issue. and it's of legacy tech debt. a false condition can lead to any conclusion. these are accidental complexities. these are fundamental problems. so all quirks can happen. and they are hard to change, both philosophically and technically.
+
+most of these originate from pre strong llm era. so they do need funding. they do suffer from foss maintenance issues.
+
+your idea.
+
+
+# ux
+
+things you want to do, or to achieve.
+
+
+
+# ia and ixd
+
+what you see on each screen and how you navigate through.
+
+
+
+building blocks
+for now, a few general ones, functionality first.
+progressive disclosure: link or details summary
+
+
+# features and scope
+
+things you want to specify as you think through the user flow.
+you apply heuristics.
+you expect constraints and give opinions to define scope.
+you think, you guess, you assume, you ask clear questions.
+you compare and decide.
+
+if you do add a drive app, there would be files and drive.
+does it matter.
+i guess not. taxonomy doesnt matter. it's ui layer and easy to change.
+well what if it does matter in case you would be obsessed if you dont resolve.
+i think fundamentally you just need views, and you want to streamline common ones. google have files, drive, photos, docs... but alternatively on nautilus you navigate through a consistent file tree, sometimes w thumbnails, and you open apps. but there are also specific apps to view. nextcloud has both photos and memories but it's criticized and not ideal for individuals.
+
+i guess it might be a fundamental one. db is more powerful. fs is often easier. that's about impl. what about what you see.
+what if you want to upload to real fs or virtual fs. what about symlinks. it's more general to link from cas. it might match user intent better to link from real fs where theyve uploaded.
+
+real fs has constraints. special char. length. crucially, a file must be a file. it cant be a function (e.g. you declare a file as pieces and construct on access, or you symlink dynamically). well, maybe that's not true, in unix everything is a file.
+idk how they do it.
+
+and even if it might be informatically identical, it might not be efficient to filter and sort like emails. 
+
+about apps or views,
+i think it's really about use cases. 
+and it might not be feasible to know until you know what you have (and views are non exhaustive), and it's user specific. think in browser favorites. each view are really accessible via links. so they bookmark what they often use and curate their taxonomy.
+
+conclusions
+
+- once they upload, the files will be copied and it can work wo the originals.
+- db is truth. db can appear as virtual fs. and real fs is derived one way, if they want to map to, if feasible. most time it's feasible.
+- specficially, the virtual fs lives in data folder. maybe `data/files`. it's just a choice. sometimes files are local and drive is on cloud, but here you control the host anyway (at least your whole workspace in container).
+- views are separate. dedicated apps may take certain folders, or filters essentially.
+- specifically, there will not be a drive app. on files app, when it's a vfs, it will use internal db methods. alternatively, you could just map to symlinks wo dotfiles or hardcoded paths (e.g. some data folder) to determine vfs. when feasible, the latter is better for simplicity.
+
+---
+
+tags. filter. sort.
+
+
+
+---
+
+where do you upload from. what happens when you upload.
+disk and web. web doesnt imply it's accessible on public internet. maybe apps. what about quotes or notes. is it in scope.
+
+
+
+# visual design
+
+`web/design/plain.css`.
+
+# text and labels
+
+sentence case.
+
+use `utility/text`.
+
+# web and backend
+
+storage.
+
+actions and broadcasts.
+
+# extensions

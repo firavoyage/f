@@ -18,9 +18,19 @@ files can be listed. specific files can be viewed in dedicated ways. images are 
 
 existing solutions.
 
+Big companies create uncustomizable user experience and often impose limitations or implement unwanted features due to compliance, profits or politics. Sometimes quirky corporate tech debt and stalled issues. They may open source and dictate upstream the same way. 
+
+Community open source apps are scattered and often unpolished. 
+Not necessarily flawed. Different opinions and focuses. 
+
+
+
+commercial apps 
+nextcloud is a common non techincal solution. it plays the eu game and put orgs instead of individuals first. it's business funding issue. and it's of legacy tech debt. a false condition can lead to any conclusion. these are accidental complexities. these are fundamental problems. so all quirks can happen. and they are hard to change, both philosophically and technically.
+
+most of these originate from pre strong llm era. so they do need funding. they do suffer from foss maintenance issues.
 
 your idea.
-
 
 
 # ux
@@ -33,6 +43,11 @@ things you want to do, or to achieve.
 
 what you see on each screen and how you navigate through.
 
+
+
+building blocks
+for now, a few general ones, functionality first.
+progressive disclosure: link or details summary
 
 
 # features and scope
