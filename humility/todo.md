@@ -16,6 +16,18 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 ## backlog
 
+agent(ux): tool order.
+
+when they output both tools and message,
+it's always message before tools.
+the tool request is for the next reply.
+
+alternatively, if it feels awkward to prepend stuff,
+you may hide tool requests until they finish.
+what if they are streaming a write tool?
+
+---
+
 agent: multi answers.
 
 search and wo search. simlutaneously automatically.
