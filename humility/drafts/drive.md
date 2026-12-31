@@ -23,11 +23,9 @@ Big companies create uncustomizable user experience and often impose limitations
 Community open source apps are scattered and often unpolished. 
 Not necessarily flawed. Different opinions and focuses. 
 
-
-
-commercial apps 
-nextcloud is a common non techincal solution. it plays the eu game and put orgs instead of individuals first. it's business funding issue. and it's of legacy tech debt. a false condition can lead to any conclusion. these are accidental complexities. these are fundamental problems. so all quirks can happen. and they are hard to change, both philosophically and technically.
-
+specifically,
+google workspace is the go to app. they dictate how you use it. it often works well until
+nextcloud as a common non techincal way puts orgs before individuals and maintain a legacy stack. a false condition can lead to any conclusion. all quirks can happen. hard to change, whether features or fixes.
 most of these originate from pre strong llm era. so they do need funding. they do suffer from foss maintenance issues.
 
 your idea.
