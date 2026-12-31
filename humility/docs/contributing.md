@@ -76,9 +76,11 @@ for flags, write `foo={foo ? '' : null}`.
 never write anything of no effect on intended users, like aria attrs.
 
 states are global variables.
-mutations only happen in controls and broadcast handlers, which auto rerender.
+mutations only happen in controls and broadcasts, which auto rerender.
 
-
+on the network there are actions and broadcasts.
+actions involve request and response. generally non mutative actions receive meaningful response and mutative ones receive a result, commonly just void. on backend, actions trigger broadcasts rather than mutating states directly.
+broadcasts apply state transitions and can be heard everywhere, clients, connected remotes, and the server itself. they handle in different ways and ignore when irrelevant.
 payloads are objects.
 
 # Backend
