@@ -76,7 +76,9 @@ for flags, write `foo={foo ? '' : null}`.
 never write anything of no effect on intended users, like aria attrs.
 
 states are global variables.
-mutations only happen in controls and broadcasts, which auto rerender.
+mutations only happen in controls and broadcast handlers, which auto rerender.
+
+
 payloads are objects.
 
 # Backend

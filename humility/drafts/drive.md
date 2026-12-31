@@ -4,7 +4,15 @@ some feature
 
 problems.
 
+things fade.
+links rot. pages change. accounts close.
 
+things scatter.
+
+
+things should be stored and accessed efficiently.
+
+things should be viewed naturally.
 
 existing solutions.
 
@@ -58,6 +66,7 @@ conclusions
 - db is truth. db can appear as virtual fs. and real fs is derived one way, if they want to map to, if feasible. most time it's feasible.
 - specficially, the virtual fs lives in data folder. maybe `data/files`. it's just a choice. sometimes files are local and drive is on cloud, but here you control the host anyway (at least your whole workspace in container).
 - views are separate.
+- specifically, there will not be a drive app. on files app, when it's a vfs, it will use internal db methods. alternatively, you could just map to symlinks wo dotfiles or hardcoded paths (e.g. some data folder) to determine vfs. when feasible, the latter is better for simplicity.
 
 ---
 
