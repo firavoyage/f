@@ -75,10 +75,11 @@ apps like drive, photos, quotes, notes, are just views optimizing for specific f
 
 drive is special. it creates a virtual fs via db index.
 physically, it may mount on `data/files/...`.
-that is, when you open drive, it reads `data/files/...`
+that is, when you open drive, it reads `data/files/index.sqlite`, and opens `data/files` as root, assuming there are such files here. drive is just a convenient way to separate concerns, if you make the files app for real fs.
 
-on vfs there are only files. and all files 
-no folders
+on vfs there are only files. and all files point to cas `data/object` via hash, essentially symlinks.
+no folders.
+
 
 
 ---

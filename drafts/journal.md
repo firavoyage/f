@@ -55607,6 +55607,12 @@ https://feeder.co/reader
 > 
 > Yes it’s misleading but it doesn’t stop the validity of the statement, ai is the problem, but yes it’s clickbait
 
+jan 2026
+
+01
+
+01 10 read douban movies of the year.
+
 
 
 <!-- be explicit and organized. focus and timebox. -->
