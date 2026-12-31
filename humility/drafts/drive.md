@@ -59,7 +59,8 @@ drive app
 
 building blocks
 for now, a few general ones, functionality first.
-progressive disclosure: link or details summary
+progressive disclosure: link or details summary. instead of popup/drawer, context menu/long press.
+
 
 
 # features and scope
