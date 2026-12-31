@@ -43,11 +43,31 @@ i think fundamentally you just need views, and you want to streamline common one
 i guess it might be a fundamental one. db is more powerful. fs is often easier. that's about impl. what about what you see.
 what if you want to upload to real fs or virtual fs. what about symlinks. it's more general to link from cas. it might match user intent better to link from real fs where theyve uploaded.
 
-real fs has constraints. special char. length. and even if it might be informatically identical, it might not be efficient to filter and sort like emails. 
+real fs has constraints. special char. length. crucially, a file must be a file. it cant be a function (e.g. you declare a file as pieces and construct on access, or you symlink dynamically). well, maybe that's not true, in unix everything is a file.
+idk how they do it.
 
+and even if it might be informatically identical, it might not be efficient to filter and sort like emails. 
+
+about apps or views,
 i think it's really about use cases. 
+and it might not be feasible to know until you know what you have (and views are non exhaustive), and it's user specific. think in browser favorites. each view are really accessible via links. so they bookmark what they often use and curate their taxonomy.
 
-where do you import from. or you may call it upload.
+conclusions
+
+- once they upload, the files will be copied and it can work wo the originals.
+- db is truth. db can appear as virtual fs. and real fs is derived one way, if they want to map to, if feasible. most time it's feasible.
+- specficially, the virtual fs lives in data folder. maybe `data/files`. it's just a choice. sometimes files are local and drive is on cloud, but here you control the host anyway (at least your whole workspace in container).
+- views are separate.
+
+---
+
+tags. filter. sort.
+
+
+
+---
+
+where do you upload from. what happens when you upload.
 disk and web. web doesnt imply it's accessible on public internet. maybe apps. what about quotes or notes. is it in scope.
 
 
