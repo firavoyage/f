@@ -105,6 +105,20 @@ tags. filter. sort.
 where do you upload from. what happens when you upload.
 disk and web. web doesnt imply it's accessible on public internet. maybe apps. what about quotes or notes. is it in scope.
 
+---
+
+generally you record whatever information you can know literally.
+unless explicitly ignored, such as file permissions.
+
+---
+
+storage. fetcher. view.
+
+fetchers call storage. view depends on storage. storage can work wo them.
+
+fundamentally it's an object storage and an index over objects.
+ideally objects should be of real files, named as hash w its original ext, and take the first two and second two chars of sha256 as folder to be more scalable on fs constraints.
+
 
 
 # visual design
