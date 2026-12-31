@@ -1,4 +1,4 @@
-some feature
+files drive
 
 # purpose
 
@@ -8,14 +8,15 @@ things fade.
 links rot. pages change. accounts close.
 
 things scatter.
-
+devices change. apps create inconsistent file structure.
 
 things should be stored and accessed efficiently.
+backups duplicate. webpages share structure.
 
 things should be viewed naturally.
+files can be listed. specific files can be viewed in dedicated ways. images are viewed. media are played. books are read. code are diffed. figures are rendered.
 
 existing solutions.
-
 
 
 your idea.
@@ -65,7 +66,7 @@ conclusions
 - once they upload, the files will be copied and it can work wo the originals.
 - db is truth. db can appear as virtual fs. and real fs is derived one way, if they want to map to, if feasible. most time it's feasible.
 - specficially, the virtual fs lives in data folder. maybe `data/files`. it's just a choice. sometimes files are local and drive is on cloud, but here you control the host anyway (at least your whole workspace in container).
-- views are separate.
+- views are separate. dedicated apps may take certain folders, or filters essentially.
 - specifically, there will not be a drive app. on files app, when it's a vfs, it will use internal db methods. alternatively, you could just map to symlinks wo dotfiles or hardcoded paths (e.g. some data folder) to determine vfs. when feasible, the latter is better for simplicity.
 
 ---
