@@ -43,9 +43,9 @@ i think fundamentally you just need views, and you want to streamline common one
 i guess it might be a fundamental one. db is more powerful. fs is often easier. that's about impl. what about what you see.
 what if you want to upload to real fs or virtual fs. what about symlinks. it's more general to link from cas. it might match user intent better to link from real fs where theyve uploaded.
 
+real fs has constraints. special char. length. and even if it might be informatically identical, it might not be efficient to filter and sort like emails. 
 
 i think it's really about use cases. 
-<!-- when you have a view for each type, essentially you are creating apps. (a prev prototype) -->
 
 where do you import from. or you may call it upload.
 disk and web. web doesnt imply it's accessible on public internet. maybe apps. what about quotes or notes. is it in scope.
