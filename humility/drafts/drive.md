@@ -24,12 +24,15 @@ Community open source apps are scattered and often unpolished.
 Not necessarily flawed. Different opinions and focuses. 
 
 specifically,
-google workspace is the go to app. they dictate how you use it. it often works well until
+google workspace is the go to app. they dictate how you use it. it often works well until it causes frictions, such as plans and promotions and usage limitations, cloud first archi, and limited composability compared w self hosted fs.
 nextcloud as a common non techincal way puts orgs before individuals and maintain a legacy stack. a false condition can lead to any conclusion. all quirks can happen. hard to change, whether features or fixes.
-most of these originate from pre strong llm era. so they do need funding. they do suffer from foss maintenance issues.
+alternatives exist. and most originate from pre strong llm era. so they do need funding. they do suffer from foss maintenance issues.
+for a more techinical setup, there are a lot of powerful tools. often they provide raw utility rather than products tailored for all use cases. git is not designed for photos. wget is essentially diy while proven general approach such as internet archive already exists. mhtml is chrome specific and unscalable. and simply, if you have some ux ideas and you want some backend processing, you are essentially building an app, not sth a brilliant script can achieve.
 
 your idea.
-
+all ux are flawed. you can make it simple predictable and efficient to use, not necessarily fluid or delightful. that's a lot already.
+llms can find all optimal approaches on given constraints for everything measurable.
+things are really simple nowadays. it can be an experiment, in case features are satisfied.
 
 # ux
 

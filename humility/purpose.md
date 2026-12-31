@@ -4731,5 +4731,10 @@ they can be explanable. decisions are less considerate and more derived from som
 
 if they were real ppl, they may tell me how they feel and how i could coop better.
 
----
+## 31
 
+for some use cases,
+if they read inputs and all relevant files, think, and dump all correct code in one go,
+what does it mean?
+
+---
