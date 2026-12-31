@@ -38,7 +38,13 @@ things are really simple nowadays. it can be an experiment, in case features are
 
 things you want to do, or to achieve.
 
+i want to centralize things everywhere. files on devices. pages on web. posts on sns. i want to preserve.
 
+i want to curate lists and taxonomies. i want to organize.
+
+i want to search filter
+
+i want to view.
 
 # ia and ixd
 
