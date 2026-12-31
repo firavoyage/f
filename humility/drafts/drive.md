@@ -41,10 +41,13 @@ things you want to do, or to achieve.
 i want to centralize things everywhere. files on devices. pages on web. posts on sns. i want to preserve.
 
 i want to curate lists and taxonomies. i want to organize.
+perhaps as attrs and filters essentially, as path, tags, and bookmarks on ux.
 
-i want to search filter
+i want a general and powerful way to search things.
+like css selectors paired w arbitrary functions, such as fzf.
 
-i want to view.
+i want to view everything in the intended way.
+forms. not platforms.
 
 # ia and ixd
 

@@ -16,6 +16,14 @@ m: usable. s: efficient/complete. c: polished. w: unopinionated.
 
 ## backlog
 
+agent: multi answers.
+
+search and wo search. simlutaneously automatically.
+
+models.
+
+---
+
 agent: conversation, trajectory, log.
 
 clearly you need observability, at least for debugging right now.
