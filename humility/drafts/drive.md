@@ -1,4 +1,4 @@
-files drive
+drive
 
 # purpose
 
@@ -30,7 +30,7 @@ alternatives exist. and most originate from pre strong llm era. so they do need 
 for a more techinical setup, there are a lot of powerful tools. often they provide raw utility rather than products tailored for all use cases. git is not designed for photos. wget is essentially diy while proven general approach such as internet archive already exists. mhtml is chrome specific and unscalable. and simply, if you have some ux ideas and you want some backend processing, you are essentially building an app, not sth a brilliant script can achieve.
 
 your idea.
-all ux are flawed. you can make it simple predictable and efficient to use, not necessarily fluid or delightful. that's a lot already.
+all ux are flawed. you can make it simple predictable and efficient to use, not necessarily fluid or delightful.
 llms can find all optimal approaches on given constraints for everything measurable.
 things are really simple nowadays. it can be an experiment, in case features are satisfied.
 
@@ -53,6 +53,8 @@ forms. not platforms.
 
 what you see on each screen and how you navigate through.
 
+drive app
+
 
 
 building blocks
@@ -68,31 +70,16 @@ you expect constraints and give opinions to define scope.
 you think, you guess, you assume, you ask clear questions.
 you compare and decide.
 
-if you do add a drive app, there would be files and drive.
-does it matter.
-i guess not. taxonomy doesnt matter. it's ui layer and easy to change.
-well what if it does matter in case you would be obsessed if you dont resolve.
-i think fundamentally you just need views, and you want to streamline common ones. google have files, drive, photos, docs... but alternatively on nautilus you navigate through a consistent file tree, sometimes w thumbnails, and you open apps. but there are also specific apps to view. nextcloud has both photos and memories but it's criticized and not ideal for individuals.
+there is just files.
+apps like drive, photos, quotes, notes, are just views optimizing for specific filters.
 
-i guess it might be a fundamental one. db is more powerful. fs is often easier. that's about impl. what about what you see.
-what if you want to upload to real fs or virtual fs. what about symlinks. it's more general to link from cas. it might match user intent better to link from real fs where theyve uploaded.
+drive is special. it creates a virtual fs via db index.
+physically, it may mount on `data/files/...`.
+that is, when you open drive, it reads `data/files/...`
 
-real fs has constraints. special char. length. crucially, a file must be a file. it cant be a function (e.g. you declare a file as pieces and construct on access, or you symlink dynamically). well, maybe that's not true, in unix everything is a file.
-idk how they do it.
+on vfs there are only files. and all files 
+no folders
 
-and even if it might be informatically identical, it might not be efficient to filter and sort like emails. 
-
-about apps or views,
-i think it's really about use cases. 
-and it might not be feasible to know until you know what you have (and views are non exhaustive), and it's user specific. think in browser favorites. each view are really accessible via links. so they bookmark what they often use and curate their taxonomy.
-
-conclusions
-
-- once they upload, the files will be copied and it can work wo the originals.
-- db is truth. db can appear as virtual fs. and real fs is derived one way, if they want to map to, if feasible. most time it's feasible.
-- specficially, the virtual fs lives in data folder. maybe `data/files`. it's just a choice. sometimes files are local and drive is on cloud, but here you control the host anyway (at least your whole workspace in container).
-- views are separate. dedicated apps may take certain folders, or filters essentially.
-- specifically, there will not be a drive app. on files app, when it's a vfs, it will use internal db methods. alternatively, you could just map to symlinks wo dotfiles or hardcoded paths (e.g. some data folder) to determine vfs. when feasible, the latter is better for simplicity.
 
 ---
 
