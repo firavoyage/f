@@ -124,6 +124,7 @@ drive is special. it creates a virtual fs via db index `data/drive`.
 real fs has constraints. besides weird ones on naming and path and os quirks, it's not efficient to query.
 physically, you may project it one way on real fs, such as `data/files`, or anywhere across the workspace (host/container fs). though there are many ways, you can map like `phone/DCIM/foo`, or `image/foo`, or `2026/foo`, since path is just an attr not special than others, and some objects may have no path at all (e.g. random text notes).
 drive app is just a convenient way to separate concerns. drive for vfs. files for real fs.
+about ux, path might be their expectation when copying folders.
 
 on vfs everything is file. and file can represent any information. all files point to cas `data/object` via hash, essentially symlinks.
 folders can be expressed as files, if you want. you can declare it's a folder, define its path, and point its content to the hash of a dot, or nowhere.
@@ -208,8 +209,6 @@ about the crawler
 launch browser. idk the constraints.
 
 there are alternative ways, such as a simple wget/fetch, or apis. but if you can view the site in a browser, having ublock and logins configured, it's usually a solution that works wo overthinking.
-
----
 
 use the browser setup on `/home/fira/Documents/f/browser`
 
