@@ -80,8 +80,7 @@ file list
 search [input] # for now no url sync
 sort >
 filename
-created at
-updated at # files might not have all metadata, even ubiquitous ones. but they should at least have the time when they come. maybe updated at ?? created at ?? imported at.
+time # objects might not have all file metadata, even ubiquitous ones. but they should at least have the time when they come. maybe updated at ?? created at ?? imported at.
 size
 type
 □ reversed | 🗹 reversed # just use unicode <Icon>
@@ -201,9 +200,14 @@ for now you can upload from disk or crawl on web.
 when you upload from disk,
 
 
+when you crawl the web,
+
+
 about the crawler
 
 launch browser. idk the constraints.
+
+there are alternative ways, such as a simple wget/fetch, or apis. but if you can view the site in a browser, having ublock and logins configured, it's usually a solution that works wo overthinking.
 
 ---
 
