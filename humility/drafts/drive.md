@@ -174,19 +174,15 @@ filters cap.
 
 to sort,
 
-you can choose one field (numerically/lexi increasing by default) and maybe reverse.
+you can choose one field (numerically/lexi increasing by default) and optionally reverse.
+
+fzf or rg on attrs or content can be useful. you might not need it right now.
 
 ---
 
 about the crawler
 
 launch browser. idk the constraints.
-
-
----
-
-where do you upload from. what happens when you upload.
-disk and web. web doesnt imply it's accessible on public internet. maybe apps. what about quotes or notes. is it in scope.
 
 ---
 
@@ -195,12 +191,7 @@ unless explicitly ignored, such as file permissions.
 
 ---
 
-storage. fetcher. view.
 
-fetchers call storage. view depends on storage. storage can work wo them.
-
-fundamentally it's an object storage and an index over objects.
-ideally objects should be of real files, named as hash, and take the first two and second two chars of sha256 as folder to be more scalable on fs constraints.
 
 
 
