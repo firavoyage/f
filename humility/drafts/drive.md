@@ -56,9 +56,34 @@ what you see on each screen and how you navigate through.
 drive app
 
 ```
-upload >
+import >
+upload from disk >
+path = home
+folder picker >
+(show sth like files app, synced w path, only show folders)
+[upload]
+
+crawl the internet >
+[launch browser]
+url
+save outlinks of depth = 0 # no outlinks ("save page now")
+filter by url prefix = ""
+...options # you can change it later
+[crawl]
+
+file list | file preview
+```
+
+file list
 
 ```
+search [input] # for now no url sync
+
+filename, ext # drive?id=...
+
+```
+
+
 
 building blocks
 for now, a few general ones, functionality first.
@@ -93,6 +118,26 @@ it can have less, when it's somehow purged, so you fallback to an error.
 
 list. search. filter. sort.
 
+
+
+---
+
+drive is not optimized for ux.
+
+on drive, it just shows whatever stored. html or markdown as plain text. images as blobs, though browsers might handle them natively.
+
+you could have `/api/get?action = foo payload = json stringify` to handle browser constraints. i think `/api/post` is not needed since you can always perform ws when you can post.
+
+about ux, there are a lot of approaches. there should be equivalent navigation paths. and you tailor for use cases, which you would not predict aot.
+and everything should match intent. for example they could debug literal content, or open file preview by default. when they open a folder of mostly images, they may view as a gallery, which might display just the file icon for an incompatible book between images.
+
+and apps just curly some filters and prioritize the common filters. for example, photos app may filter by images (and vids maybe) regardless. and it shows photos, screenshots, downloads, while it can matter less when it's synced. pages app may have the concept of sites, rather than individual blobs within the site, or pieces (content blocks) of the html.
+
+---
+
+about the crawler
+
+launch browser. idk the constraints.
 
 
 ---
