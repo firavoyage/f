@@ -1,0 +1,15 @@
+* {
+  field-sizing: content;
+}
+
+svg {
+  display: block;
+}
+
+input, button, select, textarea {
+  vertical-align: middle;
+}
+
+[theme="dark"] {
+  color-scheme: dark;
+}

@@ -4807,3 +4807,27 @@ and they cat anyway.
 but maybe it's true that they can already output multiple tools at once.
 
 ---
+
+```
+ Found and fixed the real cause: the drive page was in an infinite render loop, so any click (including folder navigation) hung.
+
+ Root cause: path_label was a pure read helper living inside controls. Since controls = auto_rerender(controls) wraps every function
+ to call globalThis.rerender(), calling controls.path_label(...) during render scheduled a state update on every render →
+ self-perpetuating loop (~140k DOM mutations/sec on /drive; other pages were fine).
+```
+
+they use playwright to fix it...
+
+well, fine, just 2% context.
+
+---
+
+spec is nonsensical if i could make no meaningful edits.
+
+and often i have no questions and they would ask relevant ones when i know the details.
+
+> `[launch browser]`
+
+they dont get it.
+
+---

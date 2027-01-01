@@ -491,4 +491,10 @@ drive prototype. a more thoughtful one.
 
 fix page stuck when navigating folders
 
+> 2.22 <!-- 2027-01-02 02:29 -->
+
+drive/crawl: store both initial html and rendered dom and store assets separately no base64 inlining. follow draft.
+
+learn from the approach. do not dep on the mjs browser setup.
+
 

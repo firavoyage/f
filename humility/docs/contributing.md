@@ -79,6 +79,7 @@ never write anything of no effect on intended users, like aria attrs.
 
 states are global variables.
 mutations only happen in controls and broadcasts, which auto rerender.
+never call controls in component body or effects of its mutation as deps.
 
 on the network there are actions and broadcasts.
 actions involve request and response. generally non mutative actions receive meaningful response and mutative ones receive a result, commonly just void. on backend, actions trigger broadcasts rather than mutating states directly.

@@ -17,6 +17,7 @@ export let view = {
   selected: '',
   file: undefined as drive_file | undefined,
   content: '',
+  children: [] as drive_file[],
   imports: [] as drive_import[],
   importing: false,
   picker: { path: '', entries: [] as folder_entry[] },
@@ -31,6 +32,10 @@ export function object_url(file: drive_file) {
 function parent_path(path: string) {
   if (!path || path == '/') return ''
   return path.replace(/\/[^/]+\/?$/, '') || '/'
+}
+
+function path_label(path: string) {
+  return path || '~'
 }
 
 function is_image(file: drive_file) {
@@ -73,6 +78,15 @@ export let controls = {
     view.selected = id
     view.file = result.file
     view.content = result.content ?? ''
+    view.children = []
+
+    if (result.file?.type == 'folder') {
+      let listing = await perform('drive.list', {
+        query: `parent='${id}'`,
+        sort: view.sort,
+      })
+      view.children = listing.files
+    }
   },
 
   set_origin(origin: string) {
@@ -128,10 +142,6 @@ export let controls = {
   async read_imports() {
     let result = await perform('drive.imports')
     view.imports = result.imports
-  },
-
-  path_label(path: string) {
-    return path || '~'
   },
 }
 
@@ -206,7 +216,7 @@ function ImportControls() {
         <summary className="disclosure_summary">{text('upload from disk')}</summary>
         <div className="disclosure_body">
           <div className="drive_controls">
-            <span className="file_meta">{controls.path_label(view.picker.path)}</span>
+            <span className="file_meta">{path_label(view.picker.path)}</span>
             <button className="button" onClick={() => controls.open_picker(parent_path(view.picker.path))}>
               ..
             </button>
@@ -360,7 +370,30 @@ function Preview() {
 
 function PreviewBody({ file }: { file: drive_file }) {
   if (file.type == 'folder') {
-    return <div className="drive_empty">{text('folder')}</div>
+    return (
+      <div className="folder_view">
+        {file.parent ? (
+          <button className="list_item file_row" onClick={() => controls.open(file.parent)}>
+            ..
+          </button>
+        ) : null}
+        {view.children.length ? (
+          view.children.map((child) => (
+            <button
+              className="list_item file_row"
+              key={child.id}
+              onClick={() => controls.open(child.id)}
+            >
+              <span className="file_name">{child.label || child.id}</span>
+              {child.ext ? <span className="file_ext">{child.ext}</span> : null}
+              {child.type == 'folder' ? <span className="file_ext">/</span> : null}
+            </button>
+          ))
+        ) : (
+          <div className="drive_empty">{text('no files')}</div>
+        )}
+      </div>
+    )
   }
 
   if (file.ext == 'md' || file.ext == 'markdown') {
