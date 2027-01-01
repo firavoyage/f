@@ -211,9 +211,7 @@ there are alternative ways, such as a simple wget/fetch, or apis. but if you can
 
 ---
 
-have
-
-archive
+use the browser setup on `/home/fira/Documents/f/browser`
 
 # visual design
 
