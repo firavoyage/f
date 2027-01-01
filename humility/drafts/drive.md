@@ -78,8 +78,19 @@ file list
 
 ```
 search [input] # for now no url sync
+sort >
+filename
+created at
+updated at # files might not have all metadata, even ubiquitous ones.
+size
+type
+□ reversed | 🗹 reversed # just use unicode <Icon>
+# "reversed" is not good ux, but drive is not for ux
 
 filename, ext # drive?id=...
+hello_world py
+Philosophy - Wikipedia html
+philosophy_image_wikimedia png
 
 ```
 
@@ -90,7 +101,7 @@ for now, a few general ones, functionality first.
 progressive disclosure: link or details summary. instead of popup/drawer, context menu/long press.
 union: tab group or native select
 subset: list of checks and buttons
-boolean: state button (e.g. play/pause)
+boolean: checkbox or state button (e.g. play/pause)
 
 # features and scope
 
