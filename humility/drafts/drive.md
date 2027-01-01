@@ -134,6 +134,19 @@ it can have less, when it's somehow purged, so you fallback to an error.
 
 ---
 
+drive is not optimized for ux.
+
+on drive, it just shows whatever stored. html or markdown as plain text. images as blobs, though browsers might handle them natively.
+
+you could have `/api/get?action = foo payload = json stringify` to handle browser constraints. i think `/api/post` is not needed since you can always perform ws when you can post.
+
+about ux, there are a lot of approaches. there should be equivalent navigation paths. and you tailor for use cases, which you would not predict aot.
+and everything should match intent. for example they could debug literal content, or open file preview by default. when they open a folder of mostly images, they may view as a gallery, which might display just the file icon for an incompatible book between images.
+
+and apps just curly some filters and prioritize the common filters. for example, photos app may filter by images (and vids maybe) regardless. and it shows photos, screenshots, downloads, while it can matter less when it's synced. pages app may have the concept of sites, rather than individual blobs within the site, or pieces (content blocks) of the html.
+
+---
+
 list. search. filter. sort.
 
 the output is a list of id, or an array of objects that are rows identically.
@@ -154,20 +167,8 @@ and scalability is contextual. you may have scale, you might not have google sca
 
 there should be some score in sorting. maybe not now. you need to know the constants first, from empirical study.
 
-
-
----
-
-drive is not optimized for ux.
-
-on drive, it just shows whatever stored. html or markdown as plain text. images as blobs, though browsers might handle them natively.
-
-you could have `/api/get?action = foo payload = json stringify` to handle browser constraints. i think `/api/post` is not needed since you can always perform ws when you can post.
-
-about ux, there are a lot of approaches. there should be equivalent navigation paths. and you tailor for use cases, which you would not predict aot.
-and everything should match intent. for example they could debug literal content, or open file preview by default. when they open a folder of mostly images, they may view as a gallery, which might display just the file icon for an incompatible book between images.
-
-and apps just curly some filters and prioritize the common filters. for example, photos app may filter by images (and vids maybe) regardless. and it shows photos, screenshots, downloads, while it can matter less when it's synced. pages app may have the concept of sites, rather than individual blobs within the site, or pieces (content blocks) of the html.
+fuzzy is also contextual.
+`us` to `sign up`, `su` to `sign up`, or `s u` to `sign up` (i.e. `[label*=s][label*=u]`), or `si` to `sign up` (i.e. `[label|=si]`, prefix leverages db sortedness).
 
 ---
 
@@ -193,7 +194,7 @@ storage. fetcher. view.
 fetchers call storage. view depends on storage. storage can work wo them.
 
 fundamentally it's an object storage and an index over objects.
-ideally objects should be of real files, named as hash w its original ext, and take the first two and second two chars of sha256 as folder to be more scalable on fs constraints.
+ideally objects should be of real files, named as hash, and take the first two and second two chars of sha256 as folder to be more scalable on fs constraints.
 
 
 
