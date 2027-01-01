@@ -136,6 +136,24 @@ it can have less, when it's somehow purged, so you fallback to an error.
 
 list. search. filter. sort.
 
+the output is a list of id, or an array of objects that are rows identically.
+
+the input is intentionally general and powerful.
+generality first. perf second.
+
+you can search an arbitrary string.
+
+```
+hello
+```
+
+it will fzf filenames. it will rg content. it will also search attrs, and alias like wordnet synonyms or keywords metadata (like `record` -> `obs studio`), so `photo` can match files of `form=image`.
+idk how it would be.
+i guess it could not be powerful (general and fuzzy), scalable (performant), and simple (not complex and not sophisticated, it's not just a metric llms can improve easily).
+and scalability is contextual. you may have scale, you might not have google scale. how fast can it be if you just store every row as a line of text, like csv maybe, and fzf over them.
+
+there should be some score in sorting. maybe not now. you need to know the constants first, from empirical study.
+
 
 
 ---
