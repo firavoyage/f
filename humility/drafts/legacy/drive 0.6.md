@@ -1,0 +1,130 @@
+drive
+
+# purpose
+
+problems.
+
+things fade.
+links rot. pages change. accounts close.
+
+things scatter.
+devices change. apps create inconsistent file structure.
+
+things should be stored and accessed efficiently.
+backups duplicate. webpages share structure.
+
+things should be viewed naturally.
+files can be listed. specific files can be viewed in dedicated ways. images are viewed. media are played. books are read. code are diffed. figures are rendered.
+
+existing solutions.
+
+Big companies create uncustomizable user experience and often impose limitations or implement unwanted features due to compliance, profits or politics. Sometimes quirky corporate tech debt and stalled issues. They may open source and dictate upstream the same way. 
+
+Community open source apps are scattered and often unpolished. 
+Not necessarily flawed. Different opinions and focuses. 
+
+specifically,
+google workspace is the go to app. they dictate how you use it. it often works well until it causes frictions, such as plans and promotions and usage limitations, cloud first archi, and limited composability compared w self hosted fs.
+nextcloud as a common non techincal way puts orgs before individuals and maintain a legacy stack. a false condition can lead to any conclusion. all quirks can happen. hard to change, whether features or fixes.
+alternatives exist. and most originate from pre strong llm era. so they do need funding. they do suffer from foss maintenance issues.
+for a more techinical setup, there are a lot of powerful tools. often they provide raw utility rather than products tailored for all use cases. git is not designed for photos. wget is essentially diy while proven general approach such as internet archive already exists. mhtml is chrome specific and unscalable. and simply, if you have some ux ideas and you want some backend processing, you are essentially building an app, not sth a brilliant script can achieve.
+
+your idea.
+all ux are flawed. you can make it simple predictable and efficient to use, not necessarily fluid or delightful.
+llms can find all optimal approaches on given constraints for everything measurable.
+things are really simple nowadays. it can be an experiment, in case features are satisfied.
+
+# ux
+
+things you want to do, or to achieve.
+
+i want to centralize things everywhere. files on devices. pages on web. posts on sns. i want to preserve.
+
+i want to curate lists and taxonomies. i want to organize.
+perhaps as attrs and filters essentially, as path, tags, and bookmarks on ux.
+
+i want a general and powerful way to search things.
+like css selectors paired w arbitrary functions, such as fzf.
+
+i want to view everything in the intended way.
+forms. not platforms.
+
+# ia and ixd
+
+what you see on each screen and how you navigate through.
+
+drive app
+
+
+
+building blocks
+for now, a few general ones, functionality first.
+progressive disclosure: link or details summary. instead of popup/drawer, context menu/long press.
+union: tab group or native select
+subset: list of checks and buttons
+boolean: state button (e.g. play/pause)
+
+# features and scope
+
+things you want to specify as you think through the user flow.
+you apply heuristics.
+you expect constraints and give opinions to define scope.
+you think, you guess, you assume, you ask clear questions.
+you compare and decide.
+
+there is just files.
+apps like drive, photos, quotes, notes, are just views optimizing for specific filters.
+
+drive is special. it creates a virtual fs via db index.
+physically, it may mount on `data/files/...`.
+that is, when you open drive, it reads `data/files/index.sqlite`, and opens `data/files` as root, assuming there are such files here. drive is just a convenient way to separate concerns, if you make the files app for real fs.
+
+on vfs there are only files. and all files point to cas `data/object` via hash, essentially symlinks.
+no folders. (though you could create the concept of folders, since it's capable of holding anything informatically)
+
+
+
+---
+
+tags. filter. sort.
+
+
+
+---
+
+where do you upload from. what happens when you upload.
+disk and web. web doesnt imply it's accessible on public internet. maybe apps. what about quotes or notes. is it in scope.
+
+---
+
+generally you record whatever information you can know literally.
+unless explicitly ignored, such as file permissions.
+
+---
+
+storage. fetcher. view.
+
+fetchers call storage. view depends on storage. storage can work wo them.
+
+fundamentally it's an object storage and an index over objects.
+ideally objects should be of real files, named as hash w its original ext, and take the first two and second two chars of sha256 as folder to be more scalable on fs constraints.
+
+
+
+# visual design
+
+`web/design/plain.css`.
+
+# text and labels
+
+sentence case.
+
+use `utility/text`.
+
+# web and backend
+
+storage.
+
+actions and broadcasts.
+
+# extensions

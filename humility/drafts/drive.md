@@ -55,7 +55,10 @@ what you see on each screen and how you navigate through.
 
 drive app
 
+```
+upload >
 
+```
 
 building blocks
 for now, a few general ones, functionality first.
@@ -80,13 +83,15 @@ physically, it may mount on `data/files/...`.
 that is, when you open drive, it reads `data/files/index.sqlite`, and opens `data/files` as root, assuming there are such files here. drive is just a convenient way to separate concerns, if you make the files app for real fs.
 
 on vfs there are only files. and all files point to cas `data/object` via hash, essentially symlinks.
-no folders. (though you could create the concept of folders, since it's capable of holding anything informatically)
+no folders. (though you could express the concept of folders, since it's capable to represent any information. for example you could declare it's a folder, give it a path, and point it to the hash of a dot, or even nowhere.)
 
-
+the object storage doesnt know. it just stores.
+it can have more items when other apps use it, or when it soft deletes.
+it can have less, when it's somehow purged, so you fallback to an error.
 
 ---
 
-tags. filter. sort.
+list. search. filter. sort.
 
 
 
