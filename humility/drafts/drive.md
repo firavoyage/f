@@ -192,25 +192,40 @@ you can upload from disk, crawl on web, ocr on app screenshots, or fetch apis. a
 
 ---
 
+it's about what you have. how they are structured initially.
+and fundamentally, how you wanna view them.
+forms over platforms. i assume forms are compatible.
+
 generally you record whatever information you can know as original.
 unless explicitly ignored, such as file permissions.
+
+usually an import (folder or crawl) can create a lot of files. you can have id and time for the import, and attach them. so you may purge a bad import or batch select them for some renames maybe. since the db and files are there, you can always have these methods later.
 
 specifically,
 for now you can upload from disk or crawl on web.
 
 when you upload from disk,
-
+you select a folder on workspace. i assume it's not as efficient to upload a folder in browser.
+it might help to know where they are from (i.e. devices). you can have an optional input field for origin.
+you can know files, of each label (basename), extension, path, file fs metadata (timestamps ms), and content specific props maybe (not now).
+you can know folders, of each label (folder name) and path.
 
 when you crawl the web,
+it jumps through links. and it might be a tree, if you dont revisit. so you can have root and parent.
+to save a page, you group its content and assets. you can have id for this specific page save (unique for one page save, not for all page saves on url).
 
-
-about the crawler
 
 launch browser. idk the constraints.
 
 there are alternative ways, such as a simple wget/fetch, or apis. but if you can view the site in a browser, having ublock and logins configured, it's usually a solution that works wo overthinking.
 
 use the browser setup on `/home/fira/Documents/f/browser`
+
+you can have logs for each import.
+
+```
+2026-12-25 16:20 [info] | [warn] | [error] some log
+```
 
 # visual design
 
