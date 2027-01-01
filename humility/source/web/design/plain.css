@@ -698,3 +698,163 @@ button:focus {
   width: 100%;
   text-align: left;
 }
+
+/* drive app. */
+
+.drive {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 78rem;
+  margin: 0 auto;
+}
+
+.drive_sidebar {
+  width: 20rem;
+  max-width: 20rem;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  max-height: 100dvh;
+  overflow: auto;
+  padding-bottom: 4rem;
+}
+
+.drive_search {
+  margin: 0.5rem 0;
+}
+
+.drive_search_input {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+
+.drive_controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+
+.file_list {
+  display: flex;
+  flex-direction: column;
+}
+
+.file_row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.file_row:hover,
+.file_row:active,
+.file_row[selected] {
+  background: var(--bg);
+}
+
+.file_name {
+  color: var(--normal);
+}
+
+.file_ext {
+  color: var(--low);
+}
+
+.file_meta {
+  color: var(--semi);
+  font-size: 0.9em;
+}
+
+.drive_preview {
+  flex: 1;
+  min-width: 0;
+}
+
+.preview_head {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.preview_image,
+.preview_media,
+.preview_frame {
+  max-width: 100%;
+  display: block;
+}
+
+.preview_frame {
+  width: 100%;
+  height: 80dvh;
+  border: none;
+}
+
+.file_text {
+  white-space: pre-wrap;
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 0.9em;
+  margin: 0;
+}
+
+.disclosure {
+  margin: 0.35rem 0;
+}
+
+.disclosure_summary {
+  cursor: pointer;
+  color: var(--semi);
+}
+
+.disclosure_body {
+  padding-left: 8px;
+}
+
+.drive_field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.drive_field .input {
+  flex: 1;
+  max-width: none;
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  max-height: 12rem;
+  overflow: auto;
+  margin: 4px 0;
+}
+
+.import_item {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+}
+
+.import_source {
+  color: var(--low);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drive_empty {
+  color: var(--low);
+}

@@ -210,8 +210,14 @@ it jumps through links. and it might be a tree, if you dont revisit. so you can 
 to save a page, you group its content and assets. you can have id for this specific page save (unique for one page save, not for all page saves on url).
 you launch browser in background (xvfb) if non existing. if theyve already launched it, work on it, they may wanna observe.
 idk the constraints. like whether an active window can dynamically jump through displays. or if it's feasible to reliably make it in bg or minimized if they want, when you automate and open new tabs, even if on visible display. i assume the answers matter less. you can make the button launch or close. and if they quit the visible window, just close it and abort the import.
+you intercept the initial html and all assets. you also save the rendered dom.
+for now you save simply rather than splitting into blocks.
+asset inlining or reader view does not happen here.
 
 there are alternative ways, such as a simple wget/fetch, or apis. but if you can view the site in a browser, having ublock and logins configured, it's usually a solution that works wo overthinking.
+
+there are also problems to solve. sometimes you should scroll. sometimes you could scroll infinitely. link navigation may mutate states. outlinks can be meaningful or weird, such as logout or lang change, and there is no deterministic way to handle consistently. a prefix filter might not be enough and llms might create a specific fetcher.
+for now they are not in scope.
 
 use the browser setup on `/home/fira/Documents/f/browser`
 

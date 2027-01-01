@@ -489,4 +489,6 @@ revert to 2.20.
 
 drive prototype. a more thoughtful one.
 
+fix page stuck when navigating folders
+
 

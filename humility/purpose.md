@@ -4763,3 +4763,47 @@ Yes, and that's the more accurate framing of it. The instruction tells me which 
  EXT . PATH, and never find. If I'm unsure of a flag, that's a signal to use the simplest form rather than guess an ordering.
 ```
 
+## 02
+
+```
+ why did you keep catting and finding, instead of read and fd
+
+
+ Thinking...
+
+ No good reason — convenience. I was batching many small files into one bash call with cat/find, but the project says rg/fd, and the
+ harness serves files properly through read (with anchors for editing). I'll use fd for searching and read for files from here on.
+
+
+ can catting and finding be fine or good
+
+
+ Thinking...
+
+ Yes, sometimes.
+
+ cat/find are fine when:
+ - you're doing a one-off orientation sweep (cat several tiny files in one call, find | head) and won't edit.
+ - you're piping into something (rg, fd, wc, sed) — that's their real job.
+ - the file is huge and you only want a grep/match, not full content in context.
+
+ read is better when:
+ - you'll edit: it serves 4-char anchors, bash output does too in this harness but it's incidental and easy to lose.
+ - you want a window (offset/limit, around_anchor) instead of the whole file.
+ - you need outline mode on a 200+ line file.
+
+ fd over find: faster, sane defaults (respects ignore files), simpler flags; find only wins for odd predicates fd doesn't express.
+
+ So the real mistake wasn't cat itself, it was ignoring the stated rg/fd preference and using find when fd does the job.
+ Batch-catting small files is defensible; I'd keep it for reading and switch to read when editing.
+```
+
+and it can be meaningful.
+
+> prefer read tool over cat.
+
+and they cat anyway.
+
+but maybe it's true that they can already output multiple tools at once.
+
+---

@@ -5,6 +5,7 @@ import { auto_rerender } from 'web/render'
 import { connect } from 'web/websocket'
 import { intercept_navigation, parse_url } from 'web/routing'
 import { Files } from 'web/component/Files'
+import { Drive } from 'web/component/Drive'
 import { Chat } from 'web/component/Chat'
 import {
   Preferences,
@@ -63,6 +64,9 @@ export function App() {
         <a className="nav_item" href="/chat">
           {text('chat')}
         </a>
+        <a className="nav_item" href="/drive">
+          {text('drive')}
+        </a>
         <a className="nav_item" href="/files">
           {text('files')}
         </a>
@@ -73,6 +77,7 @@ export function App() {
       <main className="main" tabIndex={-1}>
         {states.page == '/chat' ? <Chat /> : null}
         {states.page == '/files' ? <Files /> : null}
+        {states.page == '/drive' ? <Drive /> : null}
         {states.page == '/preferences' ? <Preferences /> : null}
       </main>
     </>

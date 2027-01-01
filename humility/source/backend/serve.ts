@@ -13,6 +13,7 @@ import {
   register_client,
   unregister_client,
 } from 'backend/websocket'
+import { read_object } from 'backend/drive_storage'
 
 let port = Number(process.env.PORT ?? 8192)
 // source/backend -> source/web/build
@@ -47,6 +48,24 @@ app.get(
     }
   }),
 )
+
+// raw object bytes by content address, the client asks for a preview type.
+app.get('/api/object/:hash', async (c) => {
+  let hash = c.req.param('hash')
+  let content: Buffer
+
+  try {
+    content = await read_object(hash)
+  } catch {
+    return c.text('', 404)
+  }
+
+  let type = c.req.query('type') ?? 'application/octet-stream'
+  return c.body(new Uint8Array(content), 200, {
+    'Content-Type': type,
+    'Cache-Control': 'public, max-age=31536000, immutable',
+  })
+})
 
 app.use('*', serveStatic({ root: build_dir }))
 
