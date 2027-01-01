@@ -1,4 +1,4 @@
-import {chromium} from '/home/fira/.bun/install/global/node_modules/patchright'
+import {chromium} from '/home/fira/.bun/install/global/node_modules/patchright/index.mjs'
 import {createHash} from 'node:crypto'
 import {
   appendFileSync,
