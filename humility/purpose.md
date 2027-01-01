@@ -4737,4 +4737,29 @@ for some use cases,
 if they read inputs and all relevant files, think, and dump all correct code in one go,
 what does it mean?
 
----
+# jan 2027
+
+## 01
+
+```
+ what went wrong, why did i see find and which fd rg
+
+ are you a little unfamiliar w fd rg usage
+
+are you a little unfamiliar w fd rg usage compared w traditional tools, even if given more explicit instructions to use them
+
+Yes, and that's the more accurate framing of it. The instruction tells me which tool to reach for; it doesn't install the fluency.
+ Those are separate things.
+
+ Concretely: rg/fd are underrepresented relative to their grep/find ancestors in the material I learned from — so many more examples,
+ man-page snippets, and StackOverflow answers use the traditional tools. The result is that my recall of fd/rg is real but shallower:
+ I know the headline behavior (recursive by default, gitignore-aware, regex by default, smart-case, PATTERN [PATH...]), but the
+ flag-level details and edge cases are less well-practiced. Under improvisation — a one-off command I didn't pattern-match from a
+ known-good form — I drop to the more practiced tool or garble the argument order. That's what the find/which/path-as-pattern
+ sequence was.
+
+ So an explicit instruction changes my default target but not my fluency, and the gap shows up exactly in unscripted moments. The
+ practical fix isn't more reminders; it's using a small set of invocations I can execute reliably: rg PATTERN PATH, fd . PATH, fd -e
+ EXT . PATH, and never find. If I'm unsure of a flag, that's a signal to use the simplest form rather than guess an ordering.
+```
+

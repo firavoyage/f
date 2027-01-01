@@ -228,6 +228,8 @@ a pattern.
 
 > No backend change, so serve didn't need a restart.
 
+> I did not read any other docs while writing it.
+
 ---
 
 agent: empirical tools (pi)
