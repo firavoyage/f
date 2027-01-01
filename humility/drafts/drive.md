@@ -121,14 +121,15 @@ you compare and decide.
 there is just files.
 apps like drive, photos, quotes, notes, are just views optimizing for specific filters.
 
-drive is special. it creates a virtual fs via db index.
-physically, it may mount on `data/files/...`.
-that is, when you open drive, it reads `data/files/index.sqlite`, and opens `data/files` as root, assuming there are such files here. drive is just a convenient way to separate concerns, if you make the files app for real fs.
+drive is special. it creates a virtual fs via db index `data/drive`.
+real fs has constraints. besides weird ones on naming and path and os quirks, it's not efficient to query.
+physically, you may project it one way on real fs, such as `data/files`, or anywhere across the workspace (host/container fs). though there are many ways, you can map like `phone/DCIM/foo`, or `image/foo`, or `2026/foo`, since path is just an attr not special than others, and some objects may have no path at all (e.g. random text notes).
+drive app is just a convenient way to separate concerns. drive for vfs. files for real fs.
 
-on vfs there are only files. and all files point to cas `data/object` via hash, essentially symlinks.
-no folders. (though you could express the concept of folders, since it's capable to represent any information. for example you could declare it's a folder, give it a path, and point it to the hash of a dot, or even nowhere.)
+on vfs everything is file. and file can represent any information. all files point to cas `data/object` via hash, essentially symlinks.
+folders can be expressed as files, if you want. you can declare it's a folder, define its path, and point its content to the hash of a dot, or nowhere.
 
-the object storage doesnt know. it just stores.
+`data/object` doesnt know. it just stores.
 it can have more items when other apps use it, or when it soft deletes.
 it can have less, when it's somehow purged, so you fallback to an error.
 
@@ -163,10 +164,10 @@ the backend knows nothing about it.
 
 to list some objects, you can have some selectors
 
-each selector is a few filters, incl
+each selector is a few filters, for now incl
 
 - eq on any attr
-- range on number attr, typically time
+- closed interval on number attr, typically time (you may omit one side)
 - prefix or substring on string attr
 - negation, which means all except some
 
@@ -180,20 +181,35 @@ fzf or rg on attrs or content can be useful. you might not need it right now.
 
 ---
 
+storage. fetcher. view.
+
+fetchers call storage. view depends on storage. storage can work wo them.
+
+fundamentally it's an object storage and an index over objects.
+ideally objects should be of real files, named as hash, and take the first two and second two chars of sha256 as folder to be more scalable on fs constraints.
+
+you can upload from disk, crawl on web, ocr on app screenshots, or fetch apis. anywhere it doesnt care.
+
+---
+
+generally you record whatever information you can know as original.
+unless explicitly ignored, such as file permissions.
+
+specifically,
+for now you can upload from disk or crawl on web.
+
+when you upload from disk,
+
+
 about the crawler
 
 launch browser. idk the constraints.
 
 ---
 
-generally you record whatever information you can know literally.
-unless explicitly ignored, such as file permissions.
+have
 
----
-
-
-
-
+archive
 
 # visual design
 
