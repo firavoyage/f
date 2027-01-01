@@ -60,8 +60,9 @@ drive app
 building blocks
 for now, a few general ones, functionality first.
 progressive disclosure: link or details summary. instead of popup/drawer, context menu/long press.
-
-
+union: tab group or native select
+subset: list of checks and buttons
+boolean: state button (e.g. play/pause)
 
 # features and scope
 
@@ -79,7 +80,7 @@ physically, it may mount on `data/files/...`.
 that is, when you open drive, it reads `data/files/index.sqlite`, and opens `data/files` as root, assuming there are such files here. drive is just a convenient way to separate concerns, if you make the files app for real fs.
 
 on vfs there are only files. and all files point to cas `data/object` via hash, essentially symlinks.
-no folders.
+no folders. (though you could create the concept of folders, since it's capable of holding anything informatically)
 
 
 
