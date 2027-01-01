@@ -156,22 +156,17 @@ the input is intentionally general and powerful.
 generality first. perf second.
 
 ```
-id=abcd, filename*='hello' ext='py' !filename*='test' url|='git:' some timestamp ms<=created_at<=some timestamp ms
+label*='hello' ext='py' !label*='test' url|='git:' 12345<=created_at<=6789
 ```
 
 the search field is just a concise representation.
 the backend knows nothing about it.
 
-to list some objects, you can have some selectors
-
-each selector is a few filters, for now incl
+to list some objects, you can have some few filters that cap, for now incl
 
 - eq on any attr
-- closed interval on number attr, typically time (you may omit one side)
-- prefix or substring on string attr
-- negation, which means all except some
-
-filters cap.
+- closed interval on number attr, typically timestamp ms (you may omit one side)
+- prefix or substring on string attr, maybe w negation, which means all except some
 
 to sort,
 
@@ -213,18 +208,20 @@ you can know folders, of each label (folder name) and path.
 when you crawl the web,
 it jumps through links. and it might be a tree, if you dont revisit. so you can have root and parent.
 to save a page, you group its content and assets. you can have id for this specific page save (unique for one page save, not for all page saves on url).
-
-
-launch browser. idk the constraints.
+you launch browser in background (xvfb) if non existing. if theyve already launched it, work on it, they may wanna observe.
+idk the constraints. like whether an active window can dynamically jump through displays. or if it's feasible to reliably make it in bg or minimized if they want, when you automate and open new tabs, even if on visible display. i assume the answers matter less. you can make the button launch or close. and if they quit the visible window, just close it and abort the import.
 
 there are alternative ways, such as a simple wget/fetch, or apis. but if you can view the site in a browser, having ublock and logins configured, it's usually a solution that works wo overthinking.
 
 use the browser setup on `/home/fira/Documents/f/browser`
 
+---
+
 you can have logs for each import.
+idk how they will be viewed meaningfully, but for now you may store on `data/drive/log/(import id).log`.
 
 ```
-2026-12-25 16:20 [info] | [warn] | [error] some log
+2026-12-25 16:20 [info | warn | error] some log
 ```
 
 # visual design

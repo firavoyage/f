@@ -10,7 +10,9 @@ when writing code, only work inside source, never explore archives or markdowns.
 when writing docs, never read other docs.
 use sentence case for docs.
 
-use rg and fd.
+use rg and fd. never grep and find.
+
+prefer read tool over cat.
 
 use bun and vite. be node compatible.
 
