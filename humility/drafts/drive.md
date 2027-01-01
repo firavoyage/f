@@ -154,21 +154,27 @@ the output is a list of id, or an array of objects that are rows identically.
 the input is intentionally general and powerful.
 generality first. perf second.
 
-you can search an arbitrary string.
-
 ```
-hello
+id=abcd, filename*='hello' ext='py' !filename*='test' url|='git:' some timestamp ms<=created_at<=some timestamp ms
 ```
 
-it will fzf filenames. it will rg content. it will also search attrs, and alias like wordnet synonyms or keywords metadata (like `record` -> `obs studio`), so `photo` can match files of `form=image`.
-idk how it would be.
-i guess it could not be powerful (general and fuzzy), scalable (performant), and simple (not complex and not sophisticated, it's not just a metric llms can improve easily).
-and scalability is contextual. you may have scale, you might not have google scale. how fast can it be if you just store every row as a line of text, like csv maybe, and fzf over them.
+the search field is just a concise representation.
+the backend knows nothing about it.
 
-there should be some score in sorting. maybe not now. you need to know the constants first, from empirical study.
+to list some objects, you can have some selectors
 
-fuzzy is also contextual.
-`us` to `sign up`, `su` to `sign up`, or `s u` to `sign up` (i.e. `[label*=s][label*=u]`), or `si` to `sign up` (i.e. `[label|=si]`, prefix leverages db sortedness).
+each selector is a few filters, incl
+
+- eq on any attr
+- range on number attr, typically time
+- prefix or substring on string attr
+- negation, which means all except some
+
+filters cap.
+
+to sort,
+
+you can choose one field (numerically/lexi increasing by default) and maybe reverse.
 
 ---
 

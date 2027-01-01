@@ -13,7 +13,6 @@ import {
   register_client,
   unregister_client,
 } from 'backend/websocket'
-import { get_object, read_object_bytes } from 'backend/drive_storage'
 
 let port = Number(process.env.PORT ?? 8192)
 // source/backend -> source/web/build
@@ -48,27 +47,6 @@ app.get(
     }
   }),
 )
-
-app.get('/api/drive/object/:hash', async (c) => {
-  let hash = c.req.param('hash')
-  let object = get_object(hash)
-
-  if (!object) return c.notFound()
-
-  let bytes: Uint8Array<ArrayBuffer>
-
-  try {
-    bytes = new Uint8Array(await read_object_bytes(hash))
-  } catch {
-    return c.notFound()
-  }
-
-  return c.body(bytes, 200, {
-    'content-type': object.media_type || 'application/octet-stream',
-    'cache-control': 'max-age=31536000, immutable',
-  })
-})
-
 
 app.use('*', serveStatic({ root: build_dir }))
 

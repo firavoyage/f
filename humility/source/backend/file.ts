@@ -92,15 +92,6 @@ export async function write(path: string, content: string) {
   await writeFile(path, content, 'utf8')
 }
 
-export async function write_bytes(path: string, content: Uint8Array) {
-  await mkpath(dirname(path))
-  await writeFile(path, content)
-}
-
-export async function read_bytes(path: string) {
-  return readFile(path)
-}
-
 export async function touch(path: string, initial_content = '') {
   if (await does_exist(path)) return
   await write(path, initial_content)
