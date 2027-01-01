@@ -81,7 +81,7 @@ search [input] # for now no url sync
 sort >
 filename
 created at
-updated at # files might not have all metadata, even ubiquitous ones.
+updated at # files might not have all metadata, even ubiquitous ones. but they should at least have the time when they come. maybe updated at ?? created at ?? imported at.
 size
 type
 □ reversed | 🗹 reversed # just use unicode <Icon>
@@ -91,10 +91,17 @@ filename, ext # drive?id=...
 hello_world py
 Philosophy - Wikipedia html
 philosophy_image_wikimedia png
-
+Twitter htmlmanifest # such as a list of content block hash
 ```
 
+file preview
 
+```
+< filename
+file content
+
+# simpler, it could redirect to get. the browser may preview when possible or download, i guess.
+```
 
 building blocks
 for now, a few general ones, functionality first.
