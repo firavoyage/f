@@ -1,5 +1,4 @@
 import * as cheerio from 'cheerio'
-import {append, format_log, log_file} from './browser.mjs'
 
 export async function traverse(
   fetch,
@@ -37,13 +36,10 @@ export async function traverse(
   let page_count = 0
 
   function log(message, details, level = 'info') {
-    append(
-      log_file,
-      format_log(
-        `[traverse] ${message}\n${details === undefined ? '' : JSON.stringify(details, null, 2)}`,
-        level,
-      ),
-    )
+    let output = `[traverse] ${message}`
+    let write = level == 'error' ? console.error : console.log
+    if (details === undefined) write(output)
+    else write(output, details)
   }
 
   function is_expired() {

@@ -1,24 +1,5 @@
-import {symlinkSync} from 'node:fs'
-import {join} from 'node:path'
-import {
-  append,
-  capture,
-  extname,
-  format_log,
-  get_result_folder,
-  hash,
-  log_file,
-  object_folder,
-  random_id,
-  setup_browser as launch_browser,
-  write,
-} from './browser.mjs'
-import {
-  get_fallback_ext,
-  inline_assets,
-  scalable_filename,
-  snapshot,
-} from './process.mjs'
+import {setup_browser as launch_browser, capture} from './browser.mjs'
+import {inline_assets, snapshot} from './process.mjs'
 
 let browser
 
@@ -51,9 +32,6 @@ export async function fetch(
     should_capture_network = false,
   } = {},
 ) {
-  let id = scalable_filename(random_id())
-  let dir = get_result_folder(id)
-
   if (!browser)
     browser = await launch_browser({
       should_hide_window,
@@ -83,47 +61,28 @@ export async function fetch(
         !asset_url.startsWith('data:')
       ) {
         let buffer = await response.body()
-        let parsed_url = new URL(asset_url)
-        let ext = extname(parsed_url.pathname) || get_fallback_ext(type)
-        let filename = `${scalable_filename(hash(buffer))}${ext}`
+        let mime =
+          response.headers()['content-type']?.split(';')[0].trim() ??
+          get_fallback_mime(type)
 
-        write(join(object_folder, filename), buffer)
-        assets.set(asset_url, `./asset/${filename}`)
+        assets.set(
+          asset_url,
+          `data:${mime};base64,${buffer.toString('base64')}`,
+        )
       }
     } catch {}
   })
 
-  let response = await page.goto(url, {waitUntil: 'commit'})
-  let source_html = await response?.text()
-  write(join(dir, 'index.source.html'), source_html)
+  await page.goto(url, {waitUntil: 'commit'})
 
   try {
     await page.waitForLoadState(load_state, {timeout})
-  } catch {
-    append(log_file, format_log(`${url} timeout after ${timeout}ms`, 'error'))
-  }
+  } catch {}
 
   let html = await page.content()
-  write(join(dir, 'index.rendered.html'), html)
-
   html = inline_assets(html, url, assets)
-  write(join(dir, 'index.inlined.html'), html)
 
-  if (is_static) {
-    html = snapshot(html)
-    write(join(dir, 'index.static.html'), html)
-  }
-
-  write(join(dir, 'index.html'), html)
-
-  append(
-    log_file,
-    format_log(`Saved ${url} to ${dir}/index.html w ${assets.size} assets`),
-  )
-
-  try {
-    symlinkSync(object_folder, join(dir, 'asset'), 'dir')
-  } catch {}
+  if (is_static) html = snapshot(html)
 
   if (should_close_page_when_finish) await page.close()
 
@@ -133,4 +92,15 @@ export async function fetch(
   }
 
   return html
+}
+
+function get_fallback_mime(type) {
+  let map = {
+    stylesheet: 'text/css',
+    script: 'text/javascript',
+    image: 'image/png',
+    font: 'font/woff2',
+    media: 'application/octet-stream',
+  }
+  return map[type] ?? 'application/octet-stream'
 }
