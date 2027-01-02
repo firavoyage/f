@@ -4858,10 +4858,28 @@ btw, import could deserve a dedicated page. a list of fetchers.
 
 you may also filter by file type. mime is fine practically. maybe a frontend display. (name instead of label?)
 
-so you view web archives. you can make every link a folder.
+so you list web archives. you can make every link a folder.
 i was over thinking. (escaping url slash and making them folders)
 it's fine to save both under the philosophy "record everything by default". given capability, the rendered page is by far the actual user intent. you can save it as index. and an optional source html.
 about filename, just separate concerns. title. url. "index".
 
+and you view some page archive. it may rewrite saved res links on backend. for navigation it's flexible.
+and do you view a site, or do you view by id. maybe url first, id second.
+and what about folder name. they should never see cryptic hash. and path may rely on it. it's ux. fine, the view will handle it.
+and web origin might be excluded on the "default" view.
+
+so you archive zhihu. typically any forum.
+you may save a post like a web archive. and the renderer is the fetcher. maybe as if the site hardcoded reader view and some routing.
+a comment is an article of parent. the idea of yc hn.
+and you can view an article alone, w comments, w full hierarchy of comments, or from a comment as root.
+
 
 ---
+
+> no x- on mime. im the standard. and the socalled standard is at most a practical compromise.
+
+> im the law.
+
+---
+
+
