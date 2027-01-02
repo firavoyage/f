@@ -4840,6 +4840,28 @@ interesting, it's lowercased.
 
 yeah, fundamentally it's about views.
 
-you can view your phone backups. humans think in path.
+you can view your phone backups. at least in its initial form. path. humans think in path.
+i guess you can have like phone, laptop, recorder, ..., web. the origin can be separate from path. like what if you have only one phone. doesnt matter. it's just a filter by origin.
+so, by default you are on workspace root. you show all folders and files exactly on that path, rather than all of them.
+
+a view. a sound default view. an implicit filter of empty path.
+
+so you browse files.
+you can click a file to open file preview. maybe ctrl click to open on new tab. whether it's two column like vscode... it's ux.
+well, you may open it, here, on new tab, or like a quick preview. such as right panel or "space" popup.
+
+so you open folders. same way as the root filter. just more explicit.
+
+and you may search files. effectively path prefix under the hood. then it displays. maybe no folders, if you want.
+
+btw, import could deserve a dedicated page. a list of fetchers.
+
+you may also filter by file type. mime is fine practically. maybe a frontend display. (name instead of label?)
+
+so you view web archives. you can make every link a folder.
+i was over thinking. (escaping url slash and making them folders)
+it's fine to save both under the philosophy "record everything by default". given capability, the rendered page is by far the actual user intent. you can save it as index. and an optional source html.
+about filename, just separate concerns. title. url. "index".
 
 
+---
