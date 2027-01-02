@@ -23,6 +23,9 @@ adopt modern libs unless trivial. copy common approaches rather than inventing. 
 never use git.
 
 never create test, lint, or typecheck scripts.
+never run smoke tests.
+
+treat debugging, such as logging or playwright, as last resort. prefer reasoning and write direct fix. be very confident about your capability.
 
 tsconfig base url is source.
 
