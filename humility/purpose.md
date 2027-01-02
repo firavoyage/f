@@ -4871,8 +4871,8 @@ and web origin might be excluded on the "default" view.
 so you archive zhihu. typically any forum.
 you may save a post like a web archive. and the renderer is the fetcher. maybe as if the site hardcoded reader view and some routing.
 a comment is an article of parent. the idea of yc hn.
-and you can view an article alone, w comments, w full hierarchy of comments, or from a comment as root.
-
+and you can view an article alone, w comments, w full hierarchy of comments, or from a comment as root article.
+it implies you can batch request read. it also implies some sophisticated non general methods perhaps.
 
 ---
 
