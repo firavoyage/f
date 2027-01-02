@@ -4838,3 +4838,8 @@ interesting, it's lowercased.
 
 ---
 
+yeah, fundamentally it's about views.
+
+you can view your phone backups. humans think in path.
+
+
