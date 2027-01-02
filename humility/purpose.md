@@ -4873,6 +4873,7 @@ you may save a post like a web archive. and the renderer is the fetcher. maybe a
 a comment is an article of parent. the idea of yc hn.
 and you can view an article alone, w comments, w full hierarchy of comments, or from a comment as root article.
 it implies you can batch request read. it also implies some sophisticated non general methods perhaps.
+i think you may just link parent. it's feasible and maybe somewhat scalable. at least it's proven.
 
 ---
 
