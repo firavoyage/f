@@ -1,4 +1,4 @@
-// crawl pages into the drive index through the shared browser setup.
+// crawl pages into the drive index with patchright chromium.
 //
 // a page save groups the initial html, its assets, and the rendered dom.
 // documents and assets are stored as separate objects, never inlined as
@@ -8,6 +8,7 @@
 import * as file from 'backend/file'
 import * as storage from 'backend/drive_storage'
 import { ext_of, mime_of } from 'backend/fetcher/folder'
+import { connect_debug, setup_browser } from 'backend/browser'
 
 export type crawl_options = {
   id: string
@@ -17,39 +18,13 @@ export type crawl_options = {
   origin: string
 }
 
-let browser_path = '/home/fira/Documents/f/browser/source/browser.mjs'
-let debug_endpoint = 'http://127.0.0.1:9222'
-
 // resource types worth keeping alongside the page.
 let asset_types = new Set(['stylesheet', 'image', 'font', 'script', 'media'])
 
-let browser: any
-
-async function load_browser_module() {
-  try {
-    return await import(browser_path)
-  } catch {
-    return
-  }
-}
-
-// reuse an already running debug browser, otherwise launch the persistent one.
-async function get_browser(module: any) {
-  if (browser) return browser
-
-  try {
-    let connected = await module.chromium.connectOverCDP(debug_endpoint)
-    browser = connected
-    return browser
-  } catch {}
-
-  browser = await module.setup_browser({})
-  return browser
-}
-
-async function get_context(module: any) {
-  let instance = await get_browser(module)
-  return instance.contexts?.()[0] ?? instance
+async function get_context() {
+  let connected = await connect_debug()
+  if (connected) return connected.contexts?.()[0] ?? (await connected.newContext())
+  return await setup_browser({})
 }
 
 function label_for(url: string) {
@@ -199,9 +174,13 @@ async function save_page(
 }
 
 export async function crawl(options: crawl_options) {
-  let module = await load_browser_module()
   let context: any
-  if (module) context = await get_context(module)
+
+  try {
+    context = await get_context()
+  } catch (error) {
+    await storage.append_log(options.id, 'warn', `browser unavailable: ${error}`)
+  }
   let prefix = options.prefix || new URL(options.url).origin
   let queue = [{ url: options.url, depth: 0, parent: '' }]
   let visited = new Set<string>()
@@ -219,7 +198,7 @@ export async function crawl(options: crawl_options) {
     let page: any
 
     try {
-      if (module) {
+      if (context) {
         page = await context.newPage()
         result = await capture_with_browser(page, current.url)
       } else {

@@ -4831,3 +4831,10 @@ and often i have no questions and they would ask relevant ones when i know the d
 they dont get it.
 
 ---
+
+> Wrote docs/drive.md, sentence case, covering the implementation:
+
+interesting, it's lowercased.
+
+---
+
