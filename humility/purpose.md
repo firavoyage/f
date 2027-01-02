@@ -4875,6 +4875,12 @@ and you can view an article alone, w comments, w full hierarchy of comments, or 
 it implies you can batch request read. it also implies some sophisticated non general methods perhaps.
 i think you may just link parent. it's feasible and maybe somewhat scalable. at least it's proven.
 
+what about versions or favorites.
+
+for duplicates, you may view only the first save. that is you may simply hide some files on frontend.
+you may go like this: for disk, you show the first save of the last version. yeah, same way as web maybe.
+
+
 ---
 
 > no x- on mime. im the standard. and the socalled standard is at most a practical compromise.
